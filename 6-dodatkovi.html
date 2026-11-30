@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Додаткові завдання · 6 клас</title>
+<style>
+  * { box-sizing: border-box; }
+  :root { --a: #6d28d9; }
+  body { margin: 0; background: #e9ecef; color: #111; font: 19px/1.45 "Segoe UI", Roboto, Arial, sans-serif; }
+  .sheet { max-width: 1080px; margin: 12px auto; background: #fff; border: 1px solid #c9ced3; padding: 14px 24px 24px; }
+  h1 { font-size: 30px; margin: 0 0 8px; } h1 span { font-weight: 400; color: #555; font-size: 19px; }
+  h2 { font-size: 23px; margin: 28px 0 8px; color: var(--a); border-bottom: 3px solid var(--a); padding-bottom: 2px; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  h2 small { font-size: 18px; color: #1a7f37; }
+  p { margin: 0 0 8px; }
+  .todo { background: #f3f0fb; border-left: 6px solid var(--a); padding: 7px 12px; border-radius: 4px; }
+  nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+  nav a { border: 2px solid var(--a); border-radius: 20px; padding: 4px 14px; color: var(--a); font-weight: 700; text-decoration: none; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 10px; }
+  .card { border: 2px solid #d5dae0; border-radius: 10px; padding: 8px 12px; min-width: 0; }
+  .card.yes { border-color: #1a7f37; background: #f3faf4; } .card.no { border-color: #b42318; background: #fdf3f2; }
+  input[type=text], select { font: inherit; font-size: 18px; padding: 4px 8px; border: 2px solid #9aa4ae; border-radius: 7px; max-width: 100%; background: #fff; color: #111; }
+  .card input[type=text] { width: 10em; }
+  .card input.typ { width: 100%; }
+  button { font: inherit; font-size: 17px; font-weight: 700; padding: 5px 13px; border: 2px solid var(--a); border-radius: 7px; background: #fff; color: var(--a); cursor: pointer; }
+  button.go { background: var(--a); color: #fff; }
+  button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #f5b400; outline-offset: 1px; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .msg { font-weight: 700; min-height: 1.4em; } .yes .msg { color: #1a7f37; } .no .msg { color: #b42318; }
+  .big { font-size: 24px; font-weight: 700; letter-spacing: 1px; }
+  .abc { font: 700 20px Consolas, Menlo, monospace; overflow-wrap: anywhere; background: #f4f6f9; padding: 8px 10px; border-radius: 6px; }
+  .rob { display: flex; gap: 18px; flex-wrap: wrap; align-items: flex-start; }
+  #field { display: grid; grid-template-columns: repeat(6, 52px); grid-auto-rows: 52px; gap: 3px; font-size: 30px; line-height: 52px; text-align: center; }
+  #field div { background: #eef2f6; border-radius: 6px; } #field div.w { background: #4b5563; }
+  #levels button.done { background: #1a7f37; border-color: #1a7f37; color: #fff; } #levels button.cur { outline: 3px solid #f5b400; }
+  #prog { min-height: 44px; border: 2px dashed #9aa4ae; border-radius: 8px; padding: 6px 10px; font-size: 26px; margin: 8px 0; overflow-wrap: anywhere; }
+  .keys button { font-size: 26px; width: 58px; height: 52px; }
+  .lamps { display: flex; gap: 5px; margin: 6px 0; }
+  .lamps button { width: 46px; padding: 4px 0; font-size: 15px; line-height: 1.3; border-color: #9aa4ae; color: #444; }
+  .lamps button[aria-pressed=true] { background: #ffd400; border-color: #b98900; color: #111; }
+  pre { font: 700 17px/1.4 "Segoe UI", Arial, sans-serif; background: #f4f6f9; border-left: 5px solid var(--a); padding: 6px 10px; margin: 0 0 8px; white-space: pre-wrap; }
+  .typ { width: 100%; }
+  @media (max-width: 600px) { .sheet { padding: 10px 12px; margin: 0; } #field { grid-template-columns: repeat(6, 44px); grid-auto-rows: 44px; line-height: 44px; font-size: 24px; } }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <h1>Додаткові завдання <span>· 6 клас</span></h1>
+  <p class="todo">Усе на уроці зроблено? Вибирай будь-який розділ. Усе перевіряється само, пробувати можна скільки хочеш.</p>
+  <nav><a href="#s1">🤖 Робот</a><a href="#s2">🔐 Шифри</a><a href="#s3">💡 Двійкові лампочки</a><a href="#s4">🔁 Виконай алгоритм</a><a href="#s5">🔢 Закономірності</a><a href="#s6">🧠 Логічні задачі</a><a href="#s7">⌨️ Друкуй без помилок</a><a href="#s8">🐱 Виклики у Scratch</a></nav>
+
+  <h2 id="s1">🤖 Проведи робота <small id="c1"></small></h2>
+  <p class="todo">Склади програму зі стрілок і натисни <b>Пуск</b>. Робот 🤖 має зібрати всі зірки ⭐ і прийти на прапорець 🏁. У стіну чи за край — не можна. Команд мало, тож думай.</p>
+  <div class="row" id="levels"></div>
+  <div class="rob">
+    <div id="field" aria-label="Поле робота"></div>
+    <div>
+      <p><b id="lim"></b></p>
+      <div class="row keys"><button data-c="↑" aria-label="вгору">↑</button><button data-c="↓" aria-label="вниз">↓</button><button data-c="←" aria-label="ліворуч">←</button><button data-c="→" aria-label="праворуч">→</button></div>
+      <div id="prog" aria-live="polite"></div>
+      <div class="row"><button class="go" id="run">▶ Пуск</button><button id="back">Прибрати останню</button><button id="clr">Очистити</button></div>
+      <p id="rmsg" style="font-weight:700;margin-top:8px"></p>
+    </div>
+  </div>
+
+  <h2 id="s2">🔐 Розшифруй слово <small id="c2"></small></h2>
+  <p class="todo">Кожну букву замінили на ту, що стоїть <b>далі</b> в алфавіті. Щоб розшифрувати, йди <b>назад</b> на вказане число букв. Приклад: при зсуві 1 буква <b>б</b> означає <b>а</b>, а <b>в</b> означає <b>б</b>.</p>
+  <p class="abc">а б в г ґ д е є ж з и і ї й к л м н о п р с т у ф х ц ч ш щ ь ю я</p>
+  <div class="grid" id="g2"></div>
+
+  <h2 id="s3">💡 Двійкові лампочки <small id="c3"></small></h2>
+  <p class="todo">Комп'ютер знає лише «увімкнено» і «вимкнено». Кожна лампочка має своє число: 16, 8, 4, 2, 1. <b>Увімкни такі лампочки, щоб їхня сума дорівнювала заданому числу.</b></p>
+  <div class="grid" id="g3"></div>
+
+  <h2 id="s4">🔁 Виконай алгоритм у голові <small id="c4"></small></h2>
+  <p class="todo">Виконуй команди по черзі й напиши, яке число вийде в кінці.</p>
+  <div class="grid" id="g4"></div>
+
+  <h2 id="s5">🔢 Продовж ряд <small id="c5"></small></h2>
+  <p class="todo">Знайди правило і напиши наступне число.</p>
+  <div class="grid" id="g5"></div>
+
+  <h2 id="s6">🧠 Логічні задачі <small id="c6"></small></h2>
+  <div class="grid" id="g6"></div>
+
+  <h2 id="s7">⌨️ Друкуй без помилок <small id="c7"></small></h2>
+  <p class="todo">Набери речення <b>точно так само</b>: великі букви, коми, крапки. Секунди рахуються з першої букви.</p>
+  <div id="g7"></div>
+
+  <h2 id="s8">🐱 Виклики у Scratch</h2>
+  <p class="todo">Відкрий Scratch і вибери будь-який виклик. Що більше зірок, то важче.</p>
+  <div class="grid" id="g8"></div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const norm = v => v.toLowerCase().replace(/[\s"'«»’ʼ]/g, "");
+const counts = {};
+function count(sec, id, total) {
+  (counts[sec] = counts[sec] || new Set());
+  if (id !== null) counts[sec].add(id);
+  $("c" + sec).textContent = `зроблено ${counts[sec].size} з ${total}`;
+}
+// ---------- text answers ----------
+function ask(sec, list) {
+  const box = $("g" + sec);
+  count(sec, null, list.length);
+  list.forEach((t, i) => {
+    const el = document.createElement("div"); el.className = "card";
+    const field = t.o ? `<select aria-label="Відповідь"><option value="">— вибери —</option>${t.o.map(o => `<option>${o}</option>`).join("")}</select>` : `<input type="text" autocomplete="off" spellcheck="false" aria-label="Відповідь">`;
+    el.innerHTML = `<p><b>${i + 1}.</b> ${t.q}</p><div class="row">${field}<button>Перевірити</button></div><div class="msg" aria-live="polite"></div>`;
+    box.appendChild(el);
+    const inp = el.querySelector("input, select"), msg = el.querySelector(".msg");
+    const check = () => {
+      if (!inp.value.trim()) return;
+      const ok = norm(inp.value) === norm(String(t.a));
+      el.className = "card " + (ok ? "yes" : "no");
+      msg.textContent = ok ? "✓ Правильно!" : "✗ Спробуй ще";
+      if (ok) count(sec, i, list.length);
+    };
+    el.querySelector("button").addEventListener("click", check);
+    inp.addEventListener("keydown", e => { if (e.key === "Enter") check(); });
+  });
+}
+// ---------- robot ----------
+const L = [
+  ["......", "......", "S...F.", "......", "......", "......"],
+  ["S.....", "......", "......", "......", "......", "....F."],
+  ["......", ".S.#..", "...#..", "...#F.", "......", "......"],
+  ["S...*.", "......", "......", "......", "*....F", "......"],
+  ["S.#...", "..#...", "..#.*.", "..#...", "......", "....F."],
+  ["*....*", ".####.", "......", "..S...", ".####.", "F....."],
+  ["S..#..", ".#.#..", ".#...#", ".####.", ".*....", "####.F"],
+  ["..*...", ".###..", ".#S#..", ".#.#*.", ".#....", "F..##."],
+  ["S.....", "####.#", "*....#", ".####.", "......", "*###.F"],
+  ["*..#.*", "..##..", "..S...", ".##.#.", "...#..", "*#...F"],
+];
+const D = { "↑": [-1, 0], "↓": [1, 0], "←": [0, -1], "→": [0, 1] };
+function parse(l) {
+  let s, stars = [];
+  l.forEach((row, r) => [...row].forEach((ch, c) => { if (ch === "S") s = [r, c]; if (ch === "*") stars.push(r + "," + c); }));
+  return { s, stars };
+}
+const free = (l, r, c) => r >= 0 && r < 6 && c >= 0 && c < 6 && l[r][c] !== "#";
+function shortest(l) {
+  const { s, stars } = parse(l), full = (1 << stars.length) - 1;
+  const q = [[s[0], s[1], 0, 0]], seen = new Set([s + ",0"]);
+  while (q.length) {
+    const [r, c, m, d] = q.shift();
+    if (l[r][c] === "F" && m === full) return d;
+    for (const [dr, dc] of Object.values(D)) {
+      const nr = r + dr, nc = c + dc; if (!free(l, nr, nc)) continue;
+      const i = stars.indexOf(nr + "," + nc), nm = i < 0 ? m : m | 1 << i, k = [nr, nc, nm].join();
+      if (!seen.has(k)) { seen.add(k); q.push([nr, nc, nm, d + 1]); }
+    }
+  }
+  return -1;
+}
+const LIM = L.map(l => shortest(l) + 2);
+let lv = 0, prog = [], timer = null;
+const solved = new Set();
+function paint(pos, got) {
+  const l = L[lv];
+  $("field").innerHTML = l.map((row, r) => [...row].map((ch, c) => {
+    const here = pos[0] === r && pos[1] === c;
+    const v = here ? "🤖" : ch === "*" && !got.has(r + "," + c) ? "⭐" : ch === "F" ? "🏁" : "";
+    return `<div class="${ch === "#" ? "w" : ""}">${v}</div>`;
+  }).join("")).join("");
+}
+const show = () => { $("prog").textContent = prog.join(" "); $("lim").textContent = `Рівень ${lv + 1}. Команд: ${prog.length} з ${LIM[lv]}`; };
+function level(n) {
+  clearInterval(timer); lv = n; prog = []; $("rmsg").textContent = "";
+  paint(parse(L[lv]).s, new Set()); show();
+  [...$("levels").children].forEach((b, i) => { b.className = (solved.has(i) ? "done " : "") + (i === lv ? "cur" : ""); });
+}
+L.forEach((_, i) => { const b = document.createElement("button"); b.textContent = i + 1; b.addEventListener("click", () => level(i)); $("levels").appendChild(b); });
+document.querySelector(".keys").addEventListener("click", e => {
+  const b = e.target.closest("button[data-c]"); if (!b) return;
+  if (prog.length < LIM[lv]) { prog.push(b.dataset.c); show(); } else $("rmsg").textContent = "Команд більше не можна. Прибери зайві.";
+});
+$("back").addEventListener("click", () => { prog.pop(); $("rmsg").textContent = ""; show(); });
+$("clr").addEventListener("click", () => level(lv));
+function walk(l, cmds) {
+  const { s, stars } = parse(l); let p = s.slice(); const got = new Set(), path = [[p.slice(), new Set()]];
+  for (const c of cmds) {
+    const n = [p[0] + D[c][0], p[1] + D[c][1]];
+    if (!free(l, n[0], n[1])) return { path, ok: false, why: "💥 Стіна або край поля. Зміни програму." };
+    p = n; if (stars.includes(p.join())) got.add(p.join()); path.push([p.slice(), new Set(got)]);
+  }
+  if (l[p[0]][p[1]] !== "F") return { path, ok: false, why: "Робот ще не на прапорці." };
+  if (got.size < stars.length) return { path, ok: false, why: "Не всі зірки зібрані." };
+  return { path, ok: true, why: "✓ Чудово! Рівень пройдено." };
+}
+function finish(res) {
+  $("rmsg").textContent = res.why;
+  if (res.ok) { solved.add(lv); count(1, lv, L.length); $("levels").children[lv].classList.add("done"); }
+}
+$("run").addEventListener("click", () => {
+  clearInterval(timer); if (!prog.length) return;
+  const res = walk(L[lv], prog); let i = 0;
+  timer = setInterval(() => { paint(res.path[i][0], res.path[i][1]); i++; if (i >= res.path.length) { clearInterval(timer); finish(res); } }, 280);
+});
+count(1, null, L.length); level(0);
+// ---------- caesar ----------
+const ABC = "абвгґдеєжзиіїйклмнопрстуфхцчшщьюя";
+const shift = (w, k) => [...w].map(ch => ABC[(ABC.indexOf(ch) + k) % ABC.length]).join("");
+const words = [["кіт", 1], ["миша", 1], ["сайт", 1], ["файл", 2], ["екран", 2], ["робот", 2], ["пароль", 3], ["мережа", 3], ["програма", 1], ["алгоритм", 2], ["принтер", 4], ["клавіатура", 3]];
+ask(2, words.map(([w, k]) => ({ q: `Зсув <b>${k}</b>: <span class="big">${shift(w, k)}</span>`, a: w })));
+// ---------- binary ----------
+const NUMS = [3, 5, 9, 12, 17, 21, 14, 26, 19, 31, 23, 30];
+count(3, null, NUMS.length);
+NUMS.forEach((n, i) => {
+  const el = document.createElement("div"); el.className = "card";
+  el.innerHTML = `<p>Склади число <span class="big">${n}</span></p><div class="lamps">${[16, 8, 4, 2, 1].map(v => `<button data-v="${v}" aria-pressed="false">💡<br>${v}</button>`).join("")}</div><div class="msg">Зараз: 0</div>`;
+  $("g3").appendChild(el);
+  el.querySelector(".lamps").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") === "true" ? "false" : "true");
+    const sum = [...el.querySelectorAll('[aria-pressed="true"]')].reduce((s, x) => s + +x.dataset.v, 0);
+    const ok = sum === n; el.className = "card" + (ok ? " yes" : "");
+    el.querySelector(".msg").textContent = ok ? `✓ ${n} = ${[...el.querySelectorAll("button")].map(x => x.getAttribute("aria-pressed") === "true" ? 1 : 0).join("")} у двійковому коді` : `Зараз: ${sum}`;
+    if (ok) count(3, i, NUMS.length);
+  });
+});
+// ---------- algorithms ----------
+const A = [
+  ["x = 2\nповторити 3 рази:\n    x = x × 2", 16], ["x = 10\nповторити 4 рази:\n    x = x − 2", 2], ["x = 0\nповторити 5 разів:\n    x = x + 3", 15],
+  ["x = 7\nякщо x > 5:\n    x = x + 10\nінакше:\n    x = x − 1", 17], ["x = 4\nякщо x > 5:\n    x = x + 10\nінакше:\n    x = x − 1", 3],
+  ["x = 1\nповторити 2 рази:\n    x = x + 4\n    x = x × 2", 28], ["x = 100\nповторити 2 рази:\n    x = x : 2\n    x = x − 10", 10],
+  ["x = 0\nповторити 3 рази:\n    повторити 4 рази:\n        x = x + 1", 12], ["x = 5\nпоки x < 20:\n    x = x + 6", 23], ["x = 30\nпоки x > 10:\n    x = x − 7", 9],
+  ["x = 1\ny = 2\nповторити 3 рази:\n    x = x + y\n    y = y + 1", 10], ["x = 0\nдля чисел 1, 2, 3, 4, 5:\n    якщо число парне:\n        x = x + число", 6],
+];
+ask(4, A.map(([code, a]) => ({ q: `<pre>${code}</pre>Чому дорівнює x?`, a })));
+// ---------- sequences ----------
+const SQ = [["2, 4, 6, 8, …", 10], ["5, 10, 15, 20, …", 25], ["1, 2, 4, 8, 16, …", 32], ["81, 27, 9, 3, …", 1], ["1, 4, 9, 16, 25, …", 36], ["100, 90, 81, 73, …", 66], ["1, 1, 2, 3, 5, 8, …", 13], ["3, 6, 5, 10, 9, 18, …", 17], ["2, 3, 5, 7, 11, 13, …", 17], ["1, 3, 7, 15, 31, …", 63], ["10, 11, 13, 16, 20, …", 25], ["4, 8, 12, 24, 28, 56, …", 60]];
+ask(5, SQ.map(([s, a]) => ({ q: `<span class="big">${s}</span>`, a })));
+// ---------- logic ----------
+ask(6, [
+  { q: "Є дві кнопки. Лампа горить, лише коли натиснуті <b>обидві</b>. Це правило…", a: "І", o: ["АБО", "І", "НЕ"] },
+  { q: "Дзвінок лунає, якщо натиснута кнопка біля дверей <b>або</b> біля хвіртки. Натиснута лише біля хвіртки. Дзвенить?", a: "так", o: ["так", "ні"] },
+  { q: "Оля вища за Іру, Іра вища за Катю. Хто найнижчий?", a: "Катя", o: ["Оля", "Іра", "Катя"] },
+  { q: "Висловлювання «Число 8 парне <b>і</b> більше за 10» — істинне чи хибне?", a: "хибне", o: ["істинне", "хибне"] },
+  { q: "Висловлювання «Київ — столиця України <b>або</b> 2 + 2 = 5» — істинне чи хибне?", a: "істинне", o: ["істинне", "хибне"] },
+  { q: "У коробці 3 червоні й 3 сині кульки. Скільки кульок треба взяти не дивлячись, щоб точно мати дві одного кольору?", a: "3", o: ["2", "3", "4", "6"] },
+  { q: "Равлик за день лізе на 3 м угору, за ніч сповзає на 2 м. Стовп 10 м. На який день він долізе до верху?", a: "8", o: ["7", "8", "10"] },
+  { q: "Файл копіюється так, що щохвилини готової частини вдвічі більше. Увесь файл — за 10 хвилин. За скільки хвилин буде половина?", a: "9", o: ["5", "8", "9"] },
+  { q: "5 комп'ютерів з'єднують кожен з кожним окремим кабелем. Скільки кабелів?", a: "10", o: ["5", "10", "20"] },
+  { q: "Пароль — дві цифри. Скільки всього може бути паролів (від 00 до 99)?", a: "100", o: ["20", "99", "100"] },
+  { q: "Одна з трьох монет легша. Є ваги з двома чашами. Скільки найменше зважувань треба, щоб її знайти?", a: "1", o: ["1", "2", "3"] },
+  { q: "Скільки разів треба розрізати колоду, щоб отримати 6 частин?", a: "5", o: ["5", "6", "7"] },
+]);
+// ---------- typing ----------
+const T = ["Кіт ловить яблука в саду.", "Мій пароль знаю тільки я.", "Інформатика: комп'ютер, мишка, клавіатура.", "Спочатку сценарій, потім блоки!", "Чи знаєш ти, що перший комп'ютер займав цілу кімнату?", "У 2026 році мені виповнилося 12 років, а моєму другові - 11."];
+count(7, null, T.length);
+T.forEach((s, i) => {
+  const el = document.createElement("div"); el.className = "card"; el.style.marginBottom = "10px";
+  el.innerHTML = `<p class="big" style="font-size:20px">${i + 1}. ${s}</p><input type="text" class="typ" autocomplete="off" spellcheck="false" aria-label="Набери речення ${i + 1}"><div class="msg" aria-live="polite"></div>`;
+  $("g7").appendChild(el);
+  let start = 0, over = false;
+  const inp = el.querySelector("input"), msg = el.querySelector(".msg");
+  const clean = v => v.replace(/[’ʼ`]/g, "'").replace(/[–—]/g, "-");
+  inp.addEventListener("input", () => {
+    if (over) return;
+    if (!start) start = Date.now();
+    if (!inp.value) { start = 0; el.className = "card"; msg.textContent = ""; return; }
+    const v = clean(inp.value);
+    if (v === s) { over = true; inp.readOnly = true; el.className = "card yes"; msg.textContent = `✓ Без помилок за ${Math.max(1, Math.round((Date.now() - start) / 1000))} с!`; count(7, i, T.length); }
+    else if (s.startsWith(v)) { el.className = "card"; msg.textContent = ""; }
+    else { el.className = "card no"; msg.textContent = "✗ Є помилка — зітри й виправ"; }
+  });
+});
+// ---------- scratch ----------
+const SC = [
+  ["★", "Кіт малює квадрат олівцем."], ["★", "Кіт ходить від краю до краю і міняє образи, ніби крокує."], ["★", "Натиснув на спрайт — він нявкає і змінює колір."],
+  ["★★", "Кіт питає, як тебе звати, і вітається на ім'я."], ["★★", "Рибка плаває сама й відбивається від країв, а акула ходить за мишкою."], ["★★", "Таймер на 30 секунд: скільки разів встигнеш клацнути по м'ячу?"],
+  ["★★", "Квітка з 12 квадратів різними кольорами."], ["★★★", "Лабіринт: герой ходить стрілками, торкнувся стіни — повертається на старт."], ["★★★", "Вікторина з 3 питань: за правильну відповідь +1 очко."],
+  ["★★★", "Пінг-понг: ракетка ходить за мишкою, м'яч відбивається, пропустив — програш."], ["★★★", "Комп'ютер загадує число від 1 до 20, а ти вгадуєш: «більше» чи «менше»."], ["★★★", "Мультик: два герої по черзі говорять 6 фраз і фон змінюється."],
+];
+$("g8").innerHTML = SC.map(([st, t], i) => `<div class="card"><p><b>${i + 1}. ${st}</b></p><p>${t}</p><label><input type="checkbox"> готово</label></div>`).join("");
+</script>
+</body>
+</html>

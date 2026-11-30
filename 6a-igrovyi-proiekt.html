@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ігровий проєкт · 6-А</title>
+<style>
+  :root { --a: #0f766e; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9ecef; color: #111; font: 19px/1.45 "Segoe UI", Roboto, Arial, sans-serif; }
+  .sheet { max-width: 1080px; margin: 12px auto; background: #fff; border: 1px solid #c9ced3; padding: 14px 24px 20px; }
+  h1 { font-size: 30px; margin: 0 0 8px; } h1 span { font-weight: 400; color: #555; font-size: 19px; }
+  h2 { font-size: 23px; margin: 22px 0 10px; color: var(--a); border-bottom: 3px solid var(--a); padding-bottom: 2px; }
+  h3 { margin: 0 0 6px; font-size: 19px; }
+  p { margin: 0 0 8px; } ul, ol { margin: 0 0 8px; padding-left: 1.4em; } li { margin-bottom: 4px; }
+  .big { background: #fff6dd; border-left: 6px solid #c79100; padding: 8px 12px; border-radius: 4px; }
+  .todo { background: #eef4ff; border-left: 6px solid #0b5cad; padding: 7px 12px; border-radius: 4px; }
+  table { border-collapse: collapse; width: 100%; margin: 0 0 10px; } td, th { border: 1px solid #c9ced3; padding: 5px 9px; text-align: left; vertical-align: top; } th { background: #eef2f6; }
+  .wrap { overflow-x: auto; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(330px, 100%), 1fr)); gap: 12px; align-items: start; }
+  .card { border: 2px solid #d5dae0; border-radius: 10px; padding: 10px 14px; min-width: 0; }
+  .q { border: 1px solid #d5dae0; border-radius: 8px; padding: 8px 12px; min-width: 0; }
+  .q.yes { border-color: #1a7f37; background: #f3faf4; } .q.no { border-color: #b42318; background: #fdf3f2; }
+  select, input[type=text] { font: inherit; font-size: 17px; padding: 5px 8px; border: 2px solid #9aa4ae; border-radius: 7px; max-width: 100%; background: #fff; color: #111; }
+  button { font: inherit; font-size: 18px; font-weight: 700; padding: 6px 16px; border: 2px solid var(--a); border-radius: 7px; background: var(--a); color: #fff; cursor: pointer; }
+  button.ghost { background: #fff; color: var(--a); }
+  button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid #f5b400; outline-offset: 1px; }
+  #res { font-weight: 700; font-size: 22px; min-height: 1.4em; margin-top: 8px; }
+  details summary { cursor: pointer; font-weight: 700; color: var(--a); }
+  @media (max-width: 600px) { .sheet { padding: 10px 12px; margin: 0; } h1 { font-size: 25px; } }
+
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px; align-items: start; }
+  .code { min-width: 0; overflow-x: auto; max-width: 100%; }
+  .pair { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; }
+  .script { font: 700 15px/1.2 "Segoe UI", Arial, sans-serif; color: #fff; display: inline-block; }
+  .blk { display: table; border-collapse: separate; padding: 6px 9px; border-radius: 6px; margin: 2px 0; white-space: nowrap; }
+  .ev { background: #ffbf00; color: #333; border-radius: 14px 14px 6px 6px; }
+  .ct { background: #e6930a; } .mo { background: #4c97ff; } .va { background: #ff7a1a; } .lk { background: #9966ff; }
+  .in { border-left: 14px solid #e6930a; padding-left: 4px; } .end { width: 90px; height: 10px; background: #e6930a; border-radius: 0 0 6px 6px; margin-bottom: 2px; }
+  .r { display: inline-block; border-radius: 12px; padding: 2px 7px; } .sn { background: #2e8eb8; } .op { background: #3fa34d; } .vv { background: #e5670a; }
+  .v { display: inline-block; background: #fff; color: #111; border-radius: 9px; padding: 0 6px; }
+  .ok { background: #eef8ee; border-left: 5px solid #1a7f37; padding: 6px 12px; }
+  .done { font-weight: 700; cursor: pointer; }
+  #prog { position: sticky; top: 0; z-index: 3; background: #fff; border: 2px solid #1a7f37; border-radius: 8px; padding: 5px 12px; font-weight: 700; }
+  @media (max-width: 800px) { .two { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <h1>Ігровий проєкт «Лови яблука» <span>· 6-А · 30.11 · Scratch</span></h1>
+  <p class="big">Сьогодні з нічого зробиш <b>свою гру</b>: кіт ловить яблука, оминає м'яч, набирає очки і може виграти або програти. П'ять кроків — і після кожного гру вже можна запустити.</p>
+
+  <h2>Як роблять ігровий проєкт</h2>
+  <p><b>Проєкт</b> — це робота з метою і результатом. Ігровий проєкт роблять так:</p>
+  <div class="wrap"><table>
+    <tr><th>Етап</th><th>Що робимо</th></tr>
+    <tr><td><b>1. Сценарій</b></td><td>придумуємо: хто герой, яка мета, яка небезпека, за що очки, коли перемога і програш</td></tr>
+    <tr><td><b>2. Створення</b></td><td>вибираємо спрайти й фон, складаємо блоки по одній частині</td></tr>
+    <tr><td><b>3. Перевірка</b></td><td>граємо і шукаємо, що працює не так</td></tr>
+    <tr><td><b>4. Покращення</b></td><td>міняємо швидкість, героя, звук, додаємо своє</td></tr>
+  </table></div>
+  <p><b>Наш сценарій:</b> герой — кіт; мета — ловити яблука; небезпека — м'яч; очки — +1 за яблуко; перемога — 10 очок, програш — 3 дотики м'яча.</p>
+
+  <h2>Блоки, які знадобляться</h2>
+  <p><b>Спрайт</b> — персонаж або предмет на сцені. <b>Скрипт</b> — складені разом блоки. <b>Змінна</b> — коробочка з числом, яке програма змінює (рахунок, життя). <b>x</b> — це положення вліво-вправо, <b>y</b> — висота.</p>
+  <div class="wrap"><table>
+    <tr><th>Блок</th><th>Що робить</th></tr>
+    <tr><td><div class="script"><div class="blk ev">коли ⚑ натиснуто</div></div></td><td>запускає скрипт, коли натиснуто зелений прапорець</td></tr>
+    <tr><td><div class="script"><div class="blk ct">завжди</div></div></td><td>повторює все всередині без кінця</td></tr>
+    <tr><td><div class="script"><div class="blk ct">якщо <span class="r sn">клавішу <span class="v">пропуск</span> натиснуто?</span> то</div></div></td><td>виконує команди всередині, лише коли умова правдива</td></tr>
+    <tr><td><div class="script"><div class="blk mo">змінити x на <span class="v">10</span></div></div></td><td>рухає праворуч (з −10 — ліворуч)</td></tr>
+    <tr><td><div class="script"><div class="blk mo">змінити y на <span class="v">-5</span></div></div></td><td>рухає вниз (з додатним числом — вгору)</td></tr>
+    <tr><td><div class="script"><div class="blk va">надати <span class="v">Рахунок</span> значення <span class="v">0</span></div></div></td><td>кладе в змінну число: обнуляє рахунок</td></tr>
+    <tr><td><div class="script"><div class="blk va">змінити <span class="v">Рахунок</span> на <span class="v">1</span></div></div></td><td>додає до рахунку одне очко</td></tr>
+  </table></div>
+
+  <p id="prog">Готово кроків: 0 з 5</p>
+  <section class="step"><h2>Крок 1. Герой рухається</h2><div class="two"><div><p><b>Блоки — для:</b> кота (Спрайт1)</p><ol><li>Відкрий Scratch і створи новий проєкт.</li><li>Унизу праворуч натисни <b>Обрати тло</b> і вибери будь-який фон.</li><li>Клацни на кота. Під сценою в полі <b>Розмір</b> напиши <b>60</b>.</li><li>Склади блоки для кота.</li></ol><p class="ok"><b>Перевір:</b> Натисни прапорець. Кіт ходить внизу стрілками ← → і плавно, без зупинок.</p><label class="done"><input type="checkbox" class="stp"> цей крок працює</label></div><div class="code"><div class="script"><div class="blk ev">коли ⚑ натиснуто</div><div class="blk mo">перемістити в x: <span class="v">0</span> y: <span class="v">-120</span></div><div class="blk ct">завжди</div><div class="in"><div class="blk ct">якщо <span class="r sn">клавішу <span class="v">стрілка праворуч</span> натиснуто?</span> то</div><div class="in"><div class="blk mo">змінити x на <span class="v">10</span></div></div><div class="end"></div><div class="blk ct">якщо <span class="r sn">клавішу <span class="v">стрілка ліворуч</span> натиснуто?</span> то</div><div class="in"><div class="blk mo">змінити x на <span class="v">-10</span></div></div><div class="end"></div></div><div class="end"></div></div></div></div></section><section class="step"><h2>Крок 2. Яблуко падає</h2><div class="two"><div><p><b>Блоки — для:</b> яблуко (Apple)</p><ol><li>Унизу праворуч натисни <b>Оберіть спрайт</b> (кнопка з котиком), знайди <b>Apple</b>.</li><li>Розмір яблука — <b>50</b>.</li><li>Перевір, що внизу виділене <b>яблуко</b>, і склади блоки для нього.</li></ol><p class="ok"><b>Перевір:</b> Яблуко падає в різних місцях знову і знову.</p><label class="done"><input type="checkbox" class="stp"> цей крок працює</label></div><div class="code"><div class="script"><div class="blk ev">коли ⚑ натиснуто</div><div class="blk mo">перемістити в x: <span class="r op">випадкове від <span class="v">-200</span> до <span class="v">200</span></span> y: <span class="v">180</span></div><div class="blk ct">завжди</div><div class="in"><div class="blk mo">змінити y на <span class="v">-5</span></div><div class="blk ct">якщо <span class="r op"><span class="r vv">значення y</span> &lt; <span class="v">-170</span></span> то</div><div class="in"><div class="blk mo">перемістити в x: <span class="r op">випадкове від <span class="v">-200</span> до <span class="v">200</span></span> y: <span class="v">180</span></div></div><div class="end"></div></div><div class="end"></div></div></div></div></section><section class="step"><h2>Крок 3. Рахунок</h2><div class="two"><div><p><b>Блоки — для:</b> яблуко, потім кота</p><ol><li>У розділі <b>Змінні</b> натисни <b>Створити змінну</b>, назва <b>Рахунок</b>.</li><li><b>Яблуко:</b> додай у «завжди» ще один блок «якщо» (лівий скрипт).</li><li><b>Кіт:</b> почни новий, окремий скрипт, який обнуляє рахунок (правий скрипт).</li></ol><p class="ok"><b>Перевір:</b> Спіймав яблуко — рахунок +1. Прапорець — рахунок знову 0.</p><label class="done"><input type="checkbox" class="stp"> цей крок працює</label></div><div class="code"><div class="pair"><div><p><b>яблуко</b> (доповнений скрипт)</p><div class="script"><div class="blk ev">коли ⚑ натиснуто</div><div class="blk mo">перемістити в x: <span class="r op">випадкове від <span class="v">-200</span> до <span class="v">200</span></span> y: <span class="v">180</span></div><div class="blk ct">завжди</div><div class="in"><div class="blk mo">змінити y на <span class="v">-5</span></div><div class="blk ct">якщо <span class="r op"><span class="r vv">значення y</span> &lt; <span class="v">-170</span></span> то</div><div class="in"><div class="blk mo">перемістити в x: <span class="r op">випадкове від <span class="v">-200</span> до <span class="v">200</span></span> y: <span class="v">180</span></div></div><div class="end"></div><div class="blk ct">якщо <span class="r sn">торкається <span class="v">Спрайт1</span> ?</span> то</div><div class="in"><div class="blk va">змінити <span class="v">Рахунок</span> на <span class="v">1</span></div><div class="blk mo">перемістити в x: <span class="r op">випадкове від <span class="v">-200</span> до <span class="v">200</span></span> y: <span class="v">180</span></div></div><div class="end"></div></div><div class="end"></div></div></div><div><p><b>кіт</b> (новий скрипт)</p><div class="script"><div class="blk ev">коли ⚑ натиснуто</div><div class="blk va">надати <span class="v">Рахунок</span> значення <span class="v">0</span></div></div></div></div></div></div></section><section class="step"><h2>Крок 4. Небезпека і життя</h2><div class="two"><div><p><b>Блоки — для:</b> м'яч (Ball)</p><ol><li>Створи другу змінну: <b>Життя</b>.</li><li>Додай спрайт <b>Ball</b>, розмір <b>50</b>. Це небезпека: її треба оминати.</li><li>Склади блоки для м'яча.</li></ol><p class="ok"><b>Перевір:</b> М'яч падає швидше за яблуко. Зіткнулися — число життів зменшується.</p><label class="done"><input type="checkbox" class="stp"> цей крок працює</label></div><div class="code"><div class="script"><div class="blk ev">коли ⚑ натиснуто</div><div class="blk mo">перемістити в x: <span class="r op">випадкове від <span class="v">-200</span> до <span class="v">200</span></span> y: <span class="v">180</span></div><div class="blk ct">завжди</div><div class="in"><div class="blk mo">змінити y на <span class="v">-7</span></div><div class="blk ct">якщо <span class="r op"><span class="r vv">значення y</span> &lt; <span class="v">-170</span></span> то</div><div class="in"><div class="blk mo">перемістити в x: <span class="r op">випадкове від <span class="v">-200</span> до <span class="v">200</span></span> y: <span class="v">180</span></div></div><div class="end"></div><div class="blk ct">якщо <span class="r sn">торкається <span class="v">Спрайт1</span> ?</span> то</div><div class="in"><div class="blk va">змінити <span class="v">Життя</span> на <span class="v">-1</span></div><div class="blk mo">перемістити в x: <span class="r op">випадкове від <span class="v">-200</span> до <span class="v">200</span></span> y: <span class="v">180</span></div></div><div class="end"></div></div><div class="end"></div></div></div></div></section><section class="step"><h2>Крок 5. Перемога і програш</h2><div class="two"><div><p><b>Блоки — для:</b> кота</p><ol><li>Знайди в кота скрипт із «надати Рахунок значення 0» з кроку 3.</li><li>Доповни його так, як на малюнку.</li></ol><p class="ok"><b>Перевір:</b> 10 яблук — «Перемога!». Три дотики м'яча — «Програш!». Гра готова.</p><label class="done"><input type="checkbox" class="stp"> цей крок працює</label></div><div class="code"><div class="script"><div class="blk ev">коли ⚑ натиснуто</div><div class="blk va">надати <span class="v">Рахунок</span> значення <span class="v">0</span></div><div class="blk va">надати <span class="v">Життя</span> значення <span class="v">3</span></div><div class="blk ct">завжди</div><div class="in"><div class="blk ct">якщо <span class="r op"><span class="r vv">Рахунок</span> = <span class="v">10</span></span> то</div><div class="in"><div class="blk lk">говорити <span class="v">Перемога!</span> <span class="v">2</span> сек</div><div class="blk ct">зупинити все</div></div><div class="end"></div><div class="blk ct">якщо <span class="r op"><span class="r vv">Життя</span> = <span class="v">0</span></span> то</div><div class="in"><div class="blk lk">говорити <span class="v">Програш!</span> <span class="v">2</span> сек</div><div class="blk ct">зупинити все</div></div><div class="end"></div></div><div class="end"></div></div></div></div></section>
+
+  <h2>Не працює?</h2>
+  <div class="wrap"><table>
+    <tr><th>Що бачиш</th><th>Що перевірити</th></tr>
+    <tr><td>Нічого не відбувається</td><td>є блок «коли ⚑ натиснуто» зверху і між блоками немає щілин</td></tr>
+    <tr><td>Ходить не той</td><td>унизу виділений не той спрайт: скрипт треба скласти в потрібного</td></tr>
+    <tr><td>Яблуко не ловиться</td><td>у «торкається …?» вибраний кіт (Спрайт1)</td></tr>
+    <tr><td>Рахунок росте сам</td><td>кіт має бути внизу (y: −120), а яблуко стартувати з y: 180</td></tr>
+    <tr><td>Гра зупиняється одразу</td><td>«надати Рахунок 0» і «надати Життя 3» стоять <b>перед</b> «завжди»</td></tr>
+  </table></div>
+
+  <h2>Зроби гру своєю</h2>
+  <ul>
+    <li>★ Заміни кота, яблуко чи м'яч на інших героїв (скрипти лишаться, якщо міняти <b>образ</b>).</li>
+    <li>★★ Зроби складніше: яблуко падає на <b>−7</b>, м'яч на <b>−9</b>.</li>
+    <li>★★ Додай звук, коли спіймано яблуко: блок «відтворити звук».</li>
+    <li>★★★ Додай другий предмет, який дає <b>2</b> очки і падає дуже швидко.</li>
+  </ul>
+  <p>Наприкінці: <b>Файл → Вивантажити на ваш комп'ютер</b>, назви файл своїм прізвищем. Поміняйся з сусідом і зіграйте в гру одне одного.</p>
+
+  <h2>Тест: перевір себе</h2>
+  <p>Вибери відповідь у кожному питанні й натисни «Перевірити». Неправильні можна змінити й перевірити ще раз.</p>
+  <div class="grid" id="quiz"></div>
+  <p style="margin-top:10px"><button id="check">Перевірити</button> <button class="ghost" id="again">Почати знову</button></p>
+  <p id="res" aria-live="polite"></p>
+
+  <h2>Домашнє завдання</h2>
+  <p>Повторити, які блоки потрібні для руху героя і підрахунку балів.</p>
+</div>
+<script>
+document.querySelectorAll(".stp").forEach(c => c.addEventListener("change", () => { document.getElementById("prog").textContent = `Готово кроків: ${document.querySelectorAll(".stp:checked").length} з 5`; }));
+const Q = [["Що таке ігровий проєкт?", ["одна кнопка у Scratch", "малюнок героя", "гра, яку придумують, складають, перевіряють і покращують", "назва файлу"], 2], ["Що роблять найперше, до блоків?", ["придумують сценарій", "шукають помилки", "показують гру", "зберігають файл"], 0], ["Який блок запускає скрипт після натискання прапорця?", ["завжди", "зупинити все", "якщо … то", "коли ⚑ натиснуто"], 3], ["Який блок повторює команди без кінця?", ["якщо … то", "завжди", "говорити", "надати"], 1], ["Щоб герой ішов праворуч, потрібно…", ["змінити x на −10", "змінити y на 10", "змінити x на 10", "змінити y на −5"], 2], ["Щоб предмет падав донизу, потрібно…", ["змінити x на 5", "змінити y на 5", "перемістити на 10 кроків", "змінити y на −5"], 3], ["Що таке змінна?", ["фон гри", "коробочка з числом, яке програма змінює", "спрайт", "звук"], 1], ["Який блок робить рахунок знову нулем на початку гри?", ["надати Рахунок значення 0", "змінити Рахунок на 1", "змінити Рахунок на 0", "зупинити все"], 0], ["Який блок додає одне очко?", ["надати Рахунок значення 1", "змінити x на 1", "говорити 1", "змінити Рахунок на 1"], 3], ["Як дізнатися, що яблуко спіймане?", ["блок «завжди»", "блок «говорити»", "блок «торкається Спрайт1?»", "блок «чекати»"], 2], ["Навіщо блок «випадкове від −200 до 200»?", ["щоб гра зупинилась", "щоб предмет з'являвся щоразу в новому місці", "щоб кіт говорив", "щоб змінити фон"], 1], ["Що робить «якщо Життя = 0 то зупинити все»?", ["закінчує гру, коли життів не лишилось", "починає гру спочатку", "додає життя", "нічого"], 0], ["Рахунок не обнуляється, коли почати знову. Що забули?", ["змінити y на −5", "обрати тло", "надати Рахунок значення 0", "змінити розмір"], 2], ["Що роблять, коли гра вже складена?", ["видаляють", "нічого", "ховають", "перевіряють: грають і шукають помилки"], 3]];
+const qbox = document.getElementById("quiz");
+function build() {
+  qbox.innerHTML = Q.map((q, i) => `<div class="q" id="q${i}"><p><b>${i + 1}.</b> ${q[0]}</p><select id="s${i}" aria-label="Відповідь ${i + 1}"><option value="-1">— вибери —</option>${q[1].map((o, k) => `<option value="${k}">${o}</option>`).join("")}</select></div>`).join("");
+  document.getElementById("res").textContent = "";
+}
+document.getElementById("check").addEventListener("click", () => {
+  let ok = 0, empty = 0;
+  Q.forEach((q, i) => {
+    const v = +document.getElementById("s" + i).value, d = document.getElementById("q" + i);
+    d.classList.remove("yes", "no");
+    if (v === -1) { empty++; return; }
+    if (v === q[2]) { ok++; d.classList.add("yes"); } else d.classList.add("no");
+  });
+  document.getElementById("res").textContent = `Правильно: ${ok} з ${Q.length}` + (empty ? ` (без відповіді: ${empty})` : "");
+});
+document.getElementById("again").addEventListener("click", build);
+build();
+</script>
+</body>
+</html>
