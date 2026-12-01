@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Локальна мережа: пристрої та програми</title>
+<style>
+  * { box-sizing: border-box; }
+  :root { --a: #0f766e; --a2: #e8f6f4; }
+  body { margin: 0; background: #e9ecef; color: #111; font: 19px/1.4 "Segoe UI", Roboto, Arial, sans-serif; }
+  .sheet { max-width: 1120px; margin: 12px auto; background: #fff; border: 1px solid #c9ced3; padding: 14px 24px 18px; }
+  section { margin-top: 22px; }
+  h1 { font-size: 30px; margin: 0 0 6px; }
+  h1 span { font-weight: 400; color: #555; font-size: 19px; }
+  h2 { font-size: 23px; margin: 0 0 8px; color: var(--a); border-bottom: 3px solid var(--a); padding-bottom: 2px; }
+  p { margin: 0 0 8px; }
+  ol, ul { margin: 0 0 8px; padding-left: 1.4em; } li { margin-bottom: 4px; }
+  code { font-family: Consolas, "Courier New", monospace; font-weight: 700; background: #f4f6f9; padding: 0 4px; border-radius: 4px; }
+  .big { font-weight: 700; background: #fff6dd; border-left: 5px solid #c79100; padding: 6px 10px; margin: 0 0 8px; }
+  .try { background: var(--a2); border-left: 5px solid var(--a); padding: 6px 10px; margin: 0 0 8px; }
+  .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0 0 8px; }
+  .card { border: 2px solid #d5dae0; border-radius: 10px; padding: 8px 12px; }
+  .card .ic { font-size: 34px; line-height: 1.1; }
+  .card .nm { font-weight: 700; font-size: 19px; color: #0b5cad; }
+  .card p { margin: 2px 0 0; font-size: 17px; }
+  .net { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; font-size: 17px; font-weight: 700; margin: 6px 0 10px; }
+  .net .n { border: 2px solid #9aa4ae; border-radius: 8px; padding: 6px 10px; background: #f8fafc; text-align: center; }
+  .net .n.hub { border-color: var(--a); background: var(--a2); }
+  .net .ln { color: #888; }
+  table { border-collapse: collapse; margin: 0 0 8px; width: 100%; }
+  td, th { border: 1px solid #c9ced3; padding: 5px 9px; text-align: left; vertical-align: top; font-size: 17px; }
+  th { background: #eef2f6; }
+  .q { border: 2px solid #d5dae0; border-radius: 10px; padding: 8px 12px; margin: 0 0 8px; display: grid; grid-template-columns: minmax(0, 1fr) 230px; gap: 10px; align-items: center; }
+  .q.yes { border-color: #1a7f37; background: #f3faf4; } .q.no { border-color: #b42318; background: #fdf3f2; }
+  select { font: 700 17px "Segoe UI", Arial, sans-serif; padding: 4px 6px; border: 2px solid #9aa4ae; border-radius: 6px; background: #fff; width: 100%; }
+  button { font: inherit; font-size: 17px; padding: 6px 16px; border: 2px solid var(--a); border-radius: 6px; background: var(--a); color: #fff; font-weight: 700; cursor: pointer; }
+  #res { font-weight: 700; margin-left: 10px; }
+  details { border: 2px dashed #9aa4ae; border-radius: 10px; padding: 6px 12px; margin: 0 0 8px; }
+  summary { cursor: pointer; color: var(--a); }
+  @media (max-width: 760px) { .cards { grid-template-columns: 1fr; } .q { grid-template-columns: 1fr; } .sheet { padding: 12px 14px; } }
+  .pic { min-height: 100px; display: flex; align-items: center; margin-bottom: 4px; }
+  .cmds { background: #111; color: #d7ffd7; border-radius: 8px; padding: 7px 12px; margin: 4px 0 8px; font: 700 17px/1.5 Consolas, "Courier New", monospace; overflow-wrap: anywhere; }
+  .tr { border: 2px solid #d5dae0; border-radius: 10px; padding: 10px 14px; min-width: 0; }
+  .tr.yes { border-color: #1a7f37; background: #f3faf4; } .tr.no { border-color: #b42318; background: #fdf3f2; }
+  .trg { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(380px, 100%), 1fr)); gap: 12px; }
+  .tr input, .report input { font: 700 17px Consolas, monospace; padding: 5px 8px; border: 2px solid #9aa4ae; border-radius: 6px; width: 14em; max-width: 100%; }
+  .tr select { font: inherit; font-size: 17px; padding: 4px 6px; width: auto; max-width: 100%; }
+  .tr pre { font-size: 15px; }
+  .report { border: 3px solid #1a7f37; border-radius: 10px; padding: 12px 16px; margin: 14px 0; background: #f3faf4; }
+  .report h3 { margin: 0 0 6px; }
+</style>
+</head>
+<body>
+<div class="sheet">
+<h1>Локальна мережа: пристрої та програми <span>7-Б · 01.12.2026</span></h1>
+
+<section>
+<h2>Спершу згадай: цифрове середовище</h2>
+<p><b>Цифрове середовище</b> — це все цифрове навколо нас, де ми вчимося, граємося, спілкуємося і працюємо. У нього три частини:</p>
+<div style="overflow-x:auto"><table>
+<tr><th>Частина</th><th>Приклади</th></tr>
+<tr><td><b>Пристрої</b> (можна взяти в руки)</td><td>комп'ютер, смартфон, принтер, флешка</td></tr>
+<tr><td><b>Програми</b> (працюють у пристрої)</td><td>браузер, гра, Scratch, застосунок на телефоні</td></tr>
+<tr><td><b>Мережі</b> (з'єднують пристрої)</td><td>інтернет, Wi-Fi, мобільний зв'язок, Bluetooth</td></tr>
+</table></div>
+<p><b>Інформаційні технології (ІТ)</b> — це способи за допомогою пристроїв і програм збирати, зберігати, опрацьовувати й передавати інформацію: навігація, відеозв'язок, хмарне сховище, QR-код, онлайн-перекладач.</p>
+<p class="big">Сьогодні розбираємо одну частину цього середовища — <b>мережі</b>.</p>
+</section>
+
+<section>
+<h2>1. Що таке локальна мережа</h2>
+<p><b>Локальна мережа</b> — це кілька пристроїв, з'єднаних між собою <b>в одному місці</b>: у класі, вдома, в офісі. Англійською — <b>LAN</b> (Local Area Network).</p>
+<p class="big">Навіщо вона: обмінюватися файлами, друкувати на одному принтері з усіх комп'ютерів і разом користуватися інтернетом.</p>
+<p>Наш комп'ютерний клас — це теж локальна мережа: усі комп'ютери з'єднані між собою і з інтернетом.</p>
+
+<p><b>Як саме з'єднують пристрої?</b> Є два способи, і їх часто поєднують:</p>
+<ul>
+  <li><b>Кабелем:</b> від кожного комп'ютера йде мережевий кабель (<b>вита пара</b>) з штекером <b>RJ-45</b> до однієї коробки — <b>комутатора</b>. Комутатор «знайомить» усі комп'ютери між собою.</li>
+  <li><b>Без дротів (Wi-Fi):</b> пристрої з'єднуються з <b>точкою доступу</b> або роутером по радіохвилях.</li>
+</ul>
+<figure style="margin:6px 0 12px"><svg viewBox="0 0 400 110" role="img" aria-label="Бухта сірого мережевого кабелю і штекер RJ-45 на кінці" style="display:block;width:100%;max-width:460px;height:auto"><ellipse cx="70" cy="60" rx="52" ry="34" fill="none" stroke="#a9adb3" stroke-width="7"/><ellipse cx="73" cy="60" rx="50" ry="33" fill="none" stroke="#bfc3c9" stroke-width="7"/><ellipse cx="76" cy="60" rx="48" ry="32" fill="none" stroke="#a9adb3" stroke-width="7"/><ellipse cx="79" cy="60" rx="46" ry="31" fill="none" stroke="#c8ccd1" stroke-width="7"/><g transform="translate(150,-2)"><path d="M-30 90 C-5 92 -8 60 6 60" fill="none" stroke="#a9adb3" stroke-width="12"/><path d="M0 60 H62" stroke="#a9adb3" stroke-width="20"/><path d="M0 55 H62" stroke="#c8ccd1" stroke-width="5"/><path d="M58 43 L96 36 V84 L58 77 Z" fill="#b8bcc2" stroke="#8a8f96" stroke-width="1.5"/><path d="M68 42V78M77 40V80M86 38V82" stroke="#8a8f96" stroke-width="2.5"/><rect x="96" y="32" width="92" height="56" rx="3" fill="#e8f2f8" stroke="#7f8c96" stroke-width="2"/><path d="M99 38.0H178" stroke="#f4f4f4" stroke-width="3.2"/><path d="M99 38.0H178" stroke="#f08a24" stroke-width="3.2" stroke-dasharray="5 5"/><rect x="177" y="36.2" width="9" height="3.6" fill="#d4a017"/><path d="M99 44.3H178" stroke="#f08a24" stroke-width="3.2"/><rect x="177" y="42.5" width="9" height="3.6" fill="#d4a017"/><path d="M99 50.6H178" stroke="#f4f4f4" stroke-width="3.2"/><path d="M99 50.6H178" stroke="#2e9d3a" stroke-width="3.2" stroke-dasharray="5 5"/><rect x="177" y="48.800000000000004" width="9" height="3.6" fill="#d4a017"/><path d="M99 56.9H178" stroke="#2563eb" stroke-width="3.2"/><rect x="177" y="55.1" width="9" height="3.6" fill="#d4a017"/><path d="M99 63.2H178" stroke="#f4f4f4" stroke-width="3.2"/><path d="M99 63.2H178" stroke="#2563eb" stroke-width="3.2" stroke-dasharray="5 5"/><rect x="177" y="61.400000000000006" width="9" height="3.6" fill="#d4a017"/><path d="M99 69.5H178" stroke="#2e9d3a" stroke-width="3.2"/><rect x="177" y="67.7" width="9" height="3.6" fill="#d4a017"/><path d="M99 75.8H178" stroke="#f4f4f4" stroke-width="3.2"/><path d="M99 75.8H178" stroke="#8b5a2b" stroke-width="3.2" stroke-dasharray="5 5"/><rect x="177" y="74.0" width="9" height="3.6" fill="#d4a017"/><path d="M99 82.1H178" stroke="#8b5a2b" stroke-width="3.2"/><rect x="177" y="80.3" width="9" height="3.6" fill="#d4a017"/><path d="M108 32 L120 14 H160 L164 22 H126 L120 32 Z" fill="#dbe9f2" stroke="#7f8c96" stroke-width="2"/></g><text x="352" y="106" font-size="15" font-weight="700" text-anchor="middle" fill="#111">штекер RJ-45</text><text x="72" y="108" font-size="15" font-weight="700" text-anchor="middle" fill="#111">кабель «вита пара»</text></svg><figcaption style="font-size:17px;color:#333">Так виглядають справжній мережевий кабель і штекер RJ-45: прозорий, усередині 8 тонких кольорових дротів, зверху клямка, яка клацає в гнізді.</figcaption></figure>
+
+<p class="big">Важливо: локальна мережа і інтернет — це різні речі. Локальна мережа працює <u>і без інтернету</u>.</p>
+<p>Уяви: в класі вимкнули інтернет. Але комп'ютери досі з'єднані кабелями через комутатор. Тому вчитель може надіслати файл на всі комп'ютери, а учні — друкувати на спільному принтері. Не працюватимуть лише сайти, YouTube і все, що «за межами» класу.</p>
+<p>Найпростіша мережа взагалі — <b>два комп'ютери, з'єднані одним кабелем</b>. Ні комутатора, ні інтернету — а файли передавати можна.</p>
+
+<table>
+  <tr><th>Що є</th><th>Що можна робити</th></tr>
+  <tr><td>Тільки кабелі + комутатор</td><td>✅ файли між комп'ютерами, ✅ спільний принтер, ✅ ігри по мережі в класі, ❌ сайти</td></tr>
+  <tr><td>Кабелі + комутатор + роутер з інтернетом</td><td>✅ усе те саме ✅ + інтернет</td></tr>
+</table>
+</section>
+
+<section>
+<h2>2. Що таке IP-адреса</h2>
+<p>Щоб дані знали, <b>якому саме комп'ютеру</b> їх доставити, кожен пристрій у мережі має свою <b>IP-адресу</b>. Це як номер квартири: без нього листоноша не знає, кому віддати лист.</p>
+<p>IP-адреса виглядає так: <code>192.168.0.15</code></p>
+<ul>
+  <li>Це <b>4 числа</b>, розділені крапками.</li>
+  <li>Кожне число — від <b>0 до 255</b>. Тому <code>192.168.0.300</code> — неправильна адреса.</li>
+</ul>
+<table>
+  <tr><th>Частина адреси</th><th>Що означає</th><th>Як у місті</th></tr>
+  <tr><td><code>192.168.0</code></td><td>номер <b>мережі</b> — однаковий у всіх комп'ютерів класу</td><td>вулиця</td></tr>
+  <tr><td><code>.15</code></td><td>номер <b>пристрою</b> — у кожного свій</td><td>номер будинку</td></tr>
+</table>
+<p>Приклад класу: роутер — <code>192.168.0.1</code>, перший ПК — <code>192.168.0.15</code>, другий — <code>192.168.0.16</code>, принтер — <code>192.168.0.50</code>. Вулиця однакова, а номери будинків різні.</p>
+<p class="try">Хто роздає адреси? Зазвичай <b>роутер</b>, сам і автоматично, щойно ти під'єднуєшся. Тому вдома ти нічого не вписуєш вручну. А дві однакові адреси в одній мережі бути не можуть — як два однакові будинки на одній вулиці.</p>
+<p>Адреси, що починаються з <code>192.168</code>, — це адреси <b>для локальних мереж</b>. Їх використовують мільйони домівок і шкіл, і це не заважає, бо кожна така мережа «закрита». У самому інтернеті роутер виходить під своєю іншою, зовнішньою адресою.</p>
+</section>
+
+<section>
+<h2>3. Пристрої для локальної мережі</h2>
+<div class="cards">
+  <div class="card"><div class="pic"><svg viewBox="0 0 200 100" role="img" aria-label="Мережева карта: зелена плата з гніздом для мережевого кабелю" style="display:block;width:100%;max-width:180px;height:auto"><rect x="30" y="14" width="150" height="62" rx="3" fill="#1f7a45"/><rect x="62" y="76" width="86" height="14" fill="#d4a017"/><path d="M66 77v13" stroke="#8a6a00" stroke-width="2"/><path d="M73 77v13" stroke="#8a6a00" stroke-width="2"/><path d="M80 77v13" stroke="#8a6a00" stroke-width="2"/><path d="M87 77v13" stroke="#8a6a00" stroke-width="2"/><path d="M94 77v13" stroke="#8a6a00" stroke-width="2"/><path d="M101 77v13" stroke="#8a6a00" stroke-width="2"/><path d="M108 77v13" stroke="#8a6a00" stroke-width="2"/><path d="M115 77v13" stroke="#8a6a00" stroke-width="2"/><path d="M122 77v13" stroke="#8a6a00" stroke-width="2"/><path d="M129 77v13" stroke="#8a6a00" stroke-width="2"/><path d="M136 77v13" stroke="#8a6a00" stroke-width="2"/><path d="M143 77v13" stroke="#8a6a00" stroke-width="2"/><rect x="78" y="28" width="34" height="30" fill="#1b1b1b"/><rect x="122" y="30" width="18" height="12" fill="#333"/><rect x="148" y="46" width="16" height="16" rx="8" fill="#c8ccd1"/><rect x="16" y="6" width="16" height="86" fill="#c8ccd1" stroke="#8a8f96"/><rect x="34" y="30" width="26" height="24" fill="#111" stroke="#c9ced3" stroke-width="1.5"/><rect x="41.8" y="53" width="10.4" height="4" fill="#111"/><path d="M37 33h20" stroke="#d4a017" stroke-width="2.5" stroke-dasharray="1.5 1"/><rect x="31" y="27" width="32" height="30" fill="none" stroke="#c8ccd1" stroke-width="3"/></svg></div><div class="nm">Комп'ютер з мережевою картою</div><p>Мережева карта дає комп'ютеру «вхід» у мережу: гніздо для кабелю або Wi-Fi.</p></div>
+  <div class="card"><div class="pic"><svg viewBox="0 0 200 100" role="img" aria-label="Мережевий кабель із прозорим штекером RJ-45: усередині вісім кольорових дротів, зверху клямка" style="display:block;width:100%;max-width:210px;height:auto"><path d="M0 60 H62" stroke="#a9adb3" stroke-width="20"/><path d="M0 55 H62" stroke="#c8ccd1" stroke-width="5"/><path d="M58 43 L96 36 V84 L58 77 Z" fill="#b8bcc2" stroke="#8a8f96" stroke-width="1.5"/><path d="M68 42V78M77 40V80M86 38V82" stroke="#8a8f96" stroke-width="2.5"/><rect x="96" y="32" width="92" height="56" rx="3" fill="#e8f2f8" stroke="#7f8c96" stroke-width="2"/><path d="M99 38.0H178" stroke="#f4f4f4" stroke-width="3.2"/><path d="M99 38.0H178" stroke="#f08a24" stroke-width="3.2" stroke-dasharray="5 5"/><rect x="177" y="36.2" width="9" height="3.6" fill="#d4a017"/><path d="M99 44.3H178" stroke="#f08a24" stroke-width="3.2"/><rect x="177" y="42.5" width="9" height="3.6" fill="#d4a017"/><path d="M99 50.6H178" stroke="#f4f4f4" stroke-width="3.2"/><path d="M99 50.6H178" stroke="#2e9d3a" stroke-width="3.2" stroke-dasharray="5 5"/><rect x="177" y="48.800000000000004" width="9" height="3.6" fill="#d4a017"/><path d="M99 56.9H178" stroke="#2563eb" stroke-width="3.2"/><rect x="177" y="55.1" width="9" height="3.6" fill="#d4a017"/><path d="M99 63.2H178" stroke="#f4f4f4" stroke-width="3.2"/><path d="M99 63.2H178" stroke="#2563eb" stroke-width="3.2" stroke-dasharray="5 5"/><rect x="177" y="61.400000000000006" width="9" height="3.6" fill="#d4a017"/><path d="M99 69.5H178" stroke="#2e9d3a" stroke-width="3.2"/><rect x="177" y="67.7" width="9" height="3.6" fill="#d4a017"/><path d="M99 75.8H178" stroke="#f4f4f4" stroke-width="3.2"/><path d="M99 75.8H178" stroke="#8b5a2b" stroke-width="3.2" stroke-dasharray="5 5"/><rect x="177" y="74.0" width="9" height="3.6" fill="#d4a017"/><path d="M99 82.1H178" stroke="#8b5a2b" stroke-width="3.2"/><rect x="177" y="80.3" width="9" height="3.6" fill="#d4a017"/><path d="M108 32 L120 14 H160 L164 22 H126 L120 32 Z" fill="#dbe9f2" stroke="#7f8c96" stroke-width="2"/></svg></div><div class="nm">Кабель (вита пара)</div><p>З'єднує пристрої. На кінцях — штекер <b>RJ-45</b>, схожий на телефонний, але ширший.</p></div>
+  <div class="card"><div class="pic"><svg viewBox="0 0 200 70" role="img" aria-label="Комутатор: плоска коробка з рядом однакових гнізд для кабелів і зеленими лампочками" style="display:block;width:100%;max-width:210px;height:auto"><rect x="2" y="12" width="196" height="46" rx="5" fill="#2f4a63"/><rect x="12" y="32" width="17" height="15" fill="#111" stroke="#c9ced3" stroke-width="1.5"/><rect x="17.1" y="46" width="6.800000000000001" height="4" fill="#111"/><path d="M15 35h11" stroke="#d4a017" stroke-width="2.5" stroke-dasharray="1.5 1"/><circle cx="20" cy="23" r="2.6" fill="#39d353"/><rect x="35" y="32" width="17" height="15" fill="#111" stroke="#c9ced3" stroke-width="1.5"/><rect x="40.1" y="46" width="6.800000000000001" height="4" fill="#111"/><path d="M38 35h11" stroke="#d4a017" stroke-width="2.5" stroke-dasharray="1.5 1"/><circle cx="43" cy="23" r="2.6" fill="#39d353"/><rect x="58" y="32" width="17" height="15" fill="#111" stroke="#c9ced3" stroke-width="1.5"/><rect x="63.1" y="46" width="6.800000000000001" height="4" fill="#111"/><path d="M61 35h11" stroke="#d4a017" stroke-width="2.5" stroke-dasharray="1.5 1"/><circle cx="66" cy="23" r="2.6" fill="#39d353"/><rect x="81" y="32" width="17" height="15" fill="#111" stroke="#c9ced3" stroke-width="1.5"/><rect x="86.1" y="46" width="6.800000000000001" height="4" fill="#111"/><path d="M84 35h11" stroke="#d4a017" stroke-width="2.5" stroke-dasharray="1.5 1"/><circle cx="89" cy="23" r="2.6" fill="#6b7c8c"/><rect x="104" y="32" width="17" height="15" fill="#111" stroke="#c9ced3" stroke-width="1.5"/><rect x="109.1" y="46" width="6.800000000000001" height="4" fill="#111"/><path d="M107 35h11" stroke="#d4a017" stroke-width="2.5" stroke-dasharray="1.5 1"/><circle cx="112" cy="23" r="2.6" fill="#39d353"/><rect x="127" y="32" width="17" height="15" fill="#111" stroke="#c9ced3" stroke-width="1.5"/><rect x="132.1" y="46" width="6.800000000000001" height="4" fill="#111"/><path d="M130 35h11" stroke="#d4a017" stroke-width="2.5" stroke-dasharray="1.5 1"/><circle cx="135" cy="23" r="2.6" fill="#39d353"/><rect x="150" y="32" width="17" height="15" fill="#111" stroke="#c9ced3" stroke-width="1.5"/><rect x="155.1" y="46" width="6.800000000000001" height="4" fill="#111"/><path d="M153 35h11" stroke="#d4a017" stroke-width="2.5" stroke-dasharray="1.5 1"/><circle cx="158" cy="23" r="2.6" fill="#6b7c8c"/><rect x="173" y="32" width="17" height="15" fill="#111" stroke="#c9ced3" stroke-width="1.5"/><rect x="178.1" y="46" width="6.800000000000001" height="4" fill="#111"/><path d="M176 35h11" stroke="#d4a017" stroke-width="2.5" stroke-dasharray="1.5 1"/><circle cx="181" cy="23" r="2.6" fill="#39d353"/></svg></div><div class="nm">Комутатор (switch)</div><p>«Розетка-розгалужувач» для мережі: з'єднує багато комп'ютерів між собою <b>всередині</b> мережі.</p></div>
+  <div class="card"><div class="pic"><svg viewBox="0 0 200 112" role="img" aria-label="Роутер: коробка з антенами, окремим гніздом для інтернету і гніздами для комп'ютерів" style="display:block;width:100%;max-width:210px;height:auto"><path d="M30 62 L16 6" stroke="#222" stroke-width="8" stroke-linecap="round"/><path d="M100 62 L100 6" stroke="#222" stroke-width="8" stroke-linecap="round"/><path d="M170 62 L184 6" stroke="#222" stroke-width="8" stroke-linecap="round"/><rect x="14" y="60" width="172" height="46" rx="7" fill="#25282d"/><rect x="26" y="76" width="17" height="15" fill="#111" stroke="#c9ced3" stroke-width="1.5"/><rect x="31.1" y="90" width="6.800000000000001" height="4" fill="#111"/><path d="M29 79h11" stroke="#d4a017" stroke-width="2.5" stroke-dasharray="1.5 1"/><rect x="23" y="73" width="23" height="21" fill="none" stroke="#f6c000" stroke-width="2.5"/><rect x="62" y="76" width="17" height="15" fill="#111" stroke="#c9ced3" stroke-width="1.5"/><rect x="67.1" y="90" width="6.800000000000001" height="4" fill="#111"/><path d="M65 79h11" stroke="#d4a017" stroke-width="2.5" stroke-dasharray="1.5 1"/><rect x="85" y="76" width="17" height="15" fill="#111" stroke="#c9ced3" stroke-width="1.5"/><rect x="90.1" y="90" width="6.800000000000001" height="4" fill="#111"/><path d="M88 79h11" stroke="#d4a017" stroke-width="2.5" stroke-dasharray="1.5 1"/><rect x="108" y="76" width="17" height="15" fill="#111" stroke="#c9ced3" stroke-width="1.5"/><rect x="113.1" y="90" width="6.800000000000001" height="4" fill="#111"/><path d="M111 79h11" stroke="#d4a017" stroke-width="2.5" stroke-dasharray="1.5 1"/><rect x="131" y="76" width="17" height="15" fill="#111" stroke="#c9ced3" stroke-width="1.5"/><rect x="136.1" y="90" width="6.800000000000001" height="4" fill="#111"/><path d="M134 79h11" stroke="#d4a017" stroke-width="2.5" stroke-dasharray="1.5 1"/><circle cx="158" cy="84" r="2.6" fill="#39d353"/><circle cx="167" cy="84" r="2.6" fill="#39d353"/><circle cx="176" cy="84" r="2.6" fill="#39d353"/></svg></div><div class="nm">Маршрутизатор (роутер)</div><p>З'єднує локальну мережу з <b>інтернетом</b> і роздає адреси пристроям. Вдома часто ще й роздає Wi-Fi.</p></div>
+  <div class="card"><div class="pic"><svg viewBox="0 0 200 100" role="img" aria-label="Точка доступу: білий плаский диск, від якого йдуть радіохвилі" style="display:block;width:100%;max-width:190px;height:auto"><path d="M84 40 Q100 28 116 40" fill="none" stroke="#0b5cad" stroke-width="4" stroke-linecap="round"/><path d="M70 32 Q100 10 130 32" fill="none" stroke="#0b5cad" stroke-width="4" stroke-linecap="round"/><path d="M54 24 Q100 -8 146 24" fill="none" stroke="#0b5cad" stroke-width="4" stroke-linecap="round"/><ellipse cx="100" cy="76" rx="62" ry="20" fill="#e5e7eb" stroke="#8a8f96" stroke-width="2"/><ellipse cx="100" cy="70" rx="58" ry="17" fill="#fff" stroke="#b8bcc2" stroke-width="1.5"/><circle cx="100" cy="70" r="4" fill="#2563eb"/></svg></div><div class="nm">Точка доступу Wi-Fi</div><p>Підключає пристрої <b>без дротів</b>: телефони, ноутбуки, планшети.</p></div>
+  <div class="card"><div class="ic">🖨️</div><div class="nm">Спільні пристрої</div><p>Принтер чи сервер, якими користуються всі комп'ютери мережі.</p></div>
+</div>
+
+<p><b>Як це виглядає в класі:</b></p>
+<div class="net">
+  <span class="n">💻 ПК 1</span><span class="n">💻 ПК 2</span><span class="n">💻 ПК 3</span><span class="n">🖨️ Принтер</span>
+  <span class="ln">— кабелі →</span>
+  <span class="n hub"><span style="display:inline-block;width:92px;vertical-align:middle"><svg viewBox="0 0 200 70" role="img" aria-label="Комутатор: плоска коробка з рядом однакових гнізд для кабелів і зеленими лампочками" style="display:block;width:100%;max-width:210px;height:auto"><rect x="2" y="12" width="196" height="46" rx="5" fill="#2f4a63"/><rect x="12" y="32" width="17" height="15" fill="#111" stroke="#c9ced3" stroke-width="1.5"/><rect x="17.1" y="46" width="6.800000000000001" height="4" fill="#111"/><path d="M15 35h11" stroke="#d4a017" stroke-width="2.5" stroke-dasharray="1.5 1"/><circle cx="20" cy="23" r="2.6" fill="#39d353"/><rect x="35" y="32" width="17" height="15" fill="#111" stroke="#c9ced3" stroke-width="1.5"/><rect x="40.1" y="46" width="6.800000000000001" height="4" fill="#111"/><path d="M38 35h11" stroke="#d4a017" stroke-width="2.5" stroke-dasharray="1.5 1"/><circle cx="43" cy="23" r="2.6" fill="#39d353"/><rect x="58" y="32" width="17" height="15" fill="#111" stroke="#c9ced3" stroke-width="1.5"/><rect x="63.1" y="46" width="6.800000000000001" height="4" fill="#111"/><path d="M61 35h11" stroke="#d4a017" stroke-width="2.5" stroke-dasharray="1.5 1"/><circle cx="66" cy="23" r="2.6" fill="#39d353"/><rect x="81" y="32" width="17" height="15" fill="#111" stroke="#c9ced3" stroke-width="1.5"/><rect x="86.1" y="46" width="6.800000000000001" height="4" fill="#111"/><path d="M84 35h11" stroke="#d4a017" stroke-width="2.5" stroke-dasharray="1.5 1"/><circle cx="89" cy="23" r="2.6" fill="#6b7c8c"/><rect x="104" y="32" width="17" height="15" fill="#111" stroke="#c9ced3" stroke-width="1.5"/><rect x="109.1" y="46" width="6.800000000000001" height="4" fill="#111"/><path d="M107 35h11" stroke="#d4a017" stroke-width="2.5" stroke-dasharray="1.5 1"/><circle cx="112" cy="23" r="2.6" fill="#39d353"/><rect x="127" y="32" width="17" height="15" fill="#111" stroke="#c9ced3" stroke-width="1.5"/><rect x="132.1" y="46" width="6.800000000000001" height="4" fill="#111"/><path d="M130 35h11" stroke="#d4a017" stroke-width="2.5" stroke-dasharray="1.5 1"/><circle cx="135" cy="23" r="2.6" fill="#39d353"/><rect x="150" y="32" width="17" height="15" fill="#111" stroke="#c9ced3" stroke-width="1.5"/><rect x="155.1" y="46" width="6.800000000000001" height="4" fill="#111"/><path d="M153 35h11" stroke="#d4a017" stroke-width="2.5" stroke-dasharray="1.5 1"/><circle cx="158" cy="23" r="2.6" fill="#6b7c8c"/><rect x="173" y="32" width="17" height="15" fill="#111" stroke="#c9ced3" stroke-width="1.5"/><rect x="178.1" y="46" width="6.800000000000001" height="4" fill="#111"/><path d="M176 35h11" stroke="#d4a017" stroke-width="2.5" stroke-dasharray="1.5 1"/><circle cx="181" cy="23" r="2.6" fill="#39d353"/></svg></span> Комутатор</span>
+  <span class="ln">→</span>
+  <span class="n hub"><span style="display:inline-block;width:76px;vertical-align:middle"><svg viewBox="0 0 200 112" role="img" aria-label="Роутер: коробка з антенами, окремим гніздом для інтернету і гніздами для комп'ютерів" style="display:block;width:100%;max-width:210px;height:auto"><path d="M30 62 L16 6" stroke="#222" stroke-width="8" stroke-linecap="round"/><path d="M100 62 L100 6" stroke="#222" stroke-width="8" stroke-linecap="round"/><path d="M170 62 L184 6" stroke="#222" stroke-width="8" stroke-linecap="round"/><rect x="14" y="60" width="172" height="46" rx="7" fill="#25282d"/><rect x="26" y="76" width="17" height="15" fill="#111" stroke="#c9ced3" stroke-width="1.5"/><rect x="31.1" y="90" width="6.800000000000001" height="4" fill="#111"/><path d="M29 79h11" stroke="#d4a017" stroke-width="2.5" stroke-dasharray="1.5 1"/><rect x="23" y="73" width="23" height="21" fill="none" stroke="#f6c000" stroke-width="2.5"/><rect x="62" y="76" width="17" height="15" fill="#111" stroke="#c9ced3" stroke-width="1.5"/><rect x="67.1" y="90" width="6.800000000000001" height="4" fill="#111"/><path d="M65 79h11" stroke="#d4a017" stroke-width="2.5" stroke-dasharray="1.5 1"/><rect x="85" y="76" width="17" height="15" fill="#111" stroke="#c9ced3" stroke-width="1.5"/><rect x="90.1" y="90" width="6.800000000000001" height="4" fill="#111"/><path d="M88 79h11" stroke="#d4a017" stroke-width="2.5" stroke-dasharray="1.5 1"/><rect x="108" y="76" width="17" height="15" fill="#111" stroke="#c9ced3" stroke-width="1.5"/><rect x="113.1" y="90" width="6.800000000000001" height="4" fill="#111"/><path d="M111 79h11" stroke="#d4a017" stroke-width="2.5" stroke-dasharray="1.5 1"/><rect x="131" y="76" width="17" height="15" fill="#111" stroke="#c9ced3" stroke-width="1.5"/><rect x="136.1" y="90" width="6.800000000000001" height="4" fill="#111"/><path d="M134 79h11" stroke="#d4a017" stroke-width="2.5" stroke-dasharray="1.5 1"/><circle cx="158" cy="84" r="2.6" fill="#39d353"/><circle cx="167" cy="84" r="2.6" fill="#39d353"/><circle cx="176" cy="84" r="2.6" fill="#39d353"/></svg></span> Роутер</span>
+  <span class="ln">→</span>
+  <span class="n">☁️ Інтернет</span>
+</div>
+</section>
+
+<section>
+<h2>4. Програми для роботи мережі</h2>
+<table>
+  <tr><th>Що</th><th>Навіщо</th></tr>
+  <tr><td><b>Операційна система</b> (Windows, Linux)</td><td>Має вбудовані налаштування мережі: підключення, Wi-Fi, спільні папки.</td></tr>
+  <tr><td><b>IP-адреса</b></td><td>«Номер будинку» кожного пристрою в мережі, щоб дані знали, куди йти. Наприклад, <code>192.168.0.15</code>.</td></tr>
+  <tr><td><b>Спільний доступ</b></td><td>Дозволяє відкрити папку чи принтер для інших комп'ютерів мережі.</td></tr>
+  <tr><td><b>Брандмауер і антивірус</b></td><td>Захищають комп'ютер від небезпечних з'єднань і вірусів.</td></tr>
+</table>
+</section>
+
+<section>
+<h2>5. Практика: знайди свій комп'ютер у мережі</h2>
+<ol>
+  <li>Натисни <b>Пуск</b>, набери <code>cmd</code> і натисни <b>Enter</b>. Відкриється чорне вікно.</li>
+  <li>Надрукуй <code>ipconfig</code> і натисни <b>Enter</b>.</li>
+  <li>Знайди рядок <b>IPv4-адреса</b> (або <b>IPv4 Address</b>). Це IP-адреса твого комп'ютера.</li>
+  <li>Знайди рядок <b>Основний шлюз</b> (<b>Default Gateway</b>). Це адреса роутера, через який ваш клас виходить в інтернет.</li>
+  <li>Порівняй свою адресу з адресою сусіда: перші три числа однакові, а останнє — різне. Чому? Бо ви в <b>одній</b> мережі, але кожен комп'ютер має свій «номер будинку».</li>
+</ol>
+<p class="try">Ще спроба: надрукуй <code>ping</code>, пробіл і адресу шлюзу, наприклад <code>ping 192.168.0.1</code>. Якщо бачиш рядки «Відповідь від…» або «Reply from…», твій комп'ютер «чує» роутер.</p>
+</section>
+
+<section>
+<h2>6. Командний рядок: які є команди</h2>
+<p><b>Командний рядок</b> (консоль) — це вікно, де комп'ютеру не клацають мишкою, а <b>пишуть команди словами</b>. Так працюють системні адміністратори: налаштовують мережі й шукають, де зламалося.</p>
+<p class="big">Як відкрити: <b>Пуск</b> → набрати <code>cmd</code> → <b>Enter</b>. Команду набрати й натиснути <b>Enter</b>. Стрілка <b>↑</b> повертає попередню команду.</p>
+<h3 style="margin:8px 0 4px">Команди про мережу</h3>
+<div style="overflow-x:auto"><table><tr><th style="width:15em">Команда</th><th>Що робить</th></tr><tr><td><code>ipconfig</code></td><td>показує IP-адресу комп'ютера і адресу роутера (основний шлюз)</td></tr><tr><td><code>ipconfig /all</code></td><td>усе докладно: ще й фізичну (MAC) адресу, назву комп'ютера</td></tr><tr><td><code>ping адреса</code></td><td>перевіряє, чи відповідає інший пристрій; рахує час туди й назад</td></tr><tr><td><code>ping 127.0.0.1</code></td><td>перевірка самого себе: 127.0.0.1 — це «мій власний комп'ютер»</td></tr><tr><td><code>ping -n 8 адреса</code></td><td>надіслати не 4 пакети, а 8</td></tr><tr><td><code>hostname</code></td><td>назва твого комп'ютера в мережі</td></tr><tr><td><code>getmac /v</code></td><td>фізичні (MAC) адреси всіх мережевих адаптерів, з назвами</td></tr><tr><td><code>nslookup сайт</code></td><td>яка IP-адреса стоїть за назвою сайту</td></tr><tr><td><code>tracert сайт</code></td><td>через які роутери йде дорога до сайту, крок за кроком</td></tr><tr><td><code>arp -a</code></td><td>список пристроїв поруч, з якими комп'ютер уже спілкувався</td></tr></table></div><h3 style="margin:12px 0 4px">Звичайні корисні команди</h3>
+<div style="overflow-x:auto"><table><tr><th style="width:15em">Команда</th><th>Що робить</th></tr><tr><td><code>help</code></td><td>список команд</td></tr><tr><td><code>cls</code></td><td>очистити вікно</td></tr><tr><td><code>ver</code></td><td>версія Windows</td></tr><tr><td><code>whoami</code></td><td>під яким користувачем ти працюєш</td></tr><tr><td><code>date /t&nbsp;&nbsp;і&nbsp;&nbsp;time /t</code></td><td>сьогоднішня дата і час</td></tr><tr><td><code>echo Hello</code></td><td>вивести текст на екран</td></tr><tr><td><code>dir</code></td><td>що лежить у поточній папці</td></tr><tr><td><code>mkdir lab</code></td><td>створити папку lab</td></tr><tr><td><code>cd lab</code></td><td>зайти в папку lab (<code>cd ..</code> — вийти назад)</td></tr><tr><td><code>echo Hello &gt; a.txt</code></td><td>записати текст у файл a.txt</td></tr><tr><td><code>type a.txt</code></td><td>показати, що у файлі</td></tr><tr><td><code>tree</code></td><td>дерево папок</td></tr><tr><td><code>color 0A</code></td><td>зелені букви на чорному (<code>color 07</code> — повернути як було)</td></tr><tr><td><code>title Моя консоль</code></td><td>змінити назву вікна</td></tr></table></div><p class="big">Чому MAC-адрес буває кілька? Адреса належить не комп'ютеру, а <b>мережевому адаптеру</b>: кабельний (Ethernet), Wi-Fi, Bluetooth — у кожного своя. Як у людини з двома телефонами: у кожного свій номер. У класі з кабелями бери адресу з рядка <b>Ethernet</b>.</p>
+<p class="try">Набирай лише команди з цих таблиць. Команди з інтернету, яких не розумієш, у консоль не вставляй: вони можуть стерти файли.</p>
+</section>
+
+<section>
+<h2>7. Квест «Мережевий детектив»</h2>
+<p>Виконай команду в консолі, знайди відповідь і впиши її тут. Натисни <b>✓</b> або Enter. У кожного комп'ютера свої адреси, тому сторінка перевіряє, чи відповідь схожа на те, що треба.</p>
+<div id="quest"></div>
+<details><summary>Пінг сусіда не працює?</summary>
+<p>Адресу бери в сусіда з <code>ipconfig</code>: рядок IPv4 з блоку <b>Ethernet</b>. Перші три числа мають бути такі самі, як у тебе.</p>
+<div style="overflow-x:auto"><table><tr><th>Що пише</th><th>Що це означає</th></tr>
+<tr><td>Відповідь від… (Reply from)</td><td>усе працює</td></tr>
+<tr><td>Перевищено час очікування (Request timed out)</td><td>найчастіше захист (брандмауер) сусіда не відповідає на ping — пропінгуй роутер</td></tr>
+<tr><td>Заданий вузол недоступний (Destination host unreachable)</td><td>такого комп'ютера не знайдено: не та адреса, вимкнений або без кабелю</td></tr>
+<tr><td>Не вдалося знайти вузол (could not find host)</td><td>адресу набрано з помилкою</td></tr>
+</table></div></details>
+<p style="font-weight:700;font-size:20px" id="qres"></p>
+<h3 style="margin:16px 0 4px">Бонус: фокуси консолі</h3><p>Прочитай, що робить команда, набери її в консолі й впиши, що побачив. Усе, що вдалося, збирається у «Мій звіт» унизу.</p><div class="trg" id="tb"></div><div class="report"><h3>Мій звіт: що вдалося</h3><p>Ім'я і прізвище: <input type="text" id="rname" autocomplete="off" oninput="report()"></p><div id="rsum"></div></div>
+</section>
+
+<section>
+<h2>8. Які бувають мережі</h2>
+<table>
+  <tr><th>Назва</th><th>Розмір</th><th>Приклад</th></tr>
+  <tr><td><b>PAN</b> — персональна</td><td>кілька метрів</td><td>телефон + навушники Bluetooth + годинник</td></tr>
+  <tr><td><b>LAN</b> — локальна</td><td>кімната, школа, офіс</td><td>комп'ютерний клас, домашній Wi-Fi</td></tr>
+  <tr><td><b>MAN</b> — міська</td><td>місто</td><td>мережа провайдера на все місто</td></tr>
+  <tr><td><b>WAN</b> — глобальна</td><td>країни, весь світ</td><td><b>інтернет</b> — найбільша мережа, яка з'єднує мільйони локальних</td></tr>
+</table>
+<p class="big">Інтернет — це «мережа мереж»: твоя домашня LAN через роутер з'єднується з мільйонами інших мереж.</p>
+</section>
+
+<section>
+<h2>9. Як з'єднують пристрої: топології</h2>
+<p><b>Топологія</b> — це схема, як пристрої з'єднані між собою.</p>
+<div class="cards">
+  <div class="card"><div class="ic">⭐</div><div class="nm">Зірка</div><p>Усі комп'ютери з'єднані з <b>одним центром</b> — комутатором. Якщо зламався один кабель, решта працює. Так зроблено майже в усіх школах і офісах.</p></div>
+  <div class="card"><div class="ic">➖</div><div class="nm">Шина</div><p>Усі на <b>одному спільному кабелі</b>, як намистини на нитці. Дешево, але якщо кабель перерізати, ламається вся мережа. Зараз майже не використовують.</p></div>
+  <div class="card"><div class="ic">⭕</div><div class="nm">Кільце</div><p>Кожен з'єднаний із двома сусідами, дані йдуть по колу. Якщо зламається один комп'ютер, може зупинитися все кільце.</p></div>
+</div>
+</section>
+
+<section>
+<h2>10. Кабель чи Wi-Fi?</h2>
+<table>
+  <tr><th></th><th>Кабель</th><th>Wi-Fi</th></tr>
+  <tr><td>Швидкість</td><td>висока й стабільна</td><td>залежить від відстані й стін</td></tr>
+  <tr><td>Зручність</td><td>треба тягнути дроти</td><td>можна ходити з пристроєм</td></tr>
+  <tr><td>Надійність</td><td>майже не заважають перешкоди</td><td>заважають стіни, сусідні мережі, мікрохвильовка</td></tr>
+  <tr><td>Безпека</td><td>треба фізично під'єднатися</td><td>потрібен надійний пароль, бо сигнал іде крізь стіни</td></tr>
+</table>
+<p class="try">Цікаво: у кожної мережевої карти є свій унікальний «паспорт» — <b>MAC-адреса</b>, наприклад <code>3C-52-82-1A-4F-07</code>. Її вписують на заводі, і вона не повторюється. Знайди її в <code>ipconfig /all</code>: рядок <b>Фізична адреса</b> (<b>Physical Address</b>).</p>
+</section>
+
+
+
+<section>
+<h2>11. Тест: перевір себе</h2>
+<div id="quiz"></div>
+<p>Вибери відповідь у кожному питанні й натисни «Перевірити». Неправильні можна змінити й перевірити ще раз.</p>
+<button onclick="check()">Перевірити</button> <button onclick="resetQ()" style="background:#fff;color:var(--a)">Почати знову</button><span id="res"></span>
+</section>
+
+<section>
+<h2>12. Домашнє завдання</h2>
+<p>Вивчити, що таке цифрове середовище. Навести 3 приклади інформаційних технологій.</p>
+<p class="try">Усе зроблено? Далі — <a href="7-dodatkovi.html"><b>багато завдань у консолі</b></a>.</p>
+</section>
+</div>
+
+<script>
+const Q = [
+  ['Треба з\'єднати 20 комп\'ютерів класу між собою. Що потрібно?', ['Маршрутизатор', 'Комутатор', 'Принтер', 'Навушники'], 1],
+  ['Треба, щоб уся мережа класу мала доступ до інтернету. Що потрібно?', ['Комутатор', 'Мережева карта', 'Маршрутизатор (роутер)', 'Кабель'], 2],
+  ['Як під\'єднати телефон до мережі без дротів?', ['Через точку доступу Wi-Fi', 'Через кабель', 'Через принтер', 'Ніяк'], 0],
+  ['Чим фізично з\'єднують комп\'ютер і комутатор?', ['Кабелем (вита пара)', 'Флешкою', 'Через принтер', 'Через монітор'], 0],
+  ['Що в самому комп\'ютері дає йому «вхід» у мережу?', ['Відеокарта', 'Мережева карта', 'Клавіатура', 'Колонки'], 1],
+  ['Який штекер на кінцях мережевого кабелю?', ['USB', 'HDMI', 'RJ-45', 'Jack 3,5 мм'], 2],
+  ['Вдома ноутбук і телевізор у інтернеті без дротів. Яка коробка роздає і інтернет, і Wi-Fi?', ['Роутер', 'Комутатор', 'Колонка', 'Принтер'], 0],
+  ['У класі вимкнули інтернет. Чи можна передати файл сусідові по класу?', ['Ні, без інтернету мережа не працює', 'Так, через локальну мережу', 'Тільки по телефону', 'Тільки через YouTube'], 1],
+  ['Що НЕ працюватиме в класі без інтернету?', ['Передача файлів між ПК', 'Спільний принтер', 'Сайти і YouTube', 'Гра по мережі в класі'], 2],
+  ['Яка IP-адреса записана правильно?', ['192.168.0.15', '192.168.0.300', '192.168.15', '192,168,0,15'], 0],
+  ['Зі скількох чисел складається IP-адреса?', ['2', '3', '4', '6'], 2],
+  ['Яке найбільше число може бути в IP-адресі?', ['99', '100', '255', '1000'], 2],
+  ['Комп\'ютери мають адреси 192.168.0.15 і 192.168.0.16. Що це означає?', ['Вони в одній мережі, але це різні пристрої', 'Це один і той самий комп\'ютер', 'Вони в різних країнах', 'Один із них зламаний'], 0],
+  ['Хто зазвичай автоматично роздає IP-адреси вдома?', ['Принтер', 'Роутер', 'Монітор', 'Учитель'], 1],
+  ['Чи можуть два пристрої в одній мережі мати однакову IP-адресу?', ['Так, завжди', 'Ні, як і два однакові будинки на одній вулиці', 'Так, якщо вони нові', 'Тільки по Wi-Fi'], 1],
+  ['Яку топологію найчастіше використовують у школах і офісах?', ['Шина', 'Кільце', 'Зірка', 'Трикутник'], 2],
+  ['У топології «шина» перерізали спільний кабель. Що буде?', ['Нічого', 'Зламається вся мережа', 'Швидкість зросте', 'З\'явиться Wi-Fi'], 1],
+  ['Інтернет — це яка мережа?', ['PAN — персональна', 'LAN — локальна', 'WAN — глобальна', 'Це не мережа'], 2],
+  ['Телефон + навушники Bluetooth + розумний годинник — яка це мережа?', ['PAN — персональна', 'MAN — міська', 'WAN — глобальна', 'LAN — шкільна'], 0],
+  ['Що менше залежить від стін і перешкод?', ['Wi-Fi', 'Кабель', 'Однаково', 'Bluetooth'], 1],
+  ['MAC-адреса — це…', ['Адреса сайту', 'Унікальний номер мережевої карти', 'Пароль від Wi-Fi', 'Назва комп\'ютера'], 1],
+  ['Яка команда показує IP-адресу комп\'ютера?', ['ipconfig', 'print', 'open', 'internet'], 0],
+  ["Яке вікно відкриває команда cmd?", ["Командний рядок", "Браузер", "Калькулятор", "Провідник"], 0],
+  ["Яка команда перевіряє, чи відповідає інший пристрій у мережі?", ["cls", "ping", "dir", "color"], 1],
+  ["Що означає адреса 127.0.0.1?", ["адреса роутера", "мій власний комп'ютер", "адреса принтера", "сайт Google"], 1],
+  ["Яка команда показує назву комп'ютера?", ["hostname", "tracert", "type", "ver"], 0],
+  ["Яка команда показує IP-адресу, що стоїть за назвою сайту?", ["getmac", "nslookup", "mkdir", "title"], 1],
+  ["Яка команда показує шлях до сайту через роутери, крок за кроком?", ["tracert", "cls", "whoami", "echo"], 0],
+  ["Яка команда очищує вікно консолі?", ["del", "clear all", "cls", "exit"], 2],
+  ["Яка команда створює нову папку?", ["dir", "cd", "mkdir", "tree"], 2],
+  ["Що таке цифрове середовище?", ["лише інтернет", "усе цифрове навколо нас: пристрої, програми й мережі", "тільки комп'ютерний клас", "паперові книжки"], 1],
+  ["До якої частини цифрового середовища належить браузер?", ["пристрої", "мережі", "програми", "жодної"], 2],
+  ["Що з цього — пристрій?", ["Wi-Fi", "принтер", "Scratch", "інтернет"], 1],
+  ["Що з цього — приклад інформаційної технології?", ["крейда", "паперова карта", "навігація в телефоні", "парта"], 2]
+];
+const box = document.getElementById('quiz');
+function build() {
+  box.innerHTML = '';
+  Q.forEach((q, i) => {
+    const d = document.createElement('div'); d.className = 'q'; d.id = 'q' + i;
+    d.innerHTML = '<span>' + (i + 1) + '. ' + q[0] + '</span><select id="s' + i + '"><option value="-1">— вибери —</option>' +
+      q[1].map((o, k) => '<option value="' + k + '">' + o + '</option>').join('') + '</select>';
+    box.appendChild(d);
+  });
+  document.getElementById('res').textContent = '';
+}
+function check() {
+  let ok = 0, empty = 0;
+  Q.forEach((q, i) => {
+    const v = +document.getElementById('s' + i).value, d = document.getElementById('q' + i);
+    d.classList.remove('yes', 'no');
+    if (v === -1) { empty++; return; }
+    if (v === q[2]) { ok++; d.classList.add('yes'); } else d.classList.add('no');
+  });
+  document.getElementById('res').textContent = ' Правильно: ' + ok + ' з ' + Q.length + (empty ? ' (без відповіді: ' + empty + ')' : '');
+}
+function resetQ() { build(); }
+build();
+
+// ---------- quest ----------
+const IP = v => /^\s*(\d{1,3}\.){3}\d{1,3}\s*$/.test(v) && v.trim().split(".").every(n => +n <= 255);
+const NUM = v => /^\s*\d{1,3}\s*$/.test(v) && +v > 0;
+const TASKS = [
+  ["Дізнайся назву свого комп'ютера.", "hostname", v => v.trim().length >= 2, "назва комп'ютера"],
+  ["Яка IP-адреса твого комп'ютера (IPv4)?", "ipconfig", v => IP(v) && !v.trim().startsWith("127."), "чотири числа через крапку, наприклад 192.168.0.15"],
+  ["Яка адреса роутера (основний шлюз)?", "ipconfig", v => IP(v), "чотири числа через крапку"],
+  ["Яка фізична (MAC) адреса кабельного адаптера (Ethernet)?", "getmac /v", v => /^\s*([0-9a-f]{2}[-:]){5}[0-9a-f]{2}\s*$/i.test(v), "6 пар знаків через риску, наприклад 3C-52-82-1A-4F-07"],
+  ["«Постукай» сам до себе. Скільки пакетів було надіслано?", "ping 127.0.0.1", v => v.trim() === "4", "число з рядка статистики"],
+  ["Надішли 7 пакетів. Скільки відповідей прийшло?", "ping -n 7 127.0.0.1", v => v.trim() === "7", "порахуй рядки з відповіддю"],
+  ["Дізнайся IP-адресу сусіда й перевір, чи він відповідає. Яка в нього адреса?", "ping адреса_сусіда", v => IP(v), "чотири числа через крапку"],
+  ["Яку IP-адресу (з крапками) має сайт google.com?", "nslookup google.com", v => IP(v) || v.includes(":"), "потрібен інтернет; бери адресу з-під назви сайту"],
+  ["Скільки кроків (рядків із номерами) до google.com?", "tracert google.com", v => NUM(v), "число; зупинити можна Ctrl + C"],
+  ["Скільки приблизно адрес у списку сусідів?", "arp -a", v => NUM(v), "порахуй рядки з адресами"],
+  ["Яка версія Windows? Впиши число з квадратних дужок.", "ver", v => /\d+\.\d+/.test(v), "наприклад 10.0.19045"],
+  ["Під яким користувачем ти працюєш?", "whoami", v => v.trim().length >= 2, "те, що вивела команда"],
+];
+const solved = new Set(), qbox2 = document.getElementById("quest");
+const qshow = () => { document.getElementById("qres").textContent = `Виконано завдань квесту: ${solved.size} з ${TASKS.length}` + (solved.size === TASKS.length ? " — ти справжній детектив!" : ""); };
+TASKS.forEach((t, i) => {
+  const d = document.createElement("div"); d.className = "q";
+  d.innerHTML = `<div><b>${i + 1}.</b> ${t[0]} <br><code>${t[1]}</code> <span class="qm" style="font-weight:700"></span></div><div style="display:flex;gap:6px"><input type="text" autocomplete="off" spellcheck="false" aria-label="Відповідь ${i + 1}" style="font:700 16px Consolas,monospace;width:100%;min-width:0;padding:4px 6px;border:2px solid #9aa4ae;border-radius:6px"><button type="button">✓</button></div>`;
+  qbox2.appendChild(d);
+  const inp = d.querySelector("input"), mark = d.querySelector(".qm");
+  const check = () => {
+    if (!inp.value.trim()) return;
+    const ok = t[2](inp.value);
+    d.className = "q " + (ok ? "yes" : "no");
+    mark.textContent = ok ? "✓ Є!" : "✗ Має бути: " + t[3];
+    ok ? solved.add(i) : solved.delete(i); qshow();
+  };
+  d.querySelector("button").addEventListener("click", check);
+  inp.addEventListener("keydown", e => { if (e.key === "Enter") check(); });
+});
+qshow();
+
+const tnorm = v => v.toLowerCase().replace(/[\s"'«»!.,]/g, "");
+const tenc = v => btoa(encodeURIComponent(tnorm(v)));
+const tesc = v => v.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+const doneT = new Map(); let totalT = 0;
+function report() {
+  const name = document.getElementById("rname").value.trim();
+  const list = [...doneT.values()];
+  document.getElementById("rsum").innerHTML = `<b style="font-size:24px">${name ? tesc(name) + ": " : ""}виконано ${list.length} з ${totalT}</b>` + (list.length ? `<ul>${list.map(x => `<li>✓ ${x.title} — відповідь: <b>${tesc(x.value)}</b> (${x.time})</li>`).join("")}</ul>` : "<p>Поки жодного. Виконай команду й дай відповідь.</p>");
+}
+function tricks(boxId, list) {
+  const box = document.getElementById(boxId);
+  list.forEach((t, i) => {
+    totalT++;
+    const el = document.createElement("div"); el.className = "tr";
+    const cmds = t.code ? `<p>Файл <code>${t.file}</code>:</p><pre>${tesc(t.code)}</pre>` : `<div class="cmds">${t.c.map(tesc).join("<br>")}</div>`;
+    const field = t.o ? `<select aria-label="Відповідь"><option value="">— вибери —</option>${t.o.map(o => `<option>${tesc(o)}</option>`).join("")}</select>` : `<input type="text" autocomplete="off" spellcheck="false" aria-label="Відповідь">`;
+    el.innerHTML = `<p><b>${i + 1}. ${t.t}</b></p><p>${t.w}</p>${cmds}<p><b>Спробуй і дай відповідь:</b> ${t.q}</p><p>${field} <button type="button">Перевірити</button></p><p class="tm" style="font-weight:700" aria-live="polite"></p>`;
+    box.appendChild(el);
+    const inp = el.querySelector("input, select"), msg = el.querySelector(".tm"), key = boxId + i;
+    const check = () => {
+      if (!inp.value.trim()) return;
+      const ok = t.rx ? new RegExp(t.rx, "i").test(inp.value) : tenc(inp.value) === t.ok;
+      el.className = "tr " + (ok ? "yes" : "no");
+      msg.textContent = ok ? "✓ Вийшло!" : "✗ Не те. Виконай команду ще раз і подивись уважно.";
+      if (ok) doneT.set(key, { title: t.t, value: inp.value.trim(), time: new Date().toLocaleTimeString("uk-UA", { hour: "2-digit", minute: "2-digit" }) }); else doneT.delete(key);
+      report();
+    };
+    el.querySelector("button").addEventListener("click", check);
+    inp.addEventListener("keydown", e => { if (e.key === "Enter") check(); });
+  });
+  report();
+}
+tricks("tb", [{"t": "Зелена консоль", "w": "<code>color XY</code> міняє колір фону (X) і букв (Y).", "c": ["color 0A", "color 07"], "q": "Набери першу команду. Якими стали букви? (Друга поверне як було.)", "o": ["синіми", "зеленими", "червоними", "жовтими"], "ok": "JUQwJUI3JUQwJUI1JUQwJUJCJUQwJUI1JUQwJUJEJUQwJUI4JUQwJUJDJUQwJUI4"}, {"t": "Своя назва вікна", "w": "<code>title</code> пише твій текст у назві вікна.", "c": ["title Olia"], "q": "Напиши своє ім'я латиницею замість Olia. Де воно з'явилося?", "o": ["посеред екрана", "угорі, в назві вікна", "ніде", "у блокноті"], "ok": "JUQxJTgzJUQwJUIzJUQwJUJFJUQxJTgwJUQxJTk2JUQwJUIyJUQwJUJEJUQwJUIwJUQwJUI3JUQwJUIyJUQxJTk2JUQwJUIyJUQxJTk2JUQwJUJBJUQwJUJEJUQwJUIw"}, {"t": "Файл без мишки", "w": "<code>mkdir</code> створює папку, <code>cd</code> заходить у неї, <code>echo … &gt; файл</code> записує текст, <code>type</code> показує його.", "c": ["mkdir lab", "cd lab", "echo I was here > a.txt", "type a.txt"], "q": "Що вивела остання команда?", "ok": "aXdhc2hlcmU="}, {"t": "Скільки важить файл", "w": "<code>dir</code> показує файли та їхній розмір у байтах. Один символ тут — один байт.", "c": ["dir"], "q": "Виконай після попереднього фокуса. Скільки байтів у файлу a.txt?", "ok": "MTM="}, {"t": "Копіювати без мишки", "w": "<code>| clip</code> кладе результат команди в пам'ять копіювання.", "c": ["echo Hello from console | clip"], "q": "Клацни в поле нижче й натисни <b>Ctrl + V</b>.", "ok": "aGVsbG9mcm9tY29uc29sZQ=="}, {"t": "Номер твого диска", "w": "<code>vol</code> показує серійний номер диска.", "c": ["vol"], "q": "Впиши серійний номер: 4 знаки, риска, ще 4.", "rx": "^\\s*[0-9a-f]{4}-[0-9a-f]{4}\\s*$"}, {"t": "Випадкове число", "w": "<code>%random%</code> — комп'ютер щоразу вигадує нове число від 0 до 32767.", "c": ["echo %random%"], "q": "Яке число випало тобі?", "rx": "^\\s*([0-9]{1,4}|[12][0-9]{4}|3[01][0-9]{3}|32[0-6][0-9]{2}|327[0-5][0-9]|3276[0-7])\\s*$"}, {"t": "«Відбиток» файлу", "w": "<code>certutil -hashfile</code> рахує відбиток (хеш): в однакових файлів він однаковий.", "c": ["echo abc> f.txt", "certutil -hashfile f.txt MD5"], "q": "Пробіл перед &gt; не став. Впиши перші <b>4 знаки</b> довгого рядка.", "ok": "YzEzYg=="}, {"t": "Зупини команду", "w": "<code>ping -n 20</code> надсилає 20 пакетів, а <b>Ctrl + C</b> зупиняє команду посередині.", "c": ["ping -n 20 127.0.0.1"], "q": "Натисни Ctrl + C, поки йде. Який значок з'явився?", "o": ["^C", "OK", "STOP", "?!"], "ok": "JTVFYw=="}, {"t": "Свій напис перед курсором", "w": "<code>prompt</code> міняє текст, що стоїть перед тим, куди ти пишеш.", "c": ["prompt Hacker$G", "prompt $P$G"], "q": "Набери першу. Що тепер стоїть перед курсором? (Друга поверне як було.)", "ok": "aGFja2VyJTNF"}]);
+</script>
+</body>
+</html>

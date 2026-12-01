@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Додаткові завдання · 7 клас</title>
+<style>
+  * { box-sizing: border-box; }
+  :root { --a: #0f766e; }
+  body { margin: 0; background: #e9ecef; color: #111; font: 19px/1.45 "Segoe UI", Roboto, Arial, sans-serif; }
+  .sheet { max-width: 1080px; margin: 12px auto; background: #fff; border: 1px solid #c9ced3; padding: 14px 24px 24px; }
+  h1 { font-size: 30px; margin: 0 0 8px; } h1 span { font-weight: 400; color: #555; font-size: 19px; }
+  h2 { font-size: 23px; margin: 28px 0 8px; color: var(--a); border-bottom: 3px solid var(--a); padding-bottom: 2px; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  h2 small { font-size: 18px; color: #1a7f37; }
+  p { margin: 0 0 8px; }
+  .todo { background: #e8f6f4; border-left: 6px solid var(--a); padding: 7px 12px; border-radius: 4px; }
+  nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+  nav a { border: 2px solid var(--a); border-radius: 20px; padding: 4px 14px; color: var(--a); font-weight: 700; text-decoration: none; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 10px; }
+  .card { border: 2px solid #d5dae0; border-radius: 10px; padding: 8px 12px; min-width: 0; }
+  .card.yes { border-color: #1a7f37; background: #f3faf4; } .card.no { border-color: #b42318; background: #fdf3f2; }
+  input[type=text], select { font: inherit; font-size: 18px; padding: 4px 8px; border: 2px solid #9aa4ae; border-radius: 7px; max-width: 100%; background: #fff; color: #111; }
+  .card input[type=text] { width: 10em; }
+  .card input.typ { width: 100%; }
+  button { font: inherit; font-size: 17px; font-weight: 700; padding: 5px 13px; border: 2px solid var(--a); border-radius: 7px; background: #fff; color: var(--a); cursor: pointer; }
+  button.go { background: var(--a); color: #fff; }
+  button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #f5b400; outline-offset: 1px; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .msg { font-weight: 700; min-height: 1.4em; } .yes .msg { color: #1a7f37; } .no .msg { color: #b42318; }
+  .big { font-size: 24px; font-weight: 700; letter-spacing: 1px; }
+  .abc { font: 700 20px Consolas, Menlo, monospace; overflow-wrap: anywhere; background: #f4f6f9; padding: 8px 10px; border-radius: 6px; }
+  .rob { display: flex; gap: 18px; flex-wrap: wrap; align-items: flex-start; }
+  #field { display: grid; grid-template-columns: repeat(6, 52px); grid-auto-rows: 52px; gap: 3px; font-size: 30px; line-height: 52px; text-align: center; }
+  #field div { background: #eef2f6; border-radius: 6px; } #field div.w { background: #4b5563; }
+  #levels button.done { background: #1a7f37; border-color: #1a7f37; color: #fff; } #levels button.cur { outline: 3px solid #f5b400; }
+  #prog { min-height: 44px; border: 2px dashed #9aa4ae; border-radius: 8px; padding: 6px 10px; font-size: 26px; margin: 8px 0; overflow-wrap: anywhere; }
+  .keys button { font-size: 26px; width: 58px; height: 52px; }
+  .lamps { display: flex; gap: 5px; margin: 6px 0; }
+  .lamps button { width: 46px; padding: 4px 0; font-size: 15px; line-height: 1.3; border-color: #9aa4ae; color: #444; }
+  .lamps button[aria-pressed=true] { background: #ffd400; border-color: #b98900; color: #111; }
+  pre { font: 700 17px/1.4 "Segoe UI", Arial, sans-serif; background: #f4f6f9; border-left: 5px solid var(--a); padding: 6px 10px; margin: 0 0 8px; white-space: pre-wrap; }
+  .typ { width: 100%; }
+  @media (max-width: 600px) { .sheet { padding: 10px 12px; margin: 0; } #field { grid-template-columns: repeat(6, 44px); grid-auto-rows: 44px; line-height: 44px; font-size: 24px; } }
+  code { font-family: Consolas, "Courier New", monospace; font-weight: 700; background: #f4f6f9; padding: 0 5px; border-radius: 4px; overflow-wrap: anywhere; }
+  pre { font: 700 17px/1.45 Consolas, "Courier New", monospace; background: #111; color: #d7ffd7; border: 0; border-radius: 8px; padding: 10px 12px; white-space: pre; overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; margin: 0 0 10px; } td, th { border: 1px solid #c9ced3; padding: 4px 9px; text-align: left; vertical-align: top; font-size: 17px; } th { background: #eef2f6; }
+  .wide { grid-template-columns: repeat(auto-fill, minmax(min(420px, 100%), 1fr)); }
+  .cmds { background: #111; color: #d7ffd7; border-radius: 8px; padding: 7px 12px; margin: 4px 0 8px; font: 700 17px/1.5 Consolas, "Courier New", monospace; overflow-wrap: anywhere; }
+  .tr { border: 2px solid #d5dae0; border-radius: 10px; padding: 10px 14px; min-width: 0; }
+  .tr.yes { border-color: #1a7f37; background: #f3faf4; } .tr.no { border-color: #b42318; background: #fdf3f2; }
+  .trg { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(380px, 100%), 1fr)); gap: 12px; }
+  .tr input, .report input { font: 700 17px Consolas, monospace; padding: 5px 8px; border: 2px solid #9aa4ae; border-radius: 6px; width: 14em; max-width: 100%; }
+  .tr select { font: inherit; font-size: 17px; padding: 4px 6px; width: auto; max-width: 100%; }
+  .tr pre { font-size: 15px; }
+  .report { border: 3px solid #1a7f37; border-radius: 10px; padding: 12px 16px; margin: 14px 0; background: #f3faf4; }
+  .report h3 { margin: 0 0 6px; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <h1>Консоль: додаткові завдання <span>· 7 клас</span></h1>
+  <p class="todo">Відкрий консоль: <b>Пуск</b> → <code>cmd</code> → <b>Enter</b>. Вибирай будь-який розділ. Команда <code>cls</code> очищає вікно, <code>↑</code> повертає попередню команду, <code>назва /?</code> показує довідку.</p>
+  <p class="todo">Набирай лише команди з цієї сторінки. Команди з інтернету, яких не розумієш, не вставляй: вони можуть стерти файли.</p>
+  <nav><a href="#s7">✨ Фокуси</a><a href="#s1">🧮 Калькулятор</a><a href="#s2">📁 Файли й секрети</a><a href="#s3">🔁 Цикли</a><a href="#s4">🎨 Кольори</a><a href="#s5">🌐 Мережа</a><a href="#s8">🎮 Свої програми</a><a href="#s6">❓ Вікторина команд</a></nav>
+  <h2 id="s7">✨ Фокуси консолі <small id="c7"></small></h2>
+  <p class="todo">Прочитай, що робить команда, набери її і дай відповідь. Усе, що вдалося, збирається у «Мій звіт» унизу сторінки.</p>
+  <div class="trg" id="tt"></div>
+  <h2 id="s1">🧮 Консоль-калькулятор <small id="c1"></small></h2>
+  <p class="todo">Команда <code>set /a</code> рахує. Знаки: <code>+ - * /</code>, а <code>%</code> — остача від ділення.</p>
+  <div class="grid" id="g1"></div>
+  <h2 id="s2">📁 Файли й секрети <small id="c2"></small></h2>
+  <p class="todo">Виконуй завдання <b>по порядку</b>: кожне спирається на попереднє.</p>
+  <div class="grid wide" id="g2"></div>
+  <h2 id="s3">🔁 Цикли прямо в консолі <small id="c3"></small></h2>
+  <p class="todo"><code>for /L %i in (від, крок, до) do @echo %i</code> — повторює команду, а <code>%i</code> щоразу інше число.</p>
+  <div class="grid wide" id="g3"></div>
+  <h2 id="s4">🎨 Кольори <small id="c4"></small></h2>
+  <p class="todo"><code>color XY</code>: X — фон, Y — букви. 0 чорний, 1 синій, 2 зелений, 4 червоний, E жовтий, A яскраво-зелений, F білий. Повернути: <code>color 07</code>.</p>
+  <div class="grid" id="g4"></div>
+  <h2 id="s5">🌐 Мережа: глибше <small id="c5"></small></h2>
+  <p class="todo">Деяким командам потрібен інтернет.</p>
+  <div class="grid wide" id="g5"></div>
+  <h2 id="s8">🎮 Напиши свою програму <small id="c8"></small></h2>
+  <p class="todo">1) Набери в консолі <code>notepad назва.bat</code> і натисни «Так», щоб створити файл. 2) Перепиши код. 3) Збережи (Ctrl + S) і закрий блокнот. 4) Набери назву файлу в консолі й натисни Enter. Помилка? Порівняй код літера в літеру.</p>
+  <div class="trg" id="tp"></div>
+  <h2 id="s6">❓ Вікторина команд <small id="c6"></small></h2>
+  <p class="todo">Яка команда це робить?</p>
+  <div class="grid" id="g6"></div>
+<div class="report"><h3>Мій звіт: що вдалося</h3><p>Ім'я і прізвище: <input type="text" id="rname" autocomplete="off" oninput="report()"></p><div id="rsum"></div></div></div>
+<script>
+const $ = id => document.getElementById(id);
+const norm = v => v.toLowerCase().replace(/[\s"'«»]/g, "");
+const GROUPS = {"1": [{"q": "Набери <code>set /a 125*8</code>. Що вийшло?", "a": "1000"}, {"q": "Набери <code>set /a 2000/7</code>. Яке ціле число вивела консоль?", "a": "285"}, {"q": "Остача від ділення: <code>set /a 1000%7</code>. Скільки?", "a": "6"}, {"q": "<code>set /a (15+5)*3</code> — скільки?", "a": "60"}, {"q": "Порахуй у консолі 1234 × 5678. Впиши результат.", "a": "7006652"}, {"q": "Помнож двійку саму на себе 10 разів (2*2*…*2). Скільки вийшло?", "a": "1024"}, {"q": "Скільки секунд у добі? Порахуй: <code>set /a 60*60*24</code>", "a": "86400"}, {"q": "Скільки секунд у звичайному році (365 днів)? Порахуй у консолі.", "a": "31536000"}], "2": [{"q": "Створи й відкрий папку: <code>mkdir tajna</code>, потім <code>cd tajna</code>. Яка команда виведе тебе назад?", "a": "cd ..", "o": ["exit", "back", "cls", "cd .."]}, {"q": "Зроби список: <code>echo cat &gt; z.txt</code>, потім <code>echo dog &gt;&gt; z.txt</code> і <code>echo cow &gt;&gt; z.txt</code>. Набери <code>type z.txt</code>. Скільки рядків?", "a": "3"}, {"q": "Набери <code>sort z.txt</code>. Яке слово тепер друге?", "a": "cow"}, {"q": "Знайди слова з буквою o: <code>findstr o z.txt</code>. Скільки рядків показало?", "a": "2"}, {"q": "Скопіюй і порівняй: <code>copy z.txt k.txt</code>, потім <code>fc z.txt k.txt</code>. Чи знайшла команда відмінності?", "a": "ні", "o": ["ні", "так"]}, {"q": "Перейменуй копію: <code>ren k.txt backup.txt</code>. Якою командою перевірити, що файл тепер так називається?", "a": "dir", "o": ["time", "dir", "ver", "cls"]}, {"q": "Заховай файл: <code>attrib +h z.txt</code>, потім <code>dir</code>. Чи видно z.txt?", "a": "ні", "o": ["ні", "так"]}, {"q": "А тепер <code>dir /a</code>. Чи видно z.txt?", "a": "так", "o": ["ні", "так"]}, {"q": "Поверни файл: <code>attrib -h z.txt</code>. Що робить <code>&gt;&gt;</code> на відміну від <code>&gt;</code>?", "a": "дописує в кінець", "o": ["відкриває блокнот", "дописує в кінець", "стирає файл"]}], "3": [{"q": "<code>for /L %i in (1,1,5) do @echo %i</code> — яке останнє число?", "a": "5"}, {"q": "<code>for /L %i in (10,-2,1) do @echo %i</code> — яке останнє число?", "a": "2"}, {"q": "<code>for /L %i in (1,3,10) do @echo %i</code> — скільки чисел вивела консоль?", "a": "4"}, {"q": "<code>for /L %i in (5,5,50) do @echo %i</code> — скільки чисел?", "a": "10"}, {"q": "<code>for /L %i in (1,1,4) do @set /a %i*%i</code> — консоль виводить квадрати в один рядок. Впиши все, що вийшло, без пробілів.", "a": "14916"}, {"q": "У команді <code>for /L %i in (1,3,10)</code> що означає число 3?", "a": "крок", "o": ["де зупинитися", "крок", "з якого почати"]}], "4": [{"q": "<code>color 4F</code> — якого кольору став фон?", "a": "червоний", "o": ["зелений", "синій", "жовтий", "червоний"]}, {"q": "<code>color 1E</code> — якого кольору букви?", "a": "жовтий", "o": ["жовтий", "червоний", "білий", "синій"]}, {"q": "<code>color 2F</code> — якого кольору фон?", "a": "зелений", "o": ["зелений", "синій", "чорний", "червоний"]}, {"q": "<code>color F0</code> — яким став фон?", "a": "білий", "o": ["жовтий", "чорний", "білий", "сірий"]}, {"q": "Яка команда <code>color ??</code> дає зелені букви на чорному?", "a": "0A", "o": ["A0", "22", "4F", "0A"]}, {"q": "Перша цифра в команді color задає…", "a": "колір фону", "o": ["розмір букв", "колір фону", "колір букв"]}], "5": [{"q": "Подивись довідку: <code>ping /?</code>. Яка літера задає кількість пакетів? Впиши разом з мінусом.", "a": "-n"}, {"q": "<code>ping -l 1000 127.0.0.1</code> — скільки байтів у кожному пакеті відповіді?", "a": "1000"}, {"q": "<code>ping -n 2 127.0.0.1</code> — скільки відповідей прийшло?", "a": "2"}, {"q": "Запусти безкінечний пінг <code>ping -t 127.0.0.1</code>. Якими клавішами його зупинити?", "a": "Ctrl+C", "o": ["Esc", "Ctrl+C", "Ctrl+V", "Alt+F4"]}, {"q": "<code>nslookup wikipedia.org</code> (потрібен інтернет). Що показує ця команда?", "a": "IP-адресу сайту", "o": ["IP-адресу сайту", "пароль сайту", "розмір сайту"]}, {"q": "<code>netstat -n</code> показує…", "a": "з'єднання, які зараз відкриті", "o": ["версію Windows", "з'єднання, які зараз відкриті", "список файлів"]}, {"q": "<code>tracert wikipedia.org</code> — кожен пронумерований рядок означає…", "a": "ще один роутер на шляху", "o": ["ще один файл", "ще одну спробу пароля", "ще один роутер на шляху"]}, {"q": "<code>tasklist</code> показує…", "a": "які програми й процеси зараз працюють", "o": ["які програми й процеси зараз працюють", "усі файли на диску", "список сайтів"]}], "6": [{"q": "Очистити вікно консолі. Яка команда?", "a": "cls", "o": ["cls", "del", "clear", "exit"]}, {"q": "Показати, що в папці. Яка команда?", "a": "dir", "o": ["list", "show", "cd", "dir"]}, {"q": "Створити папку. Яка команда?", "a": "mkdir", "o": ["dir", "cd", "mkdir", "newfolder"]}, {"q": "Зайти в папку. Яка команда?", "a": "cd", "o": ["dir", "open", "go", "cd"]}, {"q": "Показати вміст текстового файлу. Яка команда?", "a": "type", "o": ["read", "echo", "ver", "type"]}, {"q": "Скопіювати файл. Яка команда?", "a": "copy", "o": ["ren", "move", "copy", "clone"]}, {"q": "Перейменувати файл. Яка команда?", "a": "ren", "o": ["ren", "name", "copy", "title"]}, {"q": "Дізнатися назву комп'ютера. Яка команда?", "a": "hostname", "o": ["whoami", "ver", "name", "hostname"]}, {"q": "Дізнатися, під яким користувачем працюєш. Яка команда?", "a": "whoami", "o": ["user", "who", "whoami", "hostname"]}, {"q": "Дізнатися версію Windows. Яка команда?", "a": "ver", "o": ["help", "win", "version", "ver"]}, {"q": "Змінити назву вікна. Яка команда?", "a": "title", "o": ["color", "name", "echo", "title"]}, {"q": "Показати свою IP-адресу. Яка команда?", "a": "ipconfig", "o": ["ping", "getip", "ipconfig", "ip"]}, {"q": "Перевірити, чи відповідає комп'ютер. Яка команда?", "a": "ping", "o": ["ping", "call", "tracert", "test"]}, {"q": "Вийти з консолі. Яка команда?", "a": "exit", "o": ["cls", "stop", "end", "exit"]}, {"q": "Показати список команд. Яка команда?", "a": "help", "o": ["dir", "info", "help", "list"]}]};
+const done = {};
+const show = (n, total) => { $("c" + n).textContent = `зроблено ${done[n].size} з ${total}`; };
+for (const [n, list] of Object.entries(GROUPS)) {
+  done[n] = new Set(); show(n, list.length);
+  list.forEach((t, i) => {
+    const el = document.createElement("div"); el.className = "card";
+    const field = t.o ? `<select aria-label="Відповідь"><option value="">— вибери —</option>${t.o.map(o => `<option>${o}</option>`).join("")}</select>` : `<input type="text" autocomplete="off" spellcheck="false" aria-label="Відповідь">`;
+    el.innerHTML = `<p><b>${i + 1}.</b> ${t.q}</p><div class="row">${field}<button>Перевірити</button></div><div class="msg" aria-live="polite"></div>`;
+    $("g" + n).appendChild(el);
+    const inp = el.querySelector("input, select"), msg = el.querySelector(".msg");
+    const check = () => {
+      if (!inp.value.trim()) return;
+      const ok = norm(inp.value) === norm(t.a);
+      el.className = "card " + (ok ? "yes" : "no"); msg.textContent = ok ? "✓ Правильно!" : "✗ Спробуй ще";
+      if (ok) { done[n].add(i); show(n, list.length); }
+    };
+    el.querySelector("button").addEventListener("click", check);
+    inp.addEventListener("keydown", e => { if (e.key === "Enter") check(); });
+  });
+}
+
+const tnorm = v => v.toLowerCase().replace(/[\s"'«»!.,]/g, "");
+const tenc = v => btoa(encodeURIComponent(tnorm(v)));
+const tesc = v => v.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+const doneT = new Map(); let totalT = 0;
+function report() {
+  const name = document.getElementById("rname").value.trim();
+  const list = [...doneT.values()];
+  document.getElementById("rsum").innerHTML = `<b style="font-size:24px">${name ? tesc(name) + ": " : ""}виконано ${list.length} з ${totalT}</b>` + (list.length ? `<ul>${list.map(x => `<li>✓ ${x.title} — відповідь: <b>${tesc(x.value)}</b> (${x.time})</li>`).join("")}</ul>` : "<p>Поки жодного. Виконай команду й дай відповідь.</p>");
+}
+function tricks(boxId, list) {
+  const box = document.getElementById(boxId);
+  list.forEach((t, i) => {
+    totalT++;
+    const el = document.createElement("div"); el.className = "tr";
+    const cmds = t.code ? `<p>Файл <code>${t.file}</code>:</p><pre>${tesc(t.code)}</pre>` : `<div class="cmds">${t.c.map(tesc).join("<br>")}</div>`;
+    const field = t.o ? `<select aria-label="Відповідь"><option value="">— вибери —</option>${t.o.map(o => `<option>${tesc(o)}</option>`).join("")}</select>` : `<input type="text" autocomplete="off" spellcheck="false" aria-label="Відповідь">`;
+    el.innerHTML = `<p><b>${i + 1}. ${t.t}</b></p><p>${t.w}</p>${cmds}<p><b>Спробуй і дай відповідь:</b> ${t.q}</p><p>${field} <button type="button">Перевірити</button></p><p class="tm" style="font-weight:700" aria-live="polite"></p>`;
+    box.appendChild(el);
+    const inp = el.querySelector("input, select"), msg = el.querySelector(".tm"), key = boxId + i;
+    const check = () => {
+      if (!inp.value.trim()) return;
+      const ok = t.rx ? new RegExp(t.rx, "i").test(inp.value) : tenc(inp.value) === t.ok;
+      el.className = "tr " + (ok ? "yes" : "no");
+      msg.textContent = ok ? "✓ Вийшло!" : "✗ Не те. Виконай команду ще раз і подивись уважно.";
+      if (ok) doneT.set(key, { title: t.t, value: inp.value.trim(), time: new Date().toLocaleTimeString("uk-UA", { hour: "2-digit", minute: "2-digit" }) }); else doneT.delete(key);
+      report();
+    };
+    el.querySelector("button").addEventListener("click", check);
+    inp.addEventListener("keydown", e => { if (e.key === "Enter") check(); });
+  });
+  report();
+}
+
+tricks("tt", [{"t": "Таймер", "w": "<code>timeout</code> чекає задану кількість секунд.", "c": ["timeout /t 10"], "q": "Що робила консоль?", "o": ["відраховувала секунди до нуля", "малювала квадрати", "вимикала комп'ютер"], "ok": "JUQwJUIyJUQxJTk2JUQwJUI0JUQxJTgwJUQwJUIwJUQxJTg1JUQwJUJFJUQwJUIyJUQxJTgzJUQwJUIyJUQwJUIwJUQwJUJCJUQwJUIwJUQxJTgxJUQwJUI1JUQwJUJBJUQxJTgzJUQwJUJEJUQwJUI0JUQwJUI4JUQwJUI0JUQwJUJFJUQwJUJEJUQxJTgzJUQwJUJCJUQxJThG"}, {"t": "Програми без мишки", "w": "<code>start</code> відкриває програму за назвою.", "c": ["start calc", "start notepad", "start mspaint"], "q": "У калькуляторі, який відкрився, порахуй 321 × 3. Скільки?", "ok": "OTYz"}, {"t": "Відкрий «тут»", "w": "Крапка означає «поточна папка».", "c": ["start ."], "q": "Що відкрилося?", "o": ["вікно з папкою", "браузер", "калькулятор"], "ok": "JUQwJUIyJUQxJTk2JUQwJUJBJUQwJUJEJUQwJUJFJUQwJUI3JUQwJUJGJUQwJUIwJUQwJUJGJUQwJUJBJUQwJUJFJUQxJThF"}, {"t": "Рядки без кінця", "w": "<code>for /L</code> повторює команду багато разів.", "c": ["for /L %i in (1,1,500) do @echo Hello %i"], "q": "Який останній рядок?", "ok": "aGVsbG81MDA="}, {"t": "Секретне слово", "w": "<code>set /p</code> чекає, що ти введеш, а <code>%x%</code> повертає введене.", "c": ["set /p x=Password: ", "echo %x%%x%%x%"], "q": "На питання введи <b>cat</b>. Що вивела друга команда?", "ok": "Y2F0Y2F0Y2F0"}, {"t": "Привітання комп'ютера", "w": "Консоль сама знає твоє ім'я, дату й час.", "c": ["echo Hi, %username%! %date% %time%"], "q": "Яке ім'я користувача вона назвала?", "rx": "^\\s*\\S.{0,40}$"}, {"t": "Дерево папок", "w": "<code>tree</code> показує, які папки в яких лежать.", "c": ["tree C:\\Windows"], "q": "Зупини Ctrl + C. Чим намальовано дерево?", "o": ["лініями-гілками", "картинками листя", "кольоровими колами"], "ok": "JUQwJUJCJUQxJTk2JUQwJUJEJUQxJTk2JUQxJThGJUQwJUJDJUQwJUI4LSVEMCVCMyVEMSU5NiVEMCVCQiVEMCVCQSVEMCVCMCVEMCVCQyVEMCVCOA=="}, {"t": "Історія команд", "w": "<code>doskey /history</code> показує все, що ти набирав. Ще є клавіша <b>F7</b>.", "c": ["doskey /history"], "q": "Яку команду треба набрати, щоб побачити цей список? Впиши її.", "ok": "ZG9za2V5JTJGaGlzdG9yeQ=="}, {"t": "Сторінками", "w": "<code>| more</code> показує довгий текст по частинах: пробіл — далі.", "c": ["help | more"], "q": "Яка клавіша показує наступну сторінку?", "o": ["пробіл", "Delete", "Esc"], "ok": "JUQwJUJGJUQxJTgwJUQwJUJFJUQwJUIxJUQxJTk2JUQwJUJC"}, {"t": "Маленьке вікно", "w": "<code>mode con</code> задає розмір вікна консолі.", "c": ["mode con cols=60 lines=20", "mode con cols=120 lines=30"], "q": "Порахуй: у першій команді cols=60. Що це за число?", "o": ["скільки букв уміщається в рядку", "розмір шрифту", "кількість вікон"], "ok": "JUQxJTgxJUQwJUJBJUQxJTk2JUQwJUJCJUQxJThDJUQwJUJBJUQwJUI4JUQwJUIxJUQxJTgzJUQwJUJBJUQwJUIyJUQxJTgzJUQwJUJDJUQxJTk2JUQxJTg5JUQwJUIwJUQxJTk0JUQxJTgyJUQxJThDJUQxJTgxJUQxJThGJUQwJUIyJUQxJTgwJUQxJThGJUQwJUI0JUQwJUJBJUQxJTgz"}]);
+tricks("tp", [{"t": "Привітання", "w": "Запитує ім'я й вітається.", "c": [], "q": "Введи в програмі ім'я Max. Що вона відповіла?", "ok": "aGVsbG9tYXg=", "file": "hello.bat", "code": "@echo off\nset /p name=What is your name? \necho Hello, %name%!\npause"}, {"t": "Відлік до старту", "w": "Рахує від 10 до 1, щосекунди.", "c": [], "q": "Яке слово з'явилося після відліку?", "ok": "c3RhcnQ=", "file": "start.bat", "code": "@echo off\nfor /L %%i in (10,-1,1) do (\n  echo %%i\n  timeout /t 1 >nul\n)\necho START!\npause"}, {"t": "Калькулятор", "w": "Додає й множить два числа.", "c": [], "q": "Введи 12 і 34. Скільки вийшло A * B?", "ok": "NDA4", "file": "calc.bat", "code": "@echo off\nset /p a=A: \nset /p b=B: \nset /a c=a+b\necho A + B = %c%\nset /a c=a*b\necho A * B = %c%\npause"}, {"t": "Матричний дощ", "w": "Цифри біжать без кінця. Зупинити: Ctrl + C.", "c": [], "q": "Яким кольором біжать цифри?", "o": ["синім", "зеленим", "червоним"], "ok": "JUQwJUI3JUQwJUI1JUQwJUJCJUQwJUI1JUQwJUJEJUQwJUI4JUQwJUJD", "file": "matrix.bat", "code": "@echo off\ncolor 0A\n:loop\necho %random%%random%%random%%random%\ngoto loop"}, {"t": "Вгадай число", "w": "Гра: комп'ютер загадує число від 1 до 20.", "c": [], "q": "Що написала програма, коли ти вгадав число?", "ok": "eW91d2lu", "file": "game.bat", "code": "@echo off\nset /a secret=%random% %% 20 + 1\n:ask\nset /p n=Guess 1-20: \nif %n% LSS %secret% (echo More & goto ask)\nif %n% GTR %secret% (echo Less & goto ask)\necho You win!\npause"}, {"t": "Вікторина", "w": "Два питання й рахунок. Додай свої!", "c": [], "q": "Відповідай 6 і Kyiv. Яке перше число в рядку Score?", "ok": "Mg==", "file": "quiz.bat", "code": "@echo off\nset score=0\nset /p a=2+2*2 = \nif \"%a%\"==\"6\" set /a score+=1\nset /p b=Capital of Ukraine: \nif /i \"%b%\"==\"Kyiv\" set /a score+=1\necho Score: %score% of 2\npause"}]);
+document.getElementById("c7").textContent = ""; document.getElementById("c8").textContent = "";
+</script>
+</body>
+</html>
