@@ -76,127 +76,51 @@
 </head>
 <body>
 <div class="sheet">
-  <h1>Порівнюємо алгоритми <span>· 9-А · 03.12 · Java</span></h1>
-<p class="big">Одну задачу можна розв'язати по-різному. Сьогодні порівняємо способи: перевіримо їх тестами, порахуємо кроки й знайдемо помилку в «найкоротшому» способі. А ще влаштуємо змагання двох роботів.</p>
-  <section><h2>Головне</h2>
-
-<p><b>Алгоритм</b> — це послідовність кроків, яка розв'язує задачу. Одну задачу майже завжди можна розв'язати кількома способами. Такі способи називають <b>альтернативними алгоритмами</b>. Як вибрати кращий? Порівнюємо так:</p>
-<div class="wrap"><table><tr><th>Що порівнюємо</th><th>Питання</th><th>Як перевірити</th></tr>
-<tr><td><b>1. Правильність</b></td><td>Чи дає правильну відповідь на <b>всіх</b> даних, і на межових теж?</td><td>набір тестів</td></tr>
-<tr><td><b>2. Швидкість</b></td><td>Скільки кроків робить? Що буде, коли даних стане в 1000 разів більше?</td><td>порахувати кроки або заміряти час</td></tr>
-<tr><td><b>3. Зрозумілість</b></td><td>Чи легко прочитати код і виправити, якщо зміниться правило?</td><td>дати прочитати іншому</td></tr>
-<tr><td><b>4. Довжина</b></td><td>Скільки рядків коду?</td><td>порахувати рядки</td></tr></table></div>
-<p class="rule"><b>Правило:</b> спершу — правильність. Швидкий, короткий, але неправильний спосіб нікому не потрібен.</p>
-
-<h3>Приклад: сума чисел від 1 до 100</h3>
-<div class="two"><div class="card"><h3>Спосіб 1: по черзі</h3><p>1 + 2 = 3, 3 + 3 = 6, 6 + 4 = 10, … і так до 100. Це <b>99 додавань</b>.</p></div><div class="card"><h3>Спосіб 2: формула</h3><p>Пари з країв: 1 + 100 = 101, 2 + 99 = 101, … Таких пар 50, тож 101 · 50 = <b>5050</b>. Формула: <code>n · (n + 1) / 2</code> — <b>3 дії</b>.</p></div></div>
-<div class="wrap"><table class="num"><tr><th>n</th><th>Спосіб 1: дій</th><th>Спосіб 2: дій</th></tr>
-<tr><td>100</td><td>99</td><td>3</td></tr><tr><td>1 000 000</td><td>999 999</td><td>3</td></tr></table></div>
-<p>Обидва способи правильні, але при великих n другий у тисячі разів швидший. Кажуть, формулу придумав ще школярем майбутній математик Карл Гаусс, коли класу дали завдання додати числа від 1 до 100.</p>
-
+  <h1>Порівнюємо алгоритми <span>· 9-А · 03.12</span></h1>
+<p class="big">Одну задачу майже завжди можна розв'язати кількома способами. Сьогодні вчимося порівнювати способи і вибирати кращий. Програмувати не треба: читай, думай і клацай.</p>
+  <section><h2><span class="no">1</span> Що таке алгоритм</h2>
+<p><b>Алгоритм</b> — це кроки, які треба виконати по черзі, щоб розв'язати задачу. Рецепт, інструкція до шафи, маршрут у навігаторі — усе це алгоритми.</p>
+<div class="card"><h3>Алгоритм «Заварити чай»</h3><p>1. Налити воду в чайник.<br>2. Закип'ятити воду.<br>3. Покласти пакетик у чашку.<br>4. Залити пакетик окропом.</p></div>
+<div class="quiz"><div class="q" data-k="0"></div><div class="q" data-k="1"></div></div>
   </section>
-  <section><h2><span class="no">1</span> Найбільше з трьох чисел: три способи</h2>
-<p><b>Задача:</b> метод отримує три числа і повертає найбільше. Ось три різні способи. Метод <code>check</code> запускає всі три на одному тесті й показує, що вийшло.</p>
-<ol><li>Відкрий <a href="https://www.programiz.com/java-programming/online-compiler/" target="_blank" rel="noopener">онлайн-компілятор Java</a>, зітри приклад.</li><li>Набери програму. Клас має називатися <code>Main</code>.</li><li>Натисни <b>Run</b> і дивись вивід.</li></ol><pre>public class Main {
-    static int max1(int a, int b, int c) {
-        if (a &gt;= b &amp;&amp; a &gt;= c) {
-            return a;
-        }
-        if (b &gt;= a &amp;&amp; b &gt;= c) {
-            return b;
-        }
-        return c;
-    }
-
-    static int max2(int a, int b, int c) {
-        int m = a;
-        if (b &gt; m) {
-            m = b;
-        }
-        if (c &gt; m) {
-            m = c;
-        }
-        return m;
-    }
-
-    static int max3(int a, int b, int c) {
-        if (a &gt; b) {
-            return a;
-        }
-        if (b &gt; c) {
-            return b;
-        }
-        return c;
-    }
-
-    static void check(int a, int b, int c, int expected) {
-        System.out.print(a + ", " + b + ", " + c + "  треба " + expected);
-        System.out.print("  | 1: " + max1(a, b, c));
-        System.out.print("  2: " + max2(a, b, c));
-        System.out.println("  3: " + max3(a, b, c));
-    }
-
-    public static void main(String[] args) {
-        check(1, 2, 3, 3);
-        check(3, 2, 1, 3);
-        check(2, 3, 1, 3);
-        check(5, 5, 1, 5);
-        check(-4, -2, -9, -2);
-    }
-}</pre><p>Має вийти так:</p><pre class="out">1, 2, 3  треба 3  | 1: 3  2: 3  3: 3
-3, 2, 1  треба 3  | 1: 3  2: 3  3: 3
-2, 3, 1  треба 3  | 1: 3  2: 3  3: 3
-5, 5, 1  треба 5  | 1: 5  2: 5  3: 5
--4, -2, -9  треба -2  | 1: -2  2: -2  3: -2</pre>
-<div class="wrap"><table><tr><th>Рядок</th><th>Що робить</th></tr><tr><td><code>max1</code></td><td>спосіб 1: число найбільше, якщо воно не менше за обидва інші (<code>&amp;&amp;</code> — «і»)</td></tr><tr><td><code>max2</code></td><td>спосіб 2: «чемпіон» <code>m</code>. Спершу чемпіон — <code>a</code>. Якщо <code>b</code> більше — чемпіоном стає <code>b</code>, потім так само з <code>c</code></td></tr><tr><td><code>max3</code></td><td>спосіб 3: найкоротший — порівнює лише сусідів</td></tr><tr><td><code>check(5, 5, 1, 5);</code></td><td>один тест: для 5, 5, 1 треба 5; праворуч видно відповіді трьох способів</td></tr></table></div>
-<div class="quiz"><div class="q" data-k="0"></div><div class="q" data-k="1"></div><div class="q" data-k="2"></div><div class="q" data-k="3"></div><div class="q" data-k="4"></div><div class="q" data-k="5"></div></div>
+  <section><h2><span class="no">2</span> Різні способи — одна задача</h2>
+<p>Різні способи розв'язати одну задачу називають <b>альтернативними алгоритмами</b>. Задача: дійти від дому до школи.</p>
+<div class="wrap"><table><tr><th>Спосіб</th><th>Відстань</th><th>Час</th><th>Що ще</th></tr>
+<tr><td><b>А.</b> Пішки через парк</td><td>1200 м</td><td>15 хв</td><td>жодної дороги переходити не треба</td></tr>
+<tr><td><b>Б.</b> Пішки вздовж траси</td><td>900 м</td><td>11 хв</td><td>два переходи без світлофора</td></tr>
+<tr><td><b>В.</b> Автобусом</td><td>3 км</td><td>8 хв їзди</td><td>автобус треба чекати до 10 хв</td></tr></table></div>
+<div class="quiz"><div class="q" data-k="2"></div><div class="q" data-k="3"></div><div class="q" data-k="4"></div></div>
+<p>Немає одного «найкращого» способу. Кращий той, що краще підходить для того, що нам важливо: швидше, безпечніше чи простіше.</p>
+<h3>Як порівнюють алгоритми</h3>
+<div class="wrap"><table><tr><th>Що порівнюємо</th><th>Простими словами</th></tr>
+<tr><td><b>1. Правильність</b></td><td>чи завжди виходить правильна відповідь</td></tr>
+<tr><td><b>2. Швидкість</b></td><td>скільки кроків треба зробити</td></tr>
+<tr><td><b>3. Простота</b></td><td>чи легко зрозуміти й виконати</td></tr></table></div>
+<p class="rule"><b>Головне правило:</b> спершу — правильність. Швидкий спосіб, який інколи помиляється, нікому не потрібен.</p>
   </section>
-  <section><h2><span class="no">2</span> Високосний рік: три способи</h2>
-<p><b>Правило календаря.</b> Рік високосний (у лютому 29 днів), якщо ділиться на 4. <b>Але</b> роки, що діляться на 100, — не високосні. <b>Крім</b> тих, що діляться на 400. Тому 2024 — високосний, 1900 — ні, 2000 — так.</p>
-<p><code>%</code> — остача від ділення. <code>2024 % 4</code> дорівнює 0: ділиться без остачі. <code>2023 % 4</code> дорівнює 3.</p>
-<pre>public class Main {
-    static boolean leap1(int y) {
-        if (y % 400 == 0) {
-            return true;
-        }
-        if (y % 100 == 0) {
-            return false;
-        }
-        if (y % 4 == 0) {
-            return true;
-        }
-        return false;
-    }
-
-    static boolean leap2(int y) {
-        return y % 4 == 0 &amp;&amp; y % 100 != 0 || y % 400 == 0;
-    }
-
-    static boolean leap3(int y) {
-        return y % 4 == 0;
-    }
-
-    static void check(int y, boolean expected) {
-        System.out.print(y + "  треба " + expected);
-        System.out.print("  | 1: " + leap1(y));
-        System.out.print("  2: " + leap2(y));
-        System.out.println("  3: " + leap3(y));
-    }
-
-    public static void main(String[] args) {
-        check(2024, true);
-        check(2023, false);
-        check(2000, true);
-        check(1900, false);
-    }
-}</pre><p>Має вийти так:</p><pre class="out">2024  треба true  | 1: true  2: true  3: true
-2023  треба false  | 1: false  2: false  3: false
-2000  треба true  | 1: true  2: true  3: true
-1900  треба false  | 1: false  2: false  3: true</pre>
-<div class="wrap"><table><tr><th>Рядок</th><th>Що робить</th></tr><tr><td><code>leap1</code></td><td>спосіб 1: кожне правило календаря — окремий <code>if</code>, від найсильнішого (400) до найслабшого (4)</td></tr><tr><td><code>leap2</code></td><td>спосіб 2: усе правило в одному рядку. <code>!=</code> — «не дорівнює», <code>||</code> — «або»</td></tr><tr><td><code>leap3</code></td><td>спосіб 3: лише «ділиться на 4»</td></tr><tr><td><code>y % 400 == 0</code></td><td>остача від ділення на 400 дорівнює 0, тобто рік ділиться на 400</td></tr></table></div>
-<div class="quiz"><div class="q" data-k="6"></div><div class="q" data-k="7"></div><div class="q" data-k="8"></div><div class="q" data-k="9"></div><div class="q" data-k="10"></div></div>
+  <section><h2><span class="no">3</span> Сума чисел від 1 до 10: два способи</h2>
+<div class="two"><div class="card"><h3>Спосіб 1: по черзі</h3><p>1 + 2 = 3<br>3 + 3 = 6<br>6 + 4 = 10<br>10 + 5 = 15<br>15 + 6 = 21<br>21 + 7 = 28<br>28 + 8 = 36<br>36 + 9 = 45<br>45 + 10 = 55</p></div>
+<div class="card"><h3>Спосіб 2: парами</h3><p>Беремо числа з двох країв:<br>1 + 10 = 11<br>2 + 9 = 11<br>3 + 8 = 11<br>4 + 7 = 11<br>5 + 6 = 11<br>Кожна пара дає 11, а пар — 5.<br>5 · 11 = 55</p></div></div>
+<p>Кажуть, другий спосіб придумав ще школярем математик Карл Гаусс, коли класу дали задачу додати числа від 1 до 100.</p>
+<div class="quiz"><div class="q" data-k="5"></div><div class="q" data-k="6"></div><div class="q" data-k="7"></div><div class="q" data-k="8"></div><div class="q" data-k="9"></div><div class="q" data-k="10"></div></div>
+<p class="rule">Для 10 чисел різниця маленька. Для 100 чисел спосіб 1 — це 99 додавань, а спосіб 2 — лише кілька дій. Чим більше даних, тим важливіше вибрати швидкий спосіб.</p>
   </section>
-  <section><h2><span class="no">3</span> Гра «Вгадай число»: Пішохід проти Половинки</h2>
+  <section><h2><span class="no">4</span> Парне чи непарне: знайди помилку</h2>
+<p>Задача: дізнатися, чи число парне (ділиться на 2). Ось три способи.</p>
+<div class="wrap"><table><tr><th>Спосіб</th><th>Як</th></tr>
+<tr><td><b>1</b></td><td>Подивись на <b>останню</b> цифру. Якщо це 0, 2, 4, 6 або 8 — число парне.</td></tr>
+<tr><td><b>2</b></td><td>Поділи число на 2. Якщо ділиться без остачі — парне.</td></tr>
+<tr><td><b>3</b></td><td>Подивись на <b>першу</b> цифру. Якщо вона парна — число парне.</td></tr></table></div>
+<p>Перевіримо способи на кількох числах (це називають <b>тестами</b>):</p>
+<div class="wrap"><table class="num"><tr><th>Число</th><th>Насправді</th><th>Спосіб 1</th><th>Спосіб 2</th><th>Спосіб 3</th></tr>
+<tr><td>4</td><td>парне</td><td>парне</td><td>парне</td><td>парне</td></tr>
+<tr><td>28</td><td>парне</td><td>парне</td><td>парне</td><td>парне</td></tr>
+<tr><td>7</td><td>непарне</td><td>непарне</td><td>непарне</td><td>непарне</td></tr>
+<tr><td>35</td><td>непарне</td><td>непарне</td><td>непарне</td><td>непарне</td></tr></table></div>
+<p>На всіх чотирьох тестах усі три способи праві. Але чи справді спосіб 3 правильний?</p>
+<div class="quiz"><div class="q" data-k="11"></div><div class="q" data-k="12"></div><div class="q" data-k="13"></div><div class="q" data-k="14"></div><div class="q" data-k="15"></div></div>
+  </section>
+  <section><h2><span class="no">5</span> Гра «Вгадай число»: Пішохід проти Половинки</h2>
 
 <p>Комп'ютер загадує число від 1 до 100. Після кожної спроби він каже «більше» або «менше». Це одна задача, а способів вгадувати — багато.</p>
 <h3>Спершу зіграй сам</h3>
@@ -214,18 +138,18 @@
 <tr><td>від 1 до 1 000 000</td><td>1 000 000</td><td>20</td></tr></table></div>
 <p class="rule">Половинка щоразу відкидає половину чисел: 100 → 50 → 25 → 12 → 6 → 3 → 1. Тому навіть для мільйона їй вистачає 20 спроб. Так шукають слово в словнику чи потрібну сторінку в книжці. У програмуванні це називають <b>бінарним пошуком</b>.</p>
 
-<div class="quiz"><div class="q" data-k="11"></div><div class="q" data-k="12"></div><div class="q" data-k="13"></div><div class="q" data-k="14"></div><div class="q" data-k="15"></div></div>
+<div class="quiz"><div class="q" data-k="16"></div><div class="q" data-k="17"></div><div class="q" data-k="18"></div><div class="q" data-k="19"></div></div>
   </section>
   <section><h2>Тест</h2>
-<div class="quiz"><div class="q" data-k="16"></div><div class="q" data-k="17"></div><div class="q" data-k="18"></div><div class="q" data-k="19"></div><div class="q" data-k="20"></div><div class="q" data-k="21"></div><div class="q" data-k="22"></div><div class="q" data-k="23"></div><div class="q" data-k="24"></div><div class="q" data-k="25"></div><div class="q" data-k="26"></div><div class="q" data-k="27"></div></div>
+<div class="quiz"><div class="q" data-k="20"></div><div class="q" data-k="21"></div><div class="q" data-k="22"></div><div class="q" data-k="23"></div><div class="q" data-k="24"></div><div class="q" data-k="25"></div><div class="q" data-k="26"></div><div class="q" data-k="27"></div><div class="q" data-k="28"></div><div class="q" data-k="29"></div></div>
   </section>
   <section><h2>Домашнє завдання</h2>
 <p>Придумати два різні способи розв'язати одну задачу і пояснити, чим вони відрізняються. Наприклад: як дізнатися, чи число парне; як знайти найменше з трьох чисел; як дійти від дому до школи.</p>
   </section>
-  <div class="score" id="score" aria-live="polite">Правильно: 0 з 28</div>
+  <div class="score" id="score" aria-live="polite">Правильно: 0 з 30</div>
 </div>
 <script>
-const QUIZ = [{"q": "На скількох із 5 тестів хоч один спосіб помилився?", "ok": ["MA=="], "show": "MA==", "o": null, "code": ""}, {"q": "Додай у <code>main</code> ще один тест: <code>check(3, 1, 5, 5);</code> Запусти. Який спосіб помилився?", "ok": ["Mw=="], "show": "Mw==", "o": ["1", "2", "3"], "code": ""}, {"q": "Що повернув спосіб 3 для 3, 1, 5?", "ok": ["Mw=="], "show": "Mw==", "o": null, "code": ""}, {"q": "Тести з таблиці вище не помітили помилки способу 3. Чого це вчить?", "ok": ["JUQxJTgyJUQwJUI1JUQxJTgxJUQxJTgyJUQxJTk2JUQwJUIyJUQwJUJDJUQwJUIwJUQxJTk0JUQwJUIxJUQxJTgzJUQxJTgyJUQwJUI4JUQwJUIxJUQxJTk2JUQwJUJCJUQxJThDJUQxJTg4JUQwJUI1JUQxJTk2JUQxJTgwJUQxJTk2JUQwJUI3JUQwJUJEJUQwJUI4JUQxJTg1"], "show": "JUQxJTgyJUQwJUI1JUQxJTgxJUQxJTgyJUQxJTk2JUQwJUIyJTIwJUQwJUJDJUQwJUIwJUQxJTk0JTIwJUQwJUIxJUQxJTgzJUQxJTgyJUQwJUI4JTIwJUQwJUIxJUQxJTk2JUQwJUJCJUQxJThDJUQxJTg4JUQwJUI1JTIwJUQxJTk2JTIwJUQxJTgwJUQxJTk2JUQwJUI3JUQwJUJEJUQwJUI4JUQxJTg1", "o": ["тестів має бути більше і різних", "спосіб 3 правильний", "тести не потрібні"], "code": ""}, {"q": "Треба знайти найбільше з <b>чотирьох</b> чисел. У якому способі вистачить додати один <code>if</code>?", "ok": ["Mg=="], "show": "Mg==", "o": ["1", "2", "3"], "code": ""}, {"q": "У Java є готовий метод <code>Math.max(x, y)</code> — він повертає більше з двох. Додай у <code>main</code> рядок <code>System.out.println(Math.max(3, Math.max(1, 5)));</code> Що вивело?", "ok": ["NQ=="], "show": "NQ==", "o": null, "code": ""}, {"q": "Для якого року спосіб 3 помилився?", "ok": ["MTkwMA=="], "show": "MTkwMA==", "o": null, "code": ""}, {"q": "Додай тест <code>check(2100, false);</code> Запусти. Скільки способів дали правильну відповідь для 2100?", "ok": ["Mg=="], "show": "Mg==", "o": null, "code": ""}, {"q": "Який із <b>правильних</b> способів найкоротший?", "ok": ["Mg=="], "show": "Mg==", "o": ["1", "2"], "code": ""}, {"q": "У якому способі кожне правило стоїть в окремому <code>if</code>, тож його легше прочитати новачку?", "ok": ["MQ=="], "show": "MQ==", "o": ["1", "2", "3"], "code": ""}, {"q": "Спробуй «полагодити» спосіб 3: заміни рядок на <code>return y % 4 == 0 &amp;&amp; y % 100 != 0;</code> Запусти. Для якого року тепер помилка?", "ok": ["MjAwMA=="], "show": "MjAwMA==", "o": null, "code": ""}, {"q": "Загадай роботам 100. Скільки спроб знадобилось Пішоходу?", "ok": ["MTAw"], "show": "MTAw", "o": null, "code": ""}, {"q": "А скільки Половинці для 100?", "ok": ["Nw=="], "show": "Nw==", "o": null, "code": ""}, {"q": "Яке число Половинка називає першим?", "ok": ["NTA="], "show": "NTA=", "o": null, "code": ""}, {"q": "Загадай роботам 1. Хто вгадав швидше?", "ok": ["JUQwJUJGJUQxJTk2JUQxJTg4JUQwJUJFJUQxJTg1JUQxJTk2JUQwJUI0"], "show": "JUQwJTlGJUQxJTk2JUQxJTg4JUQwJUJFJUQxJTg1JUQxJTk2JUQwJUI0", "o": ["Пішохід", "Половинка", "однаково"], "code": ""}, {"q": "То який алгоритм кращий для чисел від 1 до 1000?", "ok": ["JUQwJUJGJUQwJUJFJUQwJUJCJUQwJUJFJUQwJUIyJUQwJUI4JUQwJUJEJUQwJUJBJUQwJUIw"], "show": "JUQwJTlGJUQwJUJFJUQwJUJCJUQwJUJFJUQwJUIyJUQwJUI4JUQwJUJEJUQwJUJBJUQwJUIw", "o": ["Пішохід", "Половинка"], "code": ""}, {"q": "Альтернативні алгоритми — це…", "ok": ["JUQxJTgwJUQxJTk2JUQwJUI3JUQwJUJEJUQxJTk2JUQxJTgxJUQwJUJGJUQwJUJFJUQxJTgxJUQwJUJFJUQwJUIxJUQwJUI4JUQxJTgwJUQwJUJFJUQwJUI3JUQwJUIyJUQxJThGJUQwJUI3JUQwJUIwJUQxJTgyJUQwJUI4JUQwJUJFJUQwJUI0JUQwJUJEJUQxJTgzJUQwJUI3JUQwJUIwJUQwJUI0JUQwJUIwJUQxJTg3JUQxJTgz"], "show": "JUQxJTgwJUQxJTk2JUQwJUI3JUQwJUJEJUQxJTk2JTIwJUQxJTgxJUQwJUJGJUQwJUJFJUQxJTgxJUQwJUJFJUQwJUIxJUQwJUI4JTIwJUQxJTgwJUQwJUJFJUQwJUI3JUQwJUIyJyVEMSU4RiVEMCVCNyVEMCVCMCVEMSU4MiVEMCVCOCUyMCVEMCVCRSVEMCVCNCVEMCVCRCVEMSU4MyUyMCVEMCVCNyVEMCVCMCVEMCVCNCVEMCVCMCVEMSU4NyVEMSU4Mw==", "o": ["різні способи розв'язати одну задачу", "різні задачі", "помилки в програмі"], "code": ""}, {"q": "Що перевіряємо першим, коли порівнюємо способи?", "ok": ["JUQwJUJGJUQxJTgwJUQwJUIwJUQwJUIyJUQwJUI4JUQwJUJCJUQxJThDJUQwJUJEJUQxJTk2JUQxJTgxJUQxJTgyJUQxJThD"], "show": "JUQwJUJGJUQxJTgwJUQwJUIwJUQwJUIyJUQwJUI4JUQwJUJCJUQxJThDJUQwJUJEJUQxJTk2JUQxJTgxJUQxJTgyJUQxJThD", "o": ["правильність", "довжину коду", "швидкість"], "code": ""}, {"q": "Спосіб найкоротший, але на одному тесті FAIL. Брати його?", "ok": ["JUQwJUJEJUQxJTk2"], "show": "JUQwJUJEJUQxJTk2", "o": ["так", "ні"], "code": ""}, {"q": "Скільки буде 1 + 2 + … + 100? Порахуй формулою n · (n + 1) / 2.", "ok": ["NTA1MA=="], "show": "NTA1MA==", "o": null, "code": ""}, {"q": "Скільки дій робить формула для n = 1 000 000?", "ok": ["Mw=="], "show": "Mw==", "o": ["3", "999 999", "1 000 000"], "code": ""}, {"q": "Чому Половинка вгадує швидше?", "ok": ["JUQxJTg5JUQwJUJFJUQxJTgwJUQwJUIwJUQwJUI3JUQxJTgzJUQwJUIyJUQxJTk2JUQwJUI0JUQwJUJBJUQwJUI4JUQwJUI0JUQwJUIwJUQxJTk0JUQwJUJGJUQwJUJFJUQwJUJCJUQwJUJFJUQwJUIyJUQwJUI4JUQwJUJEJUQxJTgzJUQxJTg3JUQwJUI4JUQxJTgxJUQwJUI1JUQwJUJC"], "show": "JUQxJTg5JUQwJUJFJUQxJTgwJUQwJUIwJUQwJUI3JUQxJTgzJTIwJUQwJUIyJUQxJTk2JUQwJUI0JUQwJUJBJUQwJUI4JUQwJUI0JUQwJUIwJUQxJTk0JTIwJUQwJUJGJUQwJUJFJUQwJUJCJUQwJUJFJUQwJUIyJUQwJUI4JUQwJUJEJUQxJTgzJTIwJUQxJTg3JUQwJUI4JUQxJTgxJUQwJUI1JUQwJUJC", "o": ["щоразу відкидає половину чисел", "вгадує навмання", "у неї швидший процесор"], "code": ""}, {"q": "Загадано 1 (числа від 1 до 100). Хто вгадає швидше?", "ok": ["JUQwJUJGJUQxJTk2JUQxJTg4JUQwJUJFJUQxJTg1JUQxJTk2JUQwJUI0"], "show": "JUQwJTlGJUQxJTk2JUQxJTg4JUQwJUJFJUQxJTg1JUQxJTk2JUQwJUI0", "o": ["Пішохід", "Половинка", "однаково"], "code": ""}, {"q": "Скільки найбільше спроб треба Половинці для чисел від 1 до 1 000 000?", "ok": ["MjA="], "show": "MjA=", "o": null, "code": ""}, {"q": "Як переконатися, що два способи дають однакові відповіді?", "ok": ["JUQwJUI3JUQwJUIwJUQwJUJGJUQxJTgzJUQxJTgxJUQxJTgyJUQwJUI4JUQxJTgyJUQwJUI4JUQwJUJFJUQwJUIxJUQwJUI4JUQwJUI0JUQwJUIyJUQwJUIwJUQwJUJEJUQwJUIwJUQwJUJFJUQwJUI0JUQwJUJEJUQwJUI4JUQxJTg1JUQxJTk2JUQxJTgyJUQwJUI4JUQxJTg1JUQxJTgxJUQwJUIwJUQwJUJDJUQwJUI4JUQxJTg1JUQxJTgyJUQwJUI1JUQxJTgxJUQxJTgyJUQwJUIwJUQxJTg1"], "show": "JUQwJUI3JUQwJUIwJUQwJUJGJUQxJTgzJUQxJTgxJUQxJTgyJUQwJUI4JUQxJTgyJUQwJUI4JTIwJUQwJUJFJUQwJUIxJUQwJUI4JUQwJUI0JUQwJUIyJUQwJUIwJTIwJUQwJUJEJUQwJUIwJTIwJUQwJUJFJUQwJUI0JUQwJUJEJUQwJUI4JUQxJTg1JTIwJUQxJTk2JTIwJUQxJTgyJUQwJUI4JUQxJTg1JTIwJUQxJTgxJUQwJUIwJUQwJUJDJUQwJUI4JUQxJTg1JTIwJUQxJTgyJUQwJUI1JUQxJTgxJUQxJTgyJUQwJUIwJUQxJTg1", "o": ["запустити обидва на одних і тих самих тестах", "порахувати рядки коду", "подивитися, який довший"], "code": ""}, {"q": "Скільки буде <code>7 % 2</code>?", "ok": ["MQ=="], "show": "MQ==", "o": null, "code": ""}, {"q": "Скільки буде <code>2023 % 4</code>?", "ok": ["Mw=="], "show": "Mw==", "o": null, "code": ""}, {"q": "Чи високосний 1900 рік?", "ok": ["JUQwJUJEJUQxJTk2"], "show": "JUQwJUJEJUQxJTk2", "o": ["так", "ні"], "code": ""}];
+const QUIZ = [{"q": "Чи можна поміняти місцями кроки 1 і 3? Чай вийде?", "ok": ["JUQxJTgyJUQwJUIwJUQwJUJB"], "show": "JUQxJTgyJUQwJUIwJUQwJUJB", "o": ["так", "ні"], "code": ""}, {"q": "А кроки 2 і 4: спершу залити пакетик водою, потім кип'ятити чайник?", "ok": ["JUQwJUJEJUQxJTk2"], "show": "JUQwJUJEJUQxJTk2", "o": ["так", "ні"], "code": ""}, {"q": "Який спосіб найкоротший за відстанню?", "ok": ["JUQwJUIx"], "show": "JUQwJTkx", "o": ["А", "Б", "В"], "code": ""}, {"q": "Який спосіб найбезпечніший?", "ok": ["JUQwJUIw"], "show": "JUQwJTkw", "o": ["А", "Б", "В"], "code": ""}, {"q": "Автобус приїхав одразу, як ти прийшов на зупинку. Який спосіб тоді найшвидший?", "ok": ["JUQwJUIy"], "show": "JUQwJTky", "o": ["А", "Б", "В"], "code": ""}, {"q": "Скільки додавань у способі 1? Порахуй рядки.", "ok": ["OQ=="], "show": "OQ==", "o": null, "code": ""}, {"q": "Чи однакова відповідь в обох способах?", "ok": ["JUQxJTgyJUQwJUIwJUQwJUJB"], "show": "JUQxJTgyJUQwJUIwJUQwJUJB", "o": ["так", "ні"], "code": ""}, {"q": "Тепер числа від 1 до 100. Скільки додавань буде способом 1?", "ok": ["OTk="], "show": "OTk=", "o": null, "code": ""}, {"q": "Способом 2 для чисел від 1 до 100: скільки буде пар?", "ok": ["NTA="], "show": "NTA=", "o": null, "code": ""}, {"q": "Кожна пара: 1 + 100, 2 + 99, … Скільки дає кожна пара?", "ok": ["MTAx"], "show": "MTAx", "o": null, "code": ""}, {"q": "Тож сума від 1 до 100 дорівнює 50 · 101 = ?", "ok": ["NTA1MA=="], "show": "NTA1MA==", "o": null, "code": ""}, {"q": "Число 21. Що скаже спосіб 3? (Перша цифра — 2.)", "ok": ["JUQwJUJGJUQwJUIwJUQxJTgwJUQwJUJEJUQwJUI1"], "show": "JUQwJUJGJUQwJUIwJUQxJTgwJUQwJUJEJUQwJUI1", "o": ["парне", "непарне"], "code": ""}, {"q": "А насправді 21 — яке?", "ok": ["JUQwJUJEJUQwJUI1JUQwJUJGJUQwJUIwJUQxJTgwJUQwJUJEJUQwJUI1"], "show": "JUQwJUJEJUQwJUI1JUQwJUJGJUQwJUIwJUQxJTgwJUQwJUJEJUQwJUI1", "o": ["парне", "непарне"], "code": ""}, {"q": "На якому з цих чисел спосіб 3 теж помиляється?", "ok": ["MTI="], "show": "MTI=", "o": ["12", "24", "46"], "code": ""}, {"q": "Число 7 548 213. Який спосіб найшвидший?", "ok": ["MQ=="], "show": "MQ==", "o": ["1", "2", "3"], "code": ""}, {"q": "Чого вчить ця задача?", "ok": ["JUQxJTgyJUQwJUI1JUQxJTgxJUQxJTgyJUQxJTk2JUQwJUIyJUQwJUJDJUQwJUIwJUQxJTk0JUQwJUIxJUQxJTgzJUQxJTgyJUQwJUI4JUQwJUIxJUQwJUIwJUQwJUIzJUQwJUIwJUQxJTgyJUQwJUJFJUQxJTk2JUQxJTgwJUQxJTk2JUQwJUI3JUQwJUJEJUQwJUI4JUQxJTg1"], "show": "JUQxJTgyJUQwJUI1JUQxJTgxJUQxJTgyJUQxJTk2JUQwJUIyJTIwJUQwJUJDJUQwJUIwJUQxJTk0JTIwJUQwJUIxJUQxJTgzJUQxJTgyJUQwJUI4JTIwJUQwJUIxJUQwJUIwJUQwJUIzJUQwJUIwJUQxJTgyJUQwJUJFJTIwJUQxJTk2JTIwJUQxJTgwJUQxJTk2JUQwJUI3JUQwJUJEJUQwJUI4JUQxJTg1", "o": ["тестів має бути багато і різних", "спосіб 3 правильний", "досить одного тесту"], "code": ""}, {"q": "Загадай роботам 100. Скільки спроб знадобилось Пішоходу?", "ok": ["MTAw"], "show": "MTAw", "o": null, "code": ""}, {"q": "А скільки Половинці для 100?", "ok": ["Nw=="], "show": "Nw==", "o": null, "code": ""}, {"q": "Загадай роботам 1. Хто вгадав швидше?", "ok": ["JUQwJUJGJUQxJTk2JUQxJTg4JUQwJUJFJUQxJTg1JUQxJTk2JUQwJUI0"], "show": "JUQwJTlGJUQxJTk2JUQxJTg4JUQwJUJFJUQxJTg1JUQxJTk2JUQwJUI0", "o": ["Пішохід", "Половинка", "однаково"], "code": ""}, {"q": "То який алгоритм кращий для чисел від 1 до 1000?", "ok": ["JUQwJUJGJUQwJUJFJUQwJUJCJUQwJUJFJUQwJUIyJUQwJUI4JUQwJUJEJUQwJUJBJUQwJUIw"], "show": "JUQwJTlGJUQwJUJFJUQwJUJCJUQwJUJFJUQwJUIyJUQwJUI4JUQwJUJEJUQwJUJBJUQwJUIw", "o": ["Пішохід", "Половинка"], "code": ""}, {"q": "Алгоритм — це…", "ok": ["JUQwJUJBJUQxJTgwJUQwJUJFJUQwJUJBJUQwJUI4LiVEMSU4RiVEMCVCQSVEMSU5NiVEMSU4MiVEMSU4MCVEMCVCNSVEMCVCMSVEMCVCMCVEMCVCMiVEMCVCOCVEMCVCQSVEMCVCRSVEMCVCRCVEMCVCMCVEMSU4MiVEMCVCOCVEMCVCRiVEMCVCRSVEMSU4NyVEMCVCNSVEMSU4MCVEMCVCNyVEMSU5Ni4lRDElODklRDAlQkUlRDAlQjElRDElODAlRDAlQkUlRDAlQjclRDAlQjIlRDElOEYlRDAlQjclRDAlQjAlRDElODIlRDAlQjglRDAlQjclRDAlQjAlRDAlQjQlRDAlQjAlRDElODclRDElODM="], "show": "JUQwJUJBJUQxJTgwJUQwJUJFJUQwJUJBJUQwJUI4JTJDJTIwJUQxJThGJUQwJUJBJUQxJTk2JTIwJUQxJTgyJUQxJTgwJUQwJUI1JUQwJUIxJUQwJUIwJTIwJUQwJUIyJUQwJUI4JUQwJUJBJUQwJUJFJUQwJUJEJUQwJUIwJUQxJTgyJUQwJUI4JTIwJUQwJUJGJUQwJUJFJTIwJUQxJTg3JUQwJUI1JUQxJTgwJUQwJUI3JUQxJTk2JTJDJTIwJUQxJTg5JUQwJUJFJUQwJUIxJTIwJUQxJTgwJUQwJUJFJUQwJUI3JUQwJUIyJyVEMSU4RiVEMCVCNyVEMCVCMCVEMSU4MiVEMCVCOCUyMCVEMCVCNyVEMCVCMCVEMCVCNCVEMCVCMCVEMSU4NyVEMSU4Mw==", "o": ["кроки, які треба виконати по черзі, щоб розв'язати задачу", "будь-яка програма з інтернету", "частина комп'ютера"], "code": ""}, {"q": "Альтернативні алгоритми — це…", "ok": ["JUQxJTgwJUQxJTk2JUQwJUI3JUQwJUJEJUQxJTk2JUQxJTgxJUQwJUJGJUQwJUJFJUQxJTgxJUQwJUJFJUQwJUIxJUQwJUI4JUQxJTgwJUQwJUJFJUQwJUI3JUQwJUIyJUQxJThGJUQwJUI3JUQwJUIwJUQxJTgyJUQwJUI4JUQwJUJFJUQwJUI0JUQwJUJEJUQxJTgzJUQwJUI3JUQwJUIwJUQwJUI0JUQwJUIwJUQxJTg3JUQxJTgz"], "show": "JUQxJTgwJUQxJTk2JUQwJUI3JUQwJUJEJUQxJTk2JTIwJUQxJTgxJUQwJUJGJUQwJUJFJUQxJTgxJUQwJUJFJUQwJUIxJUQwJUI4JTIwJUQxJTgwJUQwJUJFJUQwJUI3JUQwJUIyJyVEMSU4RiVEMCVCNyVEMCVCMCVEMSU4MiVEMCVCOCUyMCVEMCVCRSVEMCVCNCVEMCVCRCVEMSU4MyUyMCVEMCVCNyVEMCVCMCVEMCVCNCVEMCVCMCVEMSU4NyVEMSU4Mw==", "o": ["різні способи розв'язати одну задачу", "різні задачі", "помилки в програмі"], "code": ""}, {"q": "Що перевіряємо першим, коли порівнюємо способи?", "ok": ["JUQwJUJGJUQxJTgwJUQwJUIwJUQwJUIyJUQwJUI4JUQwJUJCJUQxJThDJUQwJUJEJUQxJTk2JUQxJTgxJUQxJTgyJUQxJThD"], "show": "JUQwJUJGJUQxJTgwJUQwJUIwJUQwJUIyJUQwJUI4JUQwJUJCJUQxJThDJUQwJUJEJUQxJTk2JUQxJTgxJUQxJTgyJUQxJThD", "o": ["правильність", "швидкість", "простоту"], "code": ""}, {"q": "Спосіб дуже швидкий, але інколи дає неправильну відповідь. Брати його?", "ok": ["JUQwJUJEJUQxJTk2"], "show": "JUQwJUJEJUQxJTk2", "o": ["так", "ні"], "code": ""}, {"q": "Скільки буде 1 + 2 + … + 10?", "ok": ["NTU="], "show": "NTU=", "o": null, "code": ""}, {"q": "Порахуй парами 1 + 2 + … + 20. Пар — 10, кожна дає 21. Скільки разом?", "ok": ["MjEw"], "show": "MjEw", "o": null, "code": ""}, {"q": "Чи парне число 3 456 789? (Глянь на останню цифру.)", "ok": ["JUQwJUJEJUQwJUI1JUQwJUJGJUQwJUIwJUQxJTgwJUQwJUJEJUQwJUI1"], "show": "JUQwJUJEJUQwJUI1JUQwJUJGJUQwJUIwJUQxJTgwJUQwJUJEJUQwJUI1", "o": ["парне", "непарне"], "code": ""}, {"q": "Чому Половинка вгадує швидше?", "ok": ["JUQxJTg5JUQwJUJFJUQxJTgwJUQwJUIwJUQwJUI3JUQxJTgzJUQwJUIyJUQxJTk2JUQwJUI0JUQwJUJBJUQwJUI4JUQwJUI0JUQwJUIwJUQxJTk0JUQwJUJGJUQwJUJFJUQwJUJCJUQwJUJFJUQwJUIyJUQwJUI4JUQwJUJEJUQxJTgzJUQxJTg3JUQwJUI4JUQxJTgxJUQwJUI1JUQwJUJC"], "show": "JUQxJTg5JUQwJUJFJUQxJTgwJUQwJUIwJUQwJUI3JUQxJTgzJTIwJUQwJUIyJUQxJTk2JUQwJUI0JUQwJUJBJUQwJUI4JUQwJUI0JUQwJUIwJUQxJTk0JTIwJUQwJUJGJUQwJUJFJUQwJUJCJUQwJUJFJUQwJUIyJUQwJUI4JUQwJUJEJUQxJTgzJTIwJUQxJTg3JUQwJUI4JUQxJTgxJUQwJUI1JUQwJUJC", "o": ["щоразу відкидає половину чисел", "вгадує навмання", "у неї швидший процесор"], "code": ""}, {"q": "Як переконатися, що спосіб правильний?", "ok": ["JUQwJUJGJUQwJUI1JUQxJTgwJUQwJUI1JUQwJUIyJUQxJTk2JUQxJTgwJUQwJUI4JUQxJTgyJUQwJUI4JUQwJUJEJUQwJUIwJUQwJUIxJUQwJUIwJUQwJUIzJUQwJUIwJUQxJTgyJUQxJThDJUQwJUJFJUQxJTg1JUQxJTgwJUQxJTk2JUQwJUI3JUQwJUJEJUQwJUI4JUQxJTg1JUQwJUJGJUQxJTgwJUQwJUI4JUQwJUJBJUQwJUJCJUQwJUIwJUQwJUI0JUQwJUIwJUQxJTg1"], "show": "JUQwJUJGJUQwJUI1JUQxJTgwJUQwJUI1JUQwJUIyJUQxJTk2JUQxJTgwJUQwJUI4JUQxJTgyJUQwJUI4JTIwJUQwJUJEJUQwJUIwJTIwJUQwJUIxJUQwJUIwJUQwJUIzJUQwJUIwJUQxJTgyJUQxJThDJUQwJUJFJUQxJTg1JTIwJUQxJTgwJUQxJTk2JUQwJUI3JUQwJUJEJUQwJUI4JUQxJTg1JTIwJUQwJUJGJUQxJTgwJUQwJUI4JUQwJUJBJUQwJUJCJUQwJUIwJUQwJUI0JUQwJUIwJUQxJTg1", "o": ["перевірити на багатьох різних прикладах", "перевірити на одному прикладі", "вибрати найкоротший"], "code": ""}, {"q": "Маршрут через парк довший, але безпечніший. Він гірший?", "ok": ["JUQwJUI3JUQwJUIwJUQwJUJCJUQwJUI1JUQwJUI2JUQwJUI4JUQxJTgyJUQxJThDJUQwJUIyJUQxJTk2JUQwJUI0JUQxJTgyJUQwJUJFJUQwJUIzJUQwJUJFLiVEMSU4OSVEMCVCRSVEMCVCMiVEMCVCMCVEMCVCNiVEMCVCQiVEMCVCOCVEMCVCMiVEMSU5NiVEMSU4OCVEMCVCNQ=="], "show": "JUQwJUI3JUQwJUIwJUQwJUJCJUQwJUI1JUQwJUI2JUQwJUI4JUQxJTgyJUQxJThDJTIwJUQwJUIyJUQxJTk2JUQwJUI0JTIwJUQxJTgyJUQwJUJFJUQwJUIzJUQwJUJFJTJDJTIwJUQxJTg5JUQwJUJFJTIwJUQwJUIyJUQwJUIwJUQwJUI2JUQwJUJCJUQwJUI4JUQwJUIyJUQxJTk2JUQxJTg4JUQwJUI1", "o": ["так, завжди", "залежить від того, що важливіше", "ні, завжди кращий"], "code": ""}];
 const $ = id => document.getElementById(id);
 const KW = /^(for|in|if|elif|else|while|and|or|import|print|input|int)$/;
 function drawCode(cv) {
