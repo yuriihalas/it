@@ -7,7 +7,7 @@
 <style>
   * { box-sizing: border-box; }
   body { margin: 0; background: #e9ecef; color: #111; font: 18px/1.4 "Segoe UI", Roboto, Arial, sans-serif; }
-  .sheet { max-width: 900px; margin: 12px auto; background: #fff; border: 1px solid #c9ced3; padding: 16px 24px 20px; }
+  .sheet { max-width: 1240px; margin: 12px auto; background: #fff; border: 1px solid #c9ced3; padding: 16px 24px 20px; }
   h1 { font-size: 30px; margin: 0 0 4px; }
   .sub { color: #555; margin: 0 0 16px; }
   h2 { font-size: 22px; margin: 18px 0 8px; color: #0b5cad; border-bottom: 3px solid #0b5cad; padding-bottom: 2px; }
@@ -22,29 +22,37 @@
   #qrbox.show { display: flex; }
   #qr { padding: 16px; background: #fff; }
   #qrurl { font: 700 24px Consolas, monospace; }
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 22px; align-items: start; }
+  @media (max-width: 860px) { .layout { grid-template-columns: minmax(0, 1fr); } }
+  aside { position: sticky; top: 10px; background: #f6f9fc; border: 1px solid #d5dae0; border-radius: 8px; padding: 10px 12px 12px; }
+  @media (max-width: 860px) { aside { position: static; } .tox { display: inline-block; } }
+  .tox { display: none; margin: 0 0 8px; font-weight: 700; color: #0b5cad; }
+  aside h2 { margin-top: 0; font-size: 20px; }
+  aside .hint { font-size: 15px; color: #555; margin: 0 0 8px; }
+  aside a.lesson { flex-direction: column; gap: 2px; padding: 8px 10px; background: #fff; }
+  .bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0 0 6px; }
+  .bar b { margin-right: 4px; }
+  .bar button { padding: 3px 10px; font-size: 16px; }
+  .bar button[aria-pressed="true"] { background: #0b5cad; color: #fff; }
+  .today-h { background: #fff3c4; border: 2px solid #e0a800; border-radius: 6px; padding: 4px 10px; color: #6b4e00; }
+  .today-h::before { content: "Сьогодні · "; }
+  .today-list a.lesson { border: 2px solid #e0a800; background: #fffbea; }
+  .none { color: #555; font-style: italic; }
+  [hidden] { display: none !important; }
 </style>
 </head>
 <body>
 <div class="sheet">
   <h1>Уроки інформатики</h1>
-  <p class="sub">Мурованський ліцей · знайди сьогоднішню дату і свій клас
+  <p class="sub">Мурованський ліцей · вибери свій клас — сьогоднішні уроки будуть зверху
     <button id="qrbtn" style="margin-left:10px">Показати QR</button></p>
 
-  <h2 id="anketa9">Анкета для 9 класів</h2>
-  <ul>
-    <li><a class="lesson" href="https://docs.google.com/forms/d/e/1FAIpQLSfwJb9Tz1RpcZvoKJiBkXFJbXi6KyVm1AT3L7O9PGnCIwd86Q/viewform" target="_blank" rel="noopener"><span class="date">9-А/Б</span><span><span class="name">Анкета</span><br><span class="note">Google Форма — відкриється в новій вкладці</span></span></a></li>
-  </ul>
-
-  <h2 id="dodatkovi7">Додаткові завдання · 7 клас</h2>
-  <ul>
-    <li><a class="lesson" href="7-dodatkovi.html"><span class="date">7 клас</span><span><span class="name">Консоль: багато завдань</span><br><span class="note">фокуси, калькулятор, файли й секрети, цикли, кольори, мережа, свої .bat-програми, вікторина команд</span></span></a></li>
-  </ul>
-
-  <h2 id="dodatkovi6">Додаткові завдання · 6 клас</h2>
-  <ul>
-    <li><a class="lesson" href="6-dodatkovi.html"><span class="date">6 клас</span><span><span class="name">Усе зроблено на уроці? Ще завдання</span><br><span class="note">проведи робота, шифри, двійкові лампочки, алгоритми, закономірності, логічні задачі, друк без помилок, виклики Scratch</span></span></a></li>
-  </ul>
-
+  <div class="bar" role="group" aria-label="Мій клас"><b>Мій клас:</b><span id="cls"></span></div>
+  <p class="sub" id="clsnote"></p>
+  <a class="tox" href="#extra">Додаткові завдання ↓</a>
+  <div class="layout">
+  <main id="days">
+  <p class="none" id="nolessons" hidden>Сьогодні уроків твого класу на сайті немає. Нижче — попередні уроки.</p>
   <h2 id="d0412">4 грудня</h2>
   <ul>
     <li><a class="lesson" href="5-modeli.html"><span class="date">5-А/Б</span><span><span class="name">Модель: майже як справжнє</span><br><span class="note">оригінал і модель, матеріальні й інформаційні моделі, карта села з масштабом, модель сніговика з повзунками; тест</span></span></a></li>
@@ -171,6 +179,16 @@
     <li><a class="lesson" href="8a-vkladeni-cykly.html"><span class="date">8-А</span><span><span class="name">Вкладені цикли</span><br><span class="note">показ, завдання для Thonny, тест</span></span></a></li>
     <li><a class="lesson" href="7b-myachyk.html"><span class="date">7-Б</span><span><span class="name">Рухомі м'ячики</span><br><span class="note">код, який треба переписати в Thonny</span></span></a></li>
   </ul>
+  </main>
+  <aside id="extra" aria-label="Додаткові завдання">
+  <h2>Додаткові завдання</h2>
+  <p class="hint">Усе зроблено на уроці? Бери завдання свого класу.</p>
+  <ul>
+    <li><a class="lesson" href="7-dodatkovi.html"><span class="date">7 клас</span><span><span class="name">Консоль: багато завдань</span><br><span class="note">фокуси, калькулятор, файли й секрети, цикли, кольори, мережа, свої .bat-програми, вікторина команд</span></span></a></li>
+    <li><a class="lesson" href="6-dodatkovi.html"><span class="date">6 клас</span><span><span class="name">Усе зроблено на уроці? Ще завдання</span><br><span class="note">проведи робота, шифри, двійкові лампочки, алгоритми, закономірності, логічні задачі, друк без помилок, виклики Scratch</span></span></a></li>
+  </ul>
+  </aside>
+  </div>
 </div>
 
 <div id="qrbox" title="Клікни, щоб закрити"><div id="qr"></div><div id="qrurl"></div></div>
@@ -185,6 +203,52 @@
     box.classList.add("show");
   };
   box.onclick = () => box.classList.remove("show");
+</script>
+<script>
+{
+  const CLASSES = ["5-А", "5-Б", "6-А", "6-Б", "7-А", "7-Б", "8-А", "9-А", "9-Б", "10-А", "10-Б", "11"];
+  const fits = (label, cls) => {
+    const t = label.replace(/\s/g, "");
+    const [g, l] = cls.split("-");
+    if (t === cls || t === g + "клас" || (!l && t === g)) return true;
+    for (const m of t.matchAll(/(\d+)-([АБ])(?:\/([АБ]))?/g)) if (m[1] === g && (m[2] === l || m[3] === l)) return true;
+    return false;
+  };
+  const days = document.getElementById("days");
+  const d = new Date(), id = "d" + String(d.getDate()).padStart(2, "0") + String(d.getMonth() + 1).padStart(2, "0");
+  const th = document.getElementById(id);
+  if (th) {
+    const ul = th.nextElementSibling;
+    th.classList.add("today-h"); ul.classList.add("today-list");
+    const first = document.getElementById("nolessons").nextElementSibling;
+    days.insertBefore(ul, first); days.insertBefore(th, ul);
+  }
+  let cur = "";
+  try { cur = localStorage.getItem("myClass") || ""; } catch (e) {}
+  const apply = () => {
+    document.querySelectorAll("#days li, #extra li").forEach(li => {
+      li.hidden = !!cur && !fits(li.querySelector(".date").textContent, cur);
+    });
+    document.querySelectorAll("#days h2").forEach(h => {
+      const ul = h.nextElementSibling;
+      const any = [...ul.children].some(li => !li.hidden);
+      h.hidden = ul.hidden = !any;
+    });
+    const ex = [...document.querySelectorAll("#extra li")].some(li => !li.hidden);
+    document.getElementById("extra").hidden = !ex;
+    document.getElementById("nolessons").hidden = !(cur && (!th || th.hidden));
+    document.querySelectorAll("#cls button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.c === cur)));
+    document.getElementById("clsnote").textContent = cur ? `Показано уроки ${cur}.` : "";
+  };
+  document.getElementById("cls").innerHTML = CLASSES.concat([""]).map(c => `<button type="button" data-c="${c}">${c || "усі"}</button>`).join(" ");
+  document.getElementById("cls").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    cur = b.dataset.c;
+    try { cur ? localStorage.setItem("myClass", cur) : localStorage.removeItem("myClass"); } catch (e) {}
+    apply();
+  });
+  apply();
+}
 </script>
 </body>
 </html>
