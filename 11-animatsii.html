@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Анімація · 11 клас</title>
+<style>
+  * { box-sizing: border-box; }
+  :root { --a: #0f766e; --a2: #ecfdf5; }
+  body { margin: 0; background: #e9ecef; color: #111; font: 19px/1.4 "Segoe UI", Roboto, Arial, sans-serif; }
+  .sheet { max-width: 1120px; margin: 12px auto; background: #fff; border: 1px solid #c9ced3; padding: 14px 24px 18px; }
+  section { margin-top: 20px; }
+  h1 { font-size: 30px; margin: 0 0 8px; text-wrap: balance; }
+  h1 span { font-weight: 400; color: #555; font-size: 19px; }
+  h2 { font-size: 23px; margin: 0 0 8px; color: var(--a); border-bottom: 3px solid var(--a); padding-bottom: 2px; text-wrap: balance; }
+  h2 .no { display: inline-block; background: var(--a); color: #fff; border-radius: 50%; width: 1.6em; line-height: 1.6em; text-align: center; font-size: 19px; margin-right: 4px; }
+  h3 { margin: 0 0 4px; font-size: 20px; color: var(--a); }
+  p { margin: 0 0 8px; }
+  ol, ul { margin: 0 0 8px; padding-left: 1.4em; } li { margin-bottom: 3px; }
+  code { font-family: Consolas, "Courier New", monospace; font-weight: 700; background: #f1f3f5; padding: 0 3px; border-radius: 3px; }
+  pre { font-family: Consolas, Menlo, "Courier New", monospace; font-weight: 700; font-size: 17px; line-height: 1.4; background: #f4f6f9; border-left: 6px solid var(--a); border-radius: 4px; padding: 10px 12px; margin: 4px 0 10px; overflow-x: auto; }
+  pre.out { background: #f3faf4; border-left-color: #1a7f37; color: #14532d; }
+  .q pre { font-size: 16px; padding: 4px 8px; margin: 0 0 6px; }
+  .big { background: #fff6dd; border-left: 5px solid #c79100; padding: 8px 12px; }
+  .star { background: #eef8ee; border-left: 5px solid #1a7f37; padding: 6px 12px; margin-top: 8px; }
+  .rule { background: var(--a2); border-left: 5px solid var(--a); padding: 8px 12px; }
+  .ok { color: #1a7f37; } .bad { color: #b42318; }
+  .three { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+  .card { border: 2px solid #d5dae0; border-radius: 10px; padding: 8px 12px; } .card p { margin: 0; font-size: 18px; }
+  .wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; margin: 0 0 10px; font-size: 18px; }
+  td, th { border: 1px solid #c9ced3; padding: 4px 9px; text-align: left; vertical-align: top; }
+  th { background: #eef2f6; }
+  .num td { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  canvas.code { display: block; max-width: 100%; background: #f4f6f9; border-left: 6px solid var(--a); border-radius: 4px; margin: 4px 0 10px; }
+  .shot { display: block; max-width: 760px; width: 100%; height: auto; border: 1px solid #d5dae0; border-radius: 6px; margin: 4px 0 10px; }
+  button { font: inherit; font-size: 17px; padding: 4px 12px; border: 2px solid var(--a); border-radius: 5px; background: var(--a); color: #fff; font-weight: 700; cursor: pointer; }
+  .q button, button.ghost { background: #fff; color: var(--a); }
+  button:disabled { opacity: .55; cursor: default; }
+  button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #f5b400; outline-offset: 1px; }
+  .quiz { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 8px; margin-bottom: 4px; }
+  .q { border: 1px solid #d5dae0; border-radius: 6px; padding: 8px 12px; min-width: 0; }
+  .q p { margin-bottom: 6px; }
+  .ans { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  input { font: 700 19px Consolas, "Courier New", monospace; width: 9em; max-width: 100%; padding: 4px 8px; border: 2px solid #9aa4ae; border-radius: 5px; }
+  select { font: 700 17px "Segoe UI", Arial, sans-serif; padding: 5px 6px; border: 2px solid #9aa4ae; border-radius: 6px; background: #fff; color: #111; max-width: 100%; cursor: pointer; }
+  .q.yes { border-color: #1a7f37; background: #f3faf4; }
+  .q.no { border-color: #b42318; background: #fdf3f2; }
+  .mark { font-weight: 700; }
+  .q.yes .mark { color: #1a7f37; } .q.no .mark { color: #b42318; }
+  .game { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: end; margin-bottom: 10px; }
+  .game label { display: flex; flex-direction: column; font-size: 17px; font-weight: 700; }
+  .bugs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+  .bug { border: 2px dashed #9aa4ae; border-radius: 8px; padding: 4px 12px; font-weight: 700; color: #666; }
+  .bug.on { border-style: solid; border-color: #1a7f37; background: #f3faf4; color: #1a7f37; }
+  .gm { font-weight: 700; min-height: 1.4em; }
+  .score { position: sticky; bottom: 0; background: #fff; border-top: 3px solid var(--a); padding: 6px 0; font-weight: 700; font-size: 21px; margin-top: 14px; }
+  @media (max-width: 600px) { .sheet { padding: 10px 14px; margin: 0; } h1 { font-size: 25px; } }
+
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 10px; margin-bottom: 10px; }
+  .layers { display: grid; gap: 6px; max-width: 760px; margin: 6px 0 12px; }
+  .layers div { border: 2px solid #9aa4ae; border-radius: 10px; padding: 8px 14px; text-align: center; font-weight: 700; }
+  .layers small { display: block; font-weight: 400; font-size: 16px; }
+  .layers .os { border-color: var(--a); background: var(--a2); border-width: 3px; }
+  .layers .arr { border: 0; padding: 0; color: #666; font-size: 18px; line-height: 1; }
+  .rep { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 8px; }
+  .rep label { display: block; font-weight: 700; font-size: 17px; }
+  .rep input { width: 100%; font-family: "Segoe UI", Arial, sans-serif; font-size: 18px; }
+  #rsum { border: 3px solid #1a7f37; background: #f3faf4; border-radius: 10px; padding: 10px 14px; font-weight: 700; margin-top: 8px; }
+  kbd { font: 700 16px Consolas, monospace; border: 2px solid #9aa4ae; border-bottom-width: 3px; border-radius: 5px; padding: 0 5px; background: #fff; }
+  .steps { counter-reset: s; list-style: none; padding-left: 0; }
+  .steps > li { counter-increment: s; position: relative; padding-left: 2.2em; margin-bottom: 8px; }
+  .steps > li::before { content: counter(s); position: absolute; left: 0; top: 0; background: var(--a); color: #fff; border-radius: 50%; width: 1.6em; line-height: 1.6em; text-align: center; font-weight: 700; font-size: 16px; }
+  .gseq { font: 700 17px Consolas, monospace; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <h1>Анімація: масив кадрів, який оживає <span>· 11 · 04.12</span></h1>
+<style>
+.flip { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+@media (max-width: 700px) { .flip { grid-template-columns: 1fr; } }
+#fc { width: 100%; max-width: 420px; height: auto; display: block; background: #f6f8fb; border: 2px solid #d5dae0; border-radius: 8px; }
+.ctl { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.ctl label { font-weight: 700; } #fps { width: 100%; }
+#fi { font: 700 18px Consolas, monospace; background: #f4f6f9; padding: 6px 10px; border-radius: 6px; }
+.svgw { width: 100%; height: auto; display: block; border: 2px solid #d5dae0; border-radius: 8px; background: #fff; }
+</style>
+<p class="big">Мультфільм, GIF, рух персонажа в грі — це не рухома картинка, а багато нерухомих картинок, які швидко змінюють одна одну. Сьогодні розбираємо анімацію як масив зображень: рахуємо кадри, частоту, пам'ять і проміжні кадри.</p>
+  <section><h2><span class="no">1</span> Як працює анімація</h2>
+<p><b>Кадр</b> — одне нерухоме зображення. <b>Анімація</b> — масив кадрів, які показують по черзі. Кожен наступний кадр трохи відрізняється від попереднього.</p>
+<p>Око «тримає» зображення приблизно десяту частку секунди. Якщо кадри змінюються швидше, мозок склеює їх у рух. Це називають <b>інерцією зору</b>.</p>
+<p><b>Частота кадрів</b> (fps, frames per second) — скільки кадрів показують за одну секунду. Кіно — 24, телебачення — 25 або 30, ігри — 60 і більше.</p>
+<p>Кожен кадр — це зображення з пікселів. У кольорі RGB один піксель займає 3 байти: по одному на червоний, зелений і синій.</p>
+<h3>Фліпбук: 8 кадрів м'ячика</h3>
+<div class="flip"><canvas id="fc" width="420" height="300" role="img" aria-label="Анімація м'ячика"></canvas>
+<div><div class="ctl"><button id="fp">▶ Грати</button><button id="fs" class="ghost">Наступний кадр</button></div>
+<label for="fps">Частота: <span id="fv"></span> кадрів за секунду</label><input type="range" id="fps" min="1" max="30" value="8">
+<p><label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" id="fo" style="width:auto;margin:0"> Показати всі кадри одразу</label></p>
+<p id="fi" aria-live="polite"></p></div></div>
+<div class="quiz"><div class="q" data-k="0"></div><div class="q" data-k="1"></div><div class="q" data-k="2"></div><div class="q" data-k="3"></div><div class="q" data-k="4"></div></div>
+  </section>
+  <section><h2><span class="no">2</span> Рахуємо кадри і пам'ять</h2>
+<div class="quiz"><div class="q" data-k="5"></div><div class="q" data-k="6"></div><div class="q" data-k="7"></div><div class="q" data-k="8"></div><div class="q" data-k="9"></div><div class="q" data-k="10"></div></div>
+<p class="rule">Тому відео й GIF майже завжди стискають: сусідні кадри дуже схожі, і можна зберігати лише те, що змінилося.</p>
+  </section>
+  <section><h2><span class="no">3</span> Ключові та проміжні кадри</h2>
+<p>Малювати кожен кадр довго. Тому аніматор малює лише <b>ключові кадри</b> — початок і кінець руху. Проміжні кадри програма розраховує сама. Це називають <b>твінінгом</b> (від англ. in-between).</p>
+<p>Нижче — ключові кадри 1 і 5. М'яч рухається рівномірно: за кожен кадр проходить однакову відстань.</p>
+<svg class="svgw" id="tw" viewBox="0 0 640 150" role="img" aria-label="Ключові кадри: кадр 1 при x = 0, кадр 5 при x = 200"></svg>
+<div class="quiz"><div class="q" data-k="11"></div><div class="q" data-k="12"></div><div class="q" data-k="13"></div><div class="q" data-k="14"></div></div>
+<p><button id="tp">▶ Показати рух між ключовими кадрами</button></p>
+  </section>
+  <section><h2><span class="no">4</span> Спрайт-лист: усі кадри в одній картинці</h2>
+<p>Ігри часто зберігають усі кадри персонажа в одному зображенні — <b>спрайт-листі</b>. Кадри стоять в один ряд, усі однакової ширини. Програма показує лише один прямокутник із цього ряду.</p>
+<svg class="svgw" id="sp" viewBox="0 0 640 140" role="img" aria-label="Спрайт-лист із 6 кадрів, кожен шириною 64 пікселі"></svg>
+<p>Індекси кадрів починаються з 0. Програма перемикає кадр так: <code>frame = (frame + 1) % 6</code>. Знак <code>%</code> — остача від ділення.</p>
+<div class="quiz"><div class="q" data-k="15"></div><div class="q" data-k="16"></div><div class="q" data-k="17"></div><div class="q" data-k="18"></div></div>
+  </section>
+  <section><h2><span class="no">5</span> Види анімації</h2>
+<div class="wrap"><table><tr><th>Вид</th><th>Як створюють</th></tr>
+<tr><td><b>покадрова</b></td><td>кожен кадр малюють окремо, як у класичних мультфільмах</td></tr>
+<tr><td><b>з ключовими кадрами</b></td><td>задають кілька ключових кадрів, проміжні рахує програма</td></tr>
+<tr><td><b>скелетна</b></td><td>у персонажа є «кістки»; рухають кістки — рухається все тіло</td></tr>
+<tr><td><b>процедурна</b></td><td>рух у кожен момент рахує формула: хвилі, дим, іскри</td></tr></table></div>
+<p><b>Формати.</b> GIF — до 256 кольорів, без звуку, працює всюди. MP4 — відео з будь-якими кольорами і звуком. У браузері анімацію також роблять кодом: CSS або JavaScript.</p>
+<div class="quiz"><div class="q" data-k="19"></div><div class="q" data-k="20"></div><div class="q" data-k="21"></div><div class="q" data-k="22"></div><div class="q" data-k="23"></div></div>
+  </section>
+  <section><h2>Тест</h2>
+<div class="quiz"><div class="q" data-k="24"></div><div class="q" data-k="25"></div><div class="q" data-k="26"></div><div class="q" data-k="27"></div><div class="q" data-k="28"></div><div class="q" data-k="29"></div><div class="q" data-k="30"></div><div class="q" data-k="31"></div><div class="q" data-k="32"></div><div class="q" data-k="33"></div><div class="q" data-k="34"></div><div class="q" data-k="35"></div></div>
+  </section>
+  <section><h2>Домашнє завдання</h2>
+<p>Вивчити, як створюється анімація з масиву зображень.</p>
+  </section>
+  <div class="score" id="score" aria-live="polite">Правильно: 0 з 36</div>
+</div>
+<script>
+const QUIZ = [{"q": "Скільки кадрів в одному циклі цієї анімації?", "ok": ["OA=="], "show": "OA==", "o": null, "code": ""}, {"q": "Постав 2 кадри за секунду. Скільки секунд триває один цикл?", "ok": ["NA=="], "show": "NA==", "o": null, "code": ""}, {"q": "Яку частоту треба поставити, щоб один цикл тривав рівно 1 секунду?", "ok": ["OA=="], "show": "OA==", "o": null, "code": ""}, {"q": "Постав 1 кадр за секунду. Рух плавний чи ривками?", "ok": ["JUQxJTgwJUQwJUI4JUQwJUIyJUQwJUJBJUQwJUIwJUQwJUJDJUQwJUI4"], "show": "JUQxJTgwJUQwJUI4JUQwJUIyJUQwJUJBJUQwJUIwJUQwJUJDJUQwJUI4", "o": ["плавний", "ривками"], "code": ""}, {"q": "На якому кадрі (від 1 до 8) м'яч сплющений об підлогу?", "ok": ["NQ=="], "show": "NQ==", "o": null, "code": ""}, {"q": "Мультфільм іде 24 кадри за секунду і триває 5 хвилин. Скільки в ньому кадрів?", "ok": ["NzIwMA=="], "show": "NzIwMA==", "o": null, "code": ""}, {"q": "Гра працює на 60 кадрах за секунду. Скільки кадрів вона покаже за 3 секунди?", "ok": ["MTgw"], "show": "MTgw", "o": null, "code": ""}, {"q": "Відео має 25 кадрів за секунду. Скільки мілісекунд показують один кадр?", "ok": ["NDA="], "show": "NDA=", "o": null, "code": ""}, {"q": "GIF має 10 кадрів, кожен показують 100 мс. Скільки секунд триває вся GIF?", "ok": ["MQ=="], "show": "MQ==", "o": null, "code": ""}, {"q": "Анімація триває 2 секунди і має 50 кадрів. Яка в неї частота кадрів?", "ok": ["MjU="], "show": "MjU=", "o": null, "code": ""}, {"q": "Кадр має 100 × 100 пікселів у кольорі RGB. Анімація з 20 кадрів без стиснення. Скільки байтів вона займає?", "ok": ["NjAwMDAw"], "show": "NjAwMDAw", "o": null, "code": ""}, {"q": "Де м'яч на кадрі 3? Введи x.", "ok": ["MTAw"], "show": "MTAw", "o": null, "code": ""}, {"q": "Де м'яч на кадрі 2? Введи x.", "ok": ["NTA="], "show": "NTA=", "o": null, "code": ""}, {"q": "Де м'яч на кадрі 4? Введи x.", "ok": ["MTUw"], "show": "MTUw", "o": null, "code": ""}, {"q": "Інший рух: радіус м'яча 10 на кадрі 1 і 40 на кадрі 4, зміна рівномірна. Який радіус на кадрі 3?", "ok": ["MzA="], "show": "MzA=", "o": null, "code": ""}, {"q": "Кадр з індексом 0 починається з x = 0. З якого x починається кадр з індексом 3?", "ok": ["MTky"], "show": "MTky", "o": null, "code": ""}, {"q": "Яка ширина всього спрайт-листа в пікселях?", "ok": ["Mzg0"], "show": "Mzg0", "o": null, "code": ""}, {"q": "Зараз frame = 2. Яким він стане після <code>frame = (frame + 1) % 6</code>?", "ok": ["Mw=="], "show": "Mw==", "o": null, "code": ""}, {"q": "Зараз frame = 5. Яким він стане після <code>frame = (frame + 1) % 6</code>?", "ok": ["MA=="], "show": "MA==", "o": null, "code": ""}, {"q": "Аніматор малює кожен кадр олівцем на папері.", "ok": ["JUQwJUJGJUQwJUJFJUQwJUJBJUQwJUIwJUQwJUI0JUQxJTgwJUQwJUJFJUQwJUIyJUQwJUIw"], "show": "JUQwJUJGJUQwJUJFJUQwJUJBJUQwJUIwJUQwJUI0JUQxJTgwJUQwJUJFJUQwJUIyJUQwJUIw", "o": ["покадрова", "з ключовими кадрами", "скелетна", "процедурна"], "code": ""}, {"q": "Задали положення персонажа на кадрах 1 і 30, решту домалювала програма.", "ok": ["JUQwJUI3JUQwJUJBJUQwJUJCJUQxJThFJUQxJTg3JUQwJUJFJUQwJUIyJUQwJUI4JUQwJUJDJUQwJUI4JUQwJUJBJUQwJUIwJUQwJUI0JUQxJTgwJUQwJUIwJUQwJUJDJUQwJUI4"], "show": "JUQwJUI3JTIwJUQwJUJBJUQwJUJCJUQxJThFJUQxJTg3JUQwJUJFJUQwJUIyJUQwJUI4JUQwJUJDJUQwJUI4JTIwJUQwJUJBJUQwJUIwJUQwJUI0JUQxJTgwJUQwJUIwJUQwJUJDJUQwJUI4", "o": ["покадрова", "з ключовими кадрами", "скелетна", "процедурна"], "code": ""}, {"q": "3D-персонаж має «кістки», і поворот кістки руки рухає всю руку.", "ok": ["JUQxJTgxJUQwJUJBJUQwJUI1JUQwJUJCJUQwJUI1JUQxJTgyJUQwJUJEJUQwJUIw"], "show": "JUQxJTgxJUQwJUJBJUQwJUI1JUQwJUJCJUQwJUI1JUQxJTgyJUQwJUJEJUQwJUIw", "o": ["покадрова", "з ключовими кадрами", "скелетна", "процедурна"], "code": ""}, {"q": "Хвилі на воді в грі щомиті рахує формула.", "ok": ["JUQwJUJGJUQxJTgwJUQwJUJFJUQxJTg2JUQwJUI1JUQwJUI0JUQxJTgzJUQxJTgwJUQwJUJEJUQwJUIw"], "show": "JUQwJUJGJUQxJTgwJUQwJUJFJUQxJTg2JUQwJUI1JUQwJUI0JUQxJTgzJUQxJTgwJUQwJUJEJUQwJUIw", "o": ["покадрова", "з ключовими кадрами", "скелетна", "процедурна"], "code": ""}, {"q": "Анімація має бути зі звуком. GIF підійде?", "ok": ["JUQwJUJEJUQxJTk2"], "show": "JUQwJUJEJUQxJTk2", "o": ["так", "ні"], "code": ""}, {"q": "Анімація — це…", "ok": ["JUQxJTg4JUQwJUIyJUQwJUI4JUQwJUI0JUQwJUJBJUQwJUIwJUQwJUI3JUQwJUJDJUQxJTk2JUQwJUJEJUQwJUIwJUQwJUJBJUQwJUIwJUQwJUI0JUQxJTgwJUQxJTk2JUQwJUIyLiVEMSU4RiVEMCVCQSVEMSU5NiVEMSU4MiVEMSU4MCVEMCVCRSVEMSU4NSVEMCVCOCVEMCVCMiVEMSU5NiVEMCVCNCVEMSU4MCVEMSU5NiVEMCVCNyVEMCVCRCVEMSU4RiVEMSU4RSVEMSU4MiVEMSU4QyVEMSU4MSVEMSU4Rg=="], "show": "JUQxJTg4JUQwJUIyJUQwJUI4JUQwJUI0JUQwJUJBJUQwJUIwJTIwJUQwJUI3JUQwJUJDJUQxJTk2JUQwJUJEJUQwJUIwJTIwJUQwJUJBJUQwJUIwJUQwJUI0JUQxJTgwJUQxJTk2JUQwJUIyJTJDJTIwJUQxJThGJUQwJUJBJUQxJTk2JTIwJUQxJTgyJUQxJTgwJUQwJUJFJUQxJTg1JUQwJUI4JTIwJUQwJUIyJUQxJTk2JUQwJUI0JUQxJTgwJUQxJTk2JUQwJUI3JUQwJUJEJUQxJThGJUQxJThFJUQxJTgyJUQxJThDJUQxJTgxJUQxJThG", "o": ["швидка зміна кадрів, які трохи відрізняються", "одне велике зображення", "звук до відео"], "code": ""}, {"q": "Чому ми бачимо рух, а не окремі кадри?", "ok": ["JUQwJUJFJUQwJUJBJUQwJUJFJUQxJTg5JUQwJUI1JUQxJTgyJUQxJTgwJUQwJUI4JUQwJUJDJUQwJUIwJUQxJTk0JUQwJUJGJUQwJUJFJUQwJUJGJUQwJUI1JUQxJTgwJUQwJUI1JUQwJUI0JUQwJUJEJUQxJTk2JUQwJUI5JUQwJUJBJUQwJUIwJUQwJUI0JUQxJTgwLiVEMCVCQSVEMCVCRSVEMCVCQiVEMCVCOCVEMCVCNyVEMSU4RiVEMCVCMiVEMCVCQiVEMSU4RiVEMSU5NCVEMSU4MiVEMSU4QyVEMSU4MSVEMSU4RiVEMCVCRCVEMCVCMCVEMSU4MSVEMSU4MiVEMSU4MyVEMCVCRiVEMCVCRCVEMCVCOCVEMCVCOQ=="], "show": "JUQwJUJFJUQwJUJBJUQwJUJFJTIwJUQxJTg5JUQwJUI1JTIwJUQxJTgyJUQxJTgwJUQwJUI4JUQwJUJDJUQwJUIwJUQxJTk0JTIwJUQwJUJGJUQwJUJFJUQwJUJGJUQwJUI1JUQxJTgwJUQwJUI1JUQwJUI0JUQwJUJEJUQxJTk2JUQwJUI5JTIwJUQwJUJBJUQwJUIwJUQwJUI0JUQxJTgwJTJDJTIwJUQwJUJBJUQwJUJFJUQwJUJCJUQwJUI4JTIwJUQwJUI3JyVEMSU4RiVEMCVCMiVEMCVCQiVEMSU4RiVEMSU5NCVEMSU4MiVEMSU4QyVEMSU4MSVEMSU4RiUyMCVEMCVCRCVEMCVCMCVEMSU4MSVEMSU4MiVEMSU4MyVEMCVCRiVEMCVCRCVEMCVCOCVEMCVCOQ==", "o": ["око ще тримає попередній кадр, коли з'являється наступний", "екран сам домальовує рух", "кадри однакові"], "code": ""}, {"q": "Частота кадрів (fps) — це…", "ok": ["JUQwJUJBJUQxJTk2JUQwJUJCJUQxJThDJUQwJUJBJUQxJTk2JUQxJTgxJUQxJTgyJUQxJThDJUQwJUJBJUQwJUIwJUQwJUI0JUQxJTgwJUQxJTk2JUQwJUIyJUQwJUI3JUQwJUIwJUQxJTgxJUQwJUI1JUQwJUJBJUQxJTgzJUQwJUJEJUQwJUI0JUQxJTgz"], "show": "JUQwJUJBJUQxJTk2JUQwJUJCJUQxJThDJUQwJUJBJUQxJTk2JUQxJTgxJUQxJTgyJUQxJThDJTIwJUQwJUJBJUQwJUIwJUQwJUI0JUQxJTgwJUQxJTk2JUQwJUIyJTIwJUQwJUI3JUQwJUIwJTIwJUQxJTgxJUQwJUI1JUQwJUJBJUQxJTgzJUQwJUJEJUQwJUI0JUQxJTgz", "o": ["кількість кадрів за секунду", "розмір кадру в пікселях", "кількість кольорів"], "code": ""}, {"q": "Скільки кадрів за секунду показують у кіно?", "ok": ["MjQ="], "show": "MjQ=", "o": null, "code": ""}, {"q": "Анімація 3 секунди при 30 кадрах за секунду. Скільки кадрів?", "ok": ["OTA="], "show": "OTA=", "o": null, "code": ""}, {"q": "Скільки мілісекунд показують один кадр при 50 кадрах за секунду?", "ok": ["MjA="], "show": "MjA=", "o": null, "code": ""}, {"q": "Ключові кадри: x = 0 на кадрі 1 і x = 300 на кадрі 4, рух рівномірний. Де м'яч на кадрі 2?", "ok": ["MTAw"], "show": "MTAw", "o": null, "code": ""}, {"q": "Спрайт-лист: 8 кадрів по 32 пікселі. З якого x починається кадр з індексом 7?", "ok": ["MjI0"], "show": "MjI0", "o": null, "code": ""}, {"q": "frame = 7. Яким він стане після <code>frame = (frame + 1) % 8</code>?", "ok": ["MA=="], "show": "MA==", "o": null, "code": ""}, {"q": "Масив кадрів має 12 елементів. Який індекс останнього кадру?", "ok": ["MTE="], "show": "MTE=", "o": null, "code": ""}, {"q": "Персонаж гри має «кістки», які рухають тіло. Який це вид анімації?", "ok": ["JUQxJTgxJUQwJUJBJUQwJUI1JUQwJUJCJUQwJUI1JUQxJTgyJUQwJUJEJUQwJUIw"], "show": "JUQxJTgxJUQwJUJBJUQwJUI1JUQwJUJCJUQwJUI1JUQxJTgyJUQwJUJEJUQwJUIw", "o": ["покадрова", "з ключовими кадрами", "скелетна", "процедурна"], "code": ""}, {"q": "Чи може GIF мати звук?", "ok": ["JUQwJUJEJUQxJTk2"], "show": "JUQwJUJEJUQxJTk2", "o": ["так", "ні"], "code": ""}];
+const $ = id => document.getElementById(id);
+const KW = /^(for|in|if|elif|else|while|and|or|import|print|input|int)$/;
+function drawCode(cv) {
+  const lines = JSON.parse(cv.dataset.code).split("\n");
+  const fs = 18, lh = 27, pad = 12, dpr = window.devicePixelRatio || 1;
+  const ctx = cv.getContext("2d");
+  const font = `${fs}px Menlo, Consolas, "DejaVu Sans Mono", monospace`;
+  ctx.font = font;
+  const cw = ctx.measureText("M").width;
+  const W = Math.ceil(pad * 2 + cw * (Math.max(...lines.map(l => l.length)) + 4));
+  const H = pad * 2 + lh * lines.length - 6;
+  cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + "px";
+  ctx.scale(dpr, dpr); ctx.font = font; ctx.textBaseline = "top";
+  lines.forEach((ln, i) => {
+    const y = pad + i * lh;
+    ctx.fillStyle = "#9ca3af"; ctx.fillText(String(i + 1).padStart(2), pad, y);
+    let x = pad + cw * 4;
+    for (const t of ln.match(/"[^"]*"|\w+|\s+|./g) || []) {
+      ctx.fillStyle = t[0] === '"' ? "#15803d" : KW.test(t) ? "#7e22ce" : /^\d+$/.test(t) ? "#c2410c" : "#111";
+      ctx.fillText(t, x, y); x += cw * t.length;
+    }
+  });
+}
+document.querySelectorAll("canvas.code").forEach(drawCode);
+const norm = v => v.toLowerCase().replace(/[\s"'«»]/g, "").replace(/,/g, ".").replace(/−/g, "-");
+const enc = v => btoa(encodeURIComponent(v));
+const dec = v => decodeURIComponent(atob(v));
+const esc = v => v.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+let right = 0;
+document.querySelectorAll(".q[data-k]").forEach(el => {
+  const k = +el.dataset.k, t = QUIZ[k];
+  const field = t.o ? `<select id="a${k}" aria-label="Відповідь ${k + 1}"><option value="">вибери</option>${t.o.map(o => `<option>${esc(o)}</option>`).join("")}</select>`
+    : `<input id="a${k}" autocomplete="off" spellcheck="false" aria-label="Відповідь ${k + 1}">`;
+  el.id = "q" + k;
+  el.innerHTML = `<p><b>${k + 1}.</b> ${t.q}</p>${t.code ? `<pre>${esc(t.code)}</pre>` : ""}<div class="ans">${field}<button data-q="${k}">Перевірити</button><span class="mark" id="m${k}"></span></div>`;
+});
+function check(k) {
+  const box = $("q" + k), f = $("a" + k), t = QUIZ[k];
+  if (box.classList.contains("yes") || box.classList.contains("no")) return;
+  if (!f.value.trim()) { f.focus(); return; }
+  const good = t.ok.includes(enc(norm(f.value)));
+  box.classList.add(good ? "yes" : "no");
+  f.disabled = true;
+  box.querySelector("button").disabled = true;
+  $("m" + k).textContent = good ? "✓ Правильно" : `✗ Правильно: ${dec(t.show)}`;
+  if (good) right++;
+  $("score").textContent = `Правильно: ${right} з ${QUIZ.length}`;
+}
+document.addEventListener("click", e => { const b = e.target.closest("button[data-q]"); if (b) check(+b.dataset.q); });
+document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id && /^a\d+$/.test(e.target.id)) check(+e.target.id.slice(1)); });
+
+{
+  const cv = $("fc"), cx = cv.getContext("2d");
+  const F = [[40, 1], [62, 1], [102, 1], [160, 1], [226, 0.6], [160, 1], [102, 1], [62, 1]];
+  let k = 0, timer = null;
+  const ball = (i, a) => {
+    const [y, s] = F[i], r = 22;
+    cx.globalAlpha = a; cx.fillStyle = "#d6453d";
+    cx.beginPath(); cx.ellipse(210, y + (1 - s) * r, r / s ** 0.5, r * s, 0, 0, 7); cx.fill();
+    cx.fillStyle = "#fff"; cx.beginPath(); cx.ellipse(210 - 7, y - 7 + (1 - s) * r, 5, 4 * s, 0, 0, 7); cx.fill();
+    cx.globalAlpha = 1;
+  };
+  const show = () => {
+    cx.clearRect(0, 0, 420, 300);
+    cx.fillStyle = "#c9b99a"; cx.fillRect(0, 248, 420, 52);
+    if ($("fo").checked) F.forEach((_, i) => { ball(i, 0.18); cx.fillStyle = "#555"; cx.font = "14px Segoe UI, Arial"; });
+    ball(k, 1);
+    $("fi").textContent = `Кадр ${k + 1} з ${F.length} · frames[${k}]`;
+    $("fv").textContent = $("fps").value;
+  };
+  const step = () => { k = (k + 1) % F.length; show(); };
+  const play = () => { clearInterval(timer); timer = setInterval(step, 1000 / +$("fps").value); };
+  $("fp").addEventListener("click", () => { if (timer) { clearInterval(timer); timer = null; $("fp").textContent = "▶ Грати"; } else { play(); $("fp").textContent = "⏸ Пауза"; } });
+  $("fs").addEventListener("click", () => { if (timer) { clearInterval(timer); timer = null; $("fp").textContent = "▶ Грати"; } step(); });
+  $("fps").addEventListener("input", () => { $("fv").textContent = $("fps").value; if (timer) play(); });
+  $("fo").addEventListener("change", show);
+  show();
+}
+{
+  const sv = $("tw"), X = x => 60 + x * 2.4;
+  let base = `<line x1="40" y1="112" x2="620" y2="112" stroke="#9aa4ae"/>`;
+  for (let x = 0; x <= 200; x += 50) base += `<line x1="${X(x)}" y1="108" x2="${X(x)}" y2="116" stroke="#9aa4ae"/>`;
+  base += `<text x="${X(0)}" y="134" font-size="15" text-anchor="middle">x = 0</text><text x="${X(200)}" y="134" font-size="15" text-anchor="middle">x = 200</text>`;
+  const key = `<circle cx="${X(0)}" cy="80" r="22" fill="#2f6fd6"/><text x="${X(0)}" y="40" font-size="15" font-weight="700" text-anchor="middle">кадр 1</text><circle cx="${X(200)}" cy="80" r="22" fill="#2f6fd6"/><text x="${X(200)}" y="40" font-size="15" font-weight="700" text-anchor="middle">кадр 5</text>`;
+  sv.innerHTML = base + key;
+  $("tp").addEventListener("click", () => {
+    let t = 0;
+    const id = setInterval(() => {
+      t += 1 / 60;
+      const u = Math.min(t / 2, 1), x = 200 * u;
+      sv.innerHTML = base + key.replace(/fill="#2f6fd6"/g, 'fill="#2f6fd6" fill-opacity=".25"') + `<circle cx="${X(x)}" cy="80" r="22" fill="#d6453d"/>`;
+      if (u >= 1) clearInterval(id);
+    }, 1000 / 60);
+  });
+}
+{
+  const sv = $("sp"), W = 64, S = 1.5, x0 = 30;
+  const ys = [30, 45, 70, 92, 70, 45];
+  let g = "";
+  ys.forEach((y, i) => {
+    const x = x0 + i * W * S;
+    g += `<rect x="${x}" y="10" width="${W * S}" height="100" fill="${i % 2 ? "#f4f6f9" : "#fff"}" stroke="#9aa4ae"/>`;
+    const sq = i === 3;
+    g += `<ellipse cx="${x + W * S / 2}" cy="${y}" rx="${sq ? 20 : 15}" ry="${sq ? 10 : 15}" fill="#d6453d"/>`;
+    g += `<text x="${x + W * S / 2}" y="128" font-size="14" text-anchor="middle">індекс ${i}</text>`;
+  });
+  g += `<line x1="${x0}" y1="4" x2="${x0 + W * S}" y2="4" stroke="#111" stroke-width="2"/><text x="${x0 + W * S / 2}" y="2" font-size="0">64</text>`;
+  sv.innerHTML = g;
+  sv.setAttribute("viewBox", "0 -14 640 154");
+  sv.insertAdjacentHTML("beforeend", `<text x="${x0 + W * S / 2}" y="-1" font-size="14" font-weight="700" text-anchor="middle">64 px</text>`);
+}
+
+</script>
+</body>
+</html>

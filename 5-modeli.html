@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Модель і моделювання · 5 клас</title>
+<style>
+  * { box-sizing: border-box; }
+  :root { --a: #0f766e; --a2: #ecfdf5; }
+  body { margin: 0; background: #e9ecef; color: #111; font: 19px/1.4 "Segoe UI", Roboto, Arial, sans-serif; }
+  .sheet { max-width: 1120px; margin: 12px auto; background: #fff; border: 1px solid #c9ced3; padding: 14px 24px 18px; }
+  section { margin-top: 20px; }
+  h1 { font-size: 30px; margin: 0 0 8px; text-wrap: balance; }
+  h1 span { font-weight: 400; color: #555; font-size: 19px; }
+  h2 { font-size: 23px; margin: 0 0 8px; color: var(--a); border-bottom: 3px solid var(--a); padding-bottom: 2px; text-wrap: balance; }
+  h2 .no { display: inline-block; background: var(--a); color: #fff; border-radius: 50%; width: 1.6em; line-height: 1.6em; text-align: center; font-size: 19px; margin-right: 4px; }
+  h3 { margin: 0 0 4px; font-size: 20px; color: var(--a); }
+  p { margin: 0 0 8px; }
+  ol, ul { margin: 0 0 8px; padding-left: 1.4em; } li { margin-bottom: 3px; }
+  code { font-family: Consolas, "Courier New", monospace; font-weight: 700; background: #f1f3f5; padding: 0 3px; border-radius: 3px; }
+  pre { font-family: Consolas, Menlo, "Courier New", monospace; font-weight: 700; font-size: 17px; line-height: 1.4; background: #f4f6f9; border-left: 6px solid var(--a); border-radius: 4px; padding: 10px 12px; margin: 4px 0 10px; overflow-x: auto; }
+  pre.out { background: #f3faf4; border-left-color: #1a7f37; color: #14532d; }
+  .q pre { font-size: 16px; padding: 4px 8px; margin: 0 0 6px; }
+  .big { background: #fff6dd; border-left: 5px solid #c79100; padding: 8px 12px; }
+  .star { background: #eef8ee; border-left: 5px solid #1a7f37; padding: 6px 12px; margin-top: 8px; }
+  .rule { background: var(--a2); border-left: 5px solid var(--a); padding: 8px 12px; }
+  .ok { color: #1a7f37; } .bad { color: #b42318; }
+  .three { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+  .card { border: 2px solid #d5dae0; border-radius: 10px; padding: 8px 12px; } .card p { margin: 0; font-size: 18px; }
+  .wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; margin: 0 0 10px; font-size: 18px; }
+  td, th { border: 1px solid #c9ced3; padding: 4px 9px; text-align: left; vertical-align: top; }
+  th { background: #eef2f6; }
+  .num td { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  canvas.code { display: block; max-width: 100%; background: #f4f6f9; border-left: 6px solid var(--a); border-radius: 4px; margin: 4px 0 10px; }
+  .shot { display: block; max-width: 760px; width: 100%; height: auto; border: 1px solid #d5dae0; border-radius: 6px; margin: 4px 0 10px; }
+  button { font: inherit; font-size: 17px; padding: 4px 12px; border: 2px solid var(--a); border-radius: 5px; background: var(--a); color: #fff; font-weight: 700; cursor: pointer; }
+  .q button, button.ghost { background: #fff; color: var(--a); }
+  button:disabled { opacity: .55; cursor: default; }
+  button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #f5b400; outline-offset: 1px; }
+  .quiz { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 8px; margin-bottom: 4px; }
+  .q { border: 1px solid #d5dae0; border-radius: 6px; padding: 8px 12px; min-width: 0; }
+  .q p { margin-bottom: 6px; }
+  .ans { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  input { font: 700 19px Consolas, "Courier New", monospace; width: 9em; max-width: 100%; padding: 4px 8px; border: 2px solid #9aa4ae; border-radius: 5px; }
+  select { font: 700 17px "Segoe UI", Arial, sans-serif; padding: 5px 6px; border: 2px solid #9aa4ae; border-radius: 6px; background: #fff; color: #111; max-width: 100%; cursor: pointer; }
+  .q.yes { border-color: #1a7f37; background: #f3faf4; }
+  .q.no { border-color: #b42318; background: #fdf3f2; }
+  .mark { font-weight: 700; }
+  .q.yes .mark { color: #1a7f37; } .q.no .mark { color: #b42318; }
+  .game { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: end; margin-bottom: 10px; }
+  .game label { display: flex; flex-direction: column; font-size: 17px; font-weight: 700; }
+  .bugs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+  .bug { border: 2px dashed #9aa4ae; border-radius: 8px; padding: 4px 12px; font-weight: 700; color: #666; }
+  .bug.on { border-style: solid; border-color: #1a7f37; background: #f3faf4; color: #1a7f37; }
+  .gm { font-weight: 700; min-height: 1.4em; }
+  .score { position: sticky; bottom: 0; background: #fff; border-top: 3px solid var(--a); padding: 6px 0; font-weight: 700; font-size: 21px; margin-top: 14px; }
+  @media (max-width: 600px) { .sheet { padding: 10px 14px; margin: 0; } h1 { font-size: 25px; } }
+
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 10px; margin-bottom: 10px; }
+  .layers { display: grid; gap: 6px; max-width: 760px; margin: 6px 0 12px; }
+  .layers div { border: 2px solid #9aa4ae; border-radius: 10px; padding: 8px 14px; text-align: center; font-weight: 700; }
+  .layers small { display: block; font-weight: 400; font-size: 16px; }
+  .layers .os { border-color: var(--a); background: var(--a2); border-width: 3px; }
+  .layers .arr { border: 0; padding: 0; color: #666; font-size: 18px; line-height: 1; }
+  .rep { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 8px; }
+  .rep label { display: block; font-weight: 700; font-size: 17px; }
+  .rep input { width: 100%; font-family: "Segoe UI", Arial, sans-serif; font-size: 18px; }
+  #rsum { border: 3px solid #1a7f37; background: #f3faf4; border-radius: 10px; padding: 10px 14px; font-weight: 700; margin-top: 8px; }
+  kbd { font: 700 16px Consolas, monospace; border: 2px solid #9aa4ae; border-bottom-width: 3px; border-radius: 5px; padding: 0 5px; background: #fff; }
+  .steps { counter-reset: s; list-style: none; padding-left: 0; }
+  .steps > li { counter-increment: s; position: relative; padding-left: 2.2em; margin-bottom: 8px; }
+  .steps > li::before { content: counter(s); position: absolute; left: 0; top: 0; background: var(--a); color: #fff; border-radius: 50%; width: 1.6em; line-height: 1.6em; text-align: center; font-weight: 700; font-size: 16px; }
+  .gseq { font: 700 17px Consolas, monospace; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <h1>Модель: майже як справжнє <span>· 5-А, 5-Б · 04.12</span></h1>
+<style>
+.pics { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 10px; margin: 6px 0 12px; }
+.pic { border: 2px solid #d5dae0; border-radius: 10px; padding: 6px 10px 10px; text-align: center; }
+.pic svg { width: 100%; max-width: 180px; height: 130px; display: block; margin: 0 auto; }
+.pic b { display: block; } .pic small { color: #555; font-size: 16px; }
+.map { width: 100%; max-width: 640px; height: auto; display: block; border: 2px solid #d5dae0; border-radius: 8px; background: #fbfdf7; }
+.snow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 14px; align-items: center; }
+@media (max-width: 640px) { .snow { grid-template-columns: 1fr; } }
+.snow svg { width: 100%; max-width: 320px; height: 300px; display: block; margin: 0 auto; background: linear-gradient(#dbeefe, #f5fbff 70%, #fff); border-radius: 10px; }
+.sl label { display: block; font-weight: 700; margin-bottom: 8px; }
+.sl input { width: 100%; }
+#ss { font-weight: 700; padding: 8px 12px; border-radius: 8px; }
+#ss.ok2 { background: #f3faf4; color: #14532d; border: 2px solid #1a7f37; }
+#ss.bad2 { background: #fdf0ef; color: #8a1c12; border: 2px solid #b42318; }
+</style>
+<p class="big">Глобус — це не Земля. Іграшкова машинка — не автомобіль. Але з ними можна дізнатися багато про справжні речі. Сьогодні говоримо про моделі. Читай, думай, відповідай і натискай «Перевірити».</p>
+  <section><h2><span class="no">1</span> Що таке модель</h2>
+<p><b>Модель</b> — це спрощена копія справжнього предмета чи явища.</p>
+<p>Справжній предмет називають <b>оригіналом</b>. Земля — оригінал. Глобус — її модель.</p>
+<div class="pics">
+<div class="pic"><svg viewBox="0 0 180 130" aria-hidden="true"><ellipse cx="90" cy="122" rx="40" ry="6" fill="#8a6a3d"/><rect x="86" y="100" width="8" height="20" fill="#8a6a3d"/><path d="M48 58 A44 44 0 0 0 132 78" fill="none" stroke="#8a6a3d" stroke-width="5"/><circle cx="90" cy="58" r="38" fill="#4aa3df"/><path d="M70 36 q10 -8 20 0 q6 10 -4 16 q-12 4 -16 -6z M96 62 q14 -4 18 8 q-2 14 -14 12 q-8 -8 -4 -20z M64 68 q8 0 8 10 q-6 6 -10 -2z" fill="#3c9a4b"/><ellipse cx="90" cy="58" rx="16" ry="38" fill="none" stroke="#fff" stroke-opacity=".5"/><line x1="52" y1="58" x2="128" y2="58" stroke="#fff" stroke-opacity=".5"/></svg><b>Глобус</b><small>модель Землі</small></div>
+<div class="pic"><svg viewBox="0 0 180 130" aria-hidden="true"><ellipse cx="90" cy="110" rx="70" ry="6" fill="#d9dde2"/><path d="M28 92 v-20 q0 -10 10 -12 l22 -4 l18 -20 h40 l20 22 l16 4 q8 2 8 12 v18z" fill="#d6453d"/><path d="M84 42 h30 l14 16 h-44z M80 42 l-14 16 h14z" fill="#cfe8fb"/><circle cx="56" cy="94" r="15" fill="#2b2b2b"/><circle cx="56" cy="94" r="6" fill="#bbb"/><circle cx="128" cy="94" r="15" fill="#2b2b2b"/><circle cx="128" cy="94" r="6" fill="#bbb"/><rect x="146" y="70" width="10" height="6" rx="2" fill="#ffd45a"/></svg><b>Іграшкова машинка</b><small>модель автомобіля</small></div>
+<div class="pic"><svg viewBox="0 0 180 130" aria-hidden="true"><path d="M20 24 l46 -10 l48 10 l46 -10 v92 l-46 10 l-48 -10 l-46 10z" fill="#f3efe0" stroke="#b9ab84" stroke-width="2"/><path d="M66 14 v92 M114 24 v92" stroke="#d9cfae" stroke-width="2"/><path d="M28 80 q30 -30 60 -14 t64 -30" fill="none" stroke="#e1a23b" stroke-width="6"/><path d="M40 30 v80" stroke="#c9c9c9" stroke-width="5"/><path d="M20 58 q60 10 140 -6" stroke="#4aa3df" stroke-width="7" fill="none"/><path d="M128 40 a10 10 0 1 1 0.1 0 l-0.1 22z" fill="#d6453d"/><circle cx="128" cy="40" r="4" fill="#fff"/></svg><b>Карта</b><small>модель місцевості</small></div>
+<div class="pic"><svg viewBox="0 0 180 130" aria-hidden="true"><ellipse cx="90" cy="118" rx="66" ry="6" fill="#d9dde2"/><path d="M40 62 l50 -40 l50 40z" fill="#b5651d"/><rect x="48" y="60" width="84" height="56" fill="#e9cf9f" stroke="#b9925a" stroke-width="2"/><rect x="60" y="74" width="22" height="18" fill="#cfe8fb" stroke="#b9925a" stroke-width="2"/><rect x="98" y="80" width="20" height="36" fill="#9b6b3c"/><path d="M48 116 h84" stroke="#b9925a" stroke-width="3"/></svg><b>Макет із картону</b><small>модель будинку</small></div>
+</div>
+<h3>Навіщо потрібні моделі</h3>
+<div class="wrap"><table><tr><th>Оригінал…</th><th>Приклад</th><th>Модель</th></tr>
+<tr><td>завеликий</td><td>Земля</td><td>глобус</td></tr>
+<tr><td>задорогий або небезпечний</td><td>літак, ракета</td><td>маленька модель літака для перевірки</td></tr>
+<tr><td>ще не існує</td><td>новий будинок</td><td>макет будинку</td></tr>
+<tr><td>задалекий</td><td>Сонячна система</td><td>кульки навколо лампи</td></tr></table></div>
+<p>Для кожної моделі вибери її оригінал.</p>
+<div class="quiz"><div class="q" data-k="0"></div><div class="q" data-k="1"></div><div class="q" data-k="2"></div><div class="q" data-k="3"></div><div class="q" data-k="4"></div><div class="q" data-k="5"></div></div>
+  </section>
+  <section><h2><span class="no">2</span> Модель залишає тільки важливе</h2>
+<p>Модель не повторює все. Вона залишає лише те, що потрібно для мети.</p>
+<p>Мета глобуса — показати форму Землі, материки й океани. Тому на глобусі немає будинків, людей і погоди.</p>
+<p>Мета манекена — показати, як одяг сидить на тілі. Тому манекен має форму тіла, але не вміє говорити.</p>
+<div class="quiz"><div class="q" data-k="6"></div><div class="q" data-k="7"></div><div class="q" data-k="8"></div><div class="q" data-k="9"></div><div class="q" data-k="10"></div></div>
+  </section>
+  <section><h2><span class="no">3</span> Матеріальні та інформаційні моделі</h2>
+<div class="two"><div class="card"><h3>Матеріальна модель</h3><p>Її можна взяти в руки. Вона має форму й розмір.<br>Глобус, макет, іграшка, фігурка з пластиліну.</p></div>
+<div class="card"><h3>Інформаційна модель</h3><p>Вона описує предмет словами, числами чи зображенням.<br>Малюнок, фото, карта, схема, таблиця, текст, формула. Також комп'ютерна модель, наприклад прогноз погоди.</p></div></div>
+<p>Яка це модель?</p>
+<div class="quiz"><div class="q" data-k="11"></div><div class="q" data-k="12"></div><div class="q" data-k="13"></div><div class="q" data-k="14"></div><div class="q" data-k="15"></div><div class="q" data-k="16"></div><div class="q" data-k="17"></div><div class="q" data-k="18"></div><div class="q" data-k="19"></div><div class="q" data-k="20"></div></div>
+  </section>
+  <section><h2><span class="no">4</span> Карта — модель місцевості</h2>
+<p>Карта менша за справжнє село. На скільки менша — каже <b>масштаб</b>. Подивись на нього в правому нижньому куті карти.</p>
+<p>Будинок кота, школа і магазин стоять у своїх клітинках. Дороги — це зафарбовані клітинки: синя дорога від будинку до школи, жовта — від школи до магазину.</p>
+<svg class="map" id="map" viewBox="0 0 520 380" role="img" aria-label="Карта села з будинком кота, школою, магазином, парком і річкою"></svg>
+<div class="quiz"><div class="q" data-k="21"></div><div class="q" data-k="22"></div><div class="q" data-k="23"></div><div class="q" data-k="24"></div><div class="q" data-k="25"></div></div>
+  </section>
+  <section><h2><span class="no">5</span> Моделювання: спершу перевір на моделі</h2>
+<p><b>Моделювання</b> — це коли створюють модель і роблять з нею досліди. Так дізнаються, як поведе себе оригінал. Це швидше, дешевше й безпечніше.</p>
+<p>Кіт хоче зліпити сніговика. Спершу він перевіряє на моделі. <b>Правило:</b> кожна верхня куля має бути <b>меншою</b> за кулю під нею. Інакше сніговик падає. Кулі бувають від 10 до 100 см, з кроком 10 см.</p>
+<div class="snow"><svg id="sn" viewBox="0 0 320 300" role="img" aria-label="Модель сніговика"></svg>
+<div class="sl"><label>Нижня куля: <span id="v0"></span> см<input type="range" id="s0" min="10" max="100" step="10" value="70"></label>
+<label>Середня куля: <span id="v1"></span> см<input type="range" id="s1" min="10" max="100" step="10" value="50"></label>
+<label>Голова: <span id="v2"></span> см<input type="range" id="s2" min="10" max="100" step="10" value="30"></label>
+<p id="ss" aria-live="polite"></p></div></div>
+<div class="quiz"><div class="q" data-k="26"></div><div class="q" data-k="27"></div><div class="q" data-k="28"></div></div>
+  </section>
+  <section><h2>Тест</h2>
+<div class="quiz"><div class="q" data-k="29"></div><div class="q" data-k="30"></div><div class="q" data-k="31"></div><div class="q" data-k="32"></div><div class="q" data-k="33"></div><div class="q" data-k="34"></div><div class="q" data-k="35"></div><div class="q" data-k="36"></div><div class="q" data-k="37"></div><div class="q" data-k="38"></div><div class="q" data-k="39"></div><div class="q" data-k="40"></div></div>
+  </section>
+  <section><h2>Домашнє завдання</h2>
+<p>Вивчити, що таке модель. Навести 2 приклади моделей і сказати, оригінал якого предмета кожна з них.</p>
+  </section>
+  <div class="score" id="score" aria-live="polite">Правильно: 0 з 41</div>
+</div>
+<script>
+const QUIZ = [{"q": "Глобус", "ok": ["JUQwJUI3JUQwJUI1JUQwJUJDJUQwJUJCJUQxJThG"], "show": "JUQwJTk3JUQwJUI1JUQwJUJDJUQwJUJCJUQxJThG", "o": ["Земля", "місто", "будинок", "людина", "літак", "Сонячна система"], "code": ""}, {"q": "Карта", "ok": ["JUQwJUJDJUQxJTk2JUQxJTgxJUQxJTgyJUQwJUJF"], "show": "JUQwJUJDJUQxJTk2JUQxJTgxJUQxJTgyJUQwJUJF", "o": ["Земля", "місто", "будинок", "людина", "літак", "Сонячна система"], "code": ""}, {"q": "Макет із картону", "ok": ["JUQwJUIxJUQxJTgzJUQwJUI0JUQwJUI4JUQwJUJEJUQwJUJFJUQwJUJB"], "show": "JUQwJUIxJUQxJTgzJUQwJUI0JUQwJUI4JUQwJUJEJUQwJUJFJUQwJUJB", "o": ["Земля", "місто", "будинок", "людина", "літак", "Сонячна система"], "code": ""}, {"q": "Манекен у магазині одягу", "ok": ["JUQwJUJCJUQxJThFJUQwJUI0JUQwJUI4JUQwJUJEJUQwJUIw"], "show": "JUQwJUJCJUQxJThFJUQwJUI0JUQwJUI4JUQwJUJEJUQwJUIw", "o": ["Земля", "місто", "будинок", "людина", "літак", "Сонячна система"], "code": ""}, {"q": "Іграшковий літак", "ok": ["JUQwJUJCJUQxJTk2JUQxJTgyJUQwJUIwJUQwJUJB"], "show": "JUQwJUJCJUQxJTk2JUQxJTgyJUQwJUIwJUQwJUJB", "o": ["Земля", "місто", "будинок", "людина", "літак", "Сонячна система"], "code": ""}, {"q": "Кульки на дротиках навколо лампи", "ok": ["JUQxJTgxJUQwJUJFJUQwJUJEJUQxJThGJUQxJTg3JUQwJUJEJUQwJUIwJUQxJTgxJUQwJUI4JUQxJTgxJUQxJTgyJUQwJUI1JUQwJUJDJUQwJUIw"], "show": "JUQwJUExJUQwJUJFJUQwJUJEJUQxJThGJUQxJTg3JUQwJUJEJUQwJUIwJTIwJUQxJTgxJUQwJUI4JUQxJTgxJUQxJTgyJUQwJUI1JUQwJUJDJUQwJUIw", "o": ["Земля", "місто", "будинок", "людина", "літак", "Сонячна система"], "code": ""}, {"q": "Чи можна на глобусі побачити свій будинок?", "ok": ["JUQwJUJEJUQxJTk2"], "show": "JUQwJUJEJUQxJTk2", "o": ["так", "ні"], "code": ""}, {"q": "Чи показує глобус, що Земля кругла?", "ok": ["JUQxJTgyJUQwJUIwJUQwJUJB"], "show": "JUQxJTgyJUQwJUIwJUQwJUJB", "o": ["так", "ні"], "code": ""}, {"q": "Чи можна на іграшковій машинці доїхати до школи?", "ok": ["JUQwJUJEJUQxJTk2"], "show": "JUQwJUJEJUQxJTk2", "o": ["так", "ні"], "code": ""}, {"q": "Чи показує карта, куди веде кожна вулиця?", "ok": ["JUQxJTgyJUQwJUIwJUQwJUJB"], "show": "JUQxJTgyJUQwJUIwJUQwJUJB", "o": ["так", "ні"], "code": ""}, {"q": "Що найважливіше в манекені для магазину одягу?", "ok": ["JUQxJTg0JUQwJUJFJUQxJTgwJUQwJUJDJUQwJUIwJUQxJTgyJUQxJTk2JUQwJUJCJUQwJUIw"], "show": "JUQxJTg0JUQwJUJFJUQxJTgwJUQwJUJDJUQwJUIwJTIwJUQxJTgyJUQxJTk2JUQwJUJCJUQwJUIw", "o": ["форма тіла", "колір очей", "голос"], "code": ""}, {"q": "Глобус", "ok": ["JUQwJUJDJUQwJUIwJUQxJTgyJUQwJUI1JUQxJTgwJUQxJTk2JUQwJUIwJUQwJUJCJUQxJThDJUQwJUJEJUQwJUIw"], "show": "JUQwJUJDJUQwJUIwJUQxJTgyJUQwJUI1JUQxJTgwJUQxJTk2JUQwJUIwJUQwJUJCJUQxJThDJUQwJUJEJUQwJUIw", "o": ["матеріальна", "інформаційна"], "code": ""}, {"q": "Карта на телефоні", "ok": ["JUQxJTk2JUQwJUJEJUQxJTg0JUQwJUJFJUQxJTgwJUQwJUJDJUQwJUIwJUQxJTg2JUQxJTk2JUQwJUI5JUQwJUJEJUQwJUIw"], "show": "JUQxJTk2JUQwJUJEJUQxJTg0JUQwJUJFJUQxJTgwJUQwJUJDJUQwJUIwJUQxJTg2JUQxJTk2JUQwJUI5JUQwJUJEJUQwJUIw", "o": ["матеріальна", "інформаційна"], "code": ""}, {"q": "Іграшкова машинка", "ok": ["JUQwJUJDJUQwJUIwJUQxJTgyJUQwJUI1JUQxJTgwJUQxJTk2JUQwJUIwJUQwJUJCJUQxJThDJUQwJUJEJUQwJUIw"], "show": "JUQwJUJDJUQwJUIwJUQxJTgyJUQwJUI1JUQxJTgwJUQxJTk2JUQwJUIwJUQwJUJCJUQxJThDJUQwJUJEJUQwJUIw", "o": ["матеріальна", "інформаційна"], "code": ""}, {"q": "Розклад уроків", "ok": ["JUQxJTk2JUQwJUJEJUQxJTg0JUQwJUJFJUQxJTgwJUQwJUJDJUQwJUIwJUQxJTg2JUQxJTk2JUQwJUI5JUQwJUJEJUQwJUIw"], "show": "JUQxJTk2JUQwJUJEJUQxJTg0JUQwJUJFJUQxJTgwJUQwJUJDJUQwJUIwJUQxJTg2JUQxJTk2JUQwJUI5JUQwJUJEJUQwJUIw", "o": ["матеріальна", "інформаційна"], "code": ""}, {"q": "Фото кота", "ok": ["JUQxJTk2JUQwJUJEJUQxJTg0JUQwJUJFJUQxJTgwJUQwJUJDJUQwJUIwJUQxJTg2JUQxJTk2JUQwJUI5JUQwJUJEJUQwJUIw"], "show": "JUQxJTk2JUQwJUJEJUQxJTg0JUQwJUJFJUQxJTgwJUQwJUJDJUQwJUIwJUQxJTg2JUQxJTk2JUQwJUI5JUQwJUJEJUQwJUIw", "o": ["матеріальна", "інформаційна"], "code": ""}, {"q": "Кіт із пластиліну", "ok": ["JUQwJUJDJUQwJUIwJUQxJTgyJUQwJUI1JUQxJTgwJUQxJTk2JUQwJUIwJUQwJUJCJUQxJThDJUQwJUJEJUQwJUIw"], "show": "JUQwJUJDJUQwJUIwJUQxJTgyJUQwJUI1JUQxJTgwJUQxJTk2JUQwJUIwJUQwJUJCJUQxJThDJUQwJUJEJUQwJUIw", "o": ["матеріальна", "інформаційна"], "code": ""}, {"q": "Рецепт торта", "ok": ["JUQxJTk2JUQwJUJEJUQxJTg0JUQwJUJFJUQxJTgwJUQwJUJDJUQwJUIwJUQxJTg2JUQxJTk2JUQwJUI5JUQwJUJEJUQwJUIw"], "show": "JUQxJTk2JUQwJUJEJUQxJTg0JUQwJUJFJUQxJTgwJUQwJUJDJUQwJUIwJUQxJTg2JUQxJTk2JUQwJUI5JUQwJUJEJUQwJUIw", "o": ["матеріальна", "інформаційна"], "code": ""}, {"q": "Вулкан із пластиліну і картону", "ok": ["JUQwJUJDJUQwJUIwJUQxJTgyJUQwJUI1JUQxJTgwJUQxJTk2JUQwJUIwJUQwJUJCJUQxJThDJUQwJUJEJUQwJUIw"], "show": "JUQwJUJDJUQwJUIwJUQxJTgyJUQwJUI1JUQxJTgwJUQxJTk2JUQwJUIwJUQwJUJCJUQxJThDJUQwJUJEJUQwJUIw", "o": ["матеріальна", "інформаційна"], "code": ""}, {"q": "Прогноз погоди на тиждень", "ok": ["JUQxJTk2JUQwJUJEJUQxJTg0JUQwJUJFJUQxJTgwJUQwJUJDJUQwJUIwJUQxJTg2JUQxJTk2JUQwJUI5JUQwJUJEJUQwJUIw"], "show": "JUQxJTk2JUQwJUJEJUQxJTg0JUQwJUJFJUQxJTgwJUQwJUJDJUQwJUIwJUQxJTg2JUQxJTk2JUQwJUI5JUQwJUJEJUQwJUIw", "o": ["матеріальна", "інформаційна"], "code": ""}, {"q": "Схема виходу зі школи під час тривоги", "ok": ["JUQxJTk2JUQwJUJEJUQxJTg0JUQwJUJFJUQxJTgwJUQwJUJDJUQwJUIwJUQxJTg2JUQxJTk2JUQwJUI5JUQwJUJEJUQwJUIw"], "show": "JUQxJTk2JUQwJUJEJUQxJTg0JUQwJUJFJUQxJTgwJUQwJUJDJUQwJUIwJUQxJTg2JUQxJTk2JUQwJUI5JUQwJUJEJUQwJUIw", "o": ["матеріальна", "інформаційна"], "code": ""}, {"q": "Скільки клітинок у синій дорозі?", "ok": ["NA=="], "show": "NA==", "o": null, "code": ""}, {"q": "Скільки метрів синя дорога насправді?", "ok": ["MjAw"], "show": "MjAw", "o": null, "code": ""}, {"q": "Скільки метрів жовта дорога насправді?", "ok": ["MzAw"], "show": "MzAw", "o": null, "code": ""}, {"q": "Кіт проходить 50 метрів за хвилину. Скільки хвилин він іде синьою дорогою?", "ok": ["NA=="], "show": "NA==", "o": null, "code": ""}, {"q": "Парк на карті — зелений квадрат. Скільки метрів має одна сторона справжнього парку?", "ok": ["MTAw"], "show": "MTAw", "o": null, "code": ""}, {"q": "Постав: низ 60, середина 70, голова 30. Сніговик стоїть?", "ok": ["JUQwJUJEJUQxJTk2"], "show": "JUQwJUJEJUQxJTk2", "o": ["так", "ні"], "code": ""}, {"q": "Низ 80, середина 40. Яку найбільшу голову (у см) можна поставити, щоб сніговик стояв?", "ok": ["MzA="], "show": "MzA=", "o": null, "code": ""}, {"q": "Кіт може зліпити кулю не більшу за 50 см. Яка найбільша висота сніговика в сантиметрах?", "ok": ["MTIw"], "show": "MTIw", "o": null, "code": ""}, {"q": "Модель — це…", "ok": ["JUQxJTgxJUQwJUJGJUQxJTgwJUQwJUJFJUQxJTg5JUQwJUI1JUQwJUJEJUQwJUIwJUQwJUJBJUQwJUJFJUQwJUJGJUQxJTk2JUQxJThGJUQxJTgxJUQwJUJGJUQxJTgwJUQwJUIwJUQwJUIyJUQwJUI2JUQwJUJEJUQxJThDJUQwJUJFJUQwJUIzJUQwJUJFJUQwJUJGJUQxJTgwJUQwJUI1JUQwJUI0JUQwJUJDJUQwJUI1JUQxJTgyJUQwJUIwJUQxJTg3JUQwJUI4JUQxJThGJUQwJUIyJUQwJUI4JUQxJTg5JUQwJUIw"], "show": "JUQxJTgxJUQwJUJGJUQxJTgwJUQwJUJFJUQxJTg5JUQwJUI1JUQwJUJEJUQwJUIwJTIwJUQwJUJBJUQwJUJFJUQwJUJGJUQxJTk2JUQxJThGJTIwJUQxJTgxJUQwJUJGJUQxJTgwJUQwJUIwJUQwJUIyJUQwJUI2JUQwJUJEJUQxJThDJUQwJUJFJUQwJUIzJUQwJUJFJTIwJUQwJUJGJUQxJTgwJUQwJUI1JUQwJUI0JUQwJUJDJUQwJUI1JUQxJTgyJUQwJUIwJTIwJUQxJTg3JUQwJUI4JTIwJUQxJThGJUQwJUIyJUQwJUI4JUQxJTg5JUQwJUIw", "o": ["спрощена копія справжнього предмета чи явища", "справжній предмет", "будь-яка іграшка"], "code": ""}, {"q": "Оригінал — це…", "ok": ["JUQxJTgxJUQwJUJGJUQxJTgwJUQwJUIwJUQwJUIyJUQwJUI2JUQwJUJEJUQxJTk2JUQwJUI5JUQwJUJGJUQxJTgwJUQwJUI1JUQwJUI0JUQwJUJDJUQwJUI1JUQxJTgyLiVEMCVCNyVEMSU4RiVEMCVCQSVEMCVCRSVEMCVCMyVEMCVCRSVEMSU4MCVEMCVCRSVEMCVCMSVEMCVCQiVEMSU4RiVEMSU4MiVEMSU4QyVEMCVCQyVEMCVCRSVEMCVCNCVEMCVCNSVEMCVCQiVEMSU4Qw=="], "show": "JUQxJTgxJUQwJUJGJUQxJTgwJUQwJUIwJUQwJUIyJUQwJUI2JUQwJUJEJUQxJTk2JUQwJUI5JTIwJUQwJUJGJUQxJTgwJUQwJUI1JUQwJUI0JUQwJUJDJUQwJUI1JUQxJTgyJTJDJTIwJUQwJUI3JTIwJUQxJThGJUQwJUJBJUQwJUJFJUQwJUIzJUQwJUJFJTIwJUQxJTgwJUQwJUJFJUQwJUIxJUQwJUJCJUQxJThGJUQxJTgyJUQxJThDJTIwJUQwJUJDJUQwJUJFJUQwJUI0JUQwJUI1JUQwJUJCJUQxJThD", "o": ["справжній предмет, з якого роблять модель", "найкраща модель", "малюнок предмета"], "code": ""}, {"q": "Глобус — модель чого?", "ok": ["JUQwJUI3JUQwJUI1JUQwJUJDJUQwJUJCJUQxJTk2"], "show": "JUQwJTk3JUQwJUI1JUQwJUJDJUQwJUJCJUQxJTk2", "o": ["Землі", "Місяця", "м'яча"], "code": ""}, {"q": "Що з цього — інформаційна модель?", "ok": ["JUQwJUJBJUQwJUIwJUQxJTgwJUQxJTgyJUQwJUIw"], "show": "JUQwJUJBJUQwJUIwJUQxJTgwJUQxJTgyJUQwJUIw", "o": ["карта", "глобус", "іграшкова машинка"], "code": ""}, {"q": "Що з цього — матеріальна модель?", "ok": ["JUQwJUJDJUQwJUIwJUQwJUJBJUQwJUI1JUQxJTgyJUQwJUIxJUQxJTgzJUQwJUI0JUQwJUI4JUQwJUJEJUQwJUJBJUQxJTgz"], "show": "JUQwJUJDJUQwJUIwJUQwJUJBJUQwJUI1JUQxJTgyJTIwJUQwJUIxJUQxJTgzJUQwJUI0JUQwJUI4JUQwJUJEJUQwJUJBJUQxJTgz", "o": ["макет будинку", "розклад уроків", "рецепт"], "code": ""}, {"q": "Модель зберігає…", "ok": ["JUQwJUJCJUQwJUI4JUQxJTg4JUQwJUI1JUQwJUIyJUQwJUIwJUQwJUI2JUQwJUJCJUQwJUI4JUQwJUIyJUQwJUI1JUQwJUI0JUQwJUJCJUQxJThGJUQwJUJDJUQwJUI1JUQxJTgyJUQwJUI4"], "show": "JUQwJUJCJUQwJUI4JUQxJTg4JUQwJUI1JTIwJUQwJUIyJUQwJUIwJUQwJUI2JUQwJUJCJUQwJUI4JUQwJUIyJUQwJUI1JTIwJUQwJUI0JUQwJUJCJUQxJThGJTIwJUQwJUJDJUQwJUI1JUQxJTgyJUQwJUI4", "o": ["лише важливе для мети", "усе до найменшої деталі", "нічого від оригіналу"], "code": ""}, {"q": "Навіщо інженери спершу випробовують маленьку модель літака?", "ok": ["JUQxJTg5JUQwJUJFJUQwJUIxJUQwJUJGJUQwJUI1JUQxJTgwJUQwJUI1JUQwJUIyJUQxJTk2JUQxJTgwJUQwJUI4JUQxJTgyJUQwJUI4JUQwJUIxJUQwJUI1JUQwJUI3JUQwJUJGJUQwJUI1JUQxJTg3JUQwJUJEJUQwJUJFJUQxJTk2JUQwJUI0JUQwJUI1JUQxJTg4JUQwJUI1JUQwJUIyJUQwJUJF"], "show": "JUQxJTg5JUQwJUJFJUQwJUIxJTIwJUQwJUJGJUQwJUI1JUQxJTgwJUQwJUI1JUQwJUIyJUQxJTk2JUQxJTgwJUQwJUI4JUQxJTgyJUQwJUI4JTIwJUQwJUIxJUQwJUI1JUQwJUI3JUQwJUJGJUQwJUI1JUQxJTg3JUQwJUJEJUQwJUJFJTIwJUQxJTk2JTIwJUQwJUI0JUQwJUI1JUQxJTg4JUQwJUI1JUQwJUIyJUQwJUJF", "o": ["щоб перевірити безпечно і дешево", "щоб нею гратися", "бо справжніх літаків немає"], "code": ""}, {"q": "На карті 1 клітинка — 100 м. Від дому до річки 3 клітинки. Скільки метрів?", "ok": ["MzAw"], "show": "MzAw", "o": null, "code": ""}, {"q": "Моделювання — це…", "ok": ["JUQxJTgxJUQxJTgyJUQwJUIyJUQwJUJFJUQxJTgwJUQwJUI1JUQwJUJEJUQwJUJEJUQxJThGJUQwJUJDJUQwJUJFJUQwJUI0JUQwJUI1JUQwJUJCJUQxJTk2JUQwJUI5JUQwJUI0JUQwJUJFJUQxJTgxJUQwJUJCJUQxJTk2JUQwJUI0JUQwJUI4JUQwJUI3JUQwJUJEJUQwJUI1JUQxJThF"], "show": "JUQxJTgxJUQxJTgyJUQwJUIyJUQwJUJFJUQxJTgwJUQwJUI1JUQwJUJEJUQwJUJEJUQxJThGJTIwJUQwJUJDJUQwJUJFJUQwJUI0JUQwJUI1JUQwJUJCJUQxJTk2JTIwJUQwJUI5JTIwJUQwJUI0JUQwJUJFJUQxJTgxJUQwJUJCJUQxJTk2JUQwJUI0JUQwJUI4JTIwJUQwJUI3JTIwJUQwJUJEJUQwJUI1JUQxJThF", "o": ["створення моделі й досліди з нею", "малювання котів", "ремонт комп'ютера"], "code": ""}, {"q": "Сніговик: низ 50 см, середина 50 см. Він стоїть?", "ok": ["JUQwJUJEJUQxJTk2"], "show": "JUQwJUJEJUQxJTk2", "o": ["так", "ні"], "code": ""}, {"q": "Яка модель допоможе знайти дорогу в незнайомому місті?", "ok": ["JUQwJUJBJUQwJUIwJUQxJTgwJUQxJTgyJUQwJUIw"], "show": "JUQwJUJBJUQwJUIwJUQxJTgwJUQxJTgyJUQwJUIw", "o": ["карта", "глобус", "макет будинку"], "code": ""}, {"q": "Прогноз погоди — це модель?", "ok": ["JUQxJTgyJUQwJUIwJUQwJUJB"], "show": "JUQxJTgyJUQwJUIwJUQwJUJB", "o": ["так", "ні"], "code": ""}];
+const $ = id => document.getElementById(id);
+const KW = /^(for|in|if|elif|else|while|and|or|import|print|input|int)$/;
+function drawCode(cv) {
+  const lines = JSON.parse(cv.dataset.code).split("\n");
+  const fs = 18, lh = 27, pad = 12, dpr = window.devicePixelRatio || 1;
+  const ctx = cv.getContext("2d");
+  const font = `${fs}px Menlo, Consolas, "DejaVu Sans Mono", monospace`;
+  ctx.font = font;
+  const cw = ctx.measureText("M").width;
+  const W = Math.ceil(pad * 2 + cw * (Math.max(...lines.map(l => l.length)) + 4));
+  const H = pad * 2 + lh * lines.length - 6;
+  cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + "px";
+  ctx.scale(dpr, dpr); ctx.font = font; ctx.textBaseline = "top";
+  lines.forEach((ln, i) => {
+    const y = pad + i * lh;
+    ctx.fillStyle = "#9ca3af"; ctx.fillText(String(i + 1).padStart(2), pad, y);
+    let x = pad + cw * 4;
+    for (const t of ln.match(/"[^"]*"|\w+|\s+|./g) || []) {
+      ctx.fillStyle = t[0] === '"' ? "#15803d" : KW.test(t) ? "#7e22ce" : /^\d+$/.test(t) ? "#c2410c" : "#111";
+      ctx.fillText(t, x, y); x += cw * t.length;
+    }
+  });
+}
+document.querySelectorAll("canvas.code").forEach(drawCode);
+const norm = v => v.toLowerCase().replace(/[\s"'«»]/g, "").replace(/,/g, ".").replace(/−/g, "-");
+const enc = v => btoa(encodeURIComponent(v));
+const dec = v => decodeURIComponent(atob(v));
+const esc = v => v.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+let right = 0;
+document.querySelectorAll(".q[data-k]").forEach(el => {
+  const k = +el.dataset.k, t = QUIZ[k];
+  const field = t.o ? `<select id="a${k}" aria-label="Відповідь ${k + 1}"><option value="">вибери</option>${t.o.map(o => `<option>${esc(o)}</option>`).join("")}</select>`
+    : `<input id="a${k}" autocomplete="off" spellcheck="false" aria-label="Відповідь ${k + 1}">`;
+  el.id = "q" + k;
+  el.innerHTML = `<p><b>${k + 1}.</b> ${t.q}</p>${t.code ? `<pre>${esc(t.code)}</pre>` : ""}<div class="ans">${field}<button data-q="${k}">Перевірити</button><span class="mark" id="m${k}"></span></div>`;
+});
+function check(k) {
+  const box = $("q" + k), f = $("a" + k), t = QUIZ[k];
+  if (box.classList.contains("yes") || box.classList.contains("no")) return;
+  if (!f.value.trim()) { f.focus(); return; }
+  const good = t.ok.includes(enc(norm(f.value)));
+  box.classList.add(good ? "yes" : "no");
+  f.disabled = true;
+  box.querySelector("button").disabled = true;
+  $("m" + k).textContent = good ? "✓ Правильно" : `✗ Правильно: ${dec(t.show)}`;
+  if (good) right++;
+  $("score").textContent = `Правильно: ${right} з ${QUIZ.length}`;
+}
+document.addEventListener("click", e => { const b = e.target.closest("button[data-q]"); if (b) check(+b.dataset.q); });
+document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id && /^a\d+$/.test(e.target.id)) check(+e.target.id.slice(1)); });
+
+{
+  const S = 40, X0 = 20, Y0 = 20, NS = "http://www.w3.org/2000/svg";
+  const m = $("map");
+  const c = (col) => X0 + col * S + S / 2, r = (row) => Y0 + row * S + S / 2;
+  let g = "";
+  for (let i = 0; i <= 12; i++) g += `<line x1="${X0 + i * S}" y1="${Y0}" x2="${X0 + i * S}" y2="${Y0 + 8 * S}" stroke="#dfe6d3"/>`;
+  for (let j = 0; j <= 8; j++) g += `<line x1="${X0}" y1="${Y0 + j * S}" x2="${X0 + 12 * S}" y2="${Y0 + j * S}" stroke="#dfe6d3"/>`;
+  g += `<path d="M${X0} ${Y0 + 7.4 * S} q${3 * S} ${-0.6 * S} ${6 * S} 0 t${6 * S} 0" stroke="#7cc0ea" stroke-width="16" fill="none"/><text x="${X0 + 9.2 * S}" y="${Y0 + 7.95 * S}" font-size="15" fill="#2f7fb0">річка</text>`;
+  g += `<rect x="${X0 + 1 * S}" y="${Y0 + 4 * S}" width="${2 * S}" height="${2 * S}" fill="#9fd39a" stroke="#4f9a4a" stroke-width="2"/><text x="${X0 + 2 * S}" y="${Y0 + 5 * S + 5}" font-size="15" text-anchor="middle" fill="#245d21">парк</text>`;
+  const cellf = (col, row, fill, st) => `<rect x="${X0 + col * S + 2}" y="${Y0 + row * S + 2}" width="${S - 4}" height="${S - 4}" rx="4" fill="${fill}" stroke="${st}" stroke-width="2"/>`;
+  for (let i = 2; i <= 5; i++) g += cellf(i, 1, "#bcd3fb", "#2f6fd6");
+  [[6, 2], [6, 3], [6, 4], [7, 4], [8, 4], [9, 4]].forEach(([a, b]) => g += cellf(a, b, "#fbe3a6", "#e3a21a"));
+  const place = (col, row, fill, roof, label) => {
+    const x = c(col), y = r(row);
+    return `<path d="M${x - 15} ${y - 2} l15 -14 l15 14z" fill="${roof}"/><rect x="${x - 12}" y="${y - 3}" width="24" height="17" fill="${fill}" stroke="#555"/><text x="${x}" y="${y - 20}" font-size="15" font-weight="700" text-anchor="middle" paint-order="stroke" stroke="#fbfdf7" stroke-width="4">${label}</text>`;
+  };
+  g += place(1, 1, "#ffe7a8", "#c0563b", "будинок кота") + place(6, 1, "#d9e8ff", "#3b5fc0", "школа") + place(10, 4, "#ffd9e6", "#b23a6a", "магазин");
+  g += `<rect x="${X0 + 7 * S}" y="${Y0 + 8 * S + 8}" width="${5 * S}" height="30" fill="#fff" stroke="#9aa4ae" rx="4"/><line x1="${X0 + 7 * S + 10}" y1="${Y0 + 8 * S + 23}" x2="${X0 + 8 * S + 10}" y2="${Y0 + 8 * S + 23}" stroke="#111" stroke-width="3"/><text x="${X0 + 8 * S + 18}" y="${Y0 + 8 * S + 28}" font-size="15">1 клітинка = 50 м</text>`;
+  m.innerHTML = g;
+}
+{
+  const sv = $("sn"), st = $("ss"), sl = [0, 1, 2].map(i => $("s" + i));
+  const draw = () => {
+    const d = sl.map(s => +s.value);
+    d.forEach((v, i) => $("v" + i).textContent = v);
+    const k = 0.9;
+    let y = 290, h = "";
+    let ok = d[1] < d[0] && d[2] < d[1];
+    d.forEach((v, i) => {
+      const R = v * k;
+      const tilt = !ok && i > 0 && d[i] >= d[i - 1] ? 18 * i : 0;
+      const cy = y - R;
+      h += `<circle cx="${160 + tilt}" cy="${cy}" r="${R}" fill="#fff" stroke="#9db4c8" stroke-width="2"/>`;
+      if (i === 2) h += `<circle cx="${160 + tilt - R * 0.35}" cy="${cy - R * 0.15}" r="${Math.max(2, R * 0.09)}" fill="#222"/><circle cx="${160 + tilt + R * 0.35}" cy="${cy - R * 0.15}" r="${Math.max(2, R * 0.09)}" fill="#222"/><path d="M${160 + tilt} ${cy} l${R * 0.6} ${R * 0.12} l${-R * 0.6} ${R * 0.12}z" fill="#f08a24"/>`;
+      y = cy - R + 2;
+    });
+    sv.setAttribute("viewBox", `0 ${Math.min(0, y - 10)} 320 ${300 - Math.min(0, y - 10)}`);
+    sv.innerHTML = h;
+    st.className = ok ? "ok2" : "bad2";
+    st.textContent = ok ? `Сніговик стоїть. Висота: ${d[0] + d[1] + d[2]} см.` : "Сніговик падає: верхня куля не менша за ту, що під нею.";
+  };
+  sl.forEach(s => s.addEventListener("input", draw));
+  draw();
+}
+
+</script>
+</body>
+</html>
