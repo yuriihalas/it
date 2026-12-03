@@ -1,0 +1,179 @@
+<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Java 1.5 — Текст: String</title><style>
+:root{--acc:#c2410c;--ink:#1d2430;--mut:#5b6472;--line:#d9dde3;--bg:#f3f1ee;--card:#fff;--paper:#fff;--paper2:#f1f3f6;
+--tint1:#fde7d7;--tint2:#dcefe0;--tint3:#e3e8fb;--good:#1a7f37;--bad:#b42318;--codebg:#1f232b;}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 "Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.page{max-width:980px;margin:0 auto;padding:20px 16px 60px}
+header .eye{color:var(--acc);font-weight:800;letter-spacing:.08em;font-size:14px;text-transform:uppercase}
+h1{font-size:36px;line-height:1.15;margin:4px 0 10px;text-wrap:balance}
+h2{font-size:26px;margin:0 0 12px;line-height:1.2;text-wrap:balance} h2 .num{color:var(--acc);margin-right:8px}
+h3{font-size:20px;margin:0 0 10px}
+section.s{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:18px 0}
+p{margin:0 0 12px;max-width:72ch} ul{margin:0 0 12px;padding-left:1.3em} li{margin:0 0 6px}
+code{font:15.5px/1.4 ui-monospace,Menlo,Consolas,monospace;background:#eef0f3;padding:1px 5px;border-radius:5px}
+pre{margin:0;overflow-x:auto} pre code{background:none;padding:0}
+pre.code{background:var(--codebg);color:#e8e6e3;border-radius:10px;padding:12px 16px;font:15.5px/1.5 ui-monospace,Menlo,Consolas,monospace}
+pre.code.mini{padding:6px 10px;font-size:14px;border-radius:7px}
+.code .k{color:#ff9e64}.code .t{color:#e0c27a}.code .s{color:#a5d6a7}.code .n{color:#8fd3ff}.code .c{color:#8b95a5;font-style:italic}
+pre.out,pre.err,pre.opt{font:15.5px/1.45 ui-monospace,Menlo,Consolas,monospace;border-radius:10px;padding:10px 14px;white-space:pre-wrap;word-break:break-word}
+pre.out{background:#eef1f4;border:1px solid var(--line)} pre.err{background:#fdeceb;border:1px solid #f1b7b1;color:#7a1810}
+pre.opt{background:transparent;padding:2px 0;border:0;display:inline-block;vertical-align:top}
+.lab{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:12px 0 5px}.lab.bad{color:var(--bad)}
+section.s h3{margin:22px 0 10px;font-size:21px}
+table.trace td{vertical-align:middle}table.trace pre.code{margin:0;padding:6px 10px;font-size:14.5px}
+pre.scr{min-height:2.2em;margin:0;background:#fff}.cur{color:var(--acc)}
+.tr{margin:4px 0 0;font-size:15px;color:#7a1810}
+.sumgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:14px}
+.sum{border-radius:12px;padding:12px 16px}.sum h3{margin:0 0 8px}.sum ul{margin:0}
+.sum.must{background:#eaf6ee;border:2px solid #7cc596}.sum.must h3{color:var(--good)}
+.sum.read{background:#f3f1ee;border:1px solid var(--line)}.sum.read h3{color:var(--mut)}
+.qhint{color:var(--mut);font-size:16px;margin:-4px 0 10px}b.let{flex:none;min-width:1.6em;margin-top:2px;color:var(--acc)}
+fieldset.q.miss{border:2px solid var(--bad);background:#fdf4f3}
+.msg{border-radius:10px;padding:10px 14px;margin-top:10px;font-size:17px}.msg.bad{background:#fdeceb;color:#7a1810}.msg.warn{background:#fff4e5;color:#7a3c00}.msg.good{background:#eaf6ee;color:#14532d}.msg a{color:inherit;font-weight:700}
+textarea{width:100%;font:inherit;font-size:17px;padding:8px 10px;border:2px solid #9aa4ae;border-radius:9px;margin:6px 0 4px;color:var(--ink);background:#fff}
+ol.plist li.cur{font-weight:800;color:var(--acc)} #cmsg{font-weight:700;color:var(--good)}
+.ex{margin:14px 0 18px}.ex .note{margin-top:8px;color:var(--mut);font-size:16px}
+.box{border-radius:12px;padding:12px 16px;margin:14px 0}.box .bt{font-weight:800;font-size:14px;letter-spacing:.05em;text-transform:uppercase;margin-bottom:6px}
+.box p:last-child,.box ul:last-child{margin-bottom:0}
+.box.trap{background:#fff4e5;border:1px solid #f3c98b}.box.trap .bt{color:#a24b00}
+.box.int{background:#eef0ff;border:1px solid #c3c9f5}.box.int .bt{color:#3341a8}
+.box.rule{background:#eaf6ee;border:1px solid #b5dcc1}.box.rule .bt{color:var(--good)}
+.box.why{background:#f3f1ee;border:1px solid var(--line)}.box.why .bt{color:var(--mut)}
+.wrap{overflow-x:auto;margin:0 0 14px} table{border-collapse:collapse;width:100%;font-size:16.5px}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top} th{background:#f4f5f7}
+.errgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:12px;margin:0 0 16px}
+.errcard{border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.errcard p{margin:0;font-size:16px}.errcard pre.err{padding:6px 10px;font-size:14.5px}
+figure.pic{margin:14px 0;overflow-x:auto} figure.pic svg{width:100%;height:auto;max-width:760px;display:block}
+nav.toc{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px 18px;margin:12px 0 0;padding:0;list-style:none}
+nav.toc a{color:var(--ink);text-decoration:none;display:block;padding:4px 0;border-bottom:1px dashed var(--line)} nav.toc a:hover{color:var(--acc)}
+nav.toc b{color:var(--acc);display:inline-block;min-width:1.8em}
+.howto{background:#fff;border:2px solid var(--acc);border-radius:14px;padding:14px 18px;margin:14px 0}
+.howto ol{margin:0;padding-left:1.3em}
+section.quiz{margin:20px 0 4px;padding:14px 16px;background:#fbf7f3;border:1px solid #ecd9c8;border-radius:12px}
+section.quiz h3 .cnt{color:var(--mut);font-weight:400;font-size:16px}
+fieldset.q{min-width:0;border:1px solid var(--line);border-radius:10px;background:#fff;margin:0 0 10px;padding:10px 14px}
+fieldset.q legend{padding:0 4px;color:var(--acc)} .qt{margin-bottom:6px}.qt .code{margin:8px 0}
+fieldset.q.yes{border-color:var(--good);background:#f3faf4} fieldset.q.no{border-color:var(--bad);background:#fdf4f3}
+label.o{min-width:0;display:flex;gap:10px;align-items:flex-start;padding:4px 6px;border-radius:7px;cursor:pointer} label.o:hover{background:#f4f5f7}
+label.o>span{min-width:0;overflow-x:auto}label.o input{margin-top:6px;flex:none;width:18px;height:18px;accent-color:var(--acc)}
+.ex2{margin-top:8px;padding:8px 12px;border-radius:8px;background:#f4f5f7;font-size:16px}.ex2 p{margin:0}
+.ex2::before{content:attr(data-v);font-weight:800;display:block;margin-bottom:2px}
+.qbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:6px}
+button{font:inherit;font-size:17px;font-weight:700;padding:8px 18px;border:2px solid var(--acc);border-radius:9px;background:var(--acc);color:#fff;cursor:pointer}
+button.ghost{background:#fff;color:var(--acc)} .qres{font-weight:800;font-size:19px}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #f5b400;outline-offset:2px}
+details.iq{border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:0 0 8px;background:#fff}
+details.iq summary{cursor:pointer;font-weight:700} details.iq p{margin:8px 0 0}
+footer{color:var(--mut);font-size:15px;margin-top:24px}
+@media (max-width:600px){body{font-size:17px}h1{font-size:28px}section.s{padding:14px 14px}pre.code{font-size:14px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body><div class="page">
+<header><div class="eye">Java · Тема 1 «Типи даних і змінні» · частина 5 з 8</div><h1>Текст: String</h1>
+<div class="howto"><h3>Як працювати</h3><ol>
+<li>Читай розділ і <b>набирай приклади в IDE сам</b>. Перед запуском подумай, що виведе.</li>
+<li>Після розділу — «Перевір себе»: вибери відповіді (10 питань у цій частині).</li>
+<li>Наприкінці натисни «Надіслати на перевірку» і перешли скопійоване вчителю.</li>
+</ol></div>
+<details class="iq"><summary>Усі частини теми 1</summary><ol class="plist"><li>Частина 1. Як запускається програма</li><li>Частина 2. Змінні</li><li>Частина 3. Цілі числа</li><li>Частина 4. Дробові числа, символи, true і false</li><li class=cur>Частина 5. Текст: String ← зараз</li><li>Частина 6. Перетворення типів</li><li>Частина 7. Константи, var, назви, видимість</li><li>Частина 8. Пам'ять, помилки, підсумковий тест</li></ol></details>
+<nav class="toc" aria-label="Зміст"><a href="#s9"><b>9</b>String — текст</a><a href="#summary"><b>✔</b>Підсумок частини</a></nav></header>
+<section class="s" id="s9"><h2><span class="num">9.</span>String — текст</h2><p><code>String</code> — рядок, тобто послідовність символів у <b>подвійних</b> лапках. Це не примітив, а <b>клас</b>, тому пишеться з великої літери і має свої <b>методи</b> (команди через крапку): <code>.length()</code>, <code>.toUpperCase()</code> та багато інших (детально — тема 9).</p>
+<div class="ex"><pre class="code"><code><span class="t">String</span> name = <span class="s">&quot;Оля&quot;</span>;
+<span class="t">String</span> empty = <span class="s">&quot;&quot;</span>;            <span class="c">// порожній рядок — існує, просто 0 символів</span>
+<span class="t">System</span>.out.println(name.length());
+<span class="t">System</span>.out.println(empty.length());
+<span class="t">System</span>.out.println(name.toUpperCase());</code></pre><div class="lab">Що виведе</div><pre class="out">3
+0
+ОЛЯ</pre></div>
+<p><b>Склеювання (конкатенація).</b> Оператор <code>+</code>, якщо хоч з одного боку <code>String</code>, склеює. Будь-який інший тип при цьому перетворюється на текст. Важливо: Java рахує <b>зліва направо</b>, по одній парі.</p>
+<div class="ex"><pre class="code"><code><span class="t">System</span>.out.println(<span class="n">1</span> + <span class="n">2</span> + <span class="s">&quot;3&quot;</span>);      <span class="c">// 1 + 2 = 3 (числа), потім 3 + &quot;3&quot; = &quot;33&quot;</span>
+<span class="t">System</span>.out.println(<span class="s">&quot;1&quot;</span> + <span class="n">2</span> + <span class="n">3</span>);      <span class="c">// &quot;1&quot; + 2 = &quot;12&quot;, потім &quot;12&quot; + 3 = &quot;123&quot;</span>
+<span class="t">System</span>.out.println(<span class="s">&quot;1&quot;</span> + (<span class="n">2</span> + <span class="n">3</span>));    <span class="c">// дужки першими: 5, потім &quot;15&quot;</span>
+<span class="t">System</span>.out.println(<span class="s">&quot;Сума: &quot;</span> + <span class="n">2</span> + <span class="n">3</span>);
+<span class="t">System</span>.out.println(<span class="s">&quot;Сума: &quot;</span> + (<span class="n">2</span> + <span class="n">3</span>));
+<span class="t">System</span>.out.println(<span class="s">&quot;x&quot;</span> + <span class="k">true</span> + <span class="s">&#x27;c&#x27;</span> + <span class="n">1.5</span> + <span class="k">null</span>);</code></pre><div class="lab">Що виведе</div><pre class="out">33
+123
+15
+Сума: 23
+Сума: 5
+xtruec1.5null</pre></div>
+<div class="box trap"><div class="bt">⚠ Пастка</div><p><code>&quot;Сума: &quot; + a + b</code> — класична помилка новачка. Числа не додаються, а приклеюються одне за одним. Бери суму в дужки: <code>&quot;Сума: &quot; + (a + b)</code>.</p></div>
+<p><b>Рядки незмінні</b> (immutable). Методи рядка не змінюють його, а <b>повертають новий</b> рядок. Якщо результат не покласти в змінну, він загубиться:</p>
+<div class="ex"><pre class="code"><code><span class="t">String</span> s = <span class="s">&quot;java&quot;</span>;
+s.toUpperCase();            <span class="c">// новий рядок створено і одразу викинуто</span>
+<span class="t">System</span>.out.println(s);
+s = s.toUpperCase();        <span class="c">// тепер у s поклали новий рядок</span>
+<span class="t">System</span>.out.println(s);</code></pre><div class="lab">Що виведе</div><pre class="out">java
+JAVA</pre></div>
+<p><b><code>null</code></b> — «нічого», посилання нікуди. Це не те саме, що порожній рядок <code>&quot;&quot;</code>. Порожній рядок — це об'єкт, у якого 0 символів. <code>null</code> — об'єкта немає взагалі, тож і методи викликати нема в кого:</p>
+<div class="ex"><pre class="code"><code><span class="t">String</span> a = <span class="s">&quot;&quot;</span>;
+<span class="t">String</span> b = <span class="k">null</span>;
+<span class="t">System</span>.out.println(a.length());
+<span class="t">System</span>.out.println(b);
+<span class="t">System</span>.out.println(b.length());</code></pre><div class="lab">Що виведе</div><pre class="out">0
+null</pre><div class="lab bad">Помилка під час роботи — програма зупинилась</div><pre class="err">Exception in thread &quot;main&quot; java.lang.NullPointerException: Cannot invoke &quot;String.length()&quot; because &quot;&lt;local2&gt;&quot; is null</pre><p class="tr">Переклад: спроба викликати метод у null</p></div>
+<div class="box int"><div class="bt">Для співбесіди</div><p><b>Як порівнювати рядки?</b> Через <code>.equals()</code>, а не через <code>==</code>. Оператор <code>==</code> для об'єктів перевіряє, чи це <b>той самий об'єкт у пам'яті</b>, а не чи однаковий у них текст:</p></div>
+<div class="ex"><pre class="code"><code><span class="t">String</span> a = <span class="s">&quot;кіт&quot;</span>;
+<span class="t">String</span> b = <span class="k">new</span> <span class="t">String</span>(<span class="s">&quot;кіт&quot;</span>);   <span class="c">// new — створити новий об&#x27;єкт (детально — у темі про класи)</span>
+<span class="t">System</span>.out.println(a == b);
+<span class="t">System</span>.out.println(a.equals(b));</code></pre><div class="lab">Що виведе</div><pre class="out">false
+true</pre></div>
+<p><b>Текстовий блок</b> (Java 15+) — кілька рядків тексту між потрійними лапками. Зручно для довгого тексту:</p>
+<div class="ex"><pre class="code"><code><span class="t">String</span> poem = <span class="s">&quot;&quot;&quot;
+        Реве та стогне Дніпр широкий,
+        Сердитий вітер завива.
+        &quot;&quot;&quot;</span>;
+<span class="t">System</span>.out.print(poem);</code></pre><div class="lab">Що виведе</div><pre class="out">Реве та стогне Дніпр широкий,
+Сердитий вітер завива.</pre></div>
+<section class="quiz" id="k9"><h3>Перевір себе <span class="cnt">(10 питань)</span></h3>
+<p class="qhint">Вибери відповідь у кожному питанні. Правильно чи ні — скаже вчитель, тож думай сам, не вгадуй.</p>
+<div class="qs"></div></section></section><section class="s" id="summary"><h2><span class="num">✔</span>Підсумок частини 5</h2><div class="sumgrid"><div class="sum must"><h3>Знати напам'ять</h3><ul><li><code>String</code> — текст у <b>подвійних</b> лапках; це клас, а не примітив</li><li><code>+</code> склеює і рахує <b>зліва направо</b>: <code>1 + 2 + &quot;3&quot;</code> = <code>33</code>, <code>&quot;1&quot; + 2 + 3</code> = <code>123</code></li><li>щоб додати числа всередині тексту — дужки: <code>&quot;Сума: &quot; + (a + b)</code></li><li>рядки незмінні: <code>s.toUpperCase();</code> нічого не змінить, треба <code>s = s.toUpperCase();</code></li><li>текст порівнюють через <code>equals</code>, а не <code>==</code></li><li><code>&quot;&quot;</code> — порожній рядок, <code>null</code> — рядка немає; <code>null.length()</code> зупинить програму</li><li><code>s.length()</code> — кількість символів</li></ul></div><div class="sum read"><h3>Досить прочитати і розуміти</h3><ul><li>текстові блоки з потрійними лапками <code>&quot;&quot;&quot;</code></li><li><code>new String(...)</code> — детально в темі про класи</li></ul></div></div></section>
+<section class="s" id="report"><div class="qbar"><button id="copy">Надіслати на перевірку</button></div><div id="cmsg" aria-live="polite"></div></section>
+<footer>Наступна частина — 6. «Перетворення типів». Її дасть учитель після перерви. Сторінка працює і без інтернету.</footer>
+</div><script>const QZ={"k9": [["Що виведе програма? Вибери точний вивід.<pre class=\"code\"><code><span class=\"t\">System</span>.out.println(<span class=\"n\">3</span> + <span class=\"n\">4</span> + <span class=\"s\">&quot;5&quot;</span>);</code></pre>", ["<pre class=\"opt\">345</pre>", "<pre class=\"opt\">75</pre>", "<pre class=\"opt\">7 5</pre>", "<pre class=\"opt\">12</pre>"]], ["Що виведе програма? Вибери точний вивід.<pre class=\"code\"><code><span class=\"t\">System</span>.out.println(<span class=\"s\">&quot;5&quot;</span> + <span class=\"n\">3</span> + <span class=\"n\">4</span>);</code></pre>", ["<pre class=\"opt\">57</pre>", "<pre class=\"opt\">5 3 4</pre>", "<pre class=\"opt\">534</pre>", "<pre class=\"opt\">12</pre>"]], ["Що виведе програма? Вибери точний вивід.<pre class=\"code\"><code><span class=\"t\">int</span> a = <span class=\"n\">2</span>, b = <span class=\"n\">5</span>;\n<span class=\"t\">System</span>.out.println(<span class=\"s\">&quot;Разом: &quot;</span> + a + b);</code></pre>", ["<pre class=\"opt\">Разом: a + b</pre>", "<pre class=\"opt\">Помилка компіляції</pre>", "<pre class=\"opt\">Разом: 7</pre>", "<pre class=\"opt\">Разом: 25</pre>"]], ["Що виведе програма? Вибери точний вивід.<pre class=\"code\"><code><span class=\"t\">String</span> s = <span class=\"s\">&quot;hello&quot;</span>;\ns.toUpperCase();\n<span class=\"t\">System</span>.out.println(s);</code></pre>", ["<pre class=\"opt\">Помилка компіляції</pre>", "<pre class=\"opt\">HELLO</pre>", "<pre class=\"opt\">Hello</pre>", "<pre class=\"opt\">hello</pre>"]], ["Чим <code>&quot;&quot;</code> відрізняється від <code>null</code>?", ["<code>&quot;&quot;</code> — справжній рядок з 0 символів; <code>null</code> — рядка немає взагалі", "<code>null</code> — рядок з пробілом", "<code>&quot;&quot;</code> не можна покласти в String", "Нічим"]], ["Як правильно порівняти текст двох рядків <code>a</code> і <code>b</code>?", ["<code>a == b</code>", "<code>a.length() == b.length()</code>", "<code>a.equals(b)</code>", "<code>a = b</code>"]], ["Що виведе програма? Вибери точний вивід.<pre class=\"code\"><code><span class=\"t\">String</span> s = <span class=\"s\">&quot;Ок&quot;</span>;\n<span class=\"t\">System</span>.out.println(s + <span class=\"n\">1</span> + <span class=\"n\">1</span>);\n<span class=\"t\">System</span>.out.println(<span class=\"n\">1</span> + <span class=\"n\">1</span> + s);</code></pre>", ["<pre class=\"opt\">Ок11\n2Ок</pre>", "<pre class=\"opt\">Ок11\n11Ок</pre>", "<pre class=\"opt\">Ок2\n2Ок</pre>", "<pre class=\"opt\">Ок2\n11Ок</pre>"]], ["Що виведе програма? Вибери точний вивід.<pre class=\"code\"><code><span class=\"t\">String</span> s = <span class=\"s\">&quot;Java&quot;</span>;\n<span class=\"t\">System</span>.out.println(s.length() + s);</code></pre>", ["<pre class=\"opt\">4Java</pre>", "<pre class=\"opt\">Java4</pre>", "<pre class=\"opt\">Помилка компіляції</pre>", "<pre class=\"opt\">8</pre>"]], ["Що виведе програма? Вибери точний вивід.<pre class=\"code\"><code><span class=\"t\">String</span> a = <span class=\"s\">&quot;Ок&quot;</span>;\na = a + <span class=\"s\">&quot;!&quot;</span>;\n<span class=\"t\">System</span>.out.println(a.length());</code></pre>", ["<pre class=\"opt\">2</pre>", "<pre class=\"opt\">Ок!</pre>", "<pre class=\"opt\">4</pre>", "<pre class=\"opt\">3</pre>"]], ["Що виведе програма? Вибери точний вивід.<pre class=\"code\"><code><span class=\"t\">System</span>.out.println(<span class=\"s\">&quot;&quot;</span> + <span class=\"n\">1</span> + <span class=\"n\">2</span> + (<span class=\"n\">3</span> + <span class=\"n\">4</span>));</code></pre>", ["<pre class=\"opt\">1234</pre>", "<pre class=\"opt\">127</pre>", "<pre class=\"opt\">10</pre>", "<pre class=\"opt\">37</pre>"]]]};const PART=5;const PTITLE="Текст: String";
+const SNAMES={"s9": "розділ 9 «String — текст»"};const QORDER=[["k9", "Розділ 9"]];
+const LET = "АБВГДЕ";
+const AKEY = "java1v2-part" + PART;
+let R; try { R = JSON.parse(localStorage.getItem(AKEY)) || {}; } catch (e) { R = {}; }
+R.ans = R.ans || {}; R.unclear = R.unclear || []; R.q = R.q || "";
+const saveR = () => { try { localStorage.setItem(AKEY, JSON.stringify(R)); } catch (e) {} };
+document.querySelectorAll("section.quiz").forEach(sec => {
+  const items = QZ[sec.id], box = sec.querySelector(".qs"), A = R.ans[sec.id] = R.ans[sec.id] || {};
+  box.innerHTML = items.map((q, i) => `<fieldset class="q"><legend><b>${i + 1}.</b></legend><div class="qt">${q[0]}</div>` +
+    q[1].map((o, k) => `<label class="o"><input type="radio" name="${sec.id}_${i}" value="${k}"${A[i] === k ? " checked" : ""}><b class="let">${LET[k]})</b><span>${o}</span></label>`).join("") +
+    `</fieldset>`).join("");
+  box.addEventListener("change", e => { A[+e.target.name.split("_")[1]] = +e.target.value; saveR(); });
+});
+
+document.querySelectorAll("section.quiz").forEach(sec => sec.addEventListener("change", e => e.target.closest("fieldset").classList.remove("miss")));
+function reportText() {
+  const L = [`Java · Тема 1 · Частина ${PART} «${PTITLE}»`, ""], miss = [];
+  QORDER.forEach(([id, name]) => {
+    const a = R.ans[id] || {}, s = [], m = [];
+    for (let i = 0; i < QZ[id].length; i++) { if (a[i] === undefined) m.push(i); s.push(`${i + 1}-${a[i] === undefined ? "?" : LET[a[i]]}`); }
+    L.push(`${name}: ${s.join(" ")}`);
+    if (m.length) miss.push([id, name, m]);
+  });
+  return [L.join("\n"), miss];
+}
+document.getElementById("copy").addEventListener("click", async () => {
+  const [t, miss] = reportText(), m = document.getElementById("cmsg");
+  let ok = false;
+  try { await navigator.clipboard.writeText(t); ok = true; } catch (e) {
+    const ta = document.createElement("textarea"); ta.value = t; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select();
+    try { ok = document.execCommand("copy"); } catch (e2) {} ta.remove();
+  }
+  document.querySelectorAll("fieldset.miss").forEach(f => f.classList.remove("miss"));
+  miss.forEach(([id, , idx]) => idx.forEach(i => document.querySelectorAll(`#${id} fieldset.q`)[i].classList.add("miss")));
+  let h = "";
+  if (!ok) h += `<div class="msg bad">✗ <b>Не скопіювалося.</b> Зроби скриншоти своїх відповідей.</div>`;
+  if (miss.length) {
+    const links = miss.map(([id, name, idx]) => `${name}: ` + idx.map(i => `<a href="#" data-q="${id}" data-i="${i}">№${i + 1}</a>`).join(", ")).join("; ");
+    h += `<div class="msg warn">⚠ <b>Не всі відповіді дано</b> — ${miss.reduce((s, x) => s + x[2].length, 0)} шт.: ${links}. Вони позначені червоним. Дай відповіді і натисни ще раз.</div>`;
+  }
+  if (ok) h += `<div class="msg good">${miss.length ? "Скопійовано, але з пропусками." : "✓ <b>Скопійовано.</b>"}</div>`;
+  m.innerHTML = h;
+  m.querySelectorAll("a[data-q]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); document.querySelectorAll(`#${a.dataset.q} fieldset.q`)[+a.dataset.i].scrollIntoView({behavior: "smooth", block: "center"}); }));
+});
+</script></body></html>

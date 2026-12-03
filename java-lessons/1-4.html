@@ -1,0 +1,244 @@
+<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Java 1.4 — Дробові числа, символи, true і false</title><style>
+:root{--acc:#c2410c;--ink:#1d2430;--mut:#5b6472;--line:#d9dde3;--bg:#f3f1ee;--card:#fff;--paper:#fff;--paper2:#f1f3f6;
+--tint1:#fde7d7;--tint2:#dcefe0;--tint3:#e3e8fb;--good:#1a7f37;--bad:#b42318;--codebg:#1f232b;}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 "Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.page{max-width:980px;margin:0 auto;padding:20px 16px 60px}
+header .eye{color:var(--acc);font-weight:800;letter-spacing:.08em;font-size:14px;text-transform:uppercase}
+h1{font-size:36px;line-height:1.15;margin:4px 0 10px;text-wrap:balance}
+h2{font-size:26px;margin:0 0 12px;line-height:1.2;text-wrap:balance} h2 .num{color:var(--acc);margin-right:8px}
+h3{font-size:20px;margin:0 0 10px}
+section.s{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:18px 0}
+p{margin:0 0 12px;max-width:72ch} ul{margin:0 0 12px;padding-left:1.3em} li{margin:0 0 6px}
+code{font:15.5px/1.4 ui-monospace,Menlo,Consolas,monospace;background:#eef0f3;padding:1px 5px;border-radius:5px}
+pre{margin:0;overflow-x:auto} pre code{background:none;padding:0}
+pre.code{background:var(--codebg);color:#e8e6e3;border-radius:10px;padding:12px 16px;font:15.5px/1.5 ui-monospace,Menlo,Consolas,monospace}
+pre.code.mini{padding:6px 10px;font-size:14px;border-radius:7px}
+.code .k{color:#ff9e64}.code .t{color:#e0c27a}.code .s{color:#a5d6a7}.code .n{color:#8fd3ff}.code .c{color:#8b95a5;font-style:italic}
+pre.out,pre.err,pre.opt{font:15.5px/1.45 ui-monospace,Menlo,Consolas,monospace;border-radius:10px;padding:10px 14px;white-space:pre-wrap;word-break:break-word}
+pre.out{background:#eef1f4;border:1px solid var(--line)} pre.err{background:#fdeceb;border:1px solid #f1b7b1;color:#7a1810}
+pre.opt{background:transparent;padding:2px 0;border:0;display:inline-block;vertical-align:top}
+.lab{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:12px 0 5px}.lab.bad{color:var(--bad)}
+section.s h3{margin:22px 0 10px;font-size:21px}
+table.trace td{vertical-align:middle}table.trace pre.code{margin:0;padding:6px 10px;font-size:14.5px}
+pre.scr{min-height:2.2em;margin:0;background:#fff}.cur{color:var(--acc)}
+.tr{margin:4px 0 0;font-size:15px;color:#7a1810}
+.sumgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:14px}
+.sum{border-radius:12px;padding:12px 16px}.sum h3{margin:0 0 8px}.sum ul{margin:0}
+.sum.must{background:#eaf6ee;border:2px solid #7cc596}.sum.must h3{color:var(--good)}
+.sum.read{background:#f3f1ee;border:1px solid var(--line)}.sum.read h3{color:var(--mut)}
+.qhint{color:var(--mut);font-size:16px;margin:-4px 0 10px}b.let{flex:none;min-width:1.6em;margin-top:2px;color:var(--acc)}
+fieldset.q.miss{border:2px solid var(--bad);background:#fdf4f3}
+.msg{border-radius:10px;padding:10px 14px;margin-top:10px;font-size:17px}.msg.bad{background:#fdeceb;color:#7a1810}.msg.warn{background:#fff4e5;color:#7a3c00}.msg.good{background:#eaf6ee;color:#14532d}.msg a{color:inherit;font-weight:700}
+textarea{width:100%;font:inherit;font-size:17px;padding:8px 10px;border:2px solid #9aa4ae;border-radius:9px;margin:6px 0 4px;color:var(--ink);background:#fff}
+ol.plist li.cur{font-weight:800;color:var(--acc)} #cmsg{font-weight:700;color:var(--good)}
+.ex{margin:14px 0 18px}.ex .note{margin-top:8px;color:var(--mut);font-size:16px}
+.box{border-radius:12px;padding:12px 16px;margin:14px 0}.box .bt{font-weight:800;font-size:14px;letter-spacing:.05em;text-transform:uppercase;margin-bottom:6px}
+.box p:last-child,.box ul:last-child{margin-bottom:0}
+.box.trap{background:#fff4e5;border:1px solid #f3c98b}.box.trap .bt{color:#a24b00}
+.box.int{background:#eef0ff;border:1px solid #c3c9f5}.box.int .bt{color:#3341a8}
+.box.rule{background:#eaf6ee;border:1px solid #b5dcc1}.box.rule .bt{color:var(--good)}
+.box.why{background:#f3f1ee;border:1px solid var(--line)}.box.why .bt{color:var(--mut)}
+.wrap{overflow-x:auto;margin:0 0 14px} table{border-collapse:collapse;width:100%;font-size:16.5px}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top} th{background:#f4f5f7}
+.errgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:12px;margin:0 0 16px}
+.errcard{border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.errcard p{margin:0;font-size:16px}.errcard pre.err{padding:6px 10px;font-size:14.5px}
+figure.pic{margin:14px 0;overflow-x:auto} figure.pic svg{width:100%;height:auto;max-width:760px;display:block}
+nav.toc{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px 18px;margin:12px 0 0;padding:0;list-style:none}
+nav.toc a{color:var(--ink);text-decoration:none;display:block;padding:4px 0;border-bottom:1px dashed var(--line)} nav.toc a:hover{color:var(--acc)}
+nav.toc b{color:var(--acc);display:inline-block;min-width:1.8em}
+.howto{background:#fff;border:2px solid var(--acc);border-radius:14px;padding:14px 18px;margin:14px 0}
+.howto ol{margin:0;padding-left:1.3em}
+section.quiz{margin:20px 0 4px;padding:14px 16px;background:#fbf7f3;border:1px solid #ecd9c8;border-radius:12px}
+section.quiz h3 .cnt{color:var(--mut);font-weight:400;font-size:16px}
+fieldset.q{min-width:0;border:1px solid var(--line);border-radius:10px;background:#fff;margin:0 0 10px;padding:10px 14px}
+fieldset.q legend{padding:0 4px;color:var(--acc)} .qt{margin-bottom:6px}.qt .code{margin:8px 0}
+fieldset.q.yes{border-color:var(--good);background:#f3faf4} fieldset.q.no{border-color:var(--bad);background:#fdf4f3}
+label.o{min-width:0;display:flex;gap:10px;align-items:flex-start;padding:4px 6px;border-radius:7px;cursor:pointer} label.o:hover{background:#f4f5f7}
+label.o>span{min-width:0;overflow-x:auto}label.o input{margin-top:6px;flex:none;width:18px;height:18px;accent-color:var(--acc)}
+.ex2{margin-top:8px;padding:8px 12px;border-radius:8px;background:#f4f5f7;font-size:16px}.ex2 p{margin:0}
+.ex2::before{content:attr(data-v);font-weight:800;display:block;margin-bottom:2px}
+.qbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:6px}
+button{font:inherit;font-size:17px;font-weight:700;padding:8px 18px;border:2px solid var(--acc);border-radius:9px;background:var(--acc);color:#fff;cursor:pointer}
+button.ghost{background:#fff;color:var(--acc)} .qres{font-weight:800;font-size:19px}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #f5b400;outline-offset:2px}
+details.iq{border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:0 0 8px;background:#fff}
+details.iq summary{cursor:pointer;font-weight:700} details.iq p{margin:8px 0 0}
+footer{color:var(--mut);font-size:15px;margin-top:24px}
+@media (max-width:600px){body{font-size:17px}h1{font-size:28px}section.s{padding:14px 14px}pre.code{font-size:14px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body><div class="page">
+<header><div class="eye">Java · Тема 1 «Типи даних і змінні» · частина 4 з 8</div><h1>Дробові числа, символи, true і false</h1>
+<div class="howto"><h3>Як працювати</h3><ol>
+<li>Читай розділ і <b>набирай приклади в IDE сам</b>. Перед запуском подумай, що виведе.</li>
+<li>Після розділу — «Перевір себе»: вибери відповіді (31 питань у цій частині).</li>
+<li>Наприкінці натисни «Надіслати на перевірку» і перешли скопійоване вчителю.</li>
+</ol></div>
+<details class="iq"><summary>Усі частини теми 1</summary><ol class="plist"><li>Частина 1. Як запускається програма</li><li>Частина 2. Змінні</li><li>Частина 3. Цілі числа</li><li class=cur>Частина 4. Дробові числа, символи, true і false ← зараз</li><li>Частина 5. Текст: String</li><li>Частина 6. Перетворення типів</li><li>Частина 7. Константи, var, назви, видимість</li><li>Частина 8. Пам'ять, помилки, підсумковий тест</li></ol></details>
+<nav class="toc" aria-label="Зміст"><a href="#s6"><b>6</b>Дробові числа: double і float</a><a href="#s7"><b>7</b>char — один символ</a><a href="#s8"><b>8</b>boolean — так чи ні</a><a href="#summary"><b>✔</b>Підсумок частини</a></nav></header>
+<section class="s" id="s6"><h2><span class="num">6.</span>Дробові числа: double і float</h2><p>Для чисел з крапкою є два типи:</p>
+<div class="wrap"><table><thead><tr><th>Тип</th><th>Байтів</th><th>Точність</th><th>Як писати літерал</th></tr></thead><tbody><tr><td><code>double</code></td><td>8</td><td>15–16 значущих цифр</td><td><code>3.14</code>, <code>2.0</code>, <code>1.5e3</code> (= 1500.0) — <b>за замовчуванням</b></td></tr></tbody></table></div>
+<p>Запис з <code>e</code> — короткий для дуже великих і дуже малих чисел: <code>e3</code> — помнож на 1000 (кома на 3 місця вправо), <code>e-3</code> — поділи на 1000 (кома на 3 місця вліво). <code>1.5e3</code> = 1500.0, <code>2e-3</code> = 0.002. | <code>float</code> | 4 | 6–7 значущих цифр | обов'язково <code>f</code>: <code>3.14f</code> |</p>
+<p><b>Значущі цифри</b> — скільки цифр числа зберігається точно. Наприклад, у 3.14159 шість значущих цифр. Якщо в типу 7 значущих цифр, то восьма й далі вже можуть бути неправильними.</p>
+<p>Дробова частина відділяється <b>крапкою</b>, не комою. Будь-яке число з крапкою в коді — це <code>double</code>. Тому <code>float f = 3.14;</code> не скомпілюється — Java боїться загубити точність:</p>
+<div class="ex"><pre class="code"><code><span class="t">float</span> price = <span class="n">9.99</span>;</code></pre><div class="lab bad">Помилка компіляції — програма не запуститься</div><pre class="err">error: incompatible types: possible lossy conversion from double to float
+float price = 9.99;
+              ^</pre><p class="tr">Переклад: несумісні типи: перетворення з double у float може загубити частину значення</p></div>
+<div class="ex"><pre class="code"><code><span class="t">float</span> f = <span class="n">9.99f</span>;
+<span class="t">double</span> d = <span class="n">9.99</span>;
+<span class="t">double</span> big = <span class="n">1.5e3</span>;     <span class="c">// 1.5 · 10³</span>
+<span class="t">double</span> small = <span class="n">2e-3</span>;    <span class="c">// 2 · 10⁻³</span>
+<span class="t">System</span>.out.println(f + <span class="s">&quot; &quot;</span> + d);
+<span class="t">System</span>.out.println(big + <span class="s">&quot; &quot;</span> + small);
+<span class="t">System</span>.out.println(<span class="n">1.0f</span> / <span class="n">3</span>);
+<span class="t">System</span>.out.println(<span class="n">1.0</span> / <span class="n">3</span>);</code></pre><div class="lab">Що виведе</div><pre class="out">9.99 9.99
+1500.0 0.002
+0.33333334
+0.3333333333333333</pre><p class="note">Видно різницю в точності: у float після коми менше правильних цифр.</p></div>
+<p><b>Дробові числа неточні.</b> Комп'ютер зберігає числа у двійковій системі, а там 0.1 не записується точно — так само як 1/3 у десятковій (0.3333… без кінця). Тому:</p>
+<div class="ex"><pre class="code"><code><span class="t">System</span>.out.println(<span class="n">0.1</span> + <span class="n">0.2</span>);
+<span class="t">System</span>.out.println(<span class="n">0.1</span> + <span class="n">0.2</span> == <span class="n">0.3</span>);
+<span class="t">double</span> x = <span class="n">1.1</span> * <span class="n">3</span>;
+<span class="t">System</span>.out.println(x);</code></pre><div class="lab">Що виведе</div><pre class="out">0.30000000000000004
+false
+3.3000000000000003</pre></div>
+<div class="box rule"><div class="bt">Головне</div><ul><li>Не порівнюй <code>double</code> через <code>==</code>. Порівнюй з допуском: <code>Math.abs(a - b) &lt; 0.000001</code> — «різниця дуже маленька». <code>Math.abs</code> — модуль, тобто число без знака мінус.</li><li><b>Гроші не зберігають у <code>double</code>.</b> Або в копійках цілим числом (<code>long kop = 14999;</code>), або класом <code>BigDecimal</code> (буде пізніше).</li></ul></div>
+<p><b>Ділення на нуль</b> у дробових числах не ламає програму — з'являються особливі значення: <code>Infinity</code> (нескінченність) і <code>NaN</code> (Not a Number — «не число»). А от у цілих числах ділення на нуль зупиняє програму:</p>
+<div class="ex"><pre class="code"><code><span class="t">System</span>.out.println(<span class="n">5.0</span> / <span class="n">0</span>);
+<span class="t">System</span>.out.println(-<span class="n">5.0</span> / <span class="n">0</span>);
+<span class="t">System</span>.out.println(<span class="n">0.0</span> / <span class="n">0</span>);
+<span class="t">double</span> nan = <span class="n">0.0</span> / <span class="n">0</span>;
+<span class="t">System</span>.out.println(nan == nan);   <span class="c">// NaN не дорівнює навіть сам собі!</span></code></pre><div class="lab">Що виведе</div><pre class="out">Infinity
+-Infinity
+NaN
+false</pre></div>
+<div class="ex"><pre class="code"><code><span class="t">System</span>.out.println(<span class="s">&quot;до ділення&quot;</span>);
+<span class="t">System</span>.out.println(<span class="n">5</span> / <span class="n">0</span>);
+<span class="t">System</span>.out.println(<span class="s">&quot;сюди не дійде&quot;</span>);</code></pre><div class="lab">Що виведе</div><pre class="out">до ділення</pre><div class="lab bad">Помилка під час роботи — програма зупинилась</div><pre class="err">Exception in thread &quot;main&quot; java.lang.ArithmeticException: / by zero</pre><p class="tr">Переклад: ділення на нуль</p></div>
+<section class="quiz" id="k6"><h3>Перевір себе <span class="cnt">(11 питань)</span></h3>
+<p class="qhint">Вибери відповідь у кожному питанні. Правильно чи ні — скаже вчитель, тож думай сам, не вгадуй.</p>
+<div class="qs"></div></section></section><section class="s" id="s7"><h2><span class="num">7.</span>char — один символ</h2><p><code>char</code> зберігає <b>рівно один символ</b> в <b>одинарних</b> лапках: <code>&#x27;A&#x27;</code>, <code>&#x27;ї&#x27;</code>, <code>&#x27;7&#x27;</code>, <code>&#x27;?&#x27;</code>, <code>&#x27; &#x27;</code> (пробіл). Займає 2 байти: номери від 0 до 65 535, від'ємних немає.</p>
+<p>Головний секрет: всередині <code>char</code> лежить <b>число</b> — номер символу в таблиці <b>Unicode</b> (всесвітня таблиця всіх символів). <code>&#x27;A&#x27;</code> — це 65, <code>&#x27;a&#x27;</code> — 97, <code>&#x27;0&#x27;</code> — 48, українська <code>&#x27;А&#x27;</code> — 1040. Тому з <code>char</code> можна рахувати.</p>
+<p>Запис <code>(int) c</code> означає «перетвори в тип int» — потрібний тип пишуть у дужках перед значенням. Так само <code>(char) 66</code> перетворює число в символ. Детально про такі перетворення — розділ 10 (частина 6).</p>
+<div class="ex"><pre class="code"><code><span class="t">char</span> c = <span class="s">&#x27;A&#x27;</span>;
+<span class="t">System</span>.out.println(c);            <span class="c">// як символ</span>
+<span class="t">System</span>.out.println((<span class="t">int</span>) c);      <span class="c">// його номер</span>
+<span class="t">System</span>.out.println(c + <span class="n">1</span>);        <span class="c">// char + int = int → число!</span>
+<span class="t">System</span>.out.println((<span class="t">char</span>) (c + <span class="n">1</span>));  <span class="c">// повертаємо в char → наступна літера</span>
+c++;                              <span class="c">// ++ лишає тип char (чому — розділ 10 (частина 6))</span>
+<span class="t">System</span>.out.println(c);
+<span class="t">System</span>.out.println(<span class="s">&#x27;7&#x27;</span> - <span class="s">&#x27;0&#x27;</span>);    <span class="c">// цифра-символ → число 7</span></code></pre><div class="lab">Що виведе</div><pre class="out">A
+65
+66
+B
+B
+7</pre></div>
+<div class="wrap"><table><thead><tr><th>Символ</th><th>Номер</th><th>Символ</th><th>Номер</th></tr></thead><tbody><tr><td><code>&#x27;0&#x27;</code> … <code>&#x27;9&#x27;</code></td><td>48 … 57</td><td><code>&#x27; &#x27;</code> (пробіл)</td><td>32</td></tr><tr><td><code>&#x27;A&#x27;</code> … <code>&#x27;Z&#x27;</code></td><td>65 … 90</td><td><code>&#x27;a&#x27;</code> … <code>&#x27;z&#x27;</code></td><td>97 … 122</td></tr><tr><td><code>&#x27;А&#x27;</code> (укр.)</td><td>1040</td><td><code>&#x27;а&#x27;</code> (укр.)</td><td>1072</td></tr></tbody></table></div>
+<p>Великі й малі латинські літери відрізняються рівно на 32: <code>&#x27;a&#x27; - &#x27;A&#x27;</code> = 32.</p>
+<p><b>Спеціальні символи (escape-послідовності).</b> Деякі символи не можна просто надрукувати в лапках. Їх пишуть через зворотну риску <code>\</code>. Це називають <b>екрануванням</b>: <code>\</code> перед символом каже Java «це не команда, а просто символ» або «це спецсимвол»:</p>
+<div class="wrap"><table><thead><tr><th>Запис</th><th>Що означає</th></tr></thead><tbody><tr><td><code>\n</code></td><td>новий рядок</td></tr><tr><td><code>\t</code></td><td>табуляція (відступ)</td></tr><tr><td><code>\&quot;</code></td><td>лапки всередині рядка</td></tr><tr><td><code>\&#x27;</code></td><td>апостроф у <code>char</code></td></tr><tr><td><code>\\</code></td><td>сама зворотна риска</td></tr><tr><td><code>\u0410</code></td><td>символ за номером Unicode (тут — <code>А</code>). Номер після <code>\u</code> пишуть у шістнадцятковій системі: 0410 = 1040</td></tr></tbody></table></div>
+<div class="ex"><pre class="code"><code><span class="t">System</span>.out.println(<span class="s">&quot;Рядок 1\nРядок 2&quot;</span>);
+<span class="t">System</span>.out.println(<span class="s">&quot;Ім&#x27;я:\tОля&quot;</span>);
+<span class="t">System</span>.out.println(<span class="s">&quot;Він сказав: \&quot;Привіт\&quot;&quot;</span>);
+<span class="t">System</span>.out.println(<span class="s">&quot;C:\\Users\\Olia&quot;</span>);
+<span class="t">char</span> apostrophe = <span class="s">&#x27;\&#x27;&#x27;</span>;
+<span class="t">System</span>.out.println(apostrophe);
+<span class="t">System</span>.out.println(<span class="s">&#x27;\u0410&#x27;</span>);</code></pre><div class="lab">Що виведе</div><pre class="out">Рядок 1
+Рядок 2
+Ім&#x27;я:	Оля
+Він сказав: &quot;Привіт&quot;
+C:\Users\Olia
+&#x27;
+А</pre></div>
+<div class="box trap"><div class="bt">⚠ Пастка</div><p><code>+</code> між двома <code>char</code> — це <b>додавання чисел</b>, а не склеювання. Склеювання починається тільки тоді, коли зліва вже є <code>String</code>.</p></div>
+<div class="ex"><pre class="code"><code><span class="t">System</span>.out.println(<span class="s">&#x27;A&#x27;</span> + <span class="s">&#x27;B&#x27;</span>);        <span class="c">// 65 + 66</span>
+<span class="t">System</span>.out.println(<span class="s">&quot;&quot;</span> + <span class="s">&#x27;A&#x27;</span> + <span class="s">&#x27;B&#x27;</span>);   <span class="c">// спершу &quot;&quot; + &#x27;A&#x27; = &quot;A&quot;, далі &quot;A&quot; + &#x27;B&#x27;</span>
+<span class="t">System</span>.out.println(<span class="s">&#x27;A&#x27;</span> + <span class="s">&#x27;B&#x27;</span> + <span class="s">&quot;!&quot;</span>);  <span class="c">// спершу 65 + 66 = 131, потім &quot;131!&quot;</span></code></pre><div class="lab">Що виведе</div><pre class="out">131
+AB
+131!</pre></div>
+<p><code>char</code> і <code>String</code> — різні речі: <code>&#x27;A&#x27;</code> — один символ (примітив), <code>&quot;A&quot;</code> — рядок (об'єкт), навіть якщо в ньому одна літера. Порожнього <code>char</code> не буває:</p>
+<div class="ex"><pre class="code"><code><span class="t">char</span> letter = <span class="s">&quot;A&quot;</span>;</code></pre><div class="lab bad">Помилка компіляції — програма не запуститься</div><pre class="err">error: incompatible types: String cannot be converted to char
+char letter = &quot;A&quot;;
+              ^</pre><p class="tr">Переклад: несумісні типи: String не можна перетворити в char</p></div>
+<div class="ex"><pre class="code"><code><span class="t">char</span> nothing = <span class="s">&#x27;&#x27;</span>;</code></pre><div class="lab bad">Помилка компіляції — програма не запуститься</div><pre class="err">error: empty character literal
+char nothing = &#x27;&#x27;;
+               ^</pre><p class="tr">Переклад: порожній символ: між &#x27;&#x27; нічого немає</p></div>
+<section class="quiz" id="k7"><h3>Перевір себе <span class="cnt">(10 питань)</span></h3>
+<p class="qhint">Вибери відповідь у кожному питанні. Правильно чи ні — скаже вчитель, тож думай сам, не вгадуй.</p>
+<div class="qs"></div></section></section><section class="s" id="s8"><h2><span class="num">8.</span>boolean — так чи ні</h2><p><code>boolean</code> має лише два значення: <code>true</code> (правда) і <code>false</code> (неправда). Він потрібен для умов і «прапорців»: чи увімкнене світло, чи гравець живий, чи є квиток.</p>
+<p>Значення boolean найчастіше отримують <b>з порівняння</b>: <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code>, <code>==</code> (дорівнює), <code>!=</code> (не дорівнює). А <code>!</code> перевертає значення: <code>!true</code> = <code>false</code>.</p>
+<div class="ex"><pre class="code"><code><span class="t">int</span> age = <span class="n">15</span>;
+<span class="t">boolean</span> adult = age &gt;= <span class="n">18</span>;
+<span class="t">boolean</span> teen = age &gt;= <span class="n">13</span>;
+<span class="t">boolean</span> hasTicket = <span class="k">true</span>;
+<span class="t">System</span>.out.println(adult);
+<span class="t">System</span>.out.println(teen);
+<span class="t">System</span>.out.println(!hasTicket);
+<span class="t">System</span>.out.println(age == <span class="n">15</span>);
+<span class="t">System</span>.out.println(age != <span class="n">15</span>);</code></pre><div class="lab">Що виведе</div><pre class="out">false
+true
+false
+true
+false</pre></div>
+<div class="box trap"><div class="bt">⚠ Пастка</div><p>У C чи Python <code>1</code> можна вважати «правдою». <b>У Java — ні.</b> <code>boolean</code> і числа не перетворюються одне в одне ніяк, навіть через <code>(int)</code>.</p></div>
+<div class="ex"><pre class="code"><code><span class="t">boolean</span> on = <span class="n">1</span>;</code></pre><div class="lab bad">Помилка компіляції — програма не запуститься</div><pre class="err">error: incompatible types: int cannot be converted to boolean
+boolean on = 1;
+             ^</pre><p class="tr">Переклад: несумісні типи: int не можна перетворити в boolean</p></div>
+<div class="ex"><pre class="code"><code><span class="t">int</span> x = <span class="k">true</span>;</code></pre><div class="lab bad">Помилка компіляції — програма не запуститься</div><pre class="err">error: incompatible types: boolean cannot be converted to int
+int x = true;
+        ^</pre><p class="tr">Переклад: несумісні типи: boolean не можна перетворити в int</p></div>
+<div class="box rule"><div class="bt">Головне</div><ul><li><code>=</code> — поклади значення; <code>==</code> — порівняй. <code>if (x = 5)</code> — помилка, треба <code>if (x == 5)</code> (<code>if</code> — «якщо», умови будуть у темі 4).</li><li>Назви boolean-змінних зазвичай починаються з <code>is</code>, <code>has</code>, <code>can</code>: <code>isReady</code>, <code>hasKey</code>, <code>canJump</code>. Тоді код читається як речення: <code>if (hasKey)</code> — «якщо є ключ».</li></ul></div>
+<div class="box int"><div class="bt">Для співбесіди</div><p><b>Скільки пам'яті займає boolean?</b> Чесна відповідь: специфікація Java (офіційний опис правил мови) не фіксує розмір. Зазвичай JVM відводить 1 байт для поля (змінної класу, розділ 16 (частина 8)) чи елемента масиву (тема 8), хоча інформації там лише 1 біт.</p></div>
+<section class="quiz" id="k8"><h3>Перевір себе <span class="cnt">(10 питань)</span></h3>
+<p class="qhint">Вибери відповідь у кожному питанні. Правильно чи ні — скаже вчитель, тож думай сам, не вгадуй.</p>
+<div class="qs"></div></section></section><section class="s" id="summary"><h2><span class="num">✔</span>Підсумок частини 4</h2><div class="sumgrid"><div class="sum must"><h3>Знати напам'ять</h3><ul><li><code>double</code> — дробові числа за замовчуванням, з <b>крапкою</b>; для <code>float</code> треба <code>f</code>: <code>3.14f</code></li><li><code>0.1 + 0.2</code> не дорівнює <code>0.3</code>: не порівнюй double через <code>==</code>; гроші — не в double</li><li><code>5 / 0</code> — помилка під час роботи; <code>5.0 / 0</code> — <code>Infinity</code></li><li><code>char</code> — один символ в <b>одинарних</b> лапках; всередині — номер: <code>&#x27;A&#x27;</code> = 65, <code>&#x27;a&#x27;</code> = 97, <code>&#x27;0&#x27;</code> = 48</li><li><code>&#x27;A&#x27; + 1</code> = 66 (число); <code>(char) (&#x27;A&#x27; + 1)</code> = <code>B</code>; <code>&#x27;7&#x27; - &#x27;0&#x27;</code> = 7</li><li><code>&#x27;A&#x27; + &#x27;B&#x27;</code> = 131, а <code>&quot;&quot; + &#x27;A&#x27; + &#x27;B&#x27;</code> = <code>AB</code></li><li><code>\n</code> — новий рядок, <code>\t</code> — відступ, <code>\&quot;</code> — лапки в тексті, <code>\\</code> — зворотна риска</li><li><code>boolean</code> — тільки <code>true</code> або <code>false</code>, не 0 і 1; порівняння дають boolean; <code>!</code> перевертає</li></ul></div><div class="sum read"><h3>Досить прочитати і розуміти</h3><ul><li>значущі цифри, запис <code>1.5e3</code></li><li><code>NaN</code> і чому він не дорівнює сам собі</li><li>таблиця номерів Unicode і запис <code>\u0410</code></li><li>скільки пам'яті займає boolean</li></ul></div></div></section>
+<section class="s" id="report"><div class="qbar"><button id="copy">Надіслати на перевірку</button></div><div id="cmsg" aria-live="polite"></div></section>
+<footer>Наступна частина — 5. «Текст: String». Її дасть учитель після перерви. Сторінка працює і без інтернету.</footer>
+</div><script>const QZ={"k6": [["Чи скомпілюється цей код?<pre class=\"code\"><code><span class=\"t\">float</span> t = <span class=\"n\">36.6</span>;</code></pre>", ["Так, скомпілюється і запуститься", "Ні, буде помилка компіляції"]], ["Що виведе програма? Вибери точний вивід.<pre class=\"code\"><code><span class=\"t\">System</span>.out.println(<span class=\"n\">0.1</span> + <span class=\"n\">0.2</span> == <span class=\"n\">0.3</span>);</code></pre>", ["<pre class=\"opt\">false</pre>", "<pre class=\"opt\">0.3</pre>", "<pre class=\"opt\">true</pre>", "<pre class=\"opt\">Помилка компіляції</pre>"]], ["Що виведе програма? Вибери точний вивід.<pre class=\"code\"><code><span class=\"t\">System</span>.out.println(<span class=\"n\">10.0</span> / <span class=\"n\">0</span>);</code></pre>", ["<pre class=\"opt\">0</pre>", "<pre class=\"opt\">NaN</pre>", "<pre class=\"opt\">Infinity</pre>", "<pre class=\"opt\">Помилка: ділення на нуль</pre>"]], ["Що виведе програма? Вибери точний вивід.<pre class=\"code\"><code><span class=\"t\">System</span>.out.println(<span class=\"n\">2.5e2</span>);</code></pre>", ["<pre class=\"opt\">2.5e2</pre>", "<pre class=\"opt\">2.52</pre>", "<pre class=\"opt\">250.0</pre>", "<pre class=\"opt\">25.0</pre>"]], ["У чому найкраще зберігати суму на рахунку в банку?", ["У <code>long</code> у копійках (або <code>BigDecimal</code>)", "У <code>float</code> у гривнях", "У <code>int</code> у гривнях, копійки не потрібні", "У <code>double</code> у гривнях"]], ["Що буде, коли запустити цей код?<pre class=\"code\"><code><span class=\"t\">System</span>.out.println(<span class=\"s\">&quot;A&quot;</span>);\n<span class=\"t\">System</span>.out.println(<span class=\"n\">7</span> / <span class=\"n\">0</span>);\n<span class=\"t\">System</span>.out.println(<span class=\"s\">&quot;B&quot;</span>);</code></pre>", ["Виведе A, Infinity, B", "Виведе A, потім програма зупиниться з <code>ArithmeticException</code>; B не виведеться", "Помилка компіляції, нічого не виведе", "Виведе A і B, а рядок з діленням пропустить"]], ["Що виведе програма? Вибери точний вивід.<pre class=\"code\"><code><span class=\"t\">System</span>.out.println(<span class=\"n\">1.5</span> + <span class=\"n\">1.5</span>);</code></pre>", ["<pre class=\"opt\">3</pre>", "<pre class=\"opt\">1.51.5</pre>", "<pre class=\"opt\">3.0</pre>", "<pre class=\"opt\">3.00</pre>"]], ["Що виведе програма? Вибери точний вивід.<pre class=\"code\"><code><span class=\"t\">System</span>.out.println(<span class=\"n\">7.0</span> / <span class=\"n\">2</span>);</code></pre>", ["<pre class=\"opt\">4</pre>", "<pre class=\"opt\">3</pre>", "<pre class=\"opt\">3.0</pre>", "<pre class=\"opt\">3.5</pre>"]], ["Чи скомпілюється цей код?<pre class=\"code\"><code><span class=\"t\">double</span> price = <span class=\"n\">9</span>,<span class=\"n\">99</span>;</code></pre>", ["Так, скомпілюється і запуститься", "Ні, буде помилка компіляції"]], ["Що виведе програма? Вибери точний вивід.<pre class=\"code\"><code><span class=\"t\">System</span>.out.println(<span class=\"n\">0.0</span> / <span class=\"n\">0</span> == <span class=\"n\">0.0</span> / <span class=\"n\">0</span>);</code></pre>", ["<pre class=\"opt\">false</pre>", "<pre class=\"opt\">true</pre>", "<pre class=\"opt\">Помилка компіляції</pre>", "<pre class=\"opt\">NaN</pre>"]], ["Скільки значущих цифр приблизно зберігає <code>double</code>?", ["100", "15–16", "6–7", "2"]]], "k7": [["Що виведе програма? Вибери точний вивід.<pre class=\"code\"><code><span class=\"t\">char</span> c = <span class=\"s\">&#x27;C&#x27;</span>;\n<span class=\"t\">System</span>.out.println(c + <span class=\"n\">2</span>);</code></pre>", ["<pre class=\"opt\">Помилка компіляції</pre>", "<pre class=\"opt\">C2</pre>", "<pre class=\"opt\">69</pre>", "<pre class=\"opt\">E</pre>"]], ["Що виведе програма? Вибери точний вивід.<pre class=\"code\"><code><span class=\"t\">char</span> c = <span class=\"s\">&#x27;x&#x27;</span>;\nc++;\n<span class=\"t\">System</span>.out.println(c);</code></pre>", ["<pre class=\"opt\">x1</pre>", "<pre class=\"opt\">x</pre>", "<pre class=\"opt\">121</pre>", "<pre class=\"opt\">y</pre>"]], ["Що виведе програма? Вибери точний вивід.<pre class=\"code\"><code><span class=\"t\">System</span>.out.println(<span class=\"s\">&#x27;1&#x27;</span> + <span class=\"s\">&#x27;2&#x27;</span>);</code></pre>", ["<pre class=\"opt\">3</pre>", "<pre class=\"opt\">&#x27;1&#x27;&#x27;2&#x27;</pre>", "<pre class=\"opt\">12</pre>", "<pre class=\"opt\">99</pre>"]], ["Що виведе програма? Вибери точний вивід.<pre class=\"code\"><code><span class=\"t\">System</span>.out.println(<span class=\"s\">&quot;&quot;</span> + <span class=\"s\">&#x27;1&#x27;</span> + <span class=\"s\">&#x27;2&#x27;</span>);</code></pre>", ["<pre class=\"opt\">3</pre>", "<pre class=\"opt\">Помилка компіляції</pre>", "<pre class=\"opt\">99</pre>", "<pre class=\"opt\">12</pre>"]], ["Що виведе програма? Вибери точний вивід.<pre class=\"code\"><code><span class=\"t\">System</span>.out.println(<span class=\"s\">&#x27;9&#x27;</span> - <span class=\"s\">&#x27;0&#x27;</span> + <span class=\"n\">1</span>);</code></pre>", ["<pre class=\"opt\">Помилка компіляції</pre>", "<pre class=\"opt\">10</pre>", "<pre class=\"opt\">58</pre>", "<pre class=\"opt\">91</pre>"]], ["Як вивести в консоль текст з лапками: <code>Книга &quot;Кобзар&quot;</code>?", ["<code>System.out.println(&quot;Книга &#x27;&#x27;Кобзар&#x27;&#x27;&quot;);</code>", "<code>System.out.println(&quot;Книга \\&quot;Кобзар\\&quot;&quot;);</code>", "<code>System.out.println(&#x27;Книга &quot;Кобзар&quot;&#x27;);</code>", "<code>System.out.println(&quot;Книга &quot;Кобзар&quot;&quot;);</code>"]], ["Чи скомпілюється цей код?<pre class=\"code\"><code><span class=\"t\">char</span> c = <span class=\"s\">&#x27;AB&#x27;</span>;</code></pre>", ["Так, скомпілюється і запуститься", "Ні, буде помилка компіляції"]], ["Що виведе програма? Вибери точний вивід.<pre class=\"code\"><code><span class=\"t\">char</span> c = <span class=\"s\">&#x27;a&#x27;</span>;\n<span class=\"t\">System</span>.out.println((<span class=\"t\">char</span>) (c - <span class=\"n\">32</span>));</code></pre>", ["<pre class=\"opt\">A</pre>", "<pre class=\"opt\">a</pre>", "<pre class=\"opt\">Помилка компіляції</pre>", "<pre class=\"opt\">65</pre>"]], ["Що виведе програма? Вибери точний вивід.<pre class=\"code\"><code><span class=\"t\">System</span>.out.println(<span class=\"s\">&quot;A\\nB&quot;</span>);</code></pre>", ["<pre class=\"opt\">A\nB</pre>", "<pre class=\"opt\">A B</pre>", "<pre class=\"opt\">AB</pre>", "<pre class=\"opt\">A\\nB</pre>"]], ["Що виведе програма? Вибери точний вивід.<pre class=\"code\"><code><span class=\"t\">System</span>.out.println((<span class=\"t\">int</span>) <span class=\"s\">&#x27;B&#x27;</span> - (<span class=\"t\">int</span>) <span class=\"s\">&#x27;A&#x27;</span>);</code></pre>", ["<pre class=\"opt\">66</pre>", "<pre class=\"opt\">1</pre>", "<pre class=\"opt\">&#x27;B&#x27; - &#x27;A&#x27;</pre>", "<pre class=\"opt\">BA</pre>"]]], "k8": [["Що виведе програма? Вибери точний вивід.<pre class=\"code\"><code><span class=\"t\">int</span> t = <span class=\"n\">20</span>;\n<span class=\"t\">boolean</span> warm = t &gt; <span class=\"n\">18</span>;\n<span class=\"t\">System</span>.out.println(!warm);</code></pre>", ["<pre class=\"opt\">20</pre>", "<pre class=\"opt\">true</pre>", "<pre class=\"opt\">!true</pre>", "<pre class=\"opt\">false</pre>"]], ["Чи скомпілюється цей код?<pre class=\"code\"><code><span class=\"t\">boolean</span> ok = <span class=\"n\">0</span>;</code></pre>", ["Так, скомпілюється і запуститься", "Ні, буде помилка компіляції"]], ["Яка назва найкраща для boolean «чи гра на паузі»?", ["<code>p</code>", "<code>isPaused</code>", "<code>PAUSED_GAME</code>", "<code>pause</code>"]], ["Що виведе програма? Вибери точний вивід.<pre class=\"code\"><code><span class=\"t\">int</span> a = <span class=\"n\">7</span>;\n<span class=\"t\">System</span>.out.println(a == <span class=\"n\">7</span>);\n<span class=\"t\">System</span>.out.println(a != <span class=\"n\">7</span>);</code></pre>", ["<pre class=\"opt\">a == 7\na != 7</pre>", "<pre class=\"opt\">true\ntrue</pre>", "<pre class=\"opt\">true\nfalse</pre>", "<pre class=\"opt\">7\n7</pre>"]], ["Що виведе програма? Вибери точний вивід.<pre class=\"code\"><code><span class=\"t\">int</span> a = <span class=\"n\">3</span>, b = <span class=\"n\">5</span>;\n<span class=\"t\">System</span>.out.println(a &gt; b);</code></pre>", ["<pre class=\"opt\">3 &gt; 5</pre>", "<pre class=\"opt\">Помилка компіляції</pre>", "<pre class=\"opt\">true</pre>", "<pre class=\"opt\">false</pre>"]], ["Що виведе програма? Вибери точний вивід.<pre class=\"code\"><code><span class=\"t\">boolean</span> x = <span class=\"n\">10</span> &gt;= <span class=\"n\">10</span>;\n<span class=\"t\">System</span>.out.println(x);</code></pre>", ["<pre class=\"opt\">10</pre>", "<pre class=\"opt\">Помилка компіляції</pre>", "<pre class=\"opt\">true</pre>", "<pre class=\"opt\">false</pre>"]], ["Що виведе програма? Вибери точний вивід.<pre class=\"code\"><code><span class=\"t\">boolean</span> ok = <span class=\"k\">true</span>;\n<span class=\"t\">System</span>.out.println(!!ok);</code></pre>", ["<pre class=\"opt\">!!true</pre>", "<pre class=\"opt\">Помилка компіляції</pre>", "<pre class=\"opt\">true</pre>", "<pre class=\"opt\">false</pre>"]], ["Чи скомпілюється цей код?<pre class=\"code\"><code><span class=\"t\">boolean</span> b = <span class=\"k\">false</span>;\nb = <span class=\"n\">5</span> &gt; <span class=\"n\">3</span>;</code></pre>", ["Так, скомпілюється і запуститься", "Ні, буде помилка компіляції"]], ["Чи скомпілюється цей код?<pre class=\"code\"><code><span class=\"t\">boolean</span> b = <span class=\"s\">&quot;false&quot;</span>;</code></pre>", ["Так, скомпілюється і запуститься", "Ні, буде помилка компіляції"]], ["Що дає порівняння <code>7 != 7</code>?", ["<code>7</code>", "<code>true</code>", "<code>false</code>", "<code>0</code>"]]]};const PART=4;const PTITLE="Дробові числа, символи, true і false";
+const SNAMES={"s6": "розділ 6 «Дробові числа: double і float»", "s7": "розділ 7 «char — один символ»", "s8": "розділ 8 «boolean — так чи ні»"};const QORDER=[["k6", "Розділ 6"], ["k7", "Розділ 7"], ["k8", "Розділ 8"]];
+const LET = "АБВГДЕ";
+const AKEY = "java1v2-part" + PART;
+let R; try { R = JSON.parse(localStorage.getItem(AKEY)) || {}; } catch (e) { R = {}; }
+R.ans = R.ans || {}; R.unclear = R.unclear || []; R.q = R.q || "";
+const saveR = () => { try { localStorage.setItem(AKEY, JSON.stringify(R)); } catch (e) {} };
+document.querySelectorAll("section.quiz").forEach(sec => {
+  const items = QZ[sec.id], box = sec.querySelector(".qs"), A = R.ans[sec.id] = R.ans[sec.id] || {};
+  box.innerHTML = items.map((q, i) => `<fieldset class="q"><legend><b>${i + 1}.</b></legend><div class="qt">${q[0]}</div>` +
+    q[1].map((o, k) => `<label class="o"><input type="radio" name="${sec.id}_${i}" value="${k}"${A[i] === k ? " checked" : ""}><b class="let">${LET[k]})</b><span>${o}</span></label>`).join("") +
+    `</fieldset>`).join("");
+  box.addEventListener("change", e => { A[+e.target.name.split("_")[1]] = +e.target.value; saveR(); });
+});
+
+document.querySelectorAll("section.quiz").forEach(sec => sec.addEventListener("change", e => e.target.closest("fieldset").classList.remove("miss")));
+function reportText() {
+  const L = [`Java · Тема 1 · Частина ${PART} «${PTITLE}»`, ""], miss = [];
+  QORDER.forEach(([id, name]) => {
+    const a = R.ans[id] || {}, s = [], m = [];
+    for (let i = 0; i < QZ[id].length; i++) { if (a[i] === undefined) m.push(i); s.push(`${i + 1}-${a[i] === undefined ? "?" : LET[a[i]]}`); }
+    L.push(`${name}: ${s.join(" ")}`);
+    if (m.length) miss.push([id, name, m]);
+  });
+  return [L.join("\n"), miss];
+}
+document.getElementById("copy").addEventListener("click", async () => {
+  const [t, miss] = reportText(), m = document.getElementById("cmsg");
+  let ok = false;
+  try { await navigator.clipboard.writeText(t); ok = true; } catch (e) {
+    const ta = document.createElement("textarea"); ta.value = t; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select();
+    try { ok = document.execCommand("copy"); } catch (e2) {} ta.remove();
+  }
+  document.querySelectorAll("fieldset.miss").forEach(f => f.classList.remove("miss"));
+  miss.forEach(([id, , idx]) => idx.forEach(i => document.querySelectorAll(`#${id} fieldset.q`)[i].classList.add("miss")));
+  let h = "";
+  if (!ok) h += `<div class="msg bad">✗ <b>Не скопіювалося.</b> Зроби скриншоти своїх відповідей.</div>`;
+  if (miss.length) {
+    const links = miss.map(([id, name, idx]) => `${name}: ` + idx.map(i => `<a href="#" data-q="${id}" data-i="${i}">№${i + 1}</a>`).join(", ")).join("; ");
+    h += `<div class="msg warn">⚠ <b>Не всі відповіді дано</b> — ${miss.reduce((s, x) => s + x[2].length, 0)} шт.: ${links}. Вони позначені червоним. Дай відповіді і натисни ще раз.</div>`;
+  }
+  if (ok) h += `<div class="msg good">${miss.length ? "Скопійовано, але з пропусками." : "✓ <b>Скопійовано.</b>"}</div>`;
+  m.innerHTML = h;
+  m.querySelectorAll("a[data-q]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); document.querySelectorAll(`#${a.dataset.q} fieldset.q`)[+a.dataset.i].scrollIntoView({behavior: "smooth", block: "center"}); }));
+});
+</script></body></html>
