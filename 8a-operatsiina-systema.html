@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Операційна система · 8-А</title>
+<style>
+  * { box-sizing: border-box; }
+  :root { --a: #0f766e; --a2: #ecfdf5; }
+  body { margin: 0; background: #e9ecef; color: #111; font: 19px/1.4 "Segoe UI", Roboto, Arial, sans-serif; }
+  .sheet { max-width: 1120px; margin: 12px auto; background: #fff; border: 1px solid #c9ced3; padding: 14px 24px 18px; }
+  section { margin-top: 20px; }
+  h1 { font-size: 30px; margin: 0 0 8px; text-wrap: balance; }
+  h1 span { font-weight: 400; color: #555; font-size: 19px; }
+  h2 { font-size: 23px; margin: 0 0 8px; color: var(--a); border-bottom: 3px solid var(--a); padding-bottom: 2px; text-wrap: balance; }
+  h2 .no { display: inline-block; background: var(--a); color: #fff; border-radius: 50%; width: 1.6em; line-height: 1.6em; text-align: center; font-size: 19px; margin-right: 4px; }
+  h3 { margin: 0 0 4px; font-size: 20px; color: var(--a); }
+  p { margin: 0 0 8px; }
+  ol, ul { margin: 0 0 8px; padding-left: 1.4em; } li { margin-bottom: 3px; }
+  code { font-family: Consolas, "Courier New", monospace; font-weight: 700; background: #f1f3f5; padding: 0 3px; border-radius: 3px; }
+  pre { font-family: Consolas, Menlo, "Courier New", monospace; font-weight: 700; font-size: 17px; line-height: 1.4; background: #f4f6f9; border-left: 6px solid var(--a); border-radius: 4px; padding: 10px 12px; margin: 4px 0 10px; overflow-x: auto; }
+  pre.out { background: #f3faf4; border-left-color: #1a7f37; color: #14532d; }
+  .q pre { font-size: 16px; padding: 4px 8px; margin: 0 0 6px; }
+  .big { background: #fff6dd; border-left: 5px solid #c79100; padding: 8px 12px; }
+  .star { background: #eef8ee; border-left: 5px solid #1a7f37; padding: 6px 12px; margin-top: 8px; }
+  .rule { background: var(--a2); border-left: 5px solid var(--a); padding: 8px 12px; }
+  .ok { color: #1a7f37; } .bad { color: #b42318; }
+  .three { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+  .card { border: 2px solid #d5dae0; border-radius: 10px; padding: 8px 12px; } .card p { margin: 0; font-size: 18px; }
+  .wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; margin: 0 0 10px; font-size: 18px; }
+  td, th { border: 1px solid #c9ced3; padding: 4px 9px; text-align: left; vertical-align: top; }
+  th { background: #eef2f6; }
+  .num td { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  canvas.code { display: block; max-width: 100%; background: #f4f6f9; border-left: 6px solid var(--a); border-radius: 4px; margin: 4px 0 10px; }
+  .shot { display: block; max-width: 760px; width: 100%; height: auto; border: 1px solid #d5dae0; border-radius: 6px; margin: 4px 0 10px; }
+  button { font: inherit; font-size: 17px; padding: 4px 12px; border: 2px solid var(--a); border-radius: 5px; background: var(--a); color: #fff; font-weight: 700; cursor: pointer; }
+  .q button, button.ghost { background: #fff; color: var(--a); }
+  button:disabled { opacity: .55; cursor: default; }
+  button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #f5b400; outline-offset: 1px; }
+  .quiz { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 8px; margin-bottom: 4px; }
+  .q { border: 1px solid #d5dae0; border-radius: 6px; padding: 8px 12px; min-width: 0; }
+  .q p { margin-bottom: 6px; }
+  .ans { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  input { font: 700 19px Consolas, "Courier New", monospace; width: 9em; max-width: 100%; padding: 4px 8px; border: 2px solid #9aa4ae; border-radius: 5px; }
+  select { font: 700 17px "Segoe UI", Arial, sans-serif; padding: 5px 6px; border: 2px solid #9aa4ae; border-radius: 6px; background: #fff; color: #111; max-width: 100%; cursor: pointer; }
+  .q.yes { border-color: #1a7f37; background: #f3faf4; }
+  .q.no { border-color: #b42318; background: #fdf3f2; }
+  .mark { font-weight: 700; }
+  .q.yes .mark { color: #1a7f37; } .q.no .mark { color: #b42318; }
+  .game { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: end; margin-bottom: 10px; }
+  .game label { display: flex; flex-direction: column; font-size: 17px; font-weight: 700; }
+  .bugs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+  .bug { border: 2px dashed #9aa4ae; border-radius: 8px; padding: 4px 12px; font-weight: 700; color: #666; }
+  .bug.on { border-style: solid; border-color: #1a7f37; background: #f3faf4; color: #1a7f37; }
+  .gm { font-weight: 700; min-height: 1.4em; }
+  .score { position: sticky; bottom: 0; background: #fff; border-top: 3px solid var(--a); padding: 6px 0; font-weight: 700; font-size: 21px; margin-top: 14px; }
+  @media (max-width: 600px) { .sheet { padding: 10px 14px; margin: 0; } h1 { font-size: 25px; } }
+
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 10px; margin-bottom: 10px; }
+  .layers { display: grid; gap: 6px; max-width: 760px; margin: 6px 0 12px; }
+  .layers div { border: 2px solid #9aa4ae; border-radius: 10px; padding: 8px 14px; text-align: center; font-weight: 700; }
+  .layers small { display: block; font-weight: 400; font-size: 16px; }
+  .layers .os { border-color: var(--a); background: var(--a2); border-width: 3px; }
+  .layers .arr { border: 0; padding: 0; color: #666; font-size: 18px; line-height: 1; }
+  .rep { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 8px; }
+  .rep label { display: block; font-weight: 700; font-size: 17px; }
+  .rep input { width: 100%; font-family: "Segoe UI", Arial, sans-serif; font-size: 18px; }
+  #rsum { border: 3px solid #1a7f37; background: #f3faf4; border-radius: 10px; padding: 10px 14px; font-weight: 700; margin-top: 8px; }
+  kbd { font: 700 16px Consolas, monospace; border: 2px solid #9aa4ae; border-bottom-width: 3px; border-radius: 5px; padding: 0 5px; background: #fff; }
+  .steps { counter-reset: s; list-style: none; padding-left: 0; }
+  .steps > li { counter-increment: s; position: relative; padding-left: 2.2em; margin-bottom: 8px; }
+  .steps > li::before { content: counter(s); position: absolute; left: 0; top: 0; background: var(--a); color: #fff; border-radius: 50%; width: 1.6em; line-height: 1.6em; text-align: center; font-weight: 700; font-size: 16px; }
+  .gseq { font: 700 17px Consolas, monospace; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <h1>Операційна система: хто керує комп'ютером <span>· 8-А · 03.12</span></h1>
+<p class="big">Натискаєш кнопку — і за хвилину бачиш робочий стіл. Хто запускає програми, пам'ятає, де лежить кожен файл, і «домовляється» з принтером? <b>Операційна система.</b> Сьогодні розберемо, з чого вона складається, дослідимо ОС свого комп'ютера і попросимо її попрацювати на нас через Python.</p>
+  <section><h2><span class="no">1</span> Що таке операційна система</h2>
+<p><b>Операційна система (ОС)</b> — головна програма комп'ютера. Вона запускається першою, керує всіма частинами комп'ютера і дає іншим програмам ними користуватися. Без ОС комп'ютер — лише «залізо», яке нічого не вміє.</p>
+<div class="layers">
+<div>🙂 Ти — користувач<small>натискаєш, вводиш, дивишся</small></div><div class="arr">▲▼</div>
+<div>Прикладні програми<small>браузер, Thonny, Word, гра — те, чим ти користуєшся</small></div><div class="arr">▲▼</div>
+<div class="os">Операційна система<small>Windows, Linux, macOS, Android, iOS</small></div><div class="arr">▲▼</div>
+<div>Апаратне забезпечення («залізо»)<small>процесор, пам'ять, диск, клавіатура, монітор, принтер</small></div>
+</div>
+<p>Програми не працюють із «залізом» напряму — вони просять ОС. Приклад: ти натискаєш «Зберегти» у Word → Word просить ОС → ОС знаходить на диску вільне місце → драйвер диска передає файл на диск → ОС каже Word: «Готово».</p>
+<p class="rule">ОС схожа на диспетчера в аеропорту: літаків (програм) багато, а злітна смуга (процесор) одна. Диспетчер дуже швидко дає смугу то одному, то іншому — і всі літають без аварій.</p>
+<h3>Які бувають ОС</h3>
+<div class="wrap"><table><tr><th>ОС</th><th>Де працює</th><th>Хто робить</th></tr>
+<tr><td><b>Windows</b></td><td>більшість комп'ютерів і ноутбуків, зокрема в нашому класі</td><td>Microsoft</td></tr>
+<tr><td><b>macOS</b></td><td>комп'ютери Mac</td><td>Apple</td></tr>
+<tr><td><b>Linux</b> (Ubuntu, Linux Mint та інші)</td><td>комп'ютери, більшість серверів інтернету, усі найпотужніші суперкомп'ютери</td><td>тисячі програмістів світу; код відкритий і безкоштовний</td></tr>
+<tr><td><b>Android</b></td><td>більшість смартфонів, планшети, телевізори</td><td>Google (усередині — ядро Linux)</td></tr>
+<tr><td><b>iOS</b></td><td>iPhone</td><td>Apple</td></tr></table></div>
+<p>Браузер Chrome, Word чи Thonny — <b>не</b> ОС. Це прикладні програми, вони працюють поверх ОС.</p>
+  </section>
+  <section><h2><span class="no">2</span> З чого складається ОС</h2>
+<div class="two"><div class="card"><h3>Ядро</h3><p>Серце ОС. Вирішує, якій програмі коли працювати на процесорі, і роздає їм оперативну пам'ять, щоб вони не заважали одна одній.</p></div><div class="card"><h3>Драйвери</h3><p>«Перекладачі» між ОС і пристроями. Для принтера, відеокарти, мишки, Wi-Fi — свій драйвер. Без драйвера пристрій не працює або працює погано.</p></div><div class="card"><h3>Файлова система</h3><p>Порядок, за яким файли лежать на диску: папки, назви, шлях до файлу. У Windows на диску C зазвичай <b>NTFS</b>, на флешках — <b>FAT32</b> або <b>exFAT</b>.</p></div><div class="card"><h3>Інтерфейс користувача</h3><p>Те, що ти бачиш і чим керуєш: робочий стіл, меню «Пуск», вікна, Провідник. Буває <b>графічний</b> (вікна, значки, мишка) і <b>командний</b> (вводиш текстові команди).</p></div><div class="card"><h3>Службові програми</h3><p>Їх ще називають утилітами. Вони обслуговують комп'ютер: Диспетчер завдань, Параметри, перевірка диска, Захисник Windows, Диспетчер пристроїв.</p></div><div class="card"><h3>Завантажувач</h3><p>Маленька програма, яка після натискання кнопки живлення знаходить ОС на диску і запускає її ядро. Поки він працює, ти бачиш логотип.</p></div></div>
+<h3>Що робить ОС</h3>
+<div class="wrap"><table><tr><th>Робота</th><th>Що це означає</th><th>Де побачити у Windows</th></tr>
+<tr><td><b>Керує процесами</b></td><td><b>Процес</b> — програма, яка зараз працює. ОС запускає, перемикає і закриває процеси</td><td>Диспетчер завдань → «Процеси»</td></tr>
+<tr><td><b>Керує пам'яттю</b></td><td>дає кожній програмі шматок оперативної пам'яті й забирає, коли програму закрили</td><td>Диспетчер завдань → «Продуктивність» → «Пам'ять»</td></tr>
+<tr><td><b>Керує файлами</b></td><td>зберігає, знаходить, копіює, видаляє файли й папки</td><td>Провідник</td></tr>
+<tr><td><b>Керує пристроями</b></td><td>через драйвери працює з принтером, мишкою, флешкою</td><td>Диспетчер пристроїв</td></tr>
+<tr><td><b>Захищає</b></td><td>облікові записи, паролі, хто який файл може відкрити, антивірус</td><td>Параметри → «Облікові записи»</td></tr></table></div>
+<p><b>Шлях до файлу</b> показує, де він лежить: <code>C:\Users\Olia\Documents\tvir.docx</code> — диск <code>C:</code>, далі папки <code>Users</code>, <code>Olia</code>, <code>Documents</code>, а <code>tvir.docx</code> — ім'я файлу. Його частина після крапки (<code>docx</code>) — <b>розширення</b>: за ним ОС знає, якою програмою файл відкрити.</p>
+  </section>
+  <section><h2><span class="no">3</span> Хто це робить?</h2>
+<p>Для кожної ситуації вибери частину ОС, яка тут працює.</p>
+<div class="quiz"><div class="q" data-k="0"></div><div class="q" data-k="1"></div><div class="q" data-k="2"></div><div class="q" data-k="3"></div><div class="q" data-k="4"></div><div class="q" data-k="5"></div><div class="q" data-k="6"></div><div class="q" data-k="7"></div><div class="q" data-k="8"></div><div class="q" data-k="9"></div></div>
+  </section>
+  <section><h2><span class="no">4</span> Досліди ОС свого комп'ютера</h2>
+<p>Виконуй кроки й вписуй, що побачив. Унизу складеться рядок — твій звіт.</p>
+<ol class="steps">
+<li><b>Версія.</b> Натисни <kbd>Win</kbd> + <kbd>R</kbd>, введи <code>winver</code> і натисни <kbd>Enter</kbd>. У вікні видно, Windows 10 чи 11, і версію (наприклад, 23H2).</li>
+<li><b>Процеси.</b> Натисни <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Esc</kbd> — відкриється Диспетчер завдань. Якщо бачиш лише короткий список, натисни «Докладніше». На вкладці «Процеси» є заголовки <b>«Програми (число)»</b> і <b>«Фонові процеси (число)»</b>.</li>
+<li><b>Файлова система.</b> Натисни <kbd>Win</kbd> + <kbd>E</kbd> — відкриється Провідник. Вибери «Цей ПК», клацни <b>правою</b> кнопкою на диск C → «Властивості». Дивись рядок «Файлова система».</li>
+<li><b>Драйвери.</b> Клацни <b>правою</b> кнопкою на «Пуск» → «Диспетчер пристроїв». Розгорни «Відеоадаптери» — це твоя відеокарта, для неї ОС встановила драйвер.</li>
+</ol>
+<div class="rep">
+<div class="q"><label>Ім'я і прізвище<input id="nm" autocomplete="off"></label></div>
+<div class="q"><label>Windows 10 чи 11<input data-r="Windows" autocomplete="off"></label></div>
+<div class="q"><label>Версія (у вікні winver)<input data-r="версія" autocomplete="off"></label></div>
+<div class="q"><label>Програм зараз (крок 2)<input data-r="програм" inputmode="numeric" autocomplete="off"></label></div>
+<div class="q"><label>Фонових процесів (крок 2)<input data-r="фонових процесів" inputmode="numeric" autocomplete="off"></label></div>
+<div class="q"><label>Файлова система диска C<input data-r="диск C" autocomplete="off"></label></div>
+<div class="q"><label>Відеоадаптер<input data-r="відеоадаптер" autocomplete="off"></label></div>
+</div>
+<p id="rsum" aria-live="polite"></p>
+<p class="rule">Відкрий ще 3 вкладки браузера і подивись знову на «Програми» і «Фонові процеси». Кожна запущена програма — це процес, а часто й кілька.</p>
+  </section>
+  <section><h2><span class="no">5</span> Попроси ОС через Python</h2>
+<p>Python сам не вміє класти файли на диск — він просить ОС. Набір команд <code>os</code> («operating system») — це прохання до операційної системи.</p>
+<ol><li>Відкрий Thonny: <b>Файл → Новий</b>.</li><li>Набери програму з картинки (номери рядків не набирай).</li><li><b>Файл → Зберегти як…</b> → вибери <b>Робочий стіл</b> → назва <code>os_test.py</code>.</li><li>Запусти кнопкою <b>▶</b>. Дивись результат в <b>Оболонці</b>.</li></ol>
+<canvas class="code" data-code='&quot;import os\n\nos.makedirs(\&quot;ОС_досліди\&quot;, exist_ok=True)\nf = open(\&quot;ОС_досліди/привіт.txt\&quot;, \&quot;w\&quot;, encoding=\&quot;utf-8\&quot;)\nf.write(\&quot;Привіт від Python!\&quot;)\nf.close()\n\nprint(\&quot;Я працюю в папці:\&quot;, os.getcwd())\nprint(\&quot;Файли в ОС_досліди:\&quot;, os.listdir(\&quot;ОС_досліди\&quot;))\nprint(\&quot;Розмір файлу, байтів:\&quot;, os.path.getsize(\&quot;ОС_досліди/привіт.txt\&quot;))&quot;' role="img" aria-label="Програма"></canvas>
+<p>Вийде приблизно так (папка у кожного своя):</p><pre class="out">Я працюю в папці: C:\Users\Учень\Desktop
+Файли в ОС_досліди: ['привіт.txt']
+Розмір файлу, байтів: 27</pre>
+<div class="wrap"><table><tr><th>Рядок</th><th>Що робить</th></tr><tr><td><code>import os</code></td><td>підключає набір команд для розмови з операційною системою</td></tr><tr><td><code>os.makedirs("ОС_досліди", exist_ok=True)</code></td><td>просить ОС створити папку. <code>exist_ok=True</code> — якщо папка вже є, не сваритися</td></tr><tr><td><code>f = open(..., "w", encoding="utf-8")</code></td><td>просить ОС відкрити файл, щоб покласти в нього текст (<code>"w"</code> — write). Якщо файлу немає — ОС його створить</td></tr><tr><td><code>f.write(...)</code></td><td>кладе текст у файл</td></tr><tr><td><code>f.close()</code></td><td>закриває файл — ОС остаточно зберігає його на диск</td></tr><tr><td><code>os.getcwd()</code></td><td>питає ОС, у якій папці зараз працює програма</td></tr><tr><td><code>os.listdir(...)</code></td><td>питає ОС, які файли лежать у папці</td></tr><tr><td><code>os.path.getsize(...)</code></td><td>питає ОС розмір файлу в байтах</td></tr></table></div>
+<p class="rule">Тепер подивись на Робочий стіл: там з'явилась папка <b>ОС_досліди</b>, а в ній — файл <b>привіт.txt</b>. Відкрий його подвійним клацанням: ОС за розширенням <code>.txt</code> сама вибере Блокнот.</p>
+<div class="quiz"><div class="q" data-k="10"></div><div class="q" data-k="11"></div><div class="q" data-k="12"></div><div class="q" data-k="13"></div><div class="q" data-k="14"></div></div>
+  </section>
+  <section><h2>Тест</h2>
+<div class="quiz"><div class="q" data-k="15"></div><div class="q" data-k="16"></div><div class="q" data-k="17"></div><div class="q" data-k="18"></div><div class="q" data-k="19"></div><div class="q" data-k="20"></div><div class="q" data-k="21"></div><div class="q" data-k="22"></div><div class="q" data-k="23"></div><div class="q" data-k="24"></div><div class="q" data-k="25"></div><div class="q" data-k="26"></div><div class="q" data-k="27"></div><div class="q" data-k="28"></div><div class="q" data-k="29"></div><div class="q" data-k="30"></div><div class="q" data-k="31"></div><div class="q" data-k="32"></div><div class="q" data-k="33"></div><div class="q" data-k="34"></div></div>
+  </section>
+  <section><h2>Домашнє завдання</h2>
+<p>Вивчити, що таке операційна система і з чого вона складається.</p>
+  </section>
+  <div class="score" id="score" aria-live="polite">Правильно: 0 з 35</div>
+</div>
+<script>
+const QUIZ = [{"q": "Ти підключив новий принтер, і Windows пише «Налаштування пристрою…».", "ok": ["JUQwJUI0JUQxJTgwJUQwJUIwJUQwJUI5JUQwJUIyJUQwJUI1JUQxJTgw"], "show": "JUQwJUI0JUQxJTgwJUQwJUIwJUQwJUI5JUQwJUIyJUQwJUI1JUQxJTgw", "o": ["ядро", "драйвер", "файлова система", "інтерфейс", "службова програма", "завантажувач"], "code": ""}, {"q": "Твір лежить у папці «Документи», і ти завжди знаходиш його за шляхом.", "ok": ["JUQxJTg0JUQwJUIwJUQwJUI5JUQwJUJCJUQwJUJFJUQwJUIyJUQwJUIwJUQxJTgxJUQwJUI4JUQxJTgxJUQxJTgyJUQwJUI1JUQwJUJDJUQwJUIw"], "show": "JUQxJTg0JUQwJUIwJUQwJUI5JUQwJUJCJUQwJUJFJUQwJUIyJUQwJUIwJTIwJUQxJTgxJUQwJUI4JUQxJTgxJUQxJTgyJUQwJUI1JUQwJUJDJUQwJUIw", "o": ["ядро", "драйвер", "файлова система", "інтерфейс", "службова програма", "завантажувач"], "code": ""}, {"q": "Грає музика, відкритий браузер і Thonny — і процесор встигає для всіх.", "ok": ["JUQxJThGJUQwJUI0JUQxJTgwJUQwJUJF"], "show": "JUQxJThGJUQwJUI0JUQxJTgwJUQwJUJF", "o": ["ядро", "драйвер", "файлова система", "інтерфейс", "службова програма", "завантажувач"], "code": ""}, {"q": "Натискаєш «Пуск» і бачиш меню з програмами.", "ok": ["JUQxJTk2JUQwJUJEJUQxJTgyJUQwJUI1JUQxJTgwJUQxJTg0JUQwJUI1JUQwJUI5JUQxJTgx"], "show": "JUQxJTk2JUQwJUJEJUQxJTgyJUQwJUI1JUQxJTgwJUQxJTg0JUQwJUI1JUQwJUI5JUQxJTgx", "o": ["ядро", "драйвер", "файлова система", "інтерфейс", "службова програма", "завантажувач"], "code": ""}, {"q": "Гра зависла, і ти закриваєш її через <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Esc</kbd>.", "ok": ["JUQxJTgxJUQwJUJCJUQxJTgzJUQwJUI2JUQwJUIxJUQwJUJFJUQwJUIyJUQwJUIwJUQwJUJGJUQxJTgwJUQwJUJFJUQwJUIzJUQxJTgwJUQwJUIwJUQwJUJDJUQwJUIw"], "show": "JUQxJTgxJUQwJUJCJUQxJTgzJUQwJUI2JUQwJUIxJUQwJUJFJUQwJUIyJUQwJUIwJTIwJUQwJUJGJUQxJTgwJUQwJUJFJUQwJUIzJUQxJTgwJUQwJUIwJUQwJUJDJUQwJUIw", "o": ["ядро", "драйвер", "файлова система", "інтерфейс", "службова програма", "завантажувач"], "code": ""}, {"q": "Після натискання кнопки живлення з диска запускається Windows.", "ok": ["JUQwJUI3JUQwJUIwJUQwJUIyJUQwJUIwJUQwJUJEJUQxJTgyJUQwJUIwJUQwJUI2JUQxJTgzJUQwJUIyJUQwJUIwJUQxJTg3"], "show": "JUQwJUI3JUQwJUIwJUQwJUIyJUQwJUIwJUQwJUJEJUQxJTgyJUQwJUIwJUQwJUI2JUQxJTgzJUQwJUIyJUQwJUIwJUQxJTg3", "o": ["ядро", "драйвер", "файлова система", "інтерфейс", "службова програма", "завантажувач"], "code": ""}, {"q": "Нова ігрова мишка не світиться, поки не встановиш програму від виробника.", "ok": ["JUQwJUI0JUQxJTgwJUQwJUIwJUQwJUI5JUQwJUIyJUQwJUI1JUQxJTgw"], "show": "JUQwJUI0JUQxJTgwJUQwJUIwJUQwJUI5JUQwJUIyJUQwJUI1JUQxJTgw", "o": ["ядро", "драйвер", "файлова система", "інтерфейс", "службова програма", "завантажувач"], "code": ""}, {"q": "Дві програми не можуть зайняти одне й те саме місце в оперативній пам'яті.", "ok": ["JUQxJThGJUQwJUI0JUQxJTgwJUQwJUJF"], "show": "JUQxJThGJUQwJUI0JUQxJTgwJUQwJUJF", "o": ["ядро", "драйвер", "файлова система", "інтерфейс", "службова програма", "завантажувач"], "code": ""}, {"q": "Ти перейменував папку, а всі файли в ній залишилися на місці.", "ok": ["JUQxJTg0JUQwJUIwJUQwJUI5JUQwJUJCJUQwJUJFJUQwJUIyJUQwJUIwJUQxJTgxJUQwJUI4JUQxJTgxJUQxJTgyJUQwJUI1JUQwJUJDJUQwJUIw"], "show": "JUQxJTg0JUQwJUIwJUQwJUI5JUQwJUJCJUQwJUJFJUQwJUIyJUQwJUIwJTIwJUQxJTgxJUQwJUI4JUQxJTgxJUQxJTgyJUQwJUI1JUQwJUJDJUQwJUIw", "o": ["ядро", "драйвер", "файлова система", "інтерфейс", "службова програма", "завантажувач"], "code": ""}, {"q": "У чорному вікні вводиш команду <code>dir</code> і бачиш список файлів.", "ok": ["JUQxJTk2JUQwJUJEJUQxJTgyJUQwJUI1JUQxJTgwJUQxJTg0JUQwJUI1JUQwJUI5JUQxJTgx"], "show": "JUQxJTk2JUQwJUJEJUQxJTgyJUQwJUI1JUQxJTgwJUQxJTg0JUQwJUI1JUQwJUI5JUQxJTgx", "o": ["ядро", "драйвер", "файлова система", "інтерфейс", "службова програма", "завантажувач"], "code": ""}, {"q": "Скільки байтів вивела програма?", "ok": ["Mjc="], "show": "Mjc=", "o": null, "code": ""}, {"q": "У тексті «Привіт від Python!» 18 символів, а байтів 27. Чому?", "ok": ["JUQxJTgzJUQwJUJBJUQxJTgwJUQwJUIwJUQxJTk3JUQwJUJEJUQxJTgxJUQxJThDJUQwJUJBJUQwJUIwJUQwJUJCJUQxJTk2JUQxJTgyJUQwJUI1JUQxJTgwJUQwJUIwJUQwJUI3JUQwJUIwJUQwJUI5JUQwJUJDJUQwJUIwJUQxJTk0MiVEMCVCMSVEMCVCMCVEMCVCOSVEMSU4MiVEMCVCOA=="], "show": "JUQxJTgzJUQwJUJBJUQxJTgwJUQwJUIwJUQxJTk3JUQwJUJEJUQxJTgxJUQxJThDJUQwJUJBJUQwJUIwJTIwJUQwJUJCJUQxJTk2JUQxJTgyJUQwJUI1JUQxJTgwJUQwJUIwJTIwJUQwJUI3JUQwJUIwJUQwJUI5JUQwJUJDJUQwJUIwJUQxJTk0JTIwMiUyMCVEMCVCMSVEMCVCMCVEMCVCOSVEMSU4MiVEMCVCOA==", "o": ["українська літера займає 2 байти", "ОС додала 9 байтів від себе", "пробіли займають по 5 байтів"], "code": ""}, {"q": "Заміни текст у рядку 5 на <code>\"Hello from Python!\"</code> (теж 18 символів). Запусти. Скільки тепер байтів?", "ok": ["MTg="], "show": "MTg=", "o": null, "code": ""}, {"q": "Запусти програму ще раз. Скільки файлів у списку?", "ok": ["MQ=="], "show": "MQ==", "o": null, "code": ""}, {"q": "Яка частина ОС відповідає за те, що файл лежить у папці й має шлях?", "ok": ["JUQxJTg0JUQwJUIwJUQwJUI5JUQwJUJCJUQwJUJFJUQwJUIyJUQwJUIwJUQxJTgxJUQwJUI4JUQxJTgxJUQxJTgyJUQwJUI1JUQwJUJDJUQwJUIw"], "show": "JUQxJTg0JUQwJUIwJUQwJUI5JUQwJUJCJUQwJUJFJUQwJUIyJUQwJUIwJTIwJUQxJTgxJUQwJUI4JUQxJTgxJUQxJTgyJUQwJUI1JUQwJUJDJUQwJUIw", "o": ["ядро", "драйвер", "файлова система", "інтерфейс", "службова програма", "завантажувач"], "code": ""}, {"q": "Операційна система — це…", "ok": ["JUQwJUIzJUQwJUJFJUQwJUJCJUQwJUJFJUQwJUIyJUQwJUJEJUQwJUIwJUQwJUJGJUQxJTgwJUQwJUJFJUQwJUIzJUQxJTgwJUQwJUIwJUQwJUJDJUQwJUIwLiVEMSU4RiVEMCVCQSVEMCVCMCVEMCVCQSVEMCVCNSVEMSU4MCVEMSU4MyVEMSU5NCVEMCVCQSVEMCVCRSVEMCVCQyVEMCVCRiVEMSU4RSVEMSU4MiVEMCVCNSVEMSU4MCVEMCVCRSVEMCVCQyVEMSU5NiVEMCVCNyVEMCVCMCVEMCVCRiVEMSU4MyVEMSU4MSVEMCVCQSVEMCVCMCVEMSU5NCVEMSU5NiVEMCVCRCVEMSU4OCVEMSU5NiVEMCVCRiVEMSU4MCVEMCVCRSVEMCVCMyVEMSU4MCVEMCVCMCVEMCVCQyVEMCVCOA=="], "show": "JUQwJUIzJUQwJUJFJUQwJUJCJUQwJUJFJUQwJUIyJUQwJUJEJUQwJUIwJTIwJUQwJUJGJUQxJTgwJUQwJUJFJUQwJUIzJUQxJTgwJUQwJUIwJUQwJUJDJUQwJUIwJTJDJTIwJUQxJThGJUQwJUJBJUQwJUIwJTIwJUQwJUJBJUQwJUI1JUQxJTgwJUQxJTgzJUQxJTk0JTIwJUQwJUJBJUQwJUJFJUQwJUJDJUQwJUJGJyVEMSU4RSVEMSU4MiVEMCVCNSVEMSU4MCVEMCVCRSVEMCVCQyUyMCVEMSU5NiUyMCVEMCVCNyVEMCVCMCVEMCVCRiVEMSU4MyVEMSU4MSVEMCVCQSVEMCVCMCVEMSU5NCUyMCVEMSU5NiVEMCVCRCVEMSU4OCVEMSU5NiUyMCVEMCVCRiVEMSU4MCVEMCVCRSVEMCVCMyVEMSU4MCVEMCVCMCVEMCVCQyVEMCVCOA==", "o": ["головна програма, яка керує комп'ютером і запускає інші програми", "процесор і пам'ять", "будь-яка програма з інтернету"], "code": ""}, {"q": "Що з цього <b>не</b> операційна система?", "ok": ["Z29vZ2xlY2hyb21l"], "show": "R29vZ2xlJTIwQ2hyb21l", "o": ["Windows", "Android", "Linux", "Google Chrome"], "code": ""}, {"q": "Яка ОС стоїть на більшості смартфонів?", "ok": ["YW5kcm9pZA=="], "show": "QW5kcm9pZA==", "o": ["Android", "Windows", "macOS"], "code": ""}, {"q": "Яка ОС стоїть на iPhone?", "ok": ["aW9z"], "show": "aU9T", "o": ["iOS", "Android", "Linux"], "code": ""}, {"q": "Яку ОС можна безкоштовно завантажити, а її код відкритий для всіх?", "ok": ["bGludXg="], "show": "TGludXg=", "o": ["Linux", "Windows", "iOS"], "code": ""}, {"q": "Частина ОС, яка роздає програмам процесор і пам'ять:", "ok": ["JUQxJThGJUQwJUI0JUQxJTgwJUQwJUJF"], "show": "JUQxJThGJUQwJUI0JUQxJTgwJUQwJUJF", "o": ["ядро", "драйвер", "файлова система", "інтерфейс", "службова програма", "завантажувач"], "code": ""}, {"q": "«Перекладач» між ОС і пристроєм:", "ok": ["JUQwJUI0JUQxJTgwJUQwJUIwJUQwJUI5JUQwJUIyJUQwJUI1JUQxJTgw"], "show": "JUQwJUI0JUQxJTgwJUQwJUIwJUQwJUI5JUQwJUIyJUQwJUI1JUQxJTgw", "o": ["ядро", "драйвер", "файлова система", "інтерфейс", "службова програма", "завантажувач"], "code": ""}, {"q": "Що запускається після кнопки живлення раніше за Windows?", "ok": ["JUQwJUI3JUQwJUIwJUQwJUIyJUQwJUIwJUQwJUJEJUQxJTgyJUQwJUIwJUQwJUI2JUQxJTgzJUQwJUIyJUQwJUIwJUQxJTg3"], "show": "JUQwJUI3JUQwJUIwJUQwJUIyJUQwJUIwJUQwJUJEJUQxJTgyJUQwJUIwJUQwJUI2JUQxJTgzJUQwJUIyJUQwJUIwJUQxJTg3", "o": ["ядро", "драйвер", "файлова система", "інтерфейс", "службова програма", "завантажувач"], "code": ""}, {"q": "Процес — це…", "ok": ["JUQwJUJGJUQxJTgwJUQwJUJFJUQwJUIzJUQxJTgwJUQwJUIwJUQwJUJDJUQwJUIwLiVEMSU4RiVEMCVCQSVEMCVCMCVEMCVCNyVEMCVCMCVEMSU4MCVEMCVCMCVEMCVCNyVEMCVCRiVEMSU4MCVEMCVCMCVEMSU4NiVEMSU4RSVEMSU5NA=="], "show": "JUQwJUJGJUQxJTgwJUQwJUJFJUQwJUIzJUQxJTgwJUQwJUIwJUQwJUJDJUQwJUIwJTJDJTIwJUQxJThGJUQwJUJBJUQwJUIwJTIwJUQwJUI3JUQwJUIwJUQxJTgwJUQwJUIwJUQwJUI3JTIwJUQwJUJGJUQxJTgwJUQwJUIwJUQxJTg2JUQxJThFJUQxJTk0", "o": ["програма, яка зараз працює", "файл на диску", "частина процесора"], "code": ""}, {"q": "Яка комбінація клавіш відкриває Диспетчер завдань?", "ok": ["Y3RybCUyQnNoaWZ0JTJCZXNj"], "show": "Q3RybCUyMCUyQiUyMFNoaWZ0JTIwJTJCJTIwRXNj", "o": ["Ctrl + Shift + Esc", "Ctrl + C", "Win + E", "Alt + F4"], "code": ""}, {"q": "Яка файлова система зазвичай на диску C у Windows?", "ok": ["bnRmcw=="], "show": "TlRGUw==", "o": ["NTFS", "Python", "Android", "HDD"], "code": ""}, {"q": "Графічний інтерфейс — це…", "ok": ["JUQwJUIyJUQxJTk2JUQwJUJBJUQwJUJEJUQwJUIwLiVEMCVCNyVEMCVCRCVEMCVCMCVEMSU4NyVEMCVCQSVEMCVCOC4lRDAlQkElRDAlQkQlRDAlQkUlRDAlQkYlRDAlQkElRDAlQjglRDAlQjklRDAlQkMlRDAlQjglRDElODglRDAlQkElRDAlQjA="], "show": "JUQwJUIyJUQxJTk2JUQwJUJBJUQwJUJEJUQwJUIwJTJDJTIwJUQwJUI3JUQwJUJEJUQwJUIwJUQxJTg3JUQwJUJBJUQwJUI4JTJDJTIwJUQwJUJBJUQwJUJEJUQwJUJFJUQwJUJGJUQwJUJBJUQwJUI4JTIwJUQwJUI5JTIwJUQwJUJDJUQwJUI4JUQxJTg4JUQwJUJBJUQwJUIw", "o": ["вікна, значки, кнопки й мишка", "текстові команди в чорному вікні", "кабель від монітора"], "code": ""}, {"q": "Шлях <code>C:\\Users\\Olia\\Documents\\tvir.docx</code>. Що тут <code>tvir.docx</code>?", "ok": ["JUQxJTk2JUQwJUJDJUQxJThGJUQxJTg0JUQwJUIwJUQwJUI5JUQwJUJCJUQxJTgz"], "show": "JUQxJTk2JUQwJUJDJyVEMSU4RiUyMCVEMSU4NCVEMCVCMCVEMCVCOSVEMCVCQiVEMSU4Mw==", "o": ["ім'я файлу", "диск", "папка"], "code": ""}, {"q": "У тому самому шляху: що означає <code>C:</code>?", "ok": ["JUQwJUI0JUQwJUI4JUQxJTgxJUQwJUJB"], "show": "JUQwJUI0JUQwJUI4JUQxJTgxJUQwJUJB", "o": ["ім'я файлу", "диск", "папка"], "code": ""}, {"q": "За чим ОС знає, якою програмою відкрити файл?", "ok": ["JUQwJUI3JUQwJUIwJUQxJTgwJUQwJUJFJUQwJUI3JUQxJTg4JUQwJUI4JUQxJTgwJUQwJUI1JUQwJUJEJUQwJUJEJUQxJThGJUQwJUJD"], "show": "JUQwJUI3JUQwJUIwJTIwJUQxJTgwJUQwJUJFJUQwJUI3JUQxJTg4JUQwJUI4JUQxJTgwJUQwJUI1JUQwJUJEJUQwJUJEJUQxJThGJUQwJUJD", "o": ["за розширенням", "за розміром", "за датою"], "code": ""}, {"q": "Чому на одному процесорі «одночасно» працюють музика, браузер і гра?", "ok": ["JUQwJUJFJUQxJTgxJUQwJUI0JUQxJTgzJUQwJUI2JUQwJUI1JUQxJTg4JUQwJUIyJUQwJUI4JUQwJUI0JUQwJUJBJUQwJUJFJUQwJUJGJUQwJUI1JUQxJTgwJUQwJUI1JUQwJUJDJUQwJUI4JUQwJUJBJUQwJUIwJUQxJTk0JUQwJUJGJUQxJTgwJUQwJUJFJUQxJTg2JUQwJUI1JUQxJTgxJUQwJUJFJUQxJTgwJUQwJUJDJUQxJTk2JUQwJUI2JUQwJUJEJUQwJUI4JUQwJUJDJUQwJUI4"], "show": "JUQwJTlFJUQwJUExJTIwJUQwJUI0JUQxJTgzJUQwJUI2JUQwJUI1JTIwJUQxJTg4JUQwJUIyJUQwJUI4JUQwJUI0JUQwJUJBJUQwJUJFJTIwJUQwJUJGJUQwJUI1JUQxJTgwJUQwJUI1JUQwJUJDJUQwJUI4JUQwJUJBJUQwJUIwJUQxJTk0JTIwJUQwJUJGJUQxJTgwJUQwJUJFJUQxJTg2JUQwJUI1JUQxJTgxJUQwJUJFJUQxJTgwJTIwJUQwJUJDJUQxJTk2JUQwJUI2JTIwJUQwJUJEJUQwJUI4JUQwJUJDJUQwJUI4", "o": ["ОС дуже швидко перемикає процесор між ними", "у кожної програми свій процесор", "вони працюють по черзі по хвилині"], "code": ""}, {"q": "Новий принтер підключено, але він не друкує. Чого найімовірніше бракує?", "ok": ["JUQwJUI0JUQxJTgwJUQwJUIwJUQwJUI5JUQwJUIyJUQwJUI1JUQxJTgwJUQwJUIw"], "show": "JUQwJUI0JUQxJTgwJUQwJUIwJUQwJUI5JUQwJUIyJUQwJUI1JUQxJTgwJUQwJUIw", "o": ["драйвера", "оперативної пам'яті", "монітора"], "code": ""}, {"q": "Диспетчер завдань, Параметри, перевірка диска — це…", "ok": ["JUQxJTgxJUQwJUJCJUQxJTgzJUQwJUI2JUQwJUIxJUQwJUJFJUQwJUIyJUQxJTk2JUQwJUJGJUQxJTgwJUQwJUJFJUQwJUIzJUQxJTgwJUQwJUIwJUQwJUJDJUQwJUI4"], "show": "JUQxJTgxJUQwJUJCJUQxJTgzJUQwJUI2JUQwJUIxJUQwJUJFJUQwJUIyJUQxJTk2JTIwJUQwJUJGJUQxJTgwJUQwJUJFJUQwJUIzJUQxJTgwJUQwJUIwJUQwJUJDJUQwJUI4", "o": ["службові програми", "драйвери", "ядро"], "code": ""}, {"q": "Що робить <code>os.listdir(\"ОС_досліди\")</code> у Python?", "ok": ["JUQwJUJGJUQwJUI4JUQxJTgyJUQwJUIwJUQxJTk0JUQwJUJFJUQxJTgxLiVEMSU4RiVEMCVCQSVEMSU5NiVEMSU4NCVEMCVCMCVEMCVCOSVEMCVCQiVEMCVCOCVEMSU5NCVEMCVCMiVEMCVCRiVEMCVCMCVEMCVCRiVEMSU4NiVEMSU5Ng=="], "show": "JUQwJUJGJUQwJUI4JUQxJTgyJUQwJUIwJUQxJTk0JTIwJUQwJTlFJUQwJUExJTJDJTIwJUQxJThGJUQwJUJBJUQxJTk2JTIwJUQxJTg0JUQwJUIwJUQwJUI5JUQwJUJCJUQwJUI4JTIwJUQxJTk0JTIwJUQwJUIyJTIwJUQwJUJGJUQwJUIwJUQwJUJGJUQxJTg2JUQxJTk2", "o": ["питає ОС, які файли є в папці", "видаляє папку", "створює папку"], "code": ""}, {"q": "Word хоче зберегти файл. До кого він звертається?", "ok": ["JUQwJUI0JUQwJUJFJUQwJUJFJUQwJUJGJUQwJUI1JUQxJTgwJUQwJUIwJUQxJTg2JUQxJTk2JUQwJUI5JUQwJUJEJUQwJUJFJUQxJTk3JUQxJTgxJUQwJUI4JUQxJTgxJUQxJTgyJUQwJUI1JUQwJUJDJUQwJUI4"], "show": "JUQwJUI0JUQwJUJFJTIwJUQwJUJFJUQwJUJGJUQwJUI1JUQxJTgwJUQwJUIwJUQxJTg2JUQxJTk2JUQwJUI5JUQwJUJEJUQwJUJFJUQxJTk3JTIwJUQxJTgxJUQwJUI4JUQxJTgxJUQxJTgyJUQwJUI1JUQwJUJDJUQwJUI4", "o": ["до операційної системи", "прямо до диска", "до монітора"], "code": ""}];
+const $ = id => document.getElementById(id);
+const KW = /^(import|print|open|for|in|if|else|while|def|return|True|False|and|or|not)$/;
+function drawCode(cv) {
+  const lines = JSON.parse(cv.dataset.code).split("\n");
+  const fs = 18, lh = 27, pad = 12, dpr = window.devicePixelRatio || 1;
+  const ctx = cv.getContext("2d");
+  const font = `${fs}px Menlo, Consolas, "DejaVu Sans Mono", monospace`;
+  ctx.font = font;
+  const cw = ctx.measureText("M").width;
+  const W = Math.ceil(pad * 2 + cw * (Math.max(...lines.map(l => l.length)) + 4));
+  const H = pad * 2 + lh * lines.length - 6;
+  cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + "px";
+  ctx.scale(dpr, dpr); ctx.font = font; ctx.textBaseline = "top";
+  lines.forEach((ln, i) => {
+    const y = pad + i * lh;
+    ctx.fillStyle = "#9ca3af"; ctx.fillText(String(i + 1).padStart(2), pad, y);
+    let x = pad + cw * 4;
+    for (const t of ln.match(/"[^"]*"|\w+|\s+|./g) || []) {
+      ctx.fillStyle = t[0] === '"' ? "#15803d" : KW.test(t) ? "#7e22ce" : /^\d+$/.test(t) ? "#c2410c" : "#111";
+      ctx.fillText(t, x, y); x += cw * t.length;
+    }
+  });
+}
+document.querySelectorAll("canvas.code").forEach(drawCode);
+const norm = v => v.toLowerCase().replace(/[\s"'«»]/g, "").replace(/,/g, ".").replace(/−/g, "-");
+const enc = v => btoa(encodeURIComponent(v));
+const dec = v => decodeURIComponent(atob(v));
+const esc = v => v.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+let right = 0;
+document.querySelectorAll(".q[data-k]").forEach(el => {
+  const k = +el.dataset.k, t = QUIZ[k];
+  const field = t.o ? `<select id="a${k}" aria-label="Відповідь ${k + 1}"><option value="">вибери</option>${t.o.map(o => `<option>${esc(o)}</option>`).join("")}</select>`
+    : `<input id="a${k}" autocomplete="off" spellcheck="false" aria-label="Відповідь ${k + 1}">`;
+  el.id = "q" + k;
+  el.innerHTML = `<p><b>${k + 1}.</b> ${t.q}</p>${t.code ? `<pre>${esc(t.code)}</pre>` : ""}<div class="ans">${field}<button data-q="${k}">Перевірити</button><span class="mark" id="m${k}"></span></div>`;
+});
+function check(k) {
+  const box = $("q" + k), f = $("a" + k), t = QUIZ[k];
+  if (box.classList.contains("yes") || box.classList.contains("no")) return;
+  if (!f.value.trim()) { f.focus(); return; }
+  const good = t.ok.includes(enc(norm(f.value)));
+  box.classList.add(good ? "yes" : "no");
+  f.disabled = true;
+  box.querySelector("button").disabled = true;
+  $("m" + k).textContent = good ? "✓ Правильно" : `✗ Правильно: ${dec(t.show)}`;
+  if (good) right++;
+  $("score").textContent = `Правильно: ${right} з ${QUIZ.length}`;
+}
+document.addEventListener("click", e => { const b = e.target.closest("button[data-q]"); if (b) check(+b.dataset.q); });
+document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id && /^a\d+$/.test(e.target.id)) check(+e.target.id.slice(1)); });
+
+const fields = [...document.querySelectorAll("[data-r]")];
+const rep = () => {
+  const name = $("nm").value.trim(), filled = fields.filter(f => f.value.trim());
+  $("rsum").textContent = `${name ? name + ": " : ""}моя ОС — ` + (filled.length ? filled.map(f => `${f.dataset.r}: ${f.value.trim()}`).join(" · ") : "ще нічого не вписано") + ` (${filled.length} з ${fields.length})`;
+};
+document.querySelectorAll(".rep input").forEach(i => i.addEventListener("input", rep));
+rep();
+
+</script>
+</body>
+</html>
