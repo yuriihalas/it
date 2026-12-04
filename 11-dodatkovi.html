@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Додаткові завдання · 11 клас</title>
+<style>
+  * { box-sizing: border-box; }
+  :root { --a: #0f766e; --a2: #ecfdf5; }
+  body { margin: 0; background: #e9ecef; color: #111; font: 19px/1.4 "Segoe UI", Roboto, Arial, sans-serif; }
+  .sheet { max-width: 1120px; margin: 12px auto; background: #fff; border: 1px solid #c9ced3; padding: 14px 24px 18px; }
+  section { margin-top: 20px; }
+  h1 { font-size: 30px; margin: 0 0 8px; text-wrap: balance; }
+  h1 span { font-weight: 400; color: #555; font-size: 19px; }
+  h2 { font-size: 23px; margin: 0 0 8px; color: var(--a); border-bottom: 3px solid var(--a); padding-bottom: 2px; text-wrap: balance; }
+  h2 .no { display: inline-block; background: var(--a); color: #fff; border-radius: 50%; width: 1.6em; line-height: 1.6em; text-align: center; font-size: 19px; margin-right: 4px; }
+  h3 { margin: 0 0 4px; font-size: 20px; color: var(--a); }
+  p { margin: 0 0 8px; }
+  ol, ul { margin: 0 0 8px; padding-left: 1.4em; } li { margin-bottom: 3px; }
+  code { font-family: Consolas, "Courier New", monospace; font-weight: 700; background: #f1f3f5; padding: 0 3px; border-radius: 3px; }
+  pre { font-family: Consolas, Menlo, "Courier New", monospace; font-weight: 700; font-size: 17px; line-height: 1.4; background: #f4f6f9; border-left: 6px solid var(--a); border-radius: 4px; padding: 10px 12px; margin: 4px 0 10px; overflow-x: auto; }
+  pre.out { background: #f3faf4; border-left-color: #1a7f37; color: #14532d; }
+  .q pre { font-size: 16px; padding: 4px 8px; margin: 0 0 6px; }
+  .big { background: #fff6dd; border-left: 5px solid #c79100; padding: 8px 12px; }
+  .star { background: #eef8ee; border-left: 5px solid #1a7f37; padding: 6px 12px; margin-top: 8px; }
+  .rule { background: var(--a2); border-left: 5px solid var(--a); padding: 8px 12px; }
+  .ok { color: #1a7f37; } .bad { color: #b42318; }
+  .three { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+  .card { border: 2px solid #d5dae0; border-radius: 10px; padding: 8px 12px; } .card p { margin: 0; font-size: 18px; }
+  .wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; margin: 0 0 10px; font-size: 18px; }
+  td, th { border: 1px solid #c9ced3; padding: 4px 9px; text-align: left; vertical-align: top; }
+  th { background: #eef2f6; }
+  .num td { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  canvas.code { display: block; max-width: 100%; background: #f4f6f9; border-left: 6px solid var(--a); border-radius: 4px; margin: 4px 0 10px; }
+  .shot { display: block; max-width: 760px; width: 100%; height: auto; border: 1px solid #d5dae0; border-radius: 6px; margin: 4px 0 10px; }
+  button { font: inherit; font-size: 17px; padding: 4px 12px; border: 2px solid var(--a); border-radius: 5px; background: var(--a); color: #fff; font-weight: 700; cursor: pointer; }
+  .q button, button.ghost { background: #fff; color: var(--a); }
+  button:disabled { opacity: .55; cursor: default; }
+  button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #f5b400; outline-offset: 1px; }
+  .quiz { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 8px; margin-bottom: 4px; }
+  .q { border: 1px solid #d5dae0; border-radius: 6px; padding: 8px 12px; min-width: 0; }
+  .q p { margin-bottom: 6px; }
+  .ans { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  input { font: 700 19px Consolas, "Courier New", monospace; width: 9em; max-width: 100%; padding: 4px 8px; border: 2px solid #9aa4ae; border-radius: 5px; }
+  select { font: 700 17px "Segoe UI", Arial, sans-serif; padding: 5px 6px; border: 2px solid #9aa4ae; border-radius: 6px; background: #fff; color: #111; max-width: 100%; cursor: pointer; }
+  .q.yes { border-color: #1a7f37; background: #f3faf4; }
+  .q.no { border-color: #b42318; background: #fdf3f2; }
+  .mark { font-weight: 700; }
+  .q.yes .mark { color: #1a7f37; } .q.no .mark { color: #b42318; }
+  .game { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: end; margin-bottom: 10px; }
+  .game label { display: flex; flex-direction: column; font-size: 17px; font-weight: 700; }
+  .bugs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+  .bug { border: 2px dashed #9aa4ae; border-radius: 8px; padding: 4px 12px; font-weight: 700; color: #666; }
+  .bug.on { border-style: solid; border-color: #1a7f37; background: #f3faf4; color: #1a7f37; }
+  .gm { font-weight: 700; min-height: 1.4em; }
+  .score { position: sticky; bottom: 0; background: #fff; border-top: 3px solid var(--a); padding: 6px 0; font-weight: 700; font-size: 21px; margin-top: 14px; }
+  @media (max-width: 600px) { .sheet { padding: 10px 14px; margin: 0; } h1 { font-size: 25px; } }
+
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 10px; margin-bottom: 10px; }
+  .layers { display: grid; gap: 6px; max-width: 760px; margin: 6px 0 12px; }
+  .layers div { border: 2px solid #9aa4ae; border-radius: 10px; padding: 8px 14px; text-align: center; font-weight: 700; }
+  .layers small { display: block; font-weight: 400; font-size: 16px; }
+  .layers .os { border-color: var(--a); background: var(--a2); border-width: 3px; }
+  .layers .arr { border: 0; padding: 0; color: #666; font-size: 18px; line-height: 1; }
+  .rep { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 8px; }
+  .rep label { display: block; font-weight: 700; font-size: 17px; }
+  .rep input { width: 100%; font-family: "Segoe UI", Arial, sans-serif; font-size: 18px; }
+  #rsum { border: 3px solid #1a7f37; background: #f3faf4; border-radius: 10px; padding: 10px 14px; font-weight: 700; margin-top: 8px; }
+  kbd { font: 700 16px Consolas, monospace; border: 2px solid #9aa4ae; border-bottom-width: 3px; border-radius: 5px; padding: 0 5px; background: #fff; }
+  .steps { counter-reset: s; list-style: none; padding-left: 0; }
+  .steps > li { counter-increment: s; position: relative; padding-left: 2.2em; margin-bottom: 8px; }
+  .steps > li::before { content: counter(s); position: absolute; left: 0; top: 0; background: var(--a); color: #fff; border-radius: 50%; width: 1.6em; line-height: 1.6em; text-align: center; font-weight: 700; font-size: 16px; }
+  .gseq { font: 700 17px Consolas, monospace; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <h1>Код, пікселі й події <span>· 11 клас · додаткові завдання</span></h1>
+<style>
+.svgw { width: 100%; height: auto; display: block; margin: 6px 0 12px; }
+.data { border: 2px dashed #9aa4ae; border-radius: 10px; padding: 8px 14px; margin: 6px 0 12px; }
+.data h3 { margin-bottom: 6px; }
+.bits { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+.bits button { background: #fff; color: #111; border: 2px solid #9aa4ae; border-radius: 8px; padding: 4px 6px; width: 64px; display: flex; flex-direction: column; align-items: center; font-weight: 400; }
+.bits svg { width: 34px; height: 44px; }
+.bits .gl { fill: #e5e7eb; stroke: #9aa4ae; stroke-width: 2; }
+.bits button.on { border-color: #c79100; background: #fff8e1; }
+.bits button.on .gl { fill: #facc15; stroke: #c79100; }
+.bits b { font: 700 20px Consolas, monospace; }
+.bits small { font-size: 15px; color: #555; }
+.mix { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 14px; align-items: center; margin: 6px 0 12px; }
+@media (max-width: 640px) { .mix { grid-template-columns: 1fr; } }
+.sw { height: 190px; border-radius: 12px; border: 2px solid #9aa4ae; }
+.mix label { display: grid; grid-template-columns: 7.5em minmax(0, 1fr) 5em; gap: 8px; align-items: center; font-weight: 700; margin-bottom: 8px; }
+.mix input[type=range] { width: 100%; border: 0; padding: 0; }
+.mix input[type=number] { width: 5em; font-size: 17px; padding: 2px 4px; }
+.pixw { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: start; margin: 6px 0 12px; }
+@media (max-width: 640px) { .pixw { grid-template-columns: 1fr; } }
+.prow { display: flex; align-items: center; gap: 2px; margin-bottom: 2px; }
+.prow button { width: min(34px, 7.4vw); height: min(34px, 7.4vw); padding: 0; border: 1px solid #9aa4ae; border-radius: 3px; background: #fff; }
+.prow button.on { background: #111; border-color: #111; }
+.prow code { margin-left: 6px; font-size: min(16px, 3.8vw); letter-spacing: 0; }
+.pic8 { width: 100%; max-width: 300px; height: auto; display: block; }
+.tr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: start; margin: 6px 0 12px; }
+@media (max-width: 700px) { .tr { grid-template-columns: 1fr; } }
+.tr svg { width: 100%; max-width: 420px; height: auto; display: block; border: 2px solid #d5dae0; border-radius: 8px; background: #fff; }
+.tbtn { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.evw { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: start; margin: 6px 0 12px; }
+@media (max-width: 700px) { .evw { grid-template-columns: 1fr; } }
+#evbox { height: 170px; border: 3px solid var(--a); border-radius: 12px; background: var(--a2); display: flex; align-items: center; justify-content: center; text-align: center; font-weight: 700; color: var(--a); user-select: none; padding: 10px; }
+#evlog { font: 700 16px Consolas, monospace; background: #1f2933; color: #e5e7eb; border-radius: 6px; padding: 8px 10px; min-height: 9.5em; margin: 8px 0 0; white-space: pre-wrap; }
+.quiz.wide { grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr)); }
+.q code { white-space: nowrap; }
+.evc td:last-child { font-weight: 700; text-align: right; }
+</style>
+<p class="big">Встиг усе раніше? Тут 8 розділів цікавих задач про код, рядки, пікселі, кольори, перетворення й події. Писати код не треба — лише читати, думати й клацати. У кожному розділі є блок «Дані»: там усе, що треба знати. Як розв'язати — вирішуй сам. Розділи можна робити в будь-якому порядку.</p>
+  <section><h2><span class="no">1</span> Що виведе console.log</h2>
+<p><code>console.log(...)</code> виводить значення у вікно Console браузера (клавіша <kbd>F12</kbd>). Нижче — короткі програми. Прочитай кожну й скажи, що з'явиться в Console. Запускати не треба.</p>
+<svg class="svgw" style="max-width:520px" viewBox="0 0 520 150" role="img" aria-label="Вікно Console у браузері: команда console.log(2 + 3) і результат 5">
+<rect x="1" y="1" width="518" height="148" rx="8" fill="#1f2933" stroke="#9aa4ae"/>
+<rect x="1" y="1" width="518" height="34" rx="8" fill="#323f4b"/><rect x="1" y="26" width="518" height="9" fill="#323f4b"/>
+<text x="18" y="24" font-size="15" fill="#9aa4ae" font-family="Segoe UI, Arial">Elements</text>
+<text x="104" y="24" font-size="15" fill="#fff" font-weight="700" font-family="Segoe UI, Arial">Console</text>
+<rect x="100" y="31" width="64" height="3" fill="#60a5fa"/>
+<text x="190" y="24" font-size="15" fill="#9aa4ae" font-family="Segoe UI, Arial">Sources</text>
+<g font-family="Consolas, Menlo, monospace" font-size="18" font-weight="700">
+<text x="18" y="72" fill="#60a5fa">&gt;</text><text x="40" y="72" fill="#e5e7eb">console.log(2 + 3)</text>
+<text x="40" y="104" fill="#86efac">5</text>
+<text x="18" y="134" fill="#60a5fa">&gt;</text><rect x="40" y="120" width="10" height="18" fill="#e5e7eb"/></g>
+</svg>
+<div class="data"><h3>Дані</h3><ul>
+<li><code>+</code> з двома числами додає. Якщо хоч один доданок — рядок (у лапках), <code>+</code> склеює. Дії виконуються зліва направо.</li>
+<li><code>===</code> дає <code>true</code>, лише коли однакові і значення, і тип (число чи рядок).</li>
+<li><code>%</code> — остача від ділення: <code>7 % 3</code> дорівнює 1.</li>
+<li><code>Math.floor(…)</code> відкидає дробову частину: <code>Math.floor(3.8)</code> дорівнює 3.</li>
+<li><code>i++</code> збільшує <code>i</code> на 1, <code>i--</code> зменшує на 1.</li></ul></div>
+<div class="quiz wide"><div class="q" data-k="0"></div><div class="q" data-k="1"></div><div class="q" data-k="2"></div><div class="q" data-k="3"></div><div class="q" data-k="4"></div><div class="q" data-k="5"></div><div class="q" data-k="6"></div><div class="q" data-k="7"></div><div class="q" data-k="8"></div></div>
+  </section>
+  <section><h2><span class="no">2</span> Рядки та індекси</h2>
+<p>Рядок — це масив символів. Кожен символ має номер — <b>індекс</b>. Індекси починаються з 0. Ось рядок <code>"CODE"</code>:</p>
+<svg class="svgw" style="max-width:244px" viewBox="0 0 244 100" role="img" aria-label="Рядок CODE по символу в клітинці, під кожною індекс"><rect x="10" y="10" width="52" height="52" rx="6" fill="#ecfdf5" stroke="#0f766e" stroke-width="2"/><text x="36.0" y="46" font-size="26" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">C</text><text x="36.0" y="88" font-size="18" text-anchor="middle" fill="#c2410c" font-weight="700" font-family="Consolas, monospace">0</text><rect x="66" y="10" width="52" height="52" rx="6" fill="#ecfdf5" stroke="#0f766e" stroke-width="2"/><text x="92.0" y="46" font-size="26" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">O</text><text x="92.0" y="88" font-size="18" text-anchor="middle" fill="#c2410c" font-weight="700" font-family="Consolas, monospace">1</text><rect x="122" y="10" width="52" height="52" rx="6" fill="#ecfdf5" stroke="#0f766e" stroke-width="2"/><text x="148.0" y="46" font-size="26" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">D</text><text x="148.0" y="88" font-size="18" text-anchor="middle" fill="#c2410c" font-weight="700" font-family="Consolas, monospace">2</text><rect x="178" y="10" width="52" height="52" rx="6" fill="#ecfdf5" stroke="#0f766e" stroke-width="2"/><text x="204.0" y="46" font-size="26" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">E</text><text x="204.0" y="88" font-size="18" text-anchor="middle" fill="#c2410c" font-weight="700" font-family="Consolas, monospace">3</text></svg>
+<div class="data"><h3>Дані</h3><ul>
+<li><code>s.length</code> — скільки символів у рядку.</li>
+<li><code>s[i]</code> — символ з індексом <code>i</code>.</li>
+<li><code>s.indexOf("X")</code> — індекс першого символу <code>"X"</code>. Якщо такого символу немає, дає <code>-1</code>.</li>
+<li><code>s.slice(a, b)</code> — шматок рядка від індексу <code>a</code> до індексу <code>b</code>. Символ з індексом <code>b</code> не входить.</li>
+<li><code>for (const ch of s)</code> — проходить усі символи по черзі, від першого до останнього.</li></ul></div>
+<p>У всіх питаннях цього розділу є рядок:</p>
+<pre>const w = "ANIMATION";</pre>
+<div class="quiz wide"><div class="q" data-k="9"></div><div class="q" data-k="10"></div><div class="q" data-k="11"></div><div class="q" data-k="12"></div><div class="q" data-k="13"></div><div class="q" data-k="14"></div><div class="q" data-k="15"></div><div class="q" data-k="16"></div><div class="q" data-k="17"></div></div>
+  </section>
+  <section><h2><span class="no">3</span> Двійкові та шістнадцяткові числа</h2>
+<p>Комп'ютер зберігає все як нулі й одиниці. Одна така цифра — <b>біт</b>. 8 бітів — <b>байт</b>.</p>
+<p>Нижче 8 лампочок — це один байт. Лампочка горить — 1, не горить — 0. Під кожною написано, скільки вона «важить». Клацай по лампочках.</p>
+<div class="bits" id="bits"></div>
+<p class="gm" id="bsum" aria-live="polite"></p>
+<div class="data"><h3>Дані</h3><ul>
+<li>Двійкове число читають так само, як на лампочках: остання цифра важить 1, передостання 2, далі 4, 8, 16…</li>
+<li>У шістнадцятковій системі (hex) 16 цифр: 0–9, а далі літери: <code>A</code> = 10, <code>B</code> = 11, <code>C</code> = 12, <code>D</code> = 13, <code>E</code> = 14, <code>F</code> = 15.</li>
+<li>У двоцифровому hex-числі ліва цифра рахує шістнадцятки, права — одиниці. Приклад: hex <code>21</code> = 2 · 16 + 1 = 33.</li></ul></div>
+<div class="quiz"><div class="q" data-k="18"></div><div class="q" data-k="19"></div><div class="q" data-k="20"></div><div class="q" data-k="21"></div><div class="q" data-k="22"></div><div class="q" data-k="23"></div><div class="q" data-k="24"></div><div class="q" data-k="25"></div><div class="q" data-k="26"></div></div>
+  </section>
+  <section><h2><span class="no">4</span> Колір пікселя: RGB і hex</h2>
+<p>Колір на екрані змішують із трьох променів: червоного (R), зеленого (G) і синього (B). Кожен має яскравість від 0 до 255. 0 — променя немає, 255 — найяскравіший.</p>
+<p>Посувай повзунки або введи числа. Квадрат покаже колір.</p>
+<div class="mix"><div class="sw" id="sw" role="img" aria-label="Змішаний колір"></div>
+<div><label>R (червоний) <input type="range" id="slR" min="0" max="255" value="255"><input type="number" id="nuR" min="0" max="255" value="255" aria-label="R"></label>
+<label>G (зелений) <input type="range" id="slG" min="0" max="255" value="128"><input type="number" id="nuG" min="0" max="255" value="128" aria-label="G"></label>
+<label>B (синій) <input type="range" id="slB" min="0" max="255" value="0"><input type="number" id="nuB" min="0" max="255" value="0" aria-label="B"></label>
+<p class="gm" id="rgbt" aria-live="polite"></p></div></div>
+<div class="data"><h3>Дані</h3><ul>
+<li>Запис <code>rgb(R, G, B)</code> — три десяткові числа.</li>
+<li>Запис <code>#RRGGBB</code> — ті самі три числа в hex, по дві hex-цифри на кожне: спершу R, потім G, потім B.</li>
+<li><b>Негатив</b> кольору: кожне число замінюють на 255 мінус це число.</li></ul></div>
+<div class="quiz"><div class="q" data-k="27"></div><div class="q" data-k="28"></div><div class="q" data-k="29"></div><div class="q" data-k="30"></div><div class="q" data-k="31"></div><div class="q" data-k="32"></div><div class="q" data-k="33"></div><div class="q" data-k="34"></div></div>
+  </section>
+  <section><h2><span class="no">5</span> Зображення з пікселів</h2>
+<p>Зображення — це сітка маленьких квадратиків, <b>пікселів</b>. У чорно-білому малюнку кожен піксель — це 1 біт: 1 — чорний, 0 — білий. Тоді кожен рядок малюнка — це рядок нулів та одиниць.</p>
+<p>Клацай по клітинках. Праворуч від кожного рядка видно його код.</p>
+<div class="pixw"><div><div id="pix"></div><button type="button" class="ghost" id="pixclr">Очистити</button></div>
+<div><h3>Код А</h3><pre class="out">00011000
+00111100
+01111110
+11111111
+00011000
+00011000
+00011000
+00011000</pre><h3>Код Б</h3><pre class="out">01000010
+01000010
+01000010
+01111110
+01000010
+01000010
+01000010
+00000000</pre></div></div>
+<div class="data"><h3>Дані</h3><ul>
+<li><b>Роздільність</b> — ширина × висота в пікселях. Наприклад, 1920 × 1080.</li>
+<li>Чорно-білий піксель — 1 біт. Кольоровий піксель RGB — 3 байти: R, G і B.</li>
+<li>1 байт = 8 бітів. <i>n</i> бітів дають 2<sup><i>n</i></sup> різних значень: 1 біт — 2, 2 біти — 4, 3 біти — 8.</li>
+<li>Відео без стиснення — це просто багато кадрів-зображень підряд. <b>fps</b> — скільки кадрів за 1 секунду.</li></ul></div>
+<h3>Серце 8 × 8</h3>
+<svg class="pic8" viewBox="0 0 320 280" role="img" aria-label="Чорно-білий малюнок серця 8 на 8 пікселів, рядки підписані від 0 до 7"><text x="58" y="20" font-size="15" text-anchor="end" fill="#555">рядок</text><text x="58" y="51" font-size="17" font-weight="700" text-anchor="end" fill="#c2410c" font-family="Consolas, monospace">0</text><rect x="70" y="30" width="30" height="30" fill="#fff" stroke="#9aa4ae"/><rect x="100" y="30" width="30" height="30" fill="#111" stroke="#9aa4ae"/><rect x="130" y="30" width="30" height="30" fill="#111" stroke="#9aa4ae"/><rect x="160" y="30" width="30" height="30" fill="#fff" stroke="#9aa4ae"/><rect x="190" y="30" width="30" height="30" fill="#fff" stroke="#9aa4ae"/><rect x="220" y="30" width="30" height="30" fill="#111" stroke="#9aa4ae"/><rect x="250" y="30" width="30" height="30" fill="#111" stroke="#9aa4ae"/><rect x="280" y="30" width="30" height="30" fill="#fff" stroke="#9aa4ae"/><text x="58" y="81" font-size="17" font-weight="700" text-anchor="end" fill="#c2410c" font-family="Consolas, monospace">1</text><rect x="70" y="60" width="30" height="30" fill="#111" stroke="#9aa4ae"/><rect x="100" y="60" width="30" height="30" fill="#111" stroke="#9aa4ae"/><rect x="130" y="60" width="30" height="30" fill="#111" stroke="#9aa4ae"/><rect x="160" y="60" width="30" height="30" fill="#111" stroke="#9aa4ae"/><rect x="190" y="60" width="30" height="30" fill="#111" stroke="#9aa4ae"/><rect x="220" y="60" width="30" height="30" fill="#111" stroke="#9aa4ae"/><rect x="250" y="60" width="30" height="30" fill="#111" stroke="#9aa4ae"/><rect x="280" y="60" width="30" height="30" fill="#111" stroke="#9aa4ae"/><text x="58" y="111" font-size="17" font-weight="700" text-anchor="end" fill="#c2410c" font-family="Consolas, monospace">2</text><rect x="70" y="90" width="30" height="30" fill="#111" stroke="#9aa4ae"/><rect x="100" y="90" width="30" height="30" fill="#111" stroke="#9aa4ae"/><rect x="130" y="90" width="30" height="30" fill="#111" stroke="#9aa4ae"/><rect x="160" y="90" width="30" height="30" fill="#111" stroke="#9aa4ae"/><rect x="190" y="90" width="30" height="30" fill="#111" stroke="#9aa4ae"/><rect x="220" y="90" width="30" height="30" fill="#111" stroke="#9aa4ae"/><rect x="250" y="90" width="30" height="30" fill="#111" stroke="#9aa4ae"/><rect x="280" y="90" width="30" height="30" fill="#111" stroke="#9aa4ae"/><text x="58" y="141" font-size="17" font-weight="700" text-anchor="end" fill="#c2410c" font-family="Consolas, monospace">3</text><rect x="70" y="120" width="30" height="30" fill="#111" stroke="#9aa4ae"/><rect x="100" y="120" width="30" height="30" fill="#111" stroke="#9aa4ae"/><rect x="130" y="120" width="30" height="30" fill="#111" stroke="#9aa4ae"/><rect x="160" y="120" width="30" height="30" fill="#111" stroke="#9aa4ae"/><rect x="190" y="120" width="30" height="30" fill="#111" stroke="#9aa4ae"/><rect x="220" y="120" width="30" height="30" fill="#111" stroke="#9aa4ae"/><rect x="250" y="120" width="30" height="30" fill="#111" stroke="#9aa4ae"/><rect x="280" y="120" width="30" height="30" fill="#111" stroke="#9aa4ae"/><text x="58" y="171" font-size="17" font-weight="700" text-anchor="end" fill="#c2410c" font-family="Consolas, monospace">4</text><rect x="70" y="150" width="30" height="30" fill="#fff" stroke="#9aa4ae"/><rect x="100" y="150" width="30" height="30" fill="#111" stroke="#9aa4ae"/><rect x="130" y="150" width="30" height="30" fill="#111" stroke="#9aa4ae"/><rect x="160" y="150" width="30" height="30" fill="#111" stroke="#9aa4ae"/><rect x="190" y="150" width="30" height="30" fill="#111" stroke="#9aa4ae"/><rect x="220" y="150" width="30" height="30" fill="#111" stroke="#9aa4ae"/><rect x="250" y="150" width="30" height="30" fill="#111" stroke="#9aa4ae"/><rect x="280" y="150" width="30" height="30" fill="#fff" stroke="#9aa4ae"/><text x="58" y="201" font-size="17" font-weight="700" text-anchor="end" fill="#c2410c" font-family="Consolas, monospace">5</text><rect x="70" y="180" width="30" height="30" fill="#fff" stroke="#9aa4ae"/><rect x="100" y="180" width="30" height="30" fill="#fff" stroke="#9aa4ae"/><rect x="130" y="180" width="30" height="30" fill="#111" stroke="#9aa4ae"/><rect x="160" y="180" width="30" height="30" fill="#111" stroke="#9aa4ae"/><rect x="190" y="180" width="30" height="30" fill="#111" stroke="#9aa4ae"/><rect x="220" y="180" width="30" height="30" fill="#111" stroke="#9aa4ae"/><rect x="250" y="180" width="30" height="30" fill="#fff" stroke="#9aa4ae"/><rect x="280" y="180" width="30" height="30" fill="#fff" stroke="#9aa4ae"/><text x="58" y="231" font-size="17" font-weight="700" text-anchor="end" fill="#c2410c" font-family="Consolas, monospace">6</text><rect x="70" y="210" width="30" height="30" fill="#fff" stroke="#9aa4ae"/><rect x="100" y="210" width="30" height="30" fill="#fff" stroke="#9aa4ae"/><rect x="130" y="210" width="30" height="30" fill="#fff" stroke="#9aa4ae"/><rect x="160" y="210" width="30" height="30" fill="#111" stroke="#9aa4ae"/><rect x="190" y="210" width="30" height="30" fill="#111" stroke="#9aa4ae"/><rect x="220" y="210" width="30" height="30" fill="#fff" stroke="#9aa4ae"/><rect x="250" y="210" width="30" height="30" fill="#fff" stroke="#9aa4ae"/><rect x="280" y="210" width="30" height="30" fill="#fff" stroke="#9aa4ae"/><text x="58" y="261" font-size="17" font-weight="700" text-anchor="end" fill="#c2410c" font-family="Consolas, monospace">7</text><rect x="70" y="240" width="30" height="30" fill="#fff" stroke="#9aa4ae"/><rect x="100" y="240" width="30" height="30" fill="#fff" stroke="#9aa4ae"/><rect x="130" y="240" width="30" height="30" fill="#fff" stroke="#9aa4ae"/><rect x="160" y="240" width="30" height="30" fill="#fff" stroke="#9aa4ae"/><rect x="190" y="240" width="30" height="30" fill="#fff" stroke="#9aa4ae"/><rect x="220" y="240" width="30" height="30" fill="#fff" stroke="#9aa4ae"/><rect x="250" y="240" width="30" height="30" fill="#fff" stroke="#9aa4ae"/><rect x="280" y="240" width="30" height="30" fill="#fff" stroke="#9aa4ae"/></svg>
+<div class="quiz"><div class="q" data-k="35"></div><div class="q" data-k="36"></div><div class="q" data-k="37"></div><div class="q" data-k="38"></div><div class="q" data-k="39"></div><div class="q" data-k="40"></div><div class="q" data-k="41"></div><div class="q" data-k="42"></div><div class="q" data-k="43"></div><div class="q" data-k="44"></div><div class="q" data-k="45"></div></div>
+  </section>
+  <section><h2><span class="no">6</span> Перетворення: перенести, повернути, збільшити</h2>
+<p>У графіці фігуру рідко малюють заново. Її <b>перетворюють</b>: переносять, повертають, масштабують. Червона точка <b>P</b> зараз у (2, 3). Сірий контур показує, де фігура була на початку.</p>
+<div class="tr"><svg id="trs" viewBox="0 0 360 360" role="img" aria-label="Координатна сітка від −8 до 8 з трикутником і точкою P"></svg>
+<div><div class="tbtn"><button type="button" data-t="x+">x + 1</button><button type="button" data-t="x-">x − 1</button><button type="button" data-t="y+">y + 1</button><button type="button" data-t="y-">y − 1</button></div>
+<div class="tbtn"><button type="button" data-t="r">Поворот 90° ↺</button><button type="button" data-t="s">Масштаб × 2</button><button type="button" class="ghost" data-t="0">Скинути</button></div>
+<p class="gm" id="trm" aria-live="polite"></p>
+<div class="data"><h3>Дані</h3><ul>
+<li><b>Перенесення</b> (translate) зсуває всі точки на ту саму відстань.</li>
+<li><b>Поворот</b> (rotate) крутить фігуру навколо точки (0, 0). Тут — на 90° проти годинникової стрілки ↺.</li>
+<li><b>Масштаб</b> (scale) розтягує фігуру від точки (0, 0) у вказану кількість разів.</li>
+<li>На цій сітці <i>x</i> росте праворуч, <i>y</i> — вгору, як на уроках математики.</li></ul></div></div></div>
+<p>Відповідь про точку вводь у вигляді (x, y), наприклад <code>(5, -1)</code>.</p>
+<div class="quiz"><div class="q" data-k="46"></div><div class="q" data-k="47"></div><div class="q" data-k="48"></div><div class="q" data-k="49"></div><div class="q" data-k="50"></div><div class="q" data-k="51"></div><div class="q" data-k="52"></div><div class="q" data-k="53"></div><div class="q" data-k="54"></div></div>
+  </section>
+  <section><h2><span class="no">7</span> Події</h2>
+<p><b>Подія</b> — те, що робить користувач: клікає, натискає клавішу, наводить мишку. <b>Обробник</b> — функція, яка запускається, коли подія сталася.</p>
+<div class="wrap"><table><tr><th>Подія</th><th>Коли стається</th></tr>
+<tr><td><code>click</code></td><td>клік мишкою</td></tr>
+<tr><td><code>dblclick</code></td><td>подвійний клік</td></tr>
+<tr><td><code>mouseover</code></td><td>мишка заїхала на елемент</td></tr>
+<tr><td><code>mouseout</code></td><td>мишка з'їхала з елемента</td></tr>
+<tr><td><code>keydown</code></td><td>клавішу натиснули. Яку — видно в <code>e.key</code></td></tr>
+<tr><td><code>keyup</code></td><td>клавішу відпустили</td></tr></table></div>
+<p>Нижче — <b>лічильник подій</b>. Наводь мишку на квадрат, клікай, натискай клавіші. Справа видно, які події спрацювали і скільки разів.</p>
+<div class="evw"><div><div id="evbox">Наводь, клікай, двічі клікай.<br>Натискай клавіші.</div></div>
+<div><div class="wrap"><table class="evc" id="evc"></table></div><button type="button" class="ghost" id="evclr">Очистити</button>
+<pre id="evlog" aria-live="polite"></pre></div></div>
+<div class="quiz wide"><div class="q" data-k="55"></div><div class="q" data-k="56"></div><div class="q" data-k="57"></div><div class="q" data-k="58"></div><div class="q" data-k="59"></div><div class="q" data-k="60"></div><div class="q" data-k="61"></div><div class="q" data-k="62"></div></div>
+  </section>
+  <section><h2><span class="no">8</span> Клас для анімації</h2>
+<p>Персонаж у грі бігає, бо його кадри змінюються по колу: 0, 1, 2, … , останній, і знову 0. Ось клас, який рахує кадри. <code>n</code> — скільки кадрів, <code>fps</code> — скільки разів за секунду викликають <code>next()</code>.</p>
+<pre>class Sprite {
+  constructor(n, fps) {
+    this.n = n;
+    this.fps = fps;
+    this.frame = 0;
+  }
+  next() {
+    this.frame = (this.frame + 1) % this.n;
+  }
+  isLast() {
+    return this.frame === this.n - 1;
+  }
+}</pre>
+<p>Усі кадри зберігають в одній картинці — <b>спрайт-листі</b>. Кадри стоять в один ряд, кожен 64 пікселі завширшки. Перший кадр починається з x = 0.</p>
+<svg class="svgw" style="max-width:520px" viewBox="0 0 420 130" role="img" aria-label="Спрайт-лист: 6 кадрів м'ячика в один ряд, кожен кадр 64 пікселі завширшки"><rect x="18" y="30" width="64" height="64" fill="#fff" stroke="#9aa4ae"/><line x1="24" y1="88" x2="76" y2="88" stroke="#9aa4ae" stroke-width="2"/><circle cx="50" cy="50" r="10" fill="#d6453d"/><text x="50" y="116" font-size="15" text-anchor="middle" fill="#333">кадр 0</text><rect x="82" y="30" width="64" height="64" fill="#f4f6f9" stroke="#9aa4ae"/><line x1="88" y1="88" x2="140" y2="88" stroke="#9aa4ae" stroke-width="2"/><circle cx="114" cy="64" r="10" fill="#d6453d"/><text x="114" y="116" font-size="15" text-anchor="middle" fill="#333">кадр 1</text><rect x="146" y="30" width="64" height="64" fill="#fff" stroke="#9aa4ae"/><line x1="152" y1="88" x2="204" y2="88" stroke="#9aa4ae" stroke-width="2"/><circle cx="178" cy="88" r="11" fill="#d6453d"/><text x="178" y="116" font-size="15" text-anchor="middle" fill="#333">кадр 2</text><rect x="210" y="30" width="64" height="64" fill="#f4f6f9" stroke="#9aa4ae"/><line x1="216" y1="88" x2="268" y2="88" stroke="#9aa4ae" stroke-width="2"/><circle cx="242" cy="88" r="11" fill="#d6453d"/><text x="242" y="116" font-size="15" text-anchor="middle" fill="#333">кадр 3</text><rect x="274" y="30" width="64" height="64" fill="#fff" stroke="#9aa4ae"/><line x1="280" y1="88" x2="332" y2="88" stroke="#9aa4ae" stroke-width="2"/><circle cx="306" cy="64" r="10" fill="#d6453d"/><text x="306" y="116" font-size="15" text-anchor="middle" fill="#333">кадр 4</text><rect x="338" y="30" width="64" height="64" fill="#f4f6f9" stroke="#9aa4ae"/><line x1="344" y1="88" x2="396" y2="88" stroke="#9aa4ae" stroke-width="2"/><circle cx="370" cy="50" r="10" fill="#d6453d"/><text x="370" y="116" font-size="15" text-anchor="middle" fill="#333">кадр 5</text><path d="M18 14 h64 M18 8 v12 M82 8 v12" stroke="#0f766e" stroke-width="2" fill="none"/><text x="50" y="11" font-size="14" text-anchor="middle" fill="#0f766e" font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="5">64 px</text></svg>
+<div class="data"><h3>Дані</h3><ul>
+<li><code>new Sprite(6, 12)</code> створює об'єкт: <code>n</code> = 6, <code>fps</code> = 12, <code>frame</code> = 0.</li>
+<li>Кожен об'єкт має свої властивості. Зміна в одному не чіпає інший.</li>
+<li><code>const c = a;</code> не робить копію. <code>a</code> і <code>c</code> — два імені одного об'єкта.</li>
+<li>1 секунда = 1000 мілісекунд.</li></ul></div>
+<p>У кожному коді нижче клас <code>Sprite</code> уже є, він такий, як вище.</p>
+<div class="quiz wide"><div class="q" data-k="63"></div><div class="q" data-k="64"></div><div class="q" data-k="65"></div><div class="q" data-k="66"></div><div class="q" data-k="67"></div><div class="q" data-k="68"></div><div class="q" data-k="69"></div><div class="q" data-k="70"></div><div class="q" data-k="71"></div><div class="q" data-k="72"></div></div>
+  </section>
+  <div class="score" id="score" aria-live="polite">Правильно: 0 з 73</div>
+</div>
+<script>
+const QUIZ = [{"q": "Що виведе код? Введи число.", "ok": ["NQ=="], "show": "NQ==", "o": null, "code": "let a = 5;\nlet b = a;\na = a + 3;\nconsole.log(b);"}, {"q": "Що виведе код? Введи те, що з'явиться, без лапок.", "ok": ["MzQ1"], "show": "MzQ1", "o": null, "code": "console.log(\"3\" + 4 + 5);"}, {"q": "Що виведе код? Введи те, що з'явиться, без лапок.", "ok": ["NzU="], "show": "NzU=", "o": null, "code": "console.log(3 + 4 + \"5\");"}, {"q": "Що виведе код? Введи true або false.", "ok": ["ZmFsc2U="], "show": "ZmFsc2U=", "o": null, "code": "console.log(5 === \"5\");"}, {"q": "Що виведе код? Введи число.", "ok": ["NQ=="], "show": "NQ==", "o": null, "code": "const x = 17;\nconsole.log(Math.floor(x / 5) + x % 5);"}, {"q": "Що виведе код? Введи те, що з'явиться, без лапок.", "ok": ["MzIx"], "show": "MzIx", "o": null, "code": "let t = \"\";\nfor (let i = 3; i > 0; i--) {\n  t = t + i;\n}\nconsole.log(t);"}, {"q": "Що виведе код? Введи число.", "ok": ["Nw=="], "show": "Nw==", "o": null, "code": "let n = 1;\nlet steps = 0;\nwhile (n < 100) {\n  n = n * 2;\n  steps++;\n}\nconsole.log(steps);"}, {"q": "Що виведе код? Введи число.", "ok": ["MTI="], "show": "MTI=", "o": null, "code": "let c = 0;\nfor (let i = 0; i < 4; i++) {\n  for (let j = 0; j < 3; j++) {\n    c++;\n  }\n}\nconsole.log(c);"}, {"q": "Що виведе код? Введи число.", "ok": ["NQ=="], "show": "NQ==", "o": null, "code": "let k = 10;\nif (k > 5) {\n  k = k - 5;\n}\nif (k > 5) {\n  k = 0;\n}\nconsole.log(k);"}, {"q": "Що виведе код? Введи число.", "ok": ["OQ=="], "show": "OQ==", "o": null, "code": "console.log(w.length);"}, {"q": "Що виведе код? Введи одну літеру.", "ok": ["bQ==", "JUQwJUJD"], "show": "TQ==", "o": null, "code": "console.log(w[3]);"}, {"q": "Що виведе код? Введи одну літеру.", "ok": ["bg=="], "show": "Tg==", "o": null, "code": "console.log(w[w.length - 1]);"}, {"q": "Що виведе код? Введи число.", "ok": ["Mg=="], "show": "Mg==", "o": null, "code": "console.log(w.indexOf(\"I\"));"}, {"q": "Що виведе код? Введи число.", "ok": ["LTE="], "show": "LTE=", "o": null, "code": "console.log(w.indexOf(\"Z\"));"}, {"q": "Що виведе код? Введи літери без лапок.", "ok": ["aW1h", "JUQxJTk2JUQwJUJDJUQwJUIw"], "show": "SU1B", "o": null, "code": "console.log(w.slice(2, 5));"}, {"q": "Що виведе код? Введи число.", "ok": ["Mg=="], "show": "Mg==", "o": null, "code": "let c = 0;\nfor (const ch of w) {\n  if (ch === \"A\") c++;\n}\nconsole.log(c);"}, {"q": "Що виведе код? Введи літери без лапок.", "ok": ["bnRp"], "show": "TlRJ", "o": null, "code": "let r = \"\";\nfor (let i = w.length - 1; i >= 0; i -= 3) {\n  r = r + w[i];\n}\nconsole.log(r);"}, {"q": "У цьому рядку сховано слово. Що виведе код? Введи слово без лапок.", "ok": ["cGl4ZWw="], "show": "UElYRUw=", "o": null, "code": "const m = \"PKIZXIEVL\";\nlet r = \"\";\nfor (let i = 0; i < m.length; i += 2) {\n  r = r + m[i];\n}\nconsole.log(r);"}, {"q": "Двійкове число <code>1011</code>. Яке це число в десятковій системі? Введи число.", "ok": ["MTE="], "show": "MTE=", "o": null, "code": ""}, {"q": "Двійкове число <code>10000000</code>. Яке це число в десятковій системі? Введи число.", "ok": ["MTI4"], "show": "MTI4", "o": null, "code": ""}, {"q": "Яке найбільше число вміщається в 8 бітів? Введи число.", "ok": ["MjU1"], "show": "MjU1", "o": null, "code": ""}, {"q": "Скільки різних чисел можна зберегти в 1 байті, разом із нулем? Введи число.", "ok": ["MjU2"], "show": "MjU2", "o": null, "code": ""}, {"q": "Увімкни лампочки так, щоб вийшло 200. Скільки лампочок горить? Введи число.", "ok": ["Mw=="], "show": "Mw==", "o": null, "code": ""}, {"q": "Hex-число <code>FF</code>. Яке це число в десятковій системі? Введи число.", "ok": ["MjU1"], "show": "MjU1", "o": null, "code": ""}, {"q": "Hex-число <code>1A</code>. Яке це число в десятковій системі? Введи число.", "ok": ["MjY="], "show": "MjY=", "o": null, "code": ""}, {"q": "Десяткове число 100. Яке воно в hex? Введи дві цифри.", "ok": ["NjQ="], "show": "NjQ=", "o": null, "code": ""}, {"q": "Скільки цифр має число 1000 у двійковій системі? Введи число.", "ok": ["MTA="], "show": "MTA=", "o": null, "code": ""}, {"q": "Який колір дає <code>rgb(255, 255, 0)</code>? Перевір на змішувачі.", "ok": ["JUQwJUI2JUQwJUJFJUQwJUIyJUQxJTgyJUQwJUI4JUQwJUI5"], "show": "JUQwJUI2JUQwJUJFJUQwJUIyJUQxJTgyJUQwJUI4JUQwJUI5", "o": ["червоний", "зелений", "синій", "жовтий", "білий", "чорний", "сірий"], "code": ""}, {"q": "Який колір дає <code>rgb(255, 255, 255)</code>?", "ok": ["JUQwJUIxJUQxJTk2JUQwJUJCJUQwJUI4JUQwJUI5"], "show": "JUQwJUIxJUQxJTk2JUQwJUJCJUQwJUI4JUQwJUI5", "o": ["червоний", "зелений", "синій", "жовтий", "білий", "чорний", "сірий"], "code": ""}, {"q": "Який колір дає <code>rgb(120, 120, 120)</code>?", "ok": ["JUQxJTgxJUQxJTk2JUQxJTgwJUQwJUI4JUQwJUI5"], "show": "JUQxJTgxJUQxJTk2JUQxJTgwJUQwJUI4JUQwJUI5", "o": ["червоний", "зелений", "синій", "жовтий", "білий", "чорний", "сірий"], "code": ""}, {"q": "Який колір дає <code>#FF0000</code>?", "ok": ["JUQxJTg3JUQwJUI1JUQxJTgwJUQwJUIyJUQwJUJFJUQwJUJEJUQwJUI4JUQwJUI5"], "show": "JUQxJTg3JUQwJUI1JUQxJTgwJUQwJUIyJUQwJUJFJUQwJUJEJUQwJUI4JUQwJUI5", "o": ["червоний", "зелений", "синій", "жовтий", "білий", "чорний", "сірий"], "code": ""}, {"q": "Колір <code>#1E90FF</code>. Яке число в каналі G? Введи десяткове число.", "ok": ["MTQ0"], "show": "MTQ0", "o": null, "code": ""}, {"q": "Колір <code>rgb(255, 128, 0)</code>. Який його hex-запис? Введи 6 символів без знака #.", "ok": ["ZmY4MDAw", "JTIzZmY4MDAw"], "show": "RkY4MDAw", "o": null, "code": ""}, {"q": "Негатив кольору <code>rgb(55, 100, 200)</code>. Яке число буде в каналі G? Введи число.", "ok": ["MTU1"], "show": "MTU1", "o": null, "code": ""}, {"q": "Скільки всього різних кольорів можна скласти з трьох каналів від 0 до 255? Введи число.", "ok": ["MTY3NzcyMTY="], "show": "MTY3NzcyMTY=", "o": null, "code": ""}, {"q": "Намалюй у сітці код А. Що вийшло?", "ok": ["JUQxJTgxJUQxJTgyJUQxJTgwJUQxJTk2JUQwJUJCJUQwJUJBJUQwJUIwJUQwJUIyJUQwJUIzJUQwJUJFJUQxJTgwJUQxJTgz"], "show": "JUQxJTgxJUQxJTgyJUQxJTgwJUQxJTk2JUQwJUJCJUQwJUJBJUQwJUIwJTIwJUQwJUIyJUQwJUIzJUQwJUJFJUQxJTgwJUQxJTgz", "o": ["стрілка вгору", "стрілка вниз", "літера H", "серце"], "code": ""}, {"q": "Намалюй у сітці код Б. Що вийшло?", "ok": ["JUQwJUJCJUQxJTk2JUQxJTgyJUQwJUI1JUQxJTgwJUQwJUIwaA=="], "show": "JUQwJUJCJUQxJTk2JUQxJTgyJUQwJUI1JUQxJTgwJUQwJUIwJTIwSA==", "o": ["стрілка вгору", "стрілка вниз", "літера H", "серце"], "code": ""}, {"q": "Скільки чорних пікселів у серці? Введи число.", "ok": ["NDA="], "show": "NDA=", "o": null, "code": ""}, {"q": "Яким кодом буде рядок 4 серця? Введи 8 цифр 0 і 1.", "ok": ["MDExMTExMTA="], "show": "MDExMTExMTA=", "o": null, "code": ""}, {"q": "Код рядка 5 серця — це двійкове число. Яке воно в десятковій системі? Введи число.", "ok": ["NjA="], "show": "NjA=", "o": null, "code": ""}, {"q": "Серце чорно-біле, 1 біт на піксель. Скільки байтів воно займає? Введи число.", "ok": ["OA=="], "show": "OA==", "o": null, "code": ""}, {"q": "Кольорове зображення RGB 100 × 50 пікселів. Скільки байтів воно займає без стиснення? Введи число.", "ok": ["MTUwMDA="], "show": "MTUwMDA=", "o": null, "code": ""}, {"q": "Кольорове зображення RGB 1920 × 1080 пікселів. Скільки байтів воно займає без стиснення? Введи число.", "ok": ["NjIyMDgwMA=="], "show": "NjIyMDgwMA==", "o": null, "code": ""}, {"q": "Кольорове зображення RGB займає 1200 байтів. Його ширина — 20 пікселів. Яка висота в пікселях? Введи число.", "ok": ["MjA="], "show": "MjA=", "o": null, "code": ""}, {"q": "У палітрі 16 кольорів. Скільки найменше бітів треба на один піксель? Введи число.", "ok": ["NA=="], "show": "NA==", "o": null, "code": ""}, {"q": "Відео 100 × 50 пікселів, RGB, 30 fps, без стиснення. Скільки байтів займають 2 секунди такого відео? Введи число.", "ok": ["OTAwMDAw"], "show": "OTAwMDAw", "o": null, "code": ""}, {"q": "Точку P(2, 3) перенесли: x + 4, y − 1. Де вона тепер?", "ok": ["KDYuMik=", "Ni4y", "KDYlM0IyKQ==", "NiUzQjI="], "show": "KDYlMkMlMjAyKQ==", "o": null, "code": ""}, {"q": "Точку P(2, 3) повернули на 90° ↺. Де вона тепер?", "ok": ["KC0zLjIp", "LTMuMg==", "KC0zJTNCMik=", "LTMlM0Iy"], "show": "KC0zJTJDJTIwMik=", "o": null, "code": ""}, {"q": "Точку P(2, 3) повернули на 180°. Де вона тепер?", "ok": ["KC0yLi0zKQ==", "LTIuLTM=", "KC0yJTNCLTMp", "LTIlM0ItMw=="], "show": "KC0yJTJDJTIwLTMp", "o": null, "code": ""}, {"q": "Точку P(2, 3) масштабували × 2. Де вона тепер?", "ok": ["KDQuNik=", "NC42", "KDQlM0I2KQ==", "NCUzQjY="], "show": "KDQlMkMlMjA2KQ==", "o": null, "code": ""}, {"q": "Точку (20, 7) повернули на 90° ↺. Де вона тепер? На сітці її немає — знайди правило.", "ok": ["KC03LjIwKQ==", "LTcuMjA=", "KC03JTNCMjAp", "LTclM0IyMA=="], "show": "KC03JTJDJTIwMjAp", "o": null, "code": ""}, {"q": "Точку P(2, 3) спершу перенесли на x + 1, а потім повернули на 90° ↺. Де вона тепер?", "ok": ["KC0zLjMp", "LTMuMw==", "KC0zJTNCMyk=", "LTMlM0Iz"], "show": "KC0zJTJDJTIwMyk=", "o": null, "code": ""}, {"q": "Тепер навпаки: точку P(2, 3) спершу повернули на 90° ↺, а потім перенесли на x + 1. Де вона тепер?", "ok": ["KC0yLjIp", "LTIuMg==", "KC0yJTNCMik=", "LTIlM0Iy"], "show": "KC0yJTJDJTIwMik=", "o": null, "code": ""}, {"q": "Яку найменшу кількість поворотів на 90° ↺ треба зробити, щоб P(2, 3) повернулася на старе місце? Введи число.", "ok": ["NA=="], "show": "NA==", "o": null, "code": ""}, {"q": "Прямокутник 3 × 2 масштабували × 2. У скільки разів збільшилась його площа? Введи число.", "ok": ["NA=="], "show": "NA==", "o": null, "code": ""}, {"q": "Мишка заїхала на квадрат. Яка подія спрацювала?", "ok": ["bW91c2VvdmVy"], "show": "bW91c2VvdmVy", "o": ["click", "mouseover", "mouseout", "keydown"], "code": ""}, {"q": "Натисни «Очистити» і зроби один подвійний клік по квадрату. Скільки разів спрацювала подія click? Введи число.", "ok": ["Mg=="], "show": "Mg==", "o": null, "code": ""}, {"q": "Натисни «Очистити». Затисни клавішу D на 2 секунди й відпусти. Скільки разів спрацював keyup? Введи число.", "ok": ["MQ=="], "show": "MQ==", "o": null, "code": ""}, {"q": "А скільки разів при цьому спрацював keydown?", "ok": ["JUQwJUIxJUQwJUIwJUQwJUIzJUQwJUIwJUQxJTgyJUQwJUJFJUQxJTgwJUQwJUIwJUQwJUI3JUQxJTk2JUQwJUIy"], "show": "JUQwJUIxJUQwJUIwJUQwJUIzJUQwJUIwJUQxJTgyJUQwJUJFJTIwJUQxJTgwJUQwJUIwJUQwJUI3JUQxJTk2JUQwJUIy", "o": ["один раз", "багато разів", "жодного разу"], "code": ""}, {"q": "Що буде в <code>e.key</code>, коли натиснути стрілку вліво? Введи точно, як показав лічильник.", "ok": ["YXJyb3dsZWZ0"], "show": "QXJyb3dMZWZ0", "o": null, "code": ""}, {"q": "Кнопку <code>btn</code> клікнули 5 разів. Яке число буде в <code>label</code>? Введи число.", "ok": ["MTA="], "show": "MTA=", "o": null, "code": "let n = 0;\nbtn.addEventListener(\"click\", function () {\n  n = n + 2;\n  label.textContent = n;\n});"}, {"q": "Натиснули ↑ три рази, потім ↓ один раз. Яким стане <code>y</code>? Введи число.", "ok": ["ODA="], "show": "ODA=", "o": null, "code": "let y = 100;\ndocument.addEventListener(\"keydown\", function (e) {\n  if (e.key === \"ArrowUp\") y = y - 10;\n  if (e.key === \"ArrowDown\") y = y + 10;\n});"}, {"q": "Мишку 3 рази завели на <code>box</code> і вивели. Потім завели вчетверте і клікнули. Потім вивели і ще 2 рази завели й вивели. Яким стане <code>n</code>? Введи число.", "ok": ["Mg=="], "show": "Mg==", "o": null, "code": "let n = 0;\nbox.addEventListener(\"mouseover\", function () {\n  n++;\n});\nbox.addEventListener(\"click\", function () {\n  n = 0;\n});"}, {"q": "Що виведе код? Введи число.", "ok": ["MA=="], "show": "MA==", "o": null, "code": "const s = new Sprite(6, 12);\nconsole.log(s.frame);"}, {"q": "Що виведе код? Введи число.", "ok": ["Mw=="], "show": "Mw==", "o": null, "code": "const s = new Sprite(6, 12);\ns.next();\ns.next();\ns.next();\nconsole.log(s.frame);"}, {"q": "Що виведе код? Введи число.", "ok": ["Mg=="], "show": "Mg==", "o": null, "code": "const s = new Sprite(6, 12);\nfor (let i = 0; i < 8; i++) {\n  s.next();\n}\nconsole.log(s.frame);"}, {"q": "Що виведе код? Введи true або false.", "ok": ["dHJ1ZQ=="], "show": "dHJ1ZQ==", "o": null, "code": "const s = new Sprite(6, 12);\nfor (let i = 0; i < 5; i++) {\n  s.next();\n}\nconsole.log(s.isLast());"}, {"q": "Що виведе код? Введи число.", "ok": ["Mw=="], "show": "Mw==", "o": null, "code": "const a = new Sprite(4, 10);\nconst b = new Sprite(4, 10);\na.next();\na.next();\nb.next();\nconsole.log(a.frame + b.frame);"}, {"q": "Що виведе код? Введи число.", "ok": ["Mg=="], "show": "Mg==", "o": null, "code": "const a = new Sprite(4, 10);\nconst c = a;\nc.next();\nc.next();\nconsole.log(a.frame);"}, {"q": "Анімацію <code>new Sprite(8, 12)</code> запустили. За першу секунду <code>next()</code> викликали <code>fps</code> разів. Яким став <code>frame</code>? Введи число.", "ok": ["NA=="], "show": "NA==", "o": null, "code": ""}, {"q": "Анімація <code>new Sprite(8, 10)</code>. Скільки мілісекунд показують один кадр? Введи число.", "ok": ["MTAw"], "show": "MTAw", "o": null, "code": ""}, {"q": "Спрайт-лист вище. З якого x (у пікселях) починається кадр 4? Введи число.", "ok": ["MjU2"], "show": "MjU2", "o": null, "code": ""}, {"q": "Яка ширина всього спрайт-листа вище в пікселях? Введи число.", "ok": ["Mzg0"], "show": "Mzg0", "o": null, "code": ""}];
+const $ = id => document.getElementById(id);
+const KW = /^(for|in|if|elif|else|while|and|or|import|print|input|int)$/;
+function drawCode(cv) {
+  const lines = JSON.parse(cv.dataset.code).split("\n");
+  const fs = 18, lh = 27, pad = 12, dpr = window.devicePixelRatio || 1;
+  const ctx = cv.getContext("2d");
+  const font = `${fs}px Menlo, Consolas, "DejaVu Sans Mono", monospace`;
+  ctx.font = font;
+  const cw = ctx.measureText("M").width;
+  const W = Math.ceil(pad * 2 + cw * (Math.max(...lines.map(l => l.length)) + 4));
+  const H = pad * 2 + lh * lines.length - 6;
+  cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + "px";
+  ctx.scale(dpr, dpr); ctx.font = font; ctx.textBaseline = "top";
+  lines.forEach((ln, i) => {
+    const y = pad + i * lh;
+    ctx.fillStyle = "#9ca3af"; ctx.fillText(String(i + 1).padStart(2), pad, y);
+    let x = pad + cw * 4;
+    for (const t of ln.match(/"[^"]*"|\w+|\s+|./g) || []) {
+      ctx.fillStyle = t[0] === '"' ? "#15803d" : KW.test(t) ? "#7e22ce" : /^\d+$/.test(t) ? "#c2410c" : "#111";
+      ctx.fillText(t, x, y); x += cw * t.length;
+    }
+  });
+}
+document.querySelectorAll("canvas.code").forEach(drawCode);
+const norm = v => v.toLowerCase().replace(/[\s"'«»]/g, "").replace(/,/g, ".").replace(/−/g, "-");
+const enc = v => btoa(encodeURIComponent(v));
+const dec = v => decodeURIComponent(atob(v));
+const esc = v => v.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+let right = 0;
+document.querySelectorAll(".q[data-k]").forEach(el => {
+  const k = +el.dataset.k, t = QUIZ[k];
+  const field = t.o ? `<select id="a${k}" aria-label="Відповідь ${k + 1}"><option value="">вибери</option>${t.o.map(o => `<option>${esc(o)}</option>`).join("")}</select>`
+    : `<input id="a${k}" autocomplete="off" spellcheck="false" aria-label="Відповідь ${k + 1}">`;
+  el.id = "q" + k;
+  el.innerHTML = `<p><b>${k + 1}.</b> ${t.q}</p>${t.code ? `<pre>${esc(t.code)}</pre>` : ""}<div class="ans">${field}<button data-q="${k}">Перевірити</button><span class="mark" id="m${k}"></span></div>`;
+});
+function check(k) {
+  const box = $("q" + k), f = $("a" + k), t = QUIZ[k];
+  if (box.classList.contains("yes") || box.classList.contains("no")) return;
+  if (!f.value.trim()) { f.focus(); return; }
+  const good = t.ok.includes(enc(norm(f.value)));
+  box.classList.add(good ? "yes" : "no");
+  f.disabled = true;
+  box.querySelector("button").disabled = true;
+  $("m" + k).textContent = good ? "✓ Правильно" : `✗ Правильно: ${dec(t.show)}`;
+  if (good) right++;
+  $("score").textContent = `Правильно: ${right} з ${QUIZ.length}`;
+}
+document.addEventListener("click", e => { const b = e.target.closest("button[data-q]"); if (b) check(+b.dataset.q); });
+document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id && /^a\d+$/.test(e.target.id)) check(+e.target.id.slice(1)); });
+
+{
+  const WT = [128, 64, 32, 16, 8, 4, 2, 1], box = $("bits"), st = WT.map(() => 0);
+  const draw = () => {
+    [...box.children].forEach((b, i) => { b.classList.toggle("on", !!st[i]); b.querySelector("b").textContent = st[i]; b.setAttribute("aria-pressed", !!st[i]); });
+    $("bsum").textContent = `Двійковий запис: ${st.join("")}  ·  Десяткове число: ${st.reduce((s, v, i) => s + v * WT[i], 0)}`;
+  };
+  WT.forEach((w, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.innerHTML = `<svg viewBox="0 0 34 44" aria-hidden="true"><path class="gl" d="M17 3a13 13 0 0 0-8 23c2 2 3 4 3 6h10c0-2 1-4 3-6A13 13 0 0 0 17 3z"/><rect x="11" y="34" width="12" height="7" rx="2" fill="#9aa4ae"/></svg><b>0</b><small>${w}</small>`;
+    b.setAttribute("aria-label", "Лампочка " + w);
+    b.addEventListener("click", () => { st[i] ^= 1; draw(); });
+    box.append(b);
+  });
+  draw();
+}
+{
+  const ch = ["R", "G", "B"];
+  const show = () => {
+    const v = ch.map(c => $("nu" + c).value);
+    $("sw").style.background = `rgb(${v.join(",")})`;
+    $("rgbt").textContent = `rgb(${v.join(", ")})`;
+  };
+  ch.forEach(c => {
+    $("sl" + c).addEventListener("input", () => { $("nu" + c).value = $("sl" + c).value; show(); });
+    $("nu" + c).addEventListener("input", () => {
+      let n = Math.round(+$("nu" + c).value);
+      if (!Number.isFinite(n)) n = 0;
+      n = Math.max(0, Math.min(255, n));
+      $("sl" + c).value = n;
+      if (String(n) !== $("nu" + c).value && $("nu" + c).value !== "") $("nu" + c).value = n;
+      show();
+    });
+  });
+  show();
+}
+{
+  const pix = $("pix"), cells = [];
+  const upd = r => { pix.children[r].querySelector("code").textContent = cells[r].map(b => b.classList.contains("on") ? 1 : 0).join(""); };
+  for (let r = 0; r < 8; r++) {
+    const row = document.createElement("div");
+    row.className = "prow";
+    cells.push([]);
+    for (let k = 0; k < 8; k++) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.setAttribute("aria-label", `Рядок ${r}, клітинка ${k}`);
+      b.addEventListener("click", () => { b.classList.toggle("on"); upd(r); });
+      cells[r].push(b);
+      row.append(b);
+    }
+    row.append(document.createElement("code"));
+    pix.append(row);
+    upd(r);
+  }
+  $("pixclr").addEventListener("click", () => { cells.flat().forEach(b => b.classList.remove("on")); for (let r = 0; r < 8; r++) upd(r); });
+}
+{
+  const sv = $("trs"), U = 20, M = 20;
+  const X = x => M + (x + 8) * U, Y = y => M + (8 - y) * U;
+  const START = [[1, 1], [2, 3], [3, 1]];
+  let sh = START.map(q => q.slice());
+  let grid = "";
+  for (let i = -8; i <= 8; i++) {
+    const ax = i === 0;
+    grid += `<line x1="${X(i)}" y1="${Y(-8)}" x2="${X(i)}" y2="${Y(8)}" stroke="${ax ? "#555" : "#e2e6ea"}" stroke-width="${ax ? 2 : 1}"/>`;
+    grid += `<line x1="${X(-8)}" y1="${Y(i)}" x2="${X(8)}" y2="${Y(i)}" stroke="${ax ? "#555" : "#e2e6ea"}" stroke-width="${ax ? 2 : 1}"/>`;
+    if (i % 2 === 0 && i !== 0) {
+      grid += `<text x="${X(i)}" y="${Y(0) + 15}" font-size="11" text-anchor="middle" fill="#555">${i}</text>`;
+      grid += `<text x="${X(0) - 4}" y="${Y(i) + 4}" font-size="11" text-anchor="end" fill="#555">${i}</text>`;
+    }
+  }
+  grid += `<text x="${X(8) - 2}" y="${Y(0) - 5}" font-size="13" font-weight="700" text-anchor="end">x</text><text x="${X(0) + 6}" y="${Y(8) + 12}" font-size="13" font-weight="700">y</text><text x="${X(0) - 4}" y="${Y(0) + 15}" font-size="11" text-anchor="end" fill="#555">0</text>`;
+  const poly = (s, f, st, dash) => `<polygon points="${s.map(([x, y]) => X(x) + "," + Y(y)).join(" ")}" fill="${f}" stroke="${st}" stroke-width="2" ${dash ? 'stroke-dasharray="5 4"' : ""}/>`;
+  const draw = () => {
+    const P = sh[1];
+    const out = sh.some(([x, y]) => Math.abs(x) > 8 || Math.abs(y) > 8);
+    sv.innerHTML = grid + poly(START, "none", "#9aa4ae", true) + poly(sh, "rgba(15,118,110,.25)", "#0f766e") +
+      `<circle cx="${X(P[0])}" cy="${Y(P[1])}" r="6" fill="#d6453d"/><text x="${X(P[0]) + 8}" y="${Y(P[1]) - 8}" font-size="16" font-weight="700" fill="#b42318" paint-order="stroke" stroke="#fff" stroke-width="4">P</text>`;
+    $("trm").textContent = out ? "Фігура вийшла за межі сітки. Натисни «Скинути»." : "";
+  };
+  const T = {
+    "x+": ([x, y]) => [x + 1, y], "x-": ([x, y]) => [x - 1, y], "y+": ([x, y]) => [x, y + 1], "y-": ([x, y]) => [x, y - 1],
+    "r": ([x, y]) => [-y, x], "s": ([x, y]) => [2 * x, 2 * y],
+  };
+  document.querySelectorAll("button[data-t]").forEach(b => b.addEventListener("click", () => {
+    const t = b.dataset.t;
+    sh = t === "0" ? START.map(q => q.slice()) : sh.map(T[t]);
+    draw();
+  }));
+  draw();
+}
+{
+  const EV = ["click", "dblclick", "mouseover", "mouseout", "keydown", "keyup"], cnt = {}, log = [];
+  const tbl = $("evc");
+  tbl.innerHTML = "<tr><th>Подія</th><th>Разів</th></tr>" + EV.map(e => `<tr><td><code>${e}</code></td><td id="evn_${e}">0</td></tr>`).join("");
+  const show = () => { EV.forEach(e => $("evn_" + e).textContent = cnt[e] || 0); $("evlog").textContent = log.join("\n") || "Тут з'являться події."; };
+  const add = (type, extra) => { cnt[type] = (cnt[type] || 0) + 1; log.unshift(type + (extra ? "   e.key = " + extra : "")); log.length = Math.min(log.length, 6); show(); };
+  ["click", "dblclick", "mouseover", "mouseout"].forEach(t => $("evbox").addEventListener(t, () => add(t)));
+  ["keydown", "keyup"].forEach(t => document.addEventListener(t, e => add(t, e.key)));
+  $("evclr").addEventListener("click", e => { EV.forEach(k => cnt[k] = 0); log.length = 0; show(); });
+  show();
+}
+
+</script>
+</body>
+</html>

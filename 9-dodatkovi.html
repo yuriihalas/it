@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Додаткові завдання · 9 клас</title>
+<style>
+  * { box-sizing: border-box; }
+  :root { --a: #0f766e; --a2: #ecfdf5; }
+  body { margin: 0; background: #e9ecef; color: #111; font: 19px/1.4 "Segoe UI", Roboto, Arial, sans-serif; }
+  .sheet { max-width: 1120px; margin: 12px auto; background: #fff; border: 1px solid #c9ced3; padding: 14px 24px 18px; }
+  section { margin-top: 20px; }
+  h1 { font-size: 30px; margin: 0 0 8px; text-wrap: balance; }
+  h1 span { font-weight: 400; color: #555; font-size: 19px; }
+  h2 { font-size: 23px; margin: 0 0 8px; color: var(--a); border-bottom: 3px solid var(--a); padding-bottom: 2px; text-wrap: balance; }
+  h2 .no { display: inline-block; background: var(--a); color: #fff; border-radius: 50%; width: 1.6em; line-height: 1.6em; text-align: center; font-size: 19px; margin-right: 4px; }
+  h3 { margin: 0 0 4px; font-size: 20px; color: var(--a); }
+  p { margin: 0 0 8px; }
+  ol, ul { margin: 0 0 8px; padding-left: 1.4em; } li { margin-bottom: 3px; }
+  code { font-family: Consolas, "Courier New", monospace; font-weight: 700; background: #f1f3f5; padding: 0 3px; border-radius: 3px; }
+  pre { font-family: Consolas, Menlo, "Courier New", monospace; font-weight: 700; font-size: 17px; line-height: 1.4; background: #f4f6f9; border-left: 6px solid var(--a); border-radius: 4px; padding: 10px 12px; margin: 4px 0 10px; overflow-x: auto; }
+  pre.out { background: #f3faf4; border-left-color: #1a7f37; color: #14532d; }
+  .q pre { font-size: 16px; padding: 4px 8px; margin: 0 0 6px; }
+  .big { background: #fff6dd; border-left: 5px solid #c79100; padding: 8px 12px; }
+  .star { background: #eef8ee; border-left: 5px solid #1a7f37; padding: 6px 12px; margin-top: 8px; }
+  .rule { background: var(--a2); border-left: 5px solid var(--a); padding: 8px 12px; }
+  .ok { color: #1a7f37; } .bad { color: #b42318; }
+  .three { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+  .card { border: 2px solid #d5dae0; border-radius: 10px; padding: 8px 12px; } .card p { margin: 0; font-size: 18px; }
+  .wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; margin: 0 0 10px; font-size: 18px; }
+  td, th { border: 1px solid #c9ced3; padding: 4px 9px; text-align: left; vertical-align: top; }
+  th { background: #eef2f6; }
+  .num td { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  canvas.code { display: block; max-width: 100%; background: #f4f6f9; border-left: 6px solid var(--a); border-radius: 4px; margin: 4px 0 10px; }
+  .shot { display: block; max-width: 760px; width: 100%; height: auto; border: 1px solid #d5dae0; border-radius: 6px; margin: 4px 0 10px; }
+  button { font: inherit; font-size: 17px; padding: 4px 12px; border: 2px solid var(--a); border-radius: 5px; background: var(--a); color: #fff; font-weight: 700; cursor: pointer; }
+  .q button, button.ghost { background: #fff; color: var(--a); }
+  button:disabled { opacity: .55; cursor: default; }
+  button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #f5b400; outline-offset: 1px; }
+  .quiz { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 8px; margin-bottom: 4px; }
+  .q { border: 1px solid #d5dae0; border-radius: 6px; padding: 8px 12px; min-width: 0; }
+  .q p { margin-bottom: 6px; }
+  .ans { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  input { font: 700 19px Consolas, "Courier New", monospace; width: 9em; max-width: 100%; padding: 4px 8px; border: 2px solid #9aa4ae; border-radius: 5px; }
+  select { font: 700 17px "Segoe UI", Arial, sans-serif; padding: 5px 6px; border: 2px solid #9aa4ae; border-radius: 6px; background: #fff; color: #111; max-width: 100%; cursor: pointer; }
+  .q.yes { border-color: #1a7f37; background: #f3faf4; }
+  .q.no { border-color: #b42318; background: #fdf3f2; }
+  .mark { font-weight: 700; }
+  .q.yes .mark { color: #1a7f37; } .q.no .mark { color: #b42318; }
+  .game { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: end; margin-bottom: 10px; }
+  .game label { display: flex; flex-direction: column; font-size: 17px; font-weight: 700; }
+  .bugs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+  .bug { border: 2px dashed #9aa4ae; border-radius: 8px; padding: 4px 12px; font-weight: 700; color: #666; }
+  .bug.on { border-style: solid; border-color: #1a7f37; background: #f3faf4; color: #1a7f37; }
+  .gm { font-weight: 700; min-height: 1.4em; }
+  .score { position: sticky; bottom: 0; background: #fff; border-top: 3px solid var(--a); padding: 6px 0; font-weight: 700; font-size: 21px; margin-top: 14px; }
+  @media (max-width: 600px) { .sheet { padding: 10px 14px; margin: 0; } h1 { font-size: 25px; } }
+
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 10px; margin-bottom: 10px; }
+  .layers { display: grid; gap: 6px; max-width: 760px; margin: 6px 0 12px; }
+  .layers div { border: 2px solid #9aa4ae; border-radius: 10px; padding: 8px 14px; text-align: center; font-weight: 700; }
+  .layers small { display: block; font-weight: 400; font-size: 16px; }
+  .layers .os { border-color: var(--a); background: var(--a2); border-width: 3px; }
+  .layers .arr { border: 0; padding: 0; color: #666; font-size: 18px; line-height: 1; }
+  .rep { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 8px; }
+  .rep label { display: block; font-weight: 700; font-size: 17px; }
+  .rep input { width: 100%; font-family: "Segoe UI", Arial, sans-serif; font-size: 18px; }
+  #rsum { border: 3px solid #1a7f37; background: #f3faf4; border-radius: 10px; padding: 10px 14px; font-weight: 700; margin-top: 8px; }
+  kbd { font: 700 16px Consolas, monospace; border: 2px solid #9aa4ae; border-bottom-width: 3px; border-radius: 5px; padding: 0 5px; background: #fff; }
+  .steps { counter-reset: s; list-style: none; padding-left: 0; }
+  .steps > li { counter-increment: s; position: relative; padding-left: 2.2em; margin-bottom: 8px; }
+  .steps > li::before { content: counter(s); position: absolute; left: 0; top: 0; background: var(--a); color: #fff; border-radius: 50%; width: 1.6em; line-height: 1.6em; text-align: center; font-weight: 700; font-size: 16px; }
+  .gseq { font: 700 17px Consolas, monospace; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <h1>Думай, клікай, рахуй <span>· 9-А, 9-Б · додаткові завдання</span></h1>
+<style>
+nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+nav a { border: 2px solid var(--a); border-radius: 20px; padding: 4px 14px; color: var(--a); font-weight: 700; text-decoration: none; }
+.fig { width: 100%; height: auto; display: block; border: 2px solid #d5dae0; border-radius: 8px; background: #fff; margin: 6px 0 10px; }
+.btns { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 6px 0; }
+button.ghost.on { background: var(--a); color: #fff; }
+.sortg { display: grid; grid-template-rows: 186px auto; gap: 6px 3px; max-width: 560px; margin: 8px 0; }
+.bar { grid-row: 1; display: flex; align-items: flex-end; justify-content: center; min-width: 0; }
+.bar span { display: flex; justify-content: center; width: 100%; max-width: 56px; background: #6cb4ee; border: 2px solid #2f6fd6; border-bottom: 0; border-radius: 6px 6px 0 0; color: #0b2a55; font-weight: 700; }
+.sortg.done .bar span { background: #8fd19e; border-color: #1a7f37; }
+.sw { grid-row: 2; padding: 2px 5px; font-size: 18px; align-self: start; }
+.sortg .base { grid-row: 1; grid-column: 1 / -1; align-self: end; border-bottom: 3px solid #555; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 10px; margin-bottom: 10px; }
+.card .steps { margin: 4px 0 0; } .card .steps > li { font-size: 18px; }
+#grs .road { stroke: #b8bfc7; stroke-width: 14; stroke-linecap: round; }
+#grs .road.on { stroke: #f59e0b; }
+#grs .mid { stroke: #fff; stroke-width: 2; stroke-dasharray: 8 8; }
+#grs .vil { cursor: pointer; }
+#grs .vil circle { fill: #ffe7a8; stroke: #9b6b3c; stroke-width: 3; }
+#grs .vil.on circle { fill: #f59e0b; }
+.abc { display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0 10px; }
+.abc span { display: flex; flex-direction: column; align-items: center; border: 2px solid #c9ced3; border-radius: 6px; width: 34px; font: 700 18px Consolas, Menlo, monospace; }
+.abc b { width: 100%; text-align: center; background: #eef2f6; }
+.abc i { font-style: normal; color: #b42318; }
+.abc small { font: 700 14px "Segoe UI", Arial, sans-serif; color: #b42318; }
+.sl label { font-weight: 700; } .sl input { width: 220px; max-width: 100%; vertical-align: middle; }
+.river { display: grid; grid-template-columns: 1fr minmax(0, 1fr) 1fr; gap: 6px; max-width: 720px; margin: 8px 0; }
+.bank { background: #eaf5e1; border: 2px solid #7cb36b; border-radius: 8px; min-height: 190px; padding: 6px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.water { background: #cfe8fb; border: 2px solid #6aa9d8; border-radius: 8px; padding: 6px; display: flex; flex-direction: column; gap: 6px; align-items: stretch; min-width: 0; text-align: center; font-size: 16px; }
+.boat { background: #c58b4f; color: #fff; border-radius: 0 0 30px 30px; padding: 6px; display: flex; flex-direction: column; gap: 6px; }
+button.it { background: #fff; color: #111; border-color: #9aa4ae; font-size: 16px; padding: 4px 6px; }
+.who { font-weight: 700; font-size: 16px; }
+table.lg { width: auto; } table.lg td.c { cursor: pointer; text-align: center; font-size: 22px; width: 64px; height: 42px; font-weight: 700; }
+.mzw { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; }
+#mzs { max-width: 420px; }
+.pad { display: grid; grid-template-columns: repeat(3, 56px); gap: 6px; }
+.pad button { font-size: 24px; height: 50px; padding: 0; }
+</style><p class="big">Усе на уроці зроблено? Тут задачі без програмування. Треба думати, клікати і рахувати. Вибирай будь-який розділ. Кожну відповідь можна перевірити тільки один раз, тож спершу подумай.</p>
+<nav><a href="#s1">📊 Сортування</a><a href="#s2">🗺️ Найкоротший шлях</a><a href="#s3">✂️ Вгадай число</a><a href="#s4">🔁 Алгоритм у голові</a><a href="#s5">🔢 Закономірності</a><a href="#s6">🔐 Шифри</a><a href="#s7">🧠 Логіка</a><a href="#s8">🤖 Робот</a></nav>
+  <section id="s1"><h2><span class="no">1</span> 📊 Сортуємо стовпчики</h2>
+<p>Комп'ютер часто сортує. Товари в магазині — за ціною. Пісні — за назвою. Файли — за датою.</p>
+<h3>Гра</h3>
+<p>Постав стовпчики по порядку: найнижчий — зліва, найвищий — справа. Кнопка ⇄ міняє місцями два сусідні стовпчики. Одне натискання ⇄ — це один <b>обмін</b>.</p>
+<div class="btns" id="sob"><button class="ghost on" data-set="0">Набір 1</button><button class="ghost" data-set="1">Набір 2</button><button class="ghost" data-set="2">Набір 3</button><button id="so0">Почати знову</button></div>
+<div class="sortg" id="sog"></div>
+<p id="som" class="gm" aria-live="polite"></p>
+<div class="quiz"><div class="q" data-k="0"></div><div class="q" data-k="1"></div><div class="q" data-k="2"></div></div>
+<h3>Робот Бульбашка</h3>
+<p>Робот Бульбашка сортує картки з числами. Він виконує ці кроки:</p>
+<ol class="steps"><li>Стань на початок ряду, зліва.</li>
+<li>Порівняй дві сусідні картки.</li>
+<li>Якщо ліва картка більша за праву, поміняй їх місцями.</li>
+<li>Зроби крок на одну картку вправо. Повторюй кроки 2 і 3, поки не дійдеш до кінця ряду. Це один <b>прохід</b>.</li>
+<li>Якщо за прохід був хоча б один обмін, зроби новий прохід з початку. Якщо обмінів не було — кінець.</li></ol>
+<p>Картки на початку:</p>
+<svg class="fig" style="max-width:420px" viewBox="0 0 420 150" role="img" aria-label="Картки 7, 2, 5, 1. Робот порівнює першу і другу"><rect x="30" y="50" width="70" height="90" rx="8" fill="#fff" stroke="#e3a21a" stroke-width="4"/><text x="65" y="108" font-size="38" font-weight="700" text-anchor="middle" fill="#1f3a68">7</text><rect x="125" y="50" width="70" height="90" rx="8" fill="#fff" stroke="#e3a21a" stroke-width="4"/><text x="160" y="108" font-size="38" font-weight="700" text-anchor="middle" fill="#1f3a68">2</text><rect x="220" y="50" width="70" height="90" rx="8" fill="#fff" stroke="#9aa4ae" stroke-width="2"/><text x="255" y="108" font-size="38" font-weight="700" text-anchor="middle" fill="#1f3a68">5</text><rect x="315" y="50" width="70" height="90" rx="8" fill="#fff" stroke="#9aa4ae" stroke-width="2"/><text x="350" y="108" font-size="38" font-weight="700" text-anchor="middle" fill="#1f3a68">1</text><path d="M65 44 q47 -34 95 0" fill="none" stroke="#e3a21a" stroke-width="3"/><path d="M160 44 l-11 -3 l5 -9z" fill="#e3a21a"/><text x="112" y="20" font-size="17" text-anchor="middle" fill="#8a5a00" font-weight="700">порівняй</text></svg>
+<div class="quiz"><div class="q" data-k="3"></div><div class="q" data-k="4"></div><div class="q" data-k="5"></div><div class="q" data-k="6"></div><div class="q" data-k="7"></div><div class="q" data-k="8"></div></div>
+<p class="rule">Такий спосіб називають <b>сортуванням бульбашкою</b>. Після кожного проходу найбільше число «спливає» в кінець ряду, як бульбашка у воді.</p>
+  </section>
+  <section id="s2"><h2><span class="no">2</span> 🗺️ Найкоротший шлях</h2>
+<p>На карті — 6 сіл: А, Б, В, Г, Д, Е. Між ними є дороги. Число на дорозі — її довжина в кілометрах. Малюнок не в масштабі: довга лінія може бути короткою дорогою. Кожною дорогою можна їхати в обидва боки.</p>
+<p>Натискай на села по черзі. Сторінка покаже маршрут і порахує кілометри. Перше натискання — село, звідки ти їдеш.</p>
+<svg class="fig" id="grs" style="max-width:660px" viewBox="0 0 650 340" role="img" aria-label="Карта: 6 сіл і дороги між ними з довжинами"><line class="road" data-e="А-Б" x1="60" y1="180" x2="220" y2="64"/><line class="mid" x1="60" y1="180" x2="220" y2="64"/><line class="road" data-e="А-В" x1="60" y1="180" x2="220" y2="296"/><line class="mid" x1="60" y1="180" x2="220" y2="296"/><line class="road" data-e="Б-В" x1="220" y1="64" x2="220" y2="296"/><line class="mid" x1="220" y1="64" x2="220" y2="296"/><line class="road" data-e="Б-Г" x1="220" y1="64" x2="410" y2="110"/><line class="mid" x1="220" y1="64" x2="410" y2="110"/><line class="road" data-e="В-Г" x1="220" y1="296" x2="410" y2="110"/><line class="mid" x1="220" y1="296" x2="410" y2="110"/><line class="road" data-e="В-Д" x1="220" y1="296" x2="440" y2="296"/><line class="mid" x1="220" y1="296" x2="440" y2="296"/><line class="road" data-e="Г-Д" x1="410" y1="110" x2="440" y2="296"/><line class="mid" x1="410" y1="110" x2="440" y2="296"/><line class="road" data-e="Г-Е" x1="410" y1="110" x2="590" y2="200"/><line class="mid" x1="410" y1="110" x2="590" y2="200"/><line class="road" data-e="Д-Е" x1="440" y1="296" x2="590" y2="200"/><line class="mid" x1="440" y1="296" x2="590" y2="200"/><rect x="110.0" y="107.0" width="60" height="28" rx="6" fill="#fff" stroke="#6b7280" stroke-width="1.5"/><text x="140.0" y="128.0" font-size="17" font-weight="700" text-anchor="middle">4 км</text><rect x="110.0" y="223.0" width="60" height="28" rx="6" fill="#fff" stroke="#6b7280" stroke-width="1.5"/><text x="140.0" y="244.0" font-size="17" font-weight="700" text-anchor="middle">2 км</text><rect x="190.0" y="165.0" width="60" height="28" rx="6" fill="#fff" stroke="#6b7280" stroke-width="1.5"/><text x="220.0" y="186.0" font-size="17" font-weight="700" text-anchor="middle">1 км</text><rect x="285.0" y="72.0" width="60" height="28" rx="6" fill="#fff" stroke="#6b7280" stroke-width="1.5"/><text x="315.0" y="93.0" font-size="17" font-weight="700" text-anchor="middle">5 км</text><rect x="285.0" y="188.0" width="60" height="28" rx="6" fill="#fff" stroke="#6b7280" stroke-width="1.5"/><text x="315.0" y="209.0" font-size="17" font-weight="700" text-anchor="middle">8 км</text><rect x="300.0" y="281.0" width="60" height="28" rx="6" fill="#fff" stroke="#6b7280" stroke-width="1.5"/><text x="330.0" y="302.0" font-size="17" font-weight="700" text-anchor="middle">10 км</text><rect x="395.0" y="188.0" width="60" height="28" rx="6" fill="#fff" stroke="#6b7280" stroke-width="1.5"/><text x="425.0" y="209.0" font-size="17" font-weight="700" text-anchor="middle">2 км</text><rect x="470.0" y="140.0" width="60" height="28" rx="6" fill="#fff" stroke="#6b7280" stroke-width="1.5"/><text x="500.0" y="161.0" font-size="17" font-weight="700" text-anchor="middle">6 км</text><rect x="485.0" y="233.0" width="60" height="28" rx="6" fill="#fff" stroke="#6b7280" stroke-width="1.5"/><text x="515.0" y="254.0" font-size="17" font-weight="700" text-anchor="middle">3 км</text><g class="vil" data-v="А" role="button" aria-label="Село А"><circle cx="60" cy="180" r="26"/><text x="60" y="189" font-size="26" font-weight="700" text-anchor="middle">А</text></g><g class="vil" data-v="Б" role="button" aria-label="Село Б"><circle cx="220" cy="64" r="26"/><text x="220" y="73" font-size="26" font-weight="700" text-anchor="middle">Б</text></g><g class="vil" data-v="В" role="button" aria-label="Село В"><circle cx="220" cy="296" r="26"/><text x="220" y="305" font-size="26" font-weight="700" text-anchor="middle">В</text></g><g class="vil" data-v="Г" role="button" aria-label="Село Г"><circle cx="410" cy="110" r="26"/><text x="410" y="119" font-size="26" font-weight="700" text-anchor="middle">Г</text></g><g class="vil" data-v="Д" role="button" aria-label="Село Д"><circle cx="440" cy="296" r="26"/><text x="440" y="305" font-size="26" font-weight="700" text-anchor="middle">Д</text></g><g class="vil" data-v="Е" role="button" aria-label="Село Е"><circle cx="590" cy="200" r="26"/><text x="590" y="209" font-size="26" font-weight="700" text-anchor="middle">Е</text></g></svg>
+<div class="btns"><button id="gr0">Почати знову</button></div>
+<p id="grm" class="gm" aria-live="polite"></p>
+<div class="quiz"><div class="q" data-k="9"></div><div class="q" data-k="10"></div><div class="q" data-k="11"></div><div class="q" data-k="12"></div><div class="q" data-k="13"></div><div class="q" data-k="14"></div><div class="q" data-k="15"></div><div class="q" data-k="16"></div></div>
+<p class="rule">Найкоротший шлях не завжди має найменше доріг. Навігатор у телефоні порівнює багато маршрутів і вибирає найкоротший.</p>
+  </section>
+  <section id="s3"><h2><span class="no">3</span> ✂️ Комп'ютер вгадує твоє число</h2>
+<p>Загадай число від 1 до 100. Нікому його не кажи. Комп'ютер спробує вгадати.</p>
+<p>Комп'ютер грає за алгоритмом «Половинка». Він щоразу називає число посередині між найменшим і найбільшим числом, яке ще може бути загаданим. Ти відповідаєш чесно: «Моє більше», «Моє менше» або «Вгадав».</p>
+<div class="btns"><button class="ghost" id="gsu">Моє більше</button><button class="ghost" id="gsd">Моє менше</button><button class="ghost" id="gso">Вгадав</button><button id="gsn">Нова гра</button></div>
+<p id="gsm" class="gm" aria-live="polite"></p>
+<p>Ось скільки спроб найбільше треба «Половинці»:</p>
+<div class="wrap"><table class="num" style="width:auto"><tr><th>Чисел у грі</th><td>1</td><td>3</td><td>7</td><td>15</td><td>31</td></tr>
+<tr><th>Найбільше спроб</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr></table></div>
+<div class="quiz"><div class="q" data-k="17"></div><div class="q" data-k="18"></div><div class="q" data-k="19"></div><div class="q" data-k="20"></div><div class="q" data-k="21"></div><div class="q" data-k="22"></div><div class="q" data-k="23"></div></div>
+<p class="rule">Кожна спроба відкидає половину чисел. Тому навіть зі 100 чисел комп'ютер вгадує дуже швидко. Цей спосіб називають <b>бінарним пошуком</b>.</p>
+  </section>
+  <section id="s4"><h2><span class="no">4</span> 🔁 Виконай алгоритм у голові</h2>
+<p>Тут немає коду. Кожен алгоритм — це звичайні кроки. Виконуй їх по черзі, точно як написано.</p>
+<div class="cards">
+<div class="card"><h3>Подвоювач</h3><ol class="steps"><li>Візьми число 3.</li><li>Помнож число на 2.</li><li>Якщо вийшло менше ніж 50, повернись до кроку 2.</li><li>Назви число. Кінець.</li></ol></div>
+<div class="card"><h3>Ліфт</h3><ol class="steps"><li>Ліфт стоїть на 1-му поверсі.</li><li>Ліфт їде вгору на 5 поверхів.</li><li>Ліфт їде вниз на 2 поверхи.</li><li>Ліфт їде вгору на 4 поверхи.</li><li>Ліфт їде вниз на 6 поверхів.</li></ol></div>
+</div>
+<div class="quiz"><div class="q" data-k="24"></div><div class="q" data-k="25"></div><div class="q" data-k="26"></div><div class="q" data-k="27"></div></div>
+<div class="cards">
+<div class="card"><h3>Булочки</h3><ol class="steps"><li>У Олі 20 гривень.</li><li>Якщо в Олі менше ніж 6 гривень — кінець.</li><li>Оля купує одну булочку за 6 гривень.</li><li>Повернись до кроку 2.</li></ol></div>
+<div class="card"><h3>Гра в 1</h3><ol class="steps"><li>Візьми число 6.</li><li>Якщо число дорівнює 1 — кінець.</li><li>Якщо число парне, поділи його на 2. Якщо непарне, помнож на 3 і додай 1.</li><li>Повернись до кроку 2.</li></ol></div>
+</div>
+<div class="quiz"><div class="q" data-k="28"></div><div class="q" data-k="29"></div><div class="q" data-k="30"></div><div class="q" data-k="31"></div></div>
+<p>П'ятеро учнів стоять у ряд. Їхній зріст у сантиметрах, зліва направо: <b>152, 160, 148, 171, 165</b>.</p>
+<div class="cards"><div class="card"><h3>Найвищий у ряду</h3><ol class="steps"><li>Запам'ятай зріст першого учня.</li><li>Перейди до наступного учня.</li><li>Якщо він вищий, ніж зріст, який ти пам'ятаєш, — запам'ятай його зріст замість старого.</li><li>Якщо в ряду ще є учні, повернись до кроку 2. Якщо ні — кінець.</li></ol></div></div>
+<div class="quiz"><div class="q" data-k="32"></div><div class="q" data-k="33"></div></div>
+  </section>
+  <section id="s5"><h2><span class="no">5</span> 🔢 Закономірності</h2>
+<p>Кожен ряд чисел побудований за своїм правилом. Знайди правило. Тоді знайдеш наступне число.</p>
+<div class="quiz"><div class="q" data-k="34"></div><div class="q" data-k="35"></div><div class="q" data-k="36"></div><div class="q" data-k="37"></div><div class="q" data-k="38"></div><div class="q" data-k="39"></div></div>
+<h3>Квадрати з сірників</h3>
+<p>Квадрати з сірників стоять в один ряд. Сусідні квадрати мають спільну сторону.</p>
+<svg class="fig" style="max-width:640px" viewBox="0 0 640 110" role="img" aria-label="Квадрати з сірників: 1 квадрат — 4 сірники, 2 — 7, 3 — 10"><rect x="44" y="21" width="34" height="6" rx="2" fill="#e8b765"/><circle cx="79" cy="24" r="4.5" fill="#c0392b"/><rect x="44" y="65" width="34" height="6" rx="2" fill="#e8b765"/><circle cx="79" cy="68" r="4.5" fill="#c0392b"/><rect x="37" y="28" width="6" height="34" rx="2" fill="#e8b765"/><circle cx="40" cy="29" r="4.5" fill="#c0392b"/><rect x="81" y="28" width="6" height="34" rx="2" fill="#e8b765"/><circle cx="84" cy="29" r="4.5" fill="#c0392b"/><text x="62.0" y="102" font-size="16" text-anchor="middle">1 квадрат: 4 сірники</text><rect x="224" y="21" width="34" height="6" rx="2" fill="#e8b765"/><circle cx="259" cy="24" r="4.5" fill="#c0392b"/><rect x="224" y="65" width="34" height="6" rx="2" fill="#e8b765"/><circle cx="259" cy="68" r="4.5" fill="#c0392b"/><rect x="268" y="21" width="34" height="6" rx="2" fill="#e8b765"/><circle cx="303" cy="24" r="4.5" fill="#c0392b"/><rect x="268" y="65" width="34" height="6" rx="2" fill="#e8b765"/><circle cx="303" cy="68" r="4.5" fill="#c0392b"/><rect x="217" y="28" width="6" height="34" rx="2" fill="#e8b765"/><circle cx="220" cy="29" r="4.5" fill="#c0392b"/><rect x="261" y="28" width="6" height="34" rx="2" fill="#e8b765"/><circle cx="264" cy="29" r="4.5" fill="#c0392b"/><rect x="305" y="28" width="6" height="34" rx="2" fill="#e8b765"/><circle cx="308" cy="29" r="4.5" fill="#c0392b"/><text x="264.0" y="102" font-size="16" text-anchor="middle">2 квадрати: 7 сірників</text><rect x="444" y="21" width="34" height="6" rx="2" fill="#e8b765"/><circle cx="479" cy="24" r="4.5" fill="#c0392b"/><rect x="444" y="65" width="34" height="6" rx="2" fill="#e8b765"/><circle cx="479" cy="68" r="4.5" fill="#c0392b"/><rect x="488" y="21" width="34" height="6" rx="2" fill="#e8b765"/><circle cx="523" cy="24" r="4.5" fill="#c0392b"/><rect x="488" y="65" width="34" height="6" rx="2" fill="#e8b765"/><circle cx="523" cy="68" r="4.5" fill="#c0392b"/><rect x="532" y="21" width="34" height="6" rx="2" fill="#e8b765"/><circle cx="567" cy="24" r="4.5" fill="#c0392b"/><rect x="532" y="65" width="34" height="6" rx="2" fill="#e8b765"/><circle cx="567" cy="68" r="4.5" fill="#c0392b"/><rect x="437" y="28" width="6" height="34" rx="2" fill="#e8b765"/><circle cx="440" cy="29" r="4.5" fill="#c0392b"/><rect x="481" y="28" width="6" height="34" rx="2" fill="#e8b765"/><circle cx="484" cy="29" r="4.5" fill="#c0392b"/><rect x="525" y="28" width="6" height="34" rx="2" fill="#e8b765"/><circle cx="528" cy="29" r="4.5" fill="#c0392b"/><rect x="569" y="28" width="6" height="34" rx="2" fill="#e8b765"/><circle cx="572" cy="29" r="4.5" fill="#c0392b"/><text x="506.0" y="102" font-size="16" text-anchor="middle">3 квадрати: 10 сірників</text></svg>
+<div class="quiz"><div class="q" data-k="40"></div><div class="q" data-k="41"></div></div>
+  </section>
+  <section id="s6"><h2><span class="no">6</span> 🔐 Шифри</h2>
+<h3>Шифр зі зсувом</h3>
+<p>Кожну букву заміняють на іншу. Вона стоїть в абетці далі на кілька місць. На скільки місць — це <b>зсув</b>. Після «я» абетка починається знову з «а».</p>
+<p>Вибери зсув повзунком. Верхній рядок — звичайна буква. Червона буква під нею — як ця буква виглядає в шифрі.</p>
+<p class="sl"><label>Зсув: <span id="czv"></span> <input type="range" id="czk" min="1" max="5" value="1"></label></p>
+<div class="abc" id="czs"></div>
+<div class="quiz"><div class="q" data-k="42"></div><div class="q" data-k="43"></div><div class="q" data-k="44"></div><div class="q" data-k="45"></div><div class="q" data-k="46"></div></div>
+<h3>Шифр-дзеркало і числовий шифр</h3>
+<p>У шифрі-дзеркалі букви стоять у зворотному порядку: остання буква стає першою.</p>
+<p>У числовому шифрі кожна буква — це її номер в абетці:</p>
+<div class="abc"><span><b>а</b><small>1</small></span><span><b>б</b><small>2</small></span><span><b>в</b><small>3</small></span><span><b>г</b><small>4</small></span><span><b>ґ</b><small>5</small></span><span><b>д</b><small>6</small></span><span><b>е</b><small>7</small></span><span><b>є</b><small>8</small></span><span><b>ж</b><small>9</small></span><span><b>з</b><small>10</small></span><span><b>и</b><small>11</small></span><span><b>і</b><small>12</small></span><span><b>ї</b><small>13</small></span><span><b>й</b><small>14</small></span><span><b>к</b><small>15</small></span><span><b>л</b><small>16</small></span><span><b>м</b><small>17</small></span><span><b>н</b><small>18</small></span><span><b>о</b><small>19</small></span><span><b>п</b><small>20</small></span><span><b>р</b><small>21</small></span><span><b>с</b><small>22</small></span><span><b>т</b><small>23</small></span><span><b>у</b><small>24</small></span><span><b>ф</b><small>25</small></span><span><b>х</b><small>26</small></span><span><b>ц</b><small>27</small></span><span><b>ч</b><small>28</small></span><span><b>ш</b><small>29</small></span><span><b>щ</b><small>30</small></span><span><b>ь</b><small>31</small></span><span><b>ю</b><small>32</small></span><span><b>я</b><small>33</small></span></div>
+<div class="quiz"><div class="q" data-k="47"></div><div class="q" data-k="48"></div></div>
+  </section>
+  <section id="s7"><h2><span class="no">7</span> 🧠 Логічні задачі</h2>
+<h3>Переправа через річку</h3>
+<p>Фермер має перевезти через річку вовка, козу і капусту. Усі зараз на лівому березі. У човні є місце для фермера і ще <b>одного</b> пасажира. Веслує тільки фермер.</p>
+<p>Без фермера вовк з'їсть козу, а коза з'їсть капусту. Вовк капусту не їсть.</p>
+<p>Натисни на пасажира, щоб посадити його в човен. Натисни ще раз, щоб висадити. Потім натисни «Пливти». Фермер може пливти і без пасажира. Один раз через річку — це одна <b>переправа</b>.</p>
+<div class="river"><div class="bank" id="rv1"></div><div class="water"><div id="rvb" class="boat"></div><button id="rvg">⛵ Пливти</button><button id="rv0" class="ghost">Почати знову</button></div><div class="bank" id="rv2"></div></div>
+<p id="rvm" class="gm" aria-live="polite"></p>
+<div class="quiz"><div class="q" data-k="49"></div><div class="q" data-k="50"></div><div class="q" data-k="51"></div><div class="q" data-k="52"></div></div>
+<h3>Фальшива монета</h3>
+<p>Є 9 однакових на вигляд монет. Одна з них фальшива: вона легша за інші. Інші 8 монет важать однаково.</p>
+<p>Є терези з двома чашами. Гир немає. Чаша з легшими монетами піднімається вгору. Якщо вага однакова, терези стоять рівно. Одне <b>зважування</b> — це один раз покласти монети на терези.</p>
+<svg class="fig" style="max-width:400px" viewBox="0 0 400 215" role="img" aria-label="Терези: ліва чаша піднялася вгору, на кожній чаші по 3 монети"><rect x="150" y="190" width="100" height="12" rx="4" fill="#8a6a3d"/><rect x="194" y="70" width="12" height="122" fill="#8a6a3d"/><line x1="70" y1="60" x2="330" y2="100" stroke="#5b4630" stroke-width="8" stroke-linecap="round"/><circle cx="200" cy="80" r="9" fill="#5b4630"/><line x1="70" y1="60" x2="28" y2="118" stroke="#777" stroke-width="2"/><line x1="70" y1="60" x2="112" y2="118" stroke="#777" stroke-width="2"/><path d="M20 118 h100 q-8 18 -50 18 q-42 0 -50 -18z" fill="#c9ced3" stroke="#777" stroke-width="2"/><ellipse cx="44" cy="112" rx="12" ry="6" fill="#f2c94c" stroke="#b98900" stroke-width="2"/><ellipse cx="70" cy="112" rx="12" ry="6" fill="#f2c94c" stroke="#b98900" stroke-width="2"/><ellipse cx="96" cy="112" rx="12" ry="6" fill="#f2c94c" stroke="#b98900" stroke-width="2"/><line x1="330" y1="100" x2="288" y2="158" stroke="#777" stroke-width="2"/><line x1="330" y1="100" x2="372" y2="158" stroke="#777" stroke-width="2"/><path d="M280 158 h100 q-8 18 -50 18 q-42 0 -50 -18z" fill="#c9ced3" stroke="#777" stroke-width="2"/><ellipse cx="304" cy="152" rx="12" ry="6" fill="#f2c94c" stroke="#b98900" stroke-width="2"/><ellipse cx="330" cy="152" rx="12" ry="6" fill="#f2c94c" stroke="#b98900" stroke-width="2"/><ellipse cx="356" cy="152" rx="12" ry="6" fill="#f2c94c" stroke="#b98900" stroke-width="2"/><text x="70" y="160" font-size="16" text-anchor="middle" font-weight="700">ліва чаша</text><text x="330" y="200" font-size="16" text-anchor="middle" font-weight="700">права чаша</text><path d="M22 70 v-34 m0 0 l-8 12 m8 -12 l8 12" stroke="#1a7f37" stroke-width="3" fill="none"/><text x="34" y="30" font-size="15" fill="#1a7f37" font-weight="700">вгору</text></svg>
+<div class="quiz"><div class="q" data-k="53"></div><div class="q" data-k="54"></div><div class="q" data-k="55"></div><div class="q" data-k="56"></div><div class="q" data-k="57"></div><div class="q" data-k="58"></div></div>
+<h3>У кого яка тварина</h3>
+<p>Тарас і Данило — хлопці. Оксана і Марта — дівчата. У кожного з них є одна тварина: кіт, пес, папуга або рибки. Тварини в усіх різні.</p>
+<ol class="steps"><li>У Тараса немає ні кота, ні пса.</li><li>Папуга живе в дівчини.</li><li>У Данила немає кота.</li><li>У Марти немає кота.</li></ol>
+<p>Натискай на клітинки таблиці: ✗ — «ні», ✓ — «так». Ще одне натискання очищає клітинку.</p>
+<div class="wrap"><table class="lg" id="lg"><tr><th></th><th>кіт</th><th>пес</th><th>папуга</th><th>рибки</th></tr><tr><th>Тарас</th><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td></tr><tr><th>Оксана</th><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td></tr><tr><th>Данило</th><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td></tr><tr><th>Марта</th><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td></tr></table></div>
+<div class="quiz"><div class="q" data-k="59"></div><div class="q" data-k="60"></div><div class="q" data-k="61"></div></div>
+  </section>
+  <section id="s8"><h2><span class="no">8</span> 🤖 Робот</h2>
+<h3>Лабіринт</h3>
+<p>Веди робота 🤖 стрілками до прапорця 🏁. Темні клітинки — стіни. Один <b>хід</b> — це один крок робота на сусідню клітинку. Якщо робот уперся в стіну, хід не рахується.</p>
+<p>Рівень 2: спершу візьми зірку ⭐, потім іди до прапорця.</p>
+<div class="btns" id="mzl"><button class="ghost on" data-l="1">Рівень 1</button><button class="ghost" data-l="2">Рівень 2</button><button id="mz0">Почати знову</button></div>
+<div class="mzw"><svg class="fig" id="mzs" viewBox="0 0 400 300" role="img" aria-label="Лабіринт"></svg>
+<div class="pad"><span></span><button data-d="↑" aria-label="Вгору">↑</button><span></span><button data-d="←" aria-label="Вліво">←</button><button data-d="↓" aria-label="Вниз">↓</button><button data-d="→" aria-label="Вправо">→</button></div></div>
+<p id="mzm" class="gm" aria-live="polite"></p>
+<div class="quiz"><div class="q" data-k="62"></div><div class="q" data-k="63"></div></div>
+<h3>Буквене поле</h3>
+<p>Робот стоїть у лівому верхньому куті. Він виконує стрілки по черзі. Кожна стрілка — крок на одну клітинку. Після кожного кроку робот бере букву з клітинки, де став. Так він складає слово.</p>
+<svg class="fig" style="max-width:310px" viewBox="0 0 302 302" role="img" aria-label="Поле 5 на 5 з буквами, робот у лівому верхньому куті"><rect x="6" y="6" width="58" height="58" fill="#fff6dd" stroke="#9aa4ae" stroke-width="2"/><text x="35.0" y="46" font-size="32" text-anchor="middle">🤖</text><rect x="64" y="6" width="58" height="58" fill="#fff" stroke="#9aa4ae" stroke-width="2"/><text x="93.0" y="46" font-size="30" font-weight="700" text-anchor="middle" fill="#1f3a68">Е</text><rect x="122" y="6" width="58" height="58" fill="#fff" stroke="#9aa4ae" stroke-width="2"/><text x="151.0" y="46" font-size="30" font-weight="700" text-anchor="middle" fill="#1f3a68">К</text><rect x="180" y="6" width="58" height="58" fill="#fff" stroke="#9aa4ae" stroke-width="2"/><text x="209.0" y="46" font-size="30" font-weight="700" text-anchor="middle" fill="#1f3a68">О</text><rect x="238" y="6" width="58" height="58" fill="#fff" stroke="#9aa4ae" stroke-width="2"/><text x="267.0" y="46" font-size="30" font-weight="700" text-anchor="middle" fill="#1f3a68">С</text><rect x="6" y="64" width="58" height="58" fill="#fff" stroke="#9aa4ae" stroke-width="2"/><text x="35.0" y="104" font-size="30" font-weight="700" text-anchor="middle" fill="#1f3a68">Ф</text><rect x="64" y="64" width="58" height="58" fill="#fff" stroke="#9aa4ae" stroke-width="2"/><text x="93.0" y="104" font-size="30" font-weight="700" text-anchor="middle" fill="#1f3a68">У</text><rect x="122" y="64" width="58" height="58" fill="#fff" stroke="#9aa4ae" stroke-width="2"/><text x="151.0" y="104" font-size="30" font-weight="700" text-anchor="middle" fill="#1f3a68">Р</text><rect x="180" y="64" width="58" height="58" fill="#fff" stroke="#9aa4ae" stroke-width="2"/><text x="209.0" y="104" font-size="30" font-weight="700" text-anchor="middle" fill="#1f3a68">И</text><rect x="238" y="64" width="58" height="58" fill="#fff" stroke="#9aa4ae" stroke-width="2"/><text x="267.0" y="104" font-size="30" font-weight="700" text-anchor="middle" fill="#1f3a68">Т</text><rect x="6" y="122" width="58" height="58" fill="#fff" stroke="#9aa4ae" stroke-width="2"/><text x="35.0" y="162" font-size="30" font-weight="700" text-anchor="middle" fill="#1f3a68">А</text><rect x="64" y="122" width="58" height="58" fill="#fff" stroke="#9aa4ae" stroke-width="2"/><text x="93.0" y="162" font-size="30" font-weight="700" text-anchor="middle" fill="#1f3a68">Н</text><rect x="122" y="122" width="58" height="58" fill="#fff" stroke="#9aa4ae" stroke-width="2"/><text x="151.0" y="162" font-size="30" font-weight="700" text-anchor="middle" fill="#1f3a68">А</text><rect x="180" y="122" width="58" height="58" fill="#fff" stroke="#9aa4ae" stroke-width="2"/><text x="209.0" y="162" font-size="30" font-weight="700" text-anchor="middle" fill="#1f3a68">Б</text><rect x="238" y="122" width="58" height="58" fill="#fff" stroke="#9aa4ae" stroke-width="2"/><text x="267.0" y="162" font-size="30" font-weight="700" text-anchor="middle" fill="#1f3a68">М</text><rect x="6" y="180" width="58" height="58" fill="#fff" stroke="#9aa4ae" stroke-width="2"/><text x="35.0" y="220" font-size="30" font-weight="700" text-anchor="middle" fill="#1f3a68">Й</text><rect x="64" y="180" width="58" height="58" fill="#fff" stroke="#9aa4ae" stroke-width="2"/><text x="93.0" y="220" font-size="30" font-weight="700" text-anchor="middle" fill="#1f3a68">Л</text><rect x="122" y="180" width="58" height="58" fill="#fff" stroke="#9aa4ae" stroke-width="2"/><text x="151.0" y="220" font-size="30" font-weight="700" text-anchor="middle" fill="#1f3a68">Ш</text><rect x="180" y="180" width="58" height="58" fill="#fff" stroke="#9aa4ae" stroke-width="2"/><text x="209.0" y="220" font-size="30" font-weight="700" text-anchor="middle" fill="#1f3a68">Т</text><rect x="238" y="180" width="58" height="58" fill="#fff" stroke="#9aa4ae" stroke-width="2"/><text x="267.0" y="220" font-size="30" font-weight="700" text-anchor="middle" fill="#1f3a68">Д</text><rect x="6" y="238" width="58" height="58" fill="#fff" stroke="#9aa4ae" stroke-width="2"/><text x="35.0" y="278" font-size="30" font-weight="700" text-anchor="middle" fill="#1f3a68">П</text><rect x="64" y="238" width="58" height="58" fill="#fff" stroke="#9aa4ae" stroke-width="2"/><text x="93.0" y="278" font-size="30" font-weight="700" text-anchor="middle" fill="#1f3a68">Ж</text><rect x="122" y="238" width="58" height="58" fill="#fff" stroke="#9aa4ae" stroke-width="2"/><text x="151.0" y="278" font-size="30" font-weight="700" text-anchor="middle" fill="#1f3a68">В</text><rect x="180" y="238" width="58" height="58" fill="#fff" stroke="#9aa4ae" stroke-width="2"/><text x="209.0" y="278" font-size="30" font-weight="700" text-anchor="middle" fill="#1f3a68">Ц</text><rect x="238" y="238" width="58" height="58" fill="#fff" stroke="#9aa4ae" stroke-width="2"/><text x="267.0" y="278" font-size="30" font-weight="700" text-anchor="middle" fill="#1f3a68">Ч</text></svg>
+<div class="quiz"><div class="q" data-k="64"></div><div class="q" data-k="65"></div><div class="q" data-k="66"></div><div class="q" data-k="67"></div><div class="q" data-k="68"></div></div>
+<p class="rule">«Повтори 3 рази» — це <b>цикл</b>. Він робить програму коротшою: не треба писати ті самі стрілки знову і знову.</p>
+  </section>
+  <div class="score" id="score" aria-live="polite">Правильно: 0 з 69</div>
+</div>
+<script>
+const QUIZ = [{"q": "Набір 1. Пройди його так, щоб гра написала «Менше обмінів не буває». Скільки обмінів ти зробив? Введи число.", "ok": ["Mg=="], "show": "Mg==", "o": null, "code": ""}, {"q": "Набір 2. Пройди його так, щоб гра написала «Менше обмінів не буває». Скільки обмінів ти зробив? Введи число.", "ok": ["Ng=="], "show": "Ng==", "o": null, "code": ""}, {"q": "Набір 3 стоїть навпаки: від найвищого до найнижчого. Скільки найменше обмінів треба для нього? Введи число.", "ok": ["MTU="], "show": "MTU=", "o": null, "code": ""}, {"q": "Як лежатимуть картки після першого проходу? Введи 4 числа через пробіл.", "ok": ["MjUxNw==", "Mi41LjEuNw=="], "show": "MiUyMDUlMjAxJTIwNw==", "o": null, "code": ""}, {"q": "Скільки обмінів робот зробить за перший прохід? Введи число.", "ok": ["Mw=="], "show": "Mw==", "o": null, "code": ""}, {"q": "Скільки порівнянь робот робить за один прохід, якщо в ряду 4 картки? Введи число.", "ok": ["Mw=="], "show": "Mw==", "o": null, "code": ""}, {"q": "Скільки обмінів робот зробить усього, поки картки не ляжуть так: 1 2 5 7? Введи число.", "ok": ["NQ=="], "show": "NQ==", "o": null, "code": ""}, {"q": "Скільки проходів зробить робот для карток 7 2 5 1? Останній прохід, де обмінів немає, теж рахуй. Введи число.", "ok": ["NA=="], "show": "NA==", "o": null, "code": ""}, {"q": "Картки вже лежать по порядку: 1 2 3 4 5. Скільки обмінів зробить робот? Введи число.", "ok": ["MA=="], "show": "MA==", "o": null, "code": ""}, {"q": "Маршрут А → Б → Г → Е. Скільки це кілометрів? Введи число.", "ok": ["MTU="], "show": "MTU=", "o": null, "code": ""}, {"q": "Маршрут А → В → Б. Скільки це кілометрів? Введи число.", "ok": ["Mw=="], "show": "Mw==", "o": null, "code": ""}, {"q": "Маршрут А → В → Б коротший за пряму дорогу А → Б?", "ok": ["JUQxJTgyJUQwJUIwJUQwJUJB"], "show": "JUQxJTgyJUQwJUIwJUQwJUJB", "o": ["так", "ні"], "code": ""}, {"q": "Скільки кілометрів має найкоротший шлях від А до Г? Введи число.", "ok": ["OA=="], "show": "OA==", "o": null, "code": ""}, {"q": "Який маршрут від А до Д найкоротший?", "ok": ["JUQwJUIwJUUyJTg2JTkyJUQwJUIyJUUyJTg2JTkyJUQwJUIxJUUyJTg2JTkyJUQwJUIzJUUyJTg2JTkyJUQwJUI0"], "show": "JUQwJTkwJTIwJUUyJTg2JTkyJTIwJUQwJTkyJTIwJUUyJTg2JTkyJTIwJUQwJTkxJTIwJUUyJTg2JTkyJTIwJUQwJTkzJTIwJUUyJTg2JTkyJTIwJUQwJTk0", "o": ["А → В → Д", "А → В → Б → Г → Д", "А → Б → Г → Д"], "code": ""}, {"q": "Скільки кілометрів має найкоротший шлях від А до Е? Введи число.", "ok": ["MTM="], "show": "MTM=", "o": null, "code": ""}, {"q": "Скільки доріг ти проїдеш найкоротшим шляхом від А до Е? Введи число.", "ok": ["NQ=="], "show": "NQ==", "o": null, "code": ""}, {"q": "Дорогу між Б і Г закрили на ремонт. Скільки кілометрів тепер має найкоротший шлях від А до Е? Введи число.", "ok": ["MTU="], "show": "MTU=", "o": null, "code": ""}, {"q": "Яке число комп'ютер називає першим? Введи число.", "ok": ["NTA="], "show": "NTA=", "o": null, "code": ""}, {"q": "Загадай число 1. За скільки спроб комп'ютер його вгадав? Введи число.", "ok": ["Ng=="], "show": "Ng==", "o": null, "code": ""}, {"q": "Загадай число 100. За скільки спроб комп'ютер його вгадав? Введи число.", "ok": ["Nw=="], "show": "Nw==", "o": null, "code": ""}, {"q": "Комп'ютер назвав 50. Ти натиснув «Моє більше». Скільки чисел ще можуть бути загаданими? Введи число.", "ok": ["NTA="], "show": "NTA=", "o": null, "code": ""}, {"q": "Потім комп'ютер назвав 75. Ти натиснув «Моє менше». Скільки чисел ще можуть бути загаданими? Введи число.", "ok": ["MjQ="], "show": "MjQ=", "o": null, "code": ""}, {"q": "У грі 63 числа. Скільки спроб найбільше треба «Половинці»? Введи число.", "ok": ["Ng=="], "show": "Ng==", "o": null, "code": ""}, {"q": "У грі 100 чисел. Чи може «Половинці» знадобитися 8 спроб?", "ok": ["JUQwJUJEJUQxJTk2"], "show": "JUQwJUJEJUQxJTk2", "o": ["так", "ні"], "code": ""}, {"q": "Подвоювач. Яке число ти назвеш? Введи число.", "ok": ["OTY="], "show": "OTY=", "o": null, "code": ""}, {"q": "Подвоювач. Скільки разів ти множив на 2? Введи число.", "ok": ["NQ=="], "show": "NQ==", "o": null, "code": ""}, {"q": "Ліфт. На якому поверсі ліфт стоїть у кінці? Введи число.", "ok": ["Mg=="], "show": "Mg==", "o": null, "code": ""}, {"q": "Ліфт. На якому найвищому поверсі побував ліфт? Введи число.", "ok": ["OA=="], "show": "OA==", "o": null, "code": ""}, {"q": "Булочки. Скільки булочок купить Оля? Введи число.", "ok": ["Mw=="], "show": "Mw==", "o": null, "code": ""}, {"q": "Булочки. Скільки гривень залишиться в Олі? Введи число.", "ok": ["Mg=="], "show": "Mg==", "o": null, "code": ""}, {"q": "Гра в 1. Скільки разів число змінилося, поки не стало 1? Введи число.", "ok": ["OA=="], "show": "OA==", "o": null, "code": ""}, {"q": "Гра в 1. Яке найбільше число з'явилося під час гри? Введи число.", "ok": ["MTY="], "show": "MTY=", "o": null, "code": ""}, {"q": "Найвищий у ряду. Який зріст ти пам'ятаєш у кінці? Введи число.", "ok": ["MTcx"], "show": "MTcx", "o": null, "code": ""}, {"q": "Найвищий у ряду. Скільки разів ти запам'ятовував зріст? Крок 1 теж рахуй. Введи число.", "ok": ["Mw=="], "show": "Mw==", "o": null, "code": ""}, {"q": "2, 5, 11, 23, 47, … Яке число наступне? Введи число.", "ok": ["OTU="], "show": "OTU=", "o": null, "code": ""}, {"q": "3, 4, 7, 11, 18, 29, … Яке число наступне? Введи число.", "ok": ["NDc="], "show": "NDc=", "o": null, "code": ""}, {"q": "1, 2, 6, 24, 120, … Яке число наступне? Введи число.", "ok": ["NzIw"], "show": "NzIw", "o": null, "code": ""}, {"q": "100, 97, 91, 82, 70, … Яке число наступне? Введи число.", "ok": ["NTU="], "show": "NTU=", "o": null, "code": ""}, {"q": "1, 3, 6, 10, 15, … Яке число наступне? Введи число.", "ok": ["MjE="], "show": "MjE=", "o": null, "code": ""}, {"q": "2, 3, 5, 9, 17, … Яке число наступне? Введи число.", "ok": ["MzM="], "show": "MzM=", "o": null, "code": ""}, {"q": "Скільки сірників треба на ряд з 10 квадратів? Введи число.", "ok": ["MzE="], "show": "MzE=", "o": null, "code": ""}, {"q": "Є 61 сірник. Скільки квадратів у ряд можна скласти, якщо використати всі сірники? Введи число.", "ok": ["MjA="], "show": "MjA=", "o": null, "code": ""}, {"q": "Зсув 1. Розшифруй слово «лпе». Введи слово.", "ok": ["JUQwJUJBJUQwJUJFJUQwJUI0"], "show": "JUQwJUJBJUQwJUJFJUQwJUI0", "o": null, "code": ""}, {"q": "Зсув 3. Розшифруй слово «знугр». Введи слово.", "ok": ["JUQwJUI1JUQwJUJBJUQxJTgwJUQwJUIwJUQwJUJE"], "show": "JUQwJUI1JUQwJUJBJUQxJTgwJUQwJUIwJUQwJUJE", "o": null, "code": ""}, {"q": "Зсув 2. Розшифруй слово «оїьмв». Введи слово.", "ok": ["JUQwJUJDJUQwJUI4JUQxJTg4JUQwJUJBJUQwJUIw"], "show": "JUQwJUJDJUQwJUI4JUQxJTg4JUQwJUJBJUQwJUIw", "o": null, "code": ""}, {"q": "Зашифруй слово «кіт» зі зсувом 1. Введи зашифроване слово.", "ok": ["JUQwJUJCJUQxJTk3JUQxJTgz"], "show": "JUQwJUJCJUQxJTk3JUQxJTgz", "o": null, "code": ""}, {"q": "Зсув 2. Розшифруй слово «бов». Введи слово.", "ok": ["JUQxJThGJUQwJUJDJUQwJUIw"], "show": "JUQxJThGJUQwJUJDJUQwJUIw", "o": null, "code": ""}, {"q": "Шифр-дзеркало. Розшифруй слово «ротіном». Введи слово.", "ok": ["JUQwJUJDJUQwJUJFJUQwJUJEJUQxJTk2JUQxJTgyJUQwJUJFJUQxJTgw"], "show": "JUQwJUJDJUQwJUJFJUQwJUJEJUQxJTk2JUQxJTgyJUQwJUJFJUQxJTgw", "o": null, "code": ""}, {"q": "Числовий шифр. Розшифруй: 21 19 2 19 23. Введи слово.", "ok": ["JUQxJTgwJUQwJUJFJUQwJUIxJUQwJUJFJUQxJTgy"], "show": "JUQxJTgwJUQwJUJFJUQwJUIxJUQwJUJFJUQxJTgy", "o": null, "code": ""}, {"q": "Скільки найменше переправ треба, щоб усі опинилися на правому березі? Туди й назад — це 2 переправи. Введи число.", "ok": ["Nw=="], "show": "Nw==", "o": null, "code": ""}, {"q": "Кого фермер перевозить першим?", "ok": ["JUQwJUJBJUQwJUJFJUQwJUI3JUQxJTgz"], "show": "JUQwJUJBJUQwJUJFJUQwJUI3JUQxJTgz", "o": ["вовка", "козу", "капусту"], "code": ""}, {"q": "Кого фермер везе назад на лівий берег на 4-й переправі?", "ok": ["JUQwJUJBJUQwJUJFJUQwJUI3JUQxJTgz"], "show": "JUQwJUJBJUQwJUJFJUQwJUI3JUQxJTgz", "o": ["вовка", "козу", "капусту", "нікого"], "code": ""}, {"q": "Розв'язок за 7 переправ. Скільки разів фермер пливе без пасажира? Введи число.", "ok": ["Mg=="], "show": "Mg==", "o": null, "code": ""}, {"q": "Ти поклав 3 монети на ліву чашу і 3 монети на праву. Ще 3 монети лежать на столі. Ліва чаша піднялася вгору, як на малюнку. Де фальшива монета?", "ok": ["JUQwJUJEJUQwJUIwJUQwJUJCJUQxJTk2JUQwJUIyJUQxJTk2JUQwJUI5JUQxJTg3JUQwJUIwJUQxJTg4JUQxJTk2"], "show": "JUQwJUJEJUQwJUIwJTIwJUQwJUJCJUQxJTk2JUQwJUIyJUQxJTk2JUQwJUI5JTIwJUQxJTg3JUQwJUIwJUQxJTg4JUQxJTk2", "o": ["на лівій чаші", "на правій чаші", "на столі"], "code": ""}, {"q": "Знову 3 монети на лівій чаші, 3 на правій і 3 на столі. Цього разу терези стоять рівно. Де фальшива монета?", "ok": ["JUQwJUJEJUQwJUIwJUQxJTgxJUQxJTgyJUQwJUJFJUQwJUJCJUQxJTk2"], "show": "JUQwJUJEJUQwJUIwJTIwJUQxJTgxJUQxJTgyJUQwJUJFJUQwJUJCJUQxJTk2", "o": ["на лівій чаші", "на правій чаші", "на столі"], "code": ""}, {"q": "Перше зважування: 3 монети на лівій чаші, 3 на правій, 3 на столі. Скільки монет після нього ще можуть бути фальшивими? Введи число.", "ok": ["Mw=="], "show": "Mw==", "o": null, "code": ""}, {"q": "Залишилось 3 монети. Ти кладеш одну на ліву чашу, одну на праву. Третя лежить на столі. Терези стоять рівно. Де фальшива монета?", "ok": ["JUQwJUJEJUQwJUIwJUQxJTgxJUQxJTgyJUQwJUJFJUQwJUJCJUQxJTk2"], "show": "JUQwJUJEJUQwJUIwJTIwJUQxJTgxJUQxJTgyJUQwJUJFJUQwJUJCJUQxJTk2", "o": ["на лівій чаші", "на правій чаші", "на столі"], "code": ""}, {"q": "Скільки найменше зважувань треба, щоб завжди знайти фальшиву монету серед 9 монет? Введи число.", "ok": ["Mg=="], "show": "Mg==", "o": null, "code": ""}, {"q": "А серед 27 монет? Скільки найменше зважувань треба? Введи число.", "ok": ["Mw=="], "show": "Mw==", "o": null, "code": ""}, {"q": "У кого рибки?", "ok": ["JUQxJTgyJUQwJUIwJUQxJTgwJUQwJUIwJUQxJTgx"], "show": "JUQwJUEyJUQwJUIwJUQxJTgwJUQwJUIwJUQxJTgx", "o": ["Тарас", "Оксана", "Данило", "Марта"], "code": ""}, {"q": "Яка тварина в Данила?", "ok": ["JUQwJUJGJUQwJUI1JUQxJTgx"], "show": "JUQwJUJGJUQwJUI1JUQxJTgx", "o": ["кіт", "пес", "папуга", "рибки"], "code": ""}, {"q": "Яка тварина в Оксани?", "ok": ["JUQwJUJBJUQxJTk2JUQxJTgy"], "show": "JUQwJUJBJUQxJTk2JUQxJTgy", "o": ["кіт", "пес", "папуга", "рибки"], "code": ""}, {"q": "Рівень 1. Скільки найменше ходів треба до прапорця? Введи число.", "ok": ["MTc="], "show": "MTc=", "o": null, "code": ""}, {"q": "Рівень 2. Скільки найменше ходів треба, щоб взяти зірку і прийти до прапорця? Введи число.", "ok": ["MTk="], "show": "MTk=", "o": null, "code": ""}, {"q": "Стрілки: → → ↓ ↓ ←. Яке слово склав робот? Введи слово.", "ok": ["JUQwJUI1JUQwJUJBJUQxJTgwJUQwJUIwJUQwJUJE"], "show": "JUQwJUI1JUQwJUJBJUQxJTgwJUQwJUIwJUQwJUJE", "o": null, "code": ""}, {"q": "Робот знову в куті. Стрілки: ↓ ↓ ↓ →. Яке слово склав робот? Введи слово.", "ok": ["JUQxJTg0JUQwJUIwJUQwJUI5JUQwJUJC"], "show": "JUQxJTg0JUQwJUIwJUQwJUI5JUQwJUJC", "o": null, "code": ""}, {"q": "Робот знову в куті. Команда: «Повтори 3 рази: ↓ →». На якій букві робот зупиниться? Введи букву.", "ok": ["JUQxJTgy"], "show": "JUQxJTgy", "o": null, "code": ""}, {"q": "Робот знову в куті. Команди: «Повтори 4 рази: →», потім «Повтори 2 рази: ↓». Скільки кроків зробить робот? Введи число.", "ok": ["Ng=="], "show": "Ng==", "o": null, "code": ""}, {"q": "Та сама програма: «Повтори 4 рази: →», потім «Повтори 2 рази: ↓». На якій букві робот зупиниться? Введи букву.", "ok": ["JUQwJUJD"], "show": "JUQwJUJD", "o": null, "code": ""}];
+const $ = id => document.getElementById(id);
+const KW = /^(for|in|if|elif|else|while|and|or|import|print|input|int)$/;
+function drawCode(cv) {
+  const lines = JSON.parse(cv.dataset.code).split("\n");
+  const fs = 18, lh = 27, pad = 12, dpr = window.devicePixelRatio || 1;
+  const ctx = cv.getContext("2d");
+  const font = `${fs}px Menlo, Consolas, "DejaVu Sans Mono", monospace`;
+  ctx.font = font;
+  const cw = ctx.measureText("M").width;
+  const W = Math.ceil(pad * 2 + cw * (Math.max(...lines.map(l => l.length)) + 4));
+  const H = pad * 2 + lh * lines.length - 6;
+  cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + "px";
+  ctx.scale(dpr, dpr); ctx.font = font; ctx.textBaseline = "top";
+  lines.forEach((ln, i) => {
+    const y = pad + i * lh;
+    ctx.fillStyle = "#9ca3af"; ctx.fillText(String(i + 1).padStart(2), pad, y);
+    let x = pad + cw * 4;
+    for (const t of ln.match(/"[^"]*"|\w+|\s+|./g) || []) {
+      ctx.fillStyle = t[0] === '"' ? "#15803d" : KW.test(t) ? "#7e22ce" : /^\d+$/.test(t) ? "#c2410c" : "#111";
+      ctx.fillText(t, x, y); x += cw * t.length;
+    }
+  });
+}
+document.querySelectorAll("canvas.code").forEach(drawCode);
+const norm = v => v.toLowerCase().replace(/[\s"'«»]/g, "").replace(/,/g, ".").replace(/−/g, "-");
+const enc = v => btoa(encodeURIComponent(v));
+const dec = v => decodeURIComponent(atob(v));
+const esc = v => v.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+let right = 0;
+document.querySelectorAll(".q[data-k]").forEach(el => {
+  const k = +el.dataset.k, t = QUIZ[k];
+  const field = t.o ? `<select id="a${k}" aria-label="Відповідь ${k + 1}"><option value="">вибери</option>${t.o.map(o => `<option>${esc(o)}</option>`).join("")}</select>`
+    : `<input id="a${k}" autocomplete="off" spellcheck="false" aria-label="Відповідь ${k + 1}">`;
+  el.id = "q" + k;
+  el.innerHTML = `<p><b>${k + 1}.</b> ${t.q}</p>${t.code ? `<pre>${esc(t.code)}</pre>` : ""}<div class="ans">${field}<button data-q="${k}">Перевірити</button><span class="mark" id="m${k}"></span></div>`;
+});
+function check(k) {
+  const box = $("q" + k), f = $("a" + k), t = QUIZ[k];
+  if (box.classList.contains("yes") || box.classList.contains("no")) return;
+  if (!f.value.trim()) { f.focus(); return; }
+  const good = t.ok.includes(enc(norm(f.value)));
+  box.classList.add(good ? "yes" : "no");
+  f.disabled = true;
+  box.querySelector("button").disabled = true;
+  $("m" + k).textContent = good ? "✓ Правильно" : `✗ Правильно: ${dec(t.show)}`;
+  if (good) right++;
+  $("score").textContent = `Правильно: ${right} з ${QUIZ.length}`;
+}
+document.addEventListener("click", e => { const b = e.target.closest("button[data-q]"); if (b) check(+b.dataset.q); });
+document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id && /^a\d+$/.test(e.target.id)) check(+e.target.id.slice(1)); });
+
+{
+  const SETS = [[3, 1, 2], [4, 2, 5, 1, 3], [6, 5, 4, 3, 2, 1]];
+  let set = 0, a, cnt, end;
+  const inv = v => { let c = 0; for (let i = 0; i < v.length; i++) for (let j = i + 1; j < v.length; j++) if (v[i] > v[j]) c++; return c; };
+  const g = $("sog");
+  const draw = () => {
+    const n = a.length;
+    g.style.gridTemplateColumns = Array(n).fill("minmax(0, 1fr)").join(" auto ");
+    let h = '<div class="base"></div>';
+    a.forEach((v, i) => h += `<div class="bar" style="grid-column:${2 * i + 1}"><span style="height:${v * 28}px">${v}</span></div>`);
+    for (let i = 0; i < n - 1; i++) h += `<button class="sw ghost" data-i="${i}" style="grid-column:${2 * i + 2}" aria-label="Поміняти стовпчики ${i + 1} і ${i + 2}" ${end ? "disabled" : ""}>⇄</button>`;
+    g.innerHTML = h;
+    g.classList.toggle("done", end);
+  };
+  const fresh = () => { a = SETS[set].slice(); cnt = 0; end = false; $("som").textContent = "Обмінів: 0"; draw(); };
+  g.addEventListener("click", e => {
+    const b = e.target.closest("button[data-i]"); if (!b || end) return;
+    const i = +b.dataset.i; [a[i], a[i + 1]] = [a[i + 1], a[i]]; cnt++;
+    end = a.every((v, k) => k === 0 || a[k - 1] < v);
+    const mn = inv(SETS[set]);
+    $("som").textContent = end ? `Готово! Обмінів: ${cnt}. ` + (cnt === mn ? "Менше обмінів не буває!" : "Можна менше. Натисни «Почати знову».") : `Обмінів: ${cnt}`;
+    draw();
+  });
+  $("sob").addEventListener("click", e => {
+    const b = e.target.closest("button[data-set]"); if (!b) return;
+    set = +b.dataset.set; $("sob").querySelectorAll("button[data-set]").forEach(x => x.classList.toggle("on", x === b)); fresh();
+  });
+  $("so0").addEventListener("click", fresh);
+  fresh();
+}
+{
+  const E = [["А", "Б", 4], ["А", "В", 2], ["Б", "В", 1], ["Б", "Г", 5], ["В", "Г", 8], ["В", "Д", 10], ["Г", "Д", 2], ["Г", "Е", 6], ["Д", "Е", 3]];
+  const sv = $("grs"); let route = [], km = 0;
+  const w = (x, y) => { const e = E.find(e => (e[0] === x && e[1] === y) || (e[0] === y && e[1] === x)); return e ? e[2] : 0; };
+  const show = m => {
+    sv.querySelectorAll(".road").forEach(l => l.classList.remove("on"));
+    for (let i = 1; i < route.length; i++) { const k = [route[i - 1], route[i]].sort().join("-"); sv.querySelector(`.road[data-e="${k}"]`).classList.add("on"); }
+    sv.querySelectorAll(".vil").forEach(c => c.classList.toggle("on", route.includes(c.dataset.v)));
+    $("grm").textContent = (m ? m + " " : "") + (route.length ? `Маршрут: ${route.join(" → ")} · ${km} км` : "Натисни на село, звідки ти їдеш.");
+  };
+  sv.addEventListener("click", e => {
+    const t = e.target.closest(".vil"); if (!t) return;
+    const v = t.dataset.v;
+    if (!route.length) route = [v];
+    else { const last = route[route.length - 1], d = w(last, v); if (!d) { show(`Між ${last} і ${v} немає дороги.`); return; } route.push(v); km += d; }
+    show();
+  });
+  $("gr0").addEventListener("click", () => { route = []; km = 0; show(); });
+  show();
+}
+{
+  let lo, hi, gu, n, end;
+  const say = m => $("gsm").textContent = m;
+  const next = () => { gu = Math.floor((lo + hi) / 2); n++; say(`Спроба ${n}. Твоє число — ${gu}?`); };
+  const fresh = () => { lo = 1; hi = 100; n = 0; end = false; next(); };
+  const ans = k => {
+    if (end) return;
+    if (k === 0) { end = true; say(`Ура! Я вгадав: ${gu}. Спроб: ${n}.`); return; }
+    if (k > 0) lo = gu + 1; else hi = gu - 1;
+    if (lo > hi) { end = true; say("Так не буває. Десь була помилка. Натисни «Нова гра»."); return; }
+    next();
+  };
+  $("gsu").addEventListener("click", () => ans(1)); $("gsd").addEventListener("click", () => ans(-1));
+  $("gso").addEventListener("click", () => ans(0)); $("gsn").addEventListener("click", fresh);
+  fresh();
+}
+{
+  const A = "абвгґдеєжзиіїйклмнопрстуфхцчшщьюя";
+  const draw = () => { const k = +$("czk").value; $("czv").textContent = k; $("czs").innerHTML = [...A].map((c, i) => `<span><b>${c}</b><i>${A[(i + k) % 33]}</i></span>`).join(""); };
+  $("czk").addEventListener("input", draw); draw();
+}
+{
+  const N = ["Вовк", "Коза", "Капуста"], IC = ["🐺", "🐐", "🥬"];
+  let side, far, boat, trips, over;
+  const draw = m => {
+    [0, 1].forEach(s => {
+      let h = `<b>${s ? "Правий берег" : "Лівий берег"}</b>`;
+      N.forEach((nm, i) => { if (side[i] === s && boat !== i) h += `<button class="it" data-it="${i}" ${s !== far || over ? "disabled" : ""}>${IC[i]} ${nm}</button>`; });
+      $(s ? "rv2" : "rv1").innerHTML = h;
+    });
+    $("rvb").innerHTML = `<div>${far ? "← біля правого берега" : "біля лівого берега →"}</div><div class="who">🚣 Фермер</div>` +
+      (boat >= 0 ? `<button class="it" data-it="${boat}" ${over ? "disabled" : ""}>${IC[boat]} ${N[boat]}</button>` : "<div>без пасажира</div>");
+    $("rvg").disabled = over;
+    $("rvm").textContent = `Переправ: ${trips}. ${m}`;
+  };
+  const fresh = () => { side = [0, 0, 0]; far = 0; boat = -1; trips = 0; over = false; draw("Посади пасажира в човен або пливи сам."); };
+  document.querySelector(".river").addEventListener("click", e => {
+    const b = e.target.closest("button[data-it]"); if (!b || over) return;
+    const i = +b.dataset.it;
+    if (boat === i) boat = -1; else if (side[i] === far) boat = i;
+    draw(boat >= 0 ? "Натисни «Пливти»." : "Човен без пасажира.");
+  });
+  $("rvg").addEventListener("click", () => {
+    if (over) return;
+    far = 1 - far; if (boat >= 0) side[boat] = far; boat = -1; trips++;
+    const o = 1 - far;
+    if (side[0] === o && side[1] === o) { over = true; draw("Вовк з'їв козу! Натисни «Почати знову»."); return; }
+    if (side[1] === o && side[2] === o) { over = true; draw("Коза з'їла капусту! Натисни «Почати знову»."); return; }
+    if (far === 1 && side.every(s => s === 1)) { over = true; draw("Усі на правому березі! " + (trips === 7 ? "Менше переправ не буває!" : "Можна менше. Натисни «Почати знову».")); return; }
+    draw("Усі цілі. Що далі?");
+  });
+  $("rv0").addEventListener("click", fresh);
+  fresh();
+}
+document.querySelectorAll("#lg td.c").forEach(td => td.addEventListener("click", () => { const s = ["", "✗", "✓"]; td.textContent = s[(s.indexOf(td.textContent) + 1) % 3]; }));
+{
+  const M = ["S..#....", "##.#.##.", ".....#..", ".##*##.#", "...#...F", "#.....##"], S = 50, H = M.length, W = M[0].length;
+  const at = ch => { for (let r = 0; r < H; r++) { const c = M[r].indexOf(ch); if (c >= 0) return [r, c]; } };
+  const [sr, sc] = at("S");
+  let lvl = 1, r, c, star, moves, end;
+  const best = need => {
+    const key = (r, c, t) => r * 100 + c * 2 + (t ? 1 : 0);
+    const d = new Map([[key(sr, sc, false), 0]]); const q = [[sr, sc, false]];
+    while (q.length) {
+      const [r, c, t] = q.shift(); const k = d.get(key(r, c, t));
+      if (M[r][c] === "F" && (t || !need)) return k;
+      for (const [dr, dc] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        const nr = r + dr, nc = c + dc;
+        if (nr < 0 || nc < 0 || nr >= H || nc >= W || M[nr][nc] === "#") continue;
+        const nt = t || (need && M[nr][nc] === "*");
+        if (!d.has(key(nr, nc, nt))) { d.set(key(nr, nc, nt), k + 1); q.push([nr, nc, nt]); }
+      }
+    }
+  };
+  const say = m => $("mzm").textContent = m;
+  const draw = () => {
+    let h = "";
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      h += `<rect x="${x * S}" y="${y * S}" width="${S}" height="${S}" fill="${M[y][x] === "#" ? "#4b5563" : "#f4f7fb"}" stroke="#c9ced3"/>`;
+      const em = (y === r && x === c) ? "🤖" : M[y][x] === "F" ? "🏁" : (M[y][x] === "*" && lvl === 2 && !star) ? "⭐" : "";
+      if (em) h += `<text x="${x * S + S / 2}" y="${y * S + 36}" font-size="30" text-anchor="middle">${em}</text>`;
+    }
+    $("mzs").innerHTML = h;
+  };
+  const fresh = () => { [r, c] = [sr, sc]; star = false; moves = 0; end = false; say("Ходів: 0"); draw(); };
+  const move = d => {
+    if (end) return;
+    const [dr, dc] = { "↑": [-1, 0], "↓": [1, 0], "←": [0, -1], "→": [0, 1] }[d];
+    const nr = r + dr, nc = c + dc;
+    if (nr < 0 || nc < 0 || nr >= H || nc >= W || M[nr][nc] === "#") { say(`Там стіна. Хід не рахується. Ходів: ${moves}`); return; }
+    r = nr; c = nc; moves++;
+    if (lvl === 2 && M[r][c] === "*") star = true;
+    if (M[r][c] === "F" && lvl === 2 && !star) say(`Спершу візьми зірку ⭐. Ходів: ${moves}`);
+    else if (M[r][c] === "F") { end = true; say(`Фініш! Ходів: ${moves}. ` + (moves === best(lvl === 2) ? "Менше ходів не буває!" : "Можна коротше. Натисни «Почати знову».")); }
+    else say(`Ходів: ${moves}`);
+    draw();
+  };
+  document.querySelector(".pad").addEventListener("click", e => { const b = e.target.closest("button[data-d]"); if (b) move(b.dataset.d); });
+  $("mzl").addEventListener("click", e => {
+    const b = e.target.closest("button[data-l]"); if (!b) return;
+    lvl = +b.dataset.l; $("mzl").querySelectorAll("button[data-l]").forEach(x => x.classList.toggle("on", x === b)); fresh();
+  });
+  $("mz0").addEventListener("click", fresh);
+  fresh();
+}
+
+</script>
+</body>
+</html>

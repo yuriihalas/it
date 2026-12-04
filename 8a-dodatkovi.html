@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Додаткові завдання · 8-А</title>
+<style>
+  * { box-sizing: border-box; }
+  :root { --a: #0f766e; --a2: #ecfdf5; }
+  body { margin: 0; background: #e9ecef; color: #111; font: 19px/1.4 "Segoe UI", Roboto, Arial, sans-serif; }
+  .sheet { max-width: 1120px; margin: 12px auto; background: #fff; border: 1px solid #c9ced3; padding: 14px 24px 18px; }
+  section { margin-top: 20px; }
+  h1 { font-size: 30px; margin: 0 0 8px; text-wrap: balance; }
+  h1 span { font-weight: 400; color: #555; font-size: 19px; }
+  h2 { font-size: 23px; margin: 0 0 8px; color: var(--a); border-bottom: 3px solid var(--a); padding-bottom: 2px; text-wrap: balance; }
+  h2 .no { display: inline-block; background: var(--a); color: #fff; border-radius: 50%; width: 1.6em; line-height: 1.6em; text-align: center; font-size: 19px; margin-right: 4px; }
+  h3 { margin: 0 0 4px; font-size: 20px; color: var(--a); }
+  p { margin: 0 0 8px; }
+  ol, ul { margin: 0 0 8px; padding-left: 1.4em; } li { margin-bottom: 3px; }
+  code { font-family: Consolas, "Courier New", monospace; font-weight: 700; background: #f1f3f5; padding: 0 3px; border-radius: 3px; }
+  pre { font-family: Consolas, Menlo, "Courier New", monospace; font-weight: 700; font-size: 17px; line-height: 1.4; background: #f4f6f9; border-left: 6px solid var(--a); border-radius: 4px; padding: 10px 12px; margin: 4px 0 10px; overflow-x: auto; }
+  pre.out { background: #f3faf4; border-left-color: #1a7f37; color: #14532d; }
+  .q pre { font-size: 16px; padding: 4px 8px; margin: 0 0 6px; }
+  .big { background: #fff6dd; border-left: 5px solid #c79100; padding: 8px 12px; }
+  .star { background: #eef8ee; border-left: 5px solid #1a7f37; padding: 6px 12px; margin-top: 8px; }
+  .rule { background: var(--a2); border-left: 5px solid var(--a); padding: 8px 12px; }
+  .ok { color: #1a7f37; } .bad { color: #b42318; }
+  .three { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+  .card { border: 2px solid #d5dae0; border-radius: 10px; padding: 8px 12px; } .card p { margin: 0; font-size: 18px; }
+  .wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; margin: 0 0 10px; font-size: 18px; }
+  td, th { border: 1px solid #c9ced3; padding: 4px 9px; text-align: left; vertical-align: top; }
+  th { background: #eef2f6; }
+  .num td { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  canvas.code { display: block; max-width: 100%; background: #f4f6f9; border-left: 6px solid var(--a); border-radius: 4px; margin: 4px 0 10px; }
+  .shot { display: block; max-width: 760px; width: 100%; height: auto; border: 1px solid #d5dae0; border-radius: 6px; margin: 4px 0 10px; }
+  button { font: inherit; font-size: 17px; padding: 4px 12px; border: 2px solid var(--a); border-radius: 5px; background: var(--a); color: #fff; font-weight: 700; cursor: pointer; }
+  .q button, button.ghost { background: #fff; color: var(--a); }
+  button:disabled { opacity: .55; cursor: default; }
+  button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #f5b400; outline-offset: 1px; }
+  .quiz { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 8px; margin-bottom: 4px; }
+  .q { border: 1px solid #d5dae0; border-radius: 6px; padding: 8px 12px; min-width: 0; }
+  .q p { margin-bottom: 6px; }
+  .ans { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  input { font: 700 19px Consolas, "Courier New", monospace; width: 9em; max-width: 100%; padding: 4px 8px; border: 2px solid #9aa4ae; border-radius: 5px; }
+  select { font: 700 17px "Segoe UI", Arial, sans-serif; padding: 5px 6px; border: 2px solid #9aa4ae; border-radius: 6px; background: #fff; color: #111; max-width: 100%; cursor: pointer; }
+  .q.yes { border-color: #1a7f37; background: #f3faf4; }
+  .q.no { border-color: #b42318; background: #fdf3f2; }
+  .mark { font-weight: 700; }
+  .q.yes .mark { color: #1a7f37; } .q.no .mark { color: #b42318; }
+  .game { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: end; margin-bottom: 10px; }
+  .game label { display: flex; flex-direction: column; font-size: 17px; font-weight: 700; }
+  .bugs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+  .bug { border: 2px dashed #9aa4ae; border-radius: 8px; padding: 4px 12px; font-weight: 700; color: #666; }
+  .bug.on { border-style: solid; border-color: #1a7f37; background: #f3faf4; color: #1a7f37; }
+  .gm { font-weight: 700; min-height: 1.4em; }
+  .score { position: sticky; bottom: 0; background: #fff; border-top: 3px solid var(--a); padding: 6px 0; font-weight: 700; font-size: 21px; margin-top: 14px; }
+  @media (max-width: 600px) { .sheet { padding: 10px 14px; margin: 0; } h1 { font-size: 25px; } }
+
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 10px; margin-bottom: 10px; }
+  .layers { display: grid; gap: 6px; max-width: 760px; margin: 6px 0 12px; }
+  .layers div { border: 2px solid #9aa4ae; border-radius: 10px; padding: 8px 14px; text-align: center; font-weight: 700; }
+  .layers small { display: block; font-weight: 400; font-size: 16px; }
+  .layers .os { border-color: var(--a); background: var(--a2); border-width: 3px; }
+  .layers .arr { border: 0; padding: 0; color: #666; font-size: 18px; line-height: 1; }
+  .rep { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 8px; }
+  .rep label { display: block; font-weight: 700; font-size: 17px; }
+  .rep input { width: 100%; font-family: "Segoe UI", Arial, sans-serif; font-size: 18px; }
+  #rsum { border: 3px solid #1a7f37; background: #f3faf4; border-radius: 10px; padding: 10px 14px; font-weight: 700; margin-top: 8px; }
+  kbd { font: 700 16px Consolas, monospace; border: 2px solid #9aa4ae; border-bottom-width: 3px; border-radius: 5px; padding: 0 5px; background: #fff; }
+  .steps { counter-reset: s; list-style: none; padding-left: 0; }
+  .steps > li { counter-increment: s; position: relative; padding-left: 2.2em; margin-bottom: 8px; }
+  .steps > li::before { content: counter(s); position: absolute; left: 0; top: 0; background: var(--a); color: #fff; border-radius: 50%; width: 1.6em; line-height: 1.6em; text-align: center; font-weight: 700; font-size: 16px; }
+  .gseq { font: 700 17px Consolas, monospace; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <h1>Додаткові завдання <span>· 8-А · додаткові завдання</span></h1>
+<style>
+nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+nav a { border: 2px solid var(--a); border-radius: 20px; padding: 4px 14px; color: var(--a); font-weight: 700; text-decoration: none; }
+.fig { width: 100%; height: auto; display: block; margin: 6px 0 12px; }
+.nv { border: 2px solid #d5dae0; border-radius: 10px; padding: 10px 12px; margin: 8px 0 12px; }
+.nvc { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 6px 16px; margin-bottom: 8px; }
+.nvc label { display: block; font-weight: 700; font-size: 17px; }
+.nvc input[type=range] { width: 100%; }
+.nvc select { width: 100%; font-family: Consolas, Menlo, monospace; }
+.nvbox { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; align-items: start; }
+@media (max-width: 700px) { .nvbox { grid-template-columns: 1fr; } }
+#nvgrid { font: 700 17px Consolas, Menlo, monospace; background: #111827; color: #e5e7eb; border-radius: 6px; padding: 8px 10px; min-height: 60px; overflow-x: auto; }
+#nvgrid div { display: flex; align-items: center; gap: 4px; min-height: 30px; }
+#nvgrid .il { color: #93c5fd; width: 4.6em; flex: none; font-weight: 400; font-size: 15px; }
+#nvgrid .st { display: inline-block; width: 24px; height: 24px; line-height: 24px; text-align: center; background: #fbbf24; color: #111; border-radius: 4px; }
+#nvgrid .em { color: #9ca3af; font-weight: 400; font-size: 15px; }
+#nvsum { font-weight: 700; margin-top: 6px; }
+.lampw { overflow-x: auto; }
+#bl { width: 100%; min-width: 330px; max-width: 760px; height: auto; display: block; }
+#bl g { cursor: pointer; }
+#bv { font: 700 20px Consolas, Menlo, monospace; }
+.parts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 6px 14px; margin-bottom: 8px; }
+.parts label { display: block; font-weight: 700; font-size: 17px; }
+.parts select { width: 100%; }
+#pcm { font-weight: 700; padding: 8px 12px; border-radius: 8px; }
+#pcm.ok2 { background: #f3faf4; color: #14532d; border: 2px solid #1a7f37; }
+#pcm.bad2 { background: #fdf0ef; color: #8a1c12; border: 2px solid #b42318; }
+.prog { margin: 10px 0 4px; }
+</style>
+<p class="big">Зробив урок раніше? Тут 8 розділів із задачками: Python, зірочки, двійкові лампочки, збирання комп'ютера, папки й файли. Роби в будь-якому порядку. Код набирати не треба: читай, думай, відповідай.</p>
+<p>Де є список — вибери відповідь. Де є поле — введи число чи слово. Натисни «Перевірити» або Enter. Перевірити можна лише раз, тож спершу подумай.</p>
+<nav><a href="#s1">🐍 Що виведе Python</a><a href="#s2">⭐ Зірочки</a><a href="#s3">📋 Трасування</a><a href="#s4">🐞 Знайди помилку</a><a href="#s5">💾 Біти й байти</a><a href="#s6">💡 Двійкові лампочки</a><a href="#s7">🔧 Збери комп'ютер</a><a href="#s8">📁 ОС і файли</a></nav>
+<section id="s1"><h2><span class="no">1</span> Що виведе Python</h2>
+<p>Прочитай програму. Виконай її в голові, рядок за рядком. Введи те, що з'явиться на екрані.</p>
+<div class="wrap"><table><tr><th>Запис</th><th>Що означає</th></tr>
+<tr><td><code>range(5)</code></td><td>числа 0, 1, 2, 3, 4. Число 5 не входить.</td></tr>
+<tr><td><code>range(2, 6)</code></td><td>числа 2, 3, 4, 5.</td></tr>
+<tr><td><code>range(1, 10, 2)</code></td><td>від 1 до 9 з кроком 2: 1, 3, 5, 7, 9.</td></tr>
+<tr><td><code>7 % 3</code></td><td>остача від ділення: 7 % 3 = 1.</td></tr>
+<tr><td><code>57 // 10</code></td><td>ділення без остачі: 57 // 10 = 5.</td></tr>
+<tr><td><code>and</code></td><td>«і»: обидві умови мають бути правдою.</td></tr>
+<tr><td><code>while умова:</code></td><td>повторює тіло, поки умова правдива.</td></tr>
+<tr><td><code>print(i, end=" ")</code></td><td>друкує i і пробіл. Новий рядок не починає.</td></tr></table></div>
+<div class="quiz"><div class="q" data-k="0"></div><div class="q" data-k="1"></div><div class="q" data-k="2"></div><div class="q" data-k="3"></div><div class="q" data-k="4"></div><div class="q" data-k="5"></div><div class="q" data-k="6"></div><div class="q" data-k="7"></div><div class="q" data-k="8"></div></div>
+</section>
+<section id="s2"><h2><span class="no">2</span> Зірочки і вкладені цикли</h2>
+<p><b>Вкладений цикл</b> — це цикл усередині іншого циклу. Зовнішній цикл робить 1 крок. За цей час внутрішній проходить усі свої кроки.</p>
+<p><code>print("*", end="")</code> друкує зірочку і лишається в тому самому рядку. Порожній <code>print()</code> переходить на новий рядок.</p>
+<h3>Візуалізатор: рухай повзунки</h3>
+<div class="nv">
+<div class="nvc">
+<label>Зовнішній цикл: i від <span id="vi0"></span><input type="range" id="i0" min="0" max="6" value="0"></label>
+<label>i до <span id="vi1"></span> (не входить)<input type="range" id="i1" min="0" max="8" value="3"></label>
+<label>Внутрішній цикл<select id="jm"><option value="r">range(j від, j до)</option><option value="t">range(i + 1)</option></select></label>
+<label>j від <span id="vj0"></span><input type="range" id="j0" min="0" max="6" value="0"></label>
+<label>j до <span id="vj1"></span> (не входить)<input type="range" id="j1" min="0" max="8" value="4"></label>
+</div>
+<div class="nvbox"><pre id="nvcode"></pre><div><div id="nvgrid" aria-live="polite"></div><p id="nvsum"></p></div></div>
+<p><b>Збери всі цілі.</b> Ціль загоряється зеленим, коли ти її досяг.</p>
+<div class="bugs" id="goals"><span class="bug" data-g="0">3 рядки по 4 зірочки</span><span class="bug" data-g="1">рівно 24 зірочки</span><span class="bug" data-g="2">трикутник із 5 рядків</span><span class="bug" data-g="3">трикутник із 21 зірочки</span><span class="bug" data-g="4">3 рядки і жодної зірочки</span><span class="bug" data-g="5">рівно 1 зірочка</span></div>
+<p id="gsum" class="gm"></p>
+</div>
+<h3>Порахуй без комп'ютера</h3>
+<div class="quiz"><div class="q" data-k="9"></div><div class="q" data-k="10"></div><div class="q" data-k="11"></div><div class="q" data-k="12"></div><div class="q" data-k="13"></div><div class="q" data-k="14"></div><div class="q" data-k="15"></div><div class="q" data-k="16"></div><div class="q" data-k="17"></div><div class="q" data-k="18"></div><div class="q" data-k="19"></div><div class="q" data-k="20"></div></div>
+</section>
+<section id="s3"><h2><span class="no">3</span> Таблиця трасування</h2>
+<p><b>Трасування</b> — це виконання програми «на папері». Береш таблицю. Один рядок таблиці — один крок циклу. У стовпцях — значення змінних <b>після</b> цього кроку.</p>
+<div class="two"><div><pre>x = 2
+for i in range(3):
+    x = x + i
+print(x)</pre></div><div class="wrap"><table class="num"><tr><th>крок: i</th><th>x</th></tr><tr><td>до циклу</td><td>2</td></tr><tr><td>0</td><td>2</td></tr><tr><td>1</td><td>3</td></tr><tr><td>2</td><td>5</td></tr></table><p>Програма виведе <b>5</b>.</p></div></div>
+<h3 class="prog">Програма «Кролики»</h3>
+<div class="two"><div><pre>a = 1
+b = 1
+for i in range(5):
+    c = a + b
+    a = b
+    b = c
+print(b)</pre></div><div class="wrap"><table class="num"><tr><th>крок: i</th><th>c</th><th>a</th><th>b</th></tr><tr><td>до циклу</td><td></td><td>1</td><td>1</td></tr><tr><td>0</td><td>2</td><td>1</td><td>2</td></tr><tr><td>1</td><td>?</td><td>?</td><td>?</td></tr><tr><td>2</td><td>?</td><td>?</td><td>?</td></tr><tr><td>3</td><td>?</td><td>?</td><td>?</td></tr><tr><td>4</td><td>?</td><td>?</td><td>?</td></tr></table></div></div>
+<div class="quiz"><div class="q" data-k="21"></div><div class="q" data-k="22"></div><div class="q" data-k="23"></div><div class="q" data-k="24"></div></div>
+<h3 class="prog">Програма «Цифри»</h3>
+<div class="two"><div><pre>n = 2026
+s = 0
+while n &gt; 0:
+    s = s + n % 10
+    n = n // 10
+print(s)</pre></div><div class="wrap"><table class="num"><tr><th>крок</th><th>s</th><th>n</th></tr><tr><td>до циклу</td><td>0</td><td>2026</td></tr><tr><td>1</td><td>?</td><td>?</td></tr><tr><td>2</td><td>?</td><td>?</td></tr><tr><td>…</td><td></td><td></td></tr></table></div></div>
+<div class="quiz"><div class="q" data-k="25"></div><div class="q" data-k="26"></div><div class="q" data-k="27"></div><div class="q" data-k="28"></div></div>
+<h3 class="prog">Пастка</h3>
+<p>Автор хотів поміняти x і y місцями. Перевір, що вийшло.</p>
+<div class="quiz"><div class="q" data-k="29"></div><div class="q" data-k="30"></div></div>
+</section>
+<section id="s4"><h2><span class="no">4</span> Знайди помилку</h2>
+<p>У кожній програмі є одна помилка. Python перевіряє кожен знак: двокрапку, відступ, великі й малі літери. Номери рядків стоять зліва сірим.</p>
+<div class="two"><div><h3 class="prog">Програма 1</h3><p>Мала вивести числа від 0 до 4.</p><canvas class="code" data-code='&quot;for i in range(5)\n    print(i)&quot;' role="img" aria-label="Програма"></canvas><div class="quiz"><div class="q" data-k="31"></div></div></div>
+<div><h3 class="prog">Програма 2</h3><p>Мала написати «більше».</p><canvas class="code" data-code='&quot;x = 10\nif x &gt; 5:\nprint(\&quot;більше\&quot;)&quot;' role="img" aria-label="Програма"></canvas><div class="quiz"><div class="q" data-k="32"></div></div></div></div>
+<div class="two"><div><h3 class="prog">Програма 3</h3><p>Мала привітати того, кому 13.</p><canvas class="code" data-code='&quot;age = 13\nif age = 13:\n    print(\&quot;Тобі 13!\&quot;)&quot;' role="img" aria-label="Програма"></canvas><div class="quiz"><div class="q" data-k="33"></div></div></div>
+<div><h3 class="prog">Програма 4</h3><p>Мала вивести числа від 1 до 10.</p><canvas class="code" data-code='&quot;for i in range(1, 10):\n    print(i)&quot;' role="img" aria-label="Програма"></canvas><div class="quiz"><div class="q" data-k="34"></div><div class="q" data-k="35"></div></div></div></div>
+<div class="two"><div><h3 class="prog">Програма 5</h3><p>Мала намалювати квадрат 4 на 4.</p><canvas class="code" data-code='&quot;for i in range(4):\n    for j in range(4):\n        print(\&quot;*\&quot;, end=\&quot;\&quot;)\n        print()&quot;' role="img" aria-label="Програма"></canvas><div class="quiz"><div class="q" data-k="36"></div><div class="q" data-k="37"></div></div></div>
+<div><h3 class="prog">Програма 6</h3><p>Мала вивести числа від 1 до 9.</p><canvas class="code" data-code='&quot;n = 1\nwhile n &lt; 10:\n    print(n)\nn = n + 1&quot;' role="img" aria-label="Програма"></canvas><div class="quiz"><div class="q" data-k="38"></div><div class="q" data-k="39"></div></div></div></div>
+<div class="two"><div><h3 class="prog">Програма 7</h3><p>Мала привітатися з тобою на ім'я.</p><canvas class="code" data-code='&quot;name = input(\&quot;Як тебе звати? \&quot;)\nprint(\&quot;Привіт, \&quot; + Name)&quot;' role="img" aria-label="Програма"></canvas><div class="quiz"><div class="q" data-k="40"></div></div></div><div></div></div>
+</section>
+<section id="s5"><h2><span class="no">5</span> Біти, байти, гігабайти</h2>
+<p><b>Біт</b> — найменша частинка інформації: 0 або 1. Усе інше складається з бітів.</p>
+<svg class="fig" style="max-width:760px" viewBox="0 -20 760 170" role="img" aria-label="Сходинки одиниць: біт, байт, кілобайт, мегабайт, гігабайт, терабайт. Перша сходинка — у 8 разів, решта — у 1024 рази">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#0f766e"/></marker></defs>
+<rect x="10" y="100" width="82" height="40" rx="8" fill="#ecfdf5" stroke="#0f766e" stroke-width="2"/><text x="51" y="127" font-size="20" font-weight="700" text-anchor="middle" font-family="Segoe UI, Arial">біт</text><rect x="138" y="86" width="82" height="54" rx="8" fill="#d1fae5" stroke="#0f766e" stroke-width="2"/><text x="179" y="127" font-size="20" font-weight="700" text-anchor="middle" font-family="Segoe UI, Arial">байт</text><rect x="266" y="72" width="82" height="68" rx="8" fill="#a7f3d0" stroke="#0f766e" stroke-width="2"/><text x="307" y="127" font-size="20" font-weight="700" text-anchor="middle" font-family="Segoe UI, Arial">КБ</text><rect x="394" y="58" width="82" height="82" rx="8" fill="#6ee7b7" stroke="#0f766e" stroke-width="2"/><text x="435" y="127" font-size="20" font-weight="700" text-anchor="middle" font-family="Segoe UI, Arial">МБ</text><rect x="522" y="44" width="82" height="96" rx="8" fill="#34d399" stroke="#0f766e" stroke-width="2"/><text x="563" y="127" font-size="20" font-weight="700" text-anchor="middle" font-family="Segoe UI, Arial">ГБ</text><rect x="650" y="30" width="82" height="110" rx="8" fill="#10b981" stroke="#0f766e" stroke-width="2"/><text x="691" y="127" font-size="20" font-weight="700" text-anchor="middle" font-family="Segoe UI, Arial">ТБ</text><path d="M70 92 Q110 62 148 80" fill="none" stroke="#0f766e" stroke-width="2.5" marker-end="url(#ar)"/><text x="109" y="60" font-size="17" font-weight="700" text-anchor="middle" fill="#0f766e" font-family="Segoe UI, Arial">× 8</text><path d="M198 78 Q238 48 276 66" fill="none" stroke="#0f766e" stroke-width="2.5" marker-end="url(#ar)"/><text x="237" y="46" font-size="17" font-weight="700" text-anchor="middle" fill="#0f766e" font-family="Segoe UI, Arial">× 1024</text><path d="M326 64 Q366 34 404 52" fill="none" stroke="#0f766e" stroke-width="2.5" marker-end="url(#ar)"/><text x="365" y="32" font-size="17" font-weight="700" text-anchor="middle" fill="#0f766e" font-family="Segoe UI, Arial">× 1024</text><path d="M454 50 Q494 20 532 38" fill="none" stroke="#0f766e" stroke-width="2.5" marker-end="url(#ar)"/><text x="493" y="18" font-size="17" font-weight="700" text-anchor="middle" fill="#0f766e" font-family="Segoe UI, Arial">× 1024</text><path d="M582 36 Q622 6 660 24" fill="none" stroke="#0f766e" stroke-width="2.5" marker-end="url(#ar)"/><text x="621" y="4" font-size="17" font-weight="700" text-anchor="middle" fill="#0f766e" font-family="Segoe UI, Arial">× 1024</text></svg>
+<div class="wrap"><table class="num"><tr><th>Одиниця</th><th>Скільки в ній</th></tr>
+<tr><td>1 байт</td><td>8 біт</td></tr>
+<tr><td>1 кілобайт (КБ)</td><td>1024 байти</td></tr>
+<tr><td>1 мегабайт (МБ)</td><td>1024 КБ</td></tr>
+<tr><td>1 гігабайт (ГБ)</td><td>1024 МБ</td></tr>
+<tr><td>1 терабайт (ТБ)</td><td>1024 ГБ</td></tr></table></div>
+<p>Простий текст англійськими літерами займає 1 байт на кожен символ.</p>
+<div class="quiz"><div class="q" data-k="41"></div><div class="q" data-k="42"></div><div class="q" data-k="43"></div><div class="q" data-k="44"></div><div class="q" data-k="45"></div><div class="q" data-k="46"></div><div class="q" data-k="47"></div><div class="q" data-k="48"></div><div class="q" data-k="49"></div><div class="q" data-k="50"></div></div>
+</section>
+<section id="s6"><h2><span class="no">6</span> Двійкові лампочки</h2>
+<p>Комп'ютер зберігає числа лампочками-перемикачами: <b>1</b> — горить, <b>0</b> — не горить. Кожна лампочка має свою вагу. Вага подвоюється справа наліво: 1, 2, 4, 8, 16, 32, 64, 128.</p>
+<p>Число — це сума ваг тих лампочок, що горять. 8 лампочок разом — це 1 байт.</p>
+<p><b>Натискай на лампочки.</b></p>
+<div class="lampw"><svg id="bl" viewBox="0 0 680 150" role="img" aria-label="Вісім лампочок, на які можна натискати"></svg></div>
+<p id="bv" aria-live="polite"></p>
+<div class="game"><button id="bt">Загадай мені число</button><button id="bz" class="ghost">Вимкнути всі</button></div>
+<p id="bg" class="gm" aria-live="polite"></p>
+<div class="quiz"><div class="q" data-k="51"></div><div class="q" data-k="52"></div><div class="q" data-k="53"></div><div class="q" data-k="54"></div><div class="q" data-k="55"></div><div class="q" data-k="56"></div><div class="q" data-k="57"></div><div class="q" data-k="58"></div><div class="q" data-k="59"></div></div>
+</section>
+<section id="s7"><h2><span class="no">7</span> Збери комп'ютер</h2>
+<p>Деталі мають підходити одна до одної. Інакше комп'ютер не збереться.</p>
+<svg class="fig" style="max-width:640px" viewBox="0 0 640 300" role="img" aria-label="Материнська плата: сокет для процесора, слоти для пам'яті, слот для відеокарти, роз'єм живлення">
+<rect x="20" y="20" width="360" height="262" rx="8" fill="#1f6f4a" stroke="#0e3d28" stroke-width="3"/>
+<g stroke="#2e8b5e" stroke-width="2" fill="none"><path d="M40 60 h60 v40 h40"/><path d="M40 250 h120 v-30"/><path d="M360 60 h-40 v40"/><path d="M200 250 v-20 h100"/></g>
+<rect x="110" y="50" width="110" height="110" rx="4" fill="#c9ced3" stroke="#6b7280" stroke-width="3"/>
+<rect x="125" y="65" width="80" height="80" fill="#e5e7eb" stroke="#9ca3af"/>
+<circle cx="133.0" cy="73.0" r="1.6" fill="#9ca3af"/><circle cx="142.5" cy="73.0" r="1.6" fill="#9ca3af"/><circle cx="152.0" cy="73.0" r="1.6" fill="#9ca3af"/><circle cx="161.5" cy="73.0" r="1.6" fill="#9ca3af"/><circle cx="171.0" cy="73.0" r="1.6" fill="#9ca3af"/><circle cx="180.5" cy="73.0" r="1.6" fill="#9ca3af"/><circle cx="190.0" cy="73.0" r="1.6" fill="#9ca3af"/><circle cx="199.5" cy="73.0" r="1.6" fill="#9ca3af"/><circle cx="133.0" cy="82.5" r="1.6" fill="#9ca3af"/><circle cx="142.5" cy="82.5" r="1.6" fill="#9ca3af"/><circle cx="152.0" cy="82.5" r="1.6" fill="#9ca3af"/><circle cx="161.5" cy="82.5" r="1.6" fill="#9ca3af"/><circle cx="171.0" cy="82.5" r="1.6" fill="#9ca3af"/><circle cx="180.5" cy="82.5" r="1.6" fill="#9ca3af"/><circle cx="190.0" cy="82.5" r="1.6" fill="#9ca3af"/><circle cx="199.5" cy="82.5" r="1.6" fill="#9ca3af"/><circle cx="133.0" cy="92.0" r="1.6" fill="#9ca3af"/><circle cx="142.5" cy="92.0" r="1.6" fill="#9ca3af"/><circle cx="152.0" cy="92.0" r="1.6" fill="#9ca3af"/><circle cx="161.5" cy="92.0" r="1.6" fill="#9ca3af"/><circle cx="171.0" cy="92.0" r="1.6" fill="#9ca3af"/><circle cx="180.5" cy="92.0" r="1.6" fill="#9ca3af"/><circle cx="190.0" cy="92.0" r="1.6" fill="#9ca3af"/><circle cx="199.5" cy="92.0" r="1.6" fill="#9ca3af"/><circle cx="133.0" cy="101.5" r="1.6" fill="#9ca3af"/><circle cx="142.5" cy="101.5" r="1.6" fill="#9ca3af"/><circle cx="152.0" cy="101.5" r="1.6" fill="#9ca3af"/><circle cx="161.5" cy="101.5" r="1.6" fill="#9ca3af"/><circle cx="171.0" cy="101.5" r="1.6" fill="#9ca3af"/><circle cx="180.5" cy="101.5" r="1.6" fill="#9ca3af"/><circle cx="190.0" cy="101.5" r="1.6" fill="#9ca3af"/><circle cx="199.5" cy="101.5" r="1.6" fill="#9ca3af"/><circle cx="133.0" cy="111.0" r="1.6" fill="#9ca3af"/><circle cx="142.5" cy="111.0" r="1.6" fill="#9ca3af"/><circle cx="152.0" cy="111.0" r="1.6" fill="#9ca3af"/><circle cx="161.5" cy="111.0" r="1.6" fill="#9ca3af"/><circle cx="171.0" cy="111.0" r="1.6" fill="#9ca3af"/><circle cx="180.5" cy="111.0" r="1.6" fill="#9ca3af"/><circle cx="190.0" cy="111.0" r="1.6" fill="#9ca3af"/><circle cx="199.5" cy="111.0" r="1.6" fill="#9ca3af"/><circle cx="133.0" cy="120.5" r="1.6" fill="#9ca3af"/><circle cx="142.5" cy="120.5" r="1.6" fill="#9ca3af"/><circle cx="152.0" cy="120.5" r="1.6" fill="#9ca3af"/><circle cx="161.5" cy="120.5" r="1.6" fill="#9ca3af"/><circle cx="171.0" cy="120.5" r="1.6" fill="#9ca3af"/><circle cx="180.5" cy="120.5" r="1.6" fill="#9ca3af"/><circle cx="190.0" cy="120.5" r="1.6" fill="#9ca3af"/><circle cx="199.5" cy="120.5" r="1.6" fill="#9ca3af"/><circle cx="133.0" cy="130.0" r="1.6" fill="#9ca3af"/><circle cx="142.5" cy="130.0" r="1.6" fill="#9ca3af"/><circle cx="152.0" cy="130.0" r="1.6" fill="#9ca3af"/><circle cx="161.5" cy="130.0" r="1.6" fill="#9ca3af"/><circle cx="171.0" cy="130.0" r="1.6" fill="#9ca3af"/><circle cx="180.5" cy="130.0" r="1.6" fill="#9ca3af"/><circle cx="190.0" cy="130.0" r="1.6" fill="#9ca3af"/><circle cx="199.5" cy="130.0" r="1.6" fill="#9ca3af"/><circle cx="133.0" cy="139.5" r="1.6" fill="#9ca3af"/><circle cx="142.5" cy="139.5" r="1.6" fill="#9ca3af"/><circle cx="152.0" cy="139.5" r="1.6" fill="#9ca3af"/><circle cx="161.5" cy="139.5" r="1.6" fill="#9ca3af"/><circle cx="171.0" cy="139.5" r="1.6" fill="#9ca3af"/><circle cx="180.5" cy="139.5" r="1.6" fill="#9ca3af"/><circle cx="190.0" cy="139.5" r="1.6" fill="#9ca3af"/><circle cx="199.5" cy="139.5" r="1.6" fill="#9ca3af"/>
+<text x="165" y="112" font-size="16" font-weight="700" text-anchor="middle" font-family="Segoe UI, Arial">AM5</text>
+<rect x="260" y="40" width="16" height="190" rx="3" fill="#111827"/><rect x="290" y="40" width="16" height="190" rx="3" fill="#111827"/>
+<rect x="263" y="44" width="10" height="182" fill="#374151"/><rect x="293" y="44" width="10" height="182" fill="#374151"/>
+<rect x="50" y="200" width="190" height="16" rx="3" fill="#111827"/><rect x="53" y="203" width="184" height="10" fill="#374151"/>
+<rect x="326" y="110" width="40" height="70" rx="4" fill="#f3f4f6" stroke="#6b7280" stroke-width="2"/>
+<rect x="331" y="116" width="8" height="8" fill="#9ca3af"/><rect x="342" y="116" width="8" height="8" fill="#9ca3af"/><rect x="353" y="116" width="8" height="8" fill="#9ca3af"/><rect x="331" y="127" width="8" height="8" fill="#9ca3af"/><rect x="342" y="127" width="8" height="8" fill="#9ca3af"/><rect x="353" y="127" width="8" height="8" fill="#9ca3af"/><rect x="331" y="138" width="8" height="8" fill="#9ca3af"/><rect x="342" y="138" width="8" height="8" fill="#9ca3af"/><rect x="353" y="138" width="8" height="8" fill="#9ca3af"/><rect x="331" y="149" width="8" height="8" fill="#9ca3af"/><rect x="342" y="149" width="8" height="8" fill="#9ca3af"/><rect x="353" y="149" width="8" height="8" fill="#9ca3af"/><rect x="331" y="160" width="8" height="8" fill="#9ca3af"/><rect x="342" y="160" width="8" height="8" fill="#9ca3af"/><rect x="353" y="160" width="8" height="8" fill="#9ca3af"/><rect x="331" y="171" width="8" height="8" fill="#9ca3af"/><rect x="342" y="171" width="8" height="8" fill="#9ca3af"/><rect x="353" y="171" width="8" height="8" fill="#9ca3af"/>
+<g font-family="Segoe UI, Arial" font-size="17" fill="#111"><g stroke="#b45309" stroke-width="2">
+<line x1="220" y1="70" x2="400" y2="40"/><line x1="306" y1="70" x2="400" y2="100"/><line x1="240" y1="208" x2="400" y2="230"/><line x1="366" y1="145" x2="400" y2="165"/></g>
+<text x="406" y="36" font-weight="700">сокет — гніздо процесора</text><text x="406" y="56">тут написано «AM5»</text>
+<text x="406" y="96" font-weight="700">2 слоти пам'яті</text><text x="406" y="116">для модулів DDR5</text>
+<text x="406" y="161" font-weight="700">роз'єм живлення</text><text x="406" y="181">від блока живлення</text>
+<text x="406" y="226" font-weight="700">слот для відеокарти</text></g>
+</svg>
+<div class="wrap"><table><tr><th>Правило</th><th>Що перевірити</th></tr>
+<tr><td>1. Процесор</td><td>Сокет процесора такий самий, як сокет плати.</td></tr>
+<tr><td>2. Пам'ять</td><td>Тип модуля (DDR4 чи DDR5) такий самий, як у плати. Модулів не більше, ніж слотів.</td></tr>
+<tr><td>3. Живлення</td><td>Процесор + відеокарта + ще 100 Вт на все інше. Блок живлення має дати стільки ж або більше.</td></tr></table></div>
+<h3>Склад деталей</h3>
+<div class="two"><div class="wrap"><table class="num"><tr><th>Процесор</th><th>Сокет</th><th>Ядер</th><th>Споживає</th></tr><tr><td>Альфа-6</td><td>AM5</td><td>6</td><td>65 Вт</td></tr><tr><td>Альфа-8</td><td>AM5</td><td>8</td><td>120 Вт</td></tr><tr><td>Бета-6</td><td>LGA1700</td><td>6</td><td>65 Вт</td></tr><tr><td>Бета-12</td><td>LGA1700</td><td>12</td><td>125 Вт</td></tr></table></div>
+<div class="wrap"><table class="num"><tr><th>Плата</th><th>Сокет</th><th>Пам'ять</th><th>Слотів</th></tr><tr><td>Плата А</td><td>AM5</td><td>DDR5</td><td>2</td></tr><tr><td>Плата Б</td><td>LGA1700</td><td>DDR4</td><td>4</td></tr><tr><td>Плата В</td><td>LGA1700</td><td>DDR5</td><td>2</td></tr></table></div>
+<div class="wrap"><table class="num"><tr><th>Модуль пам'яті</th><th>Тип</th></tr><tr><td>8 ГБ DDR4</td><td>DDR4</td></tr><tr><td>16 ГБ DDR4</td><td>DDR4</td></tr><tr><td>16 ГБ DDR5</td><td>DDR5</td></tr><tr><td>32 ГБ DDR5</td><td>DDR5</td></tr></table></div>
+<div class="wrap"><table class="num"><tr><th>Відеокарта</th><th>Споживає</th></tr><tr><td>Відео-1</td><td>120 Вт</td></tr><tr><td>Відео-2</td><td>220 Вт</td></tr></table>
+<p>Блоки живлення: 400 Вт, 550 Вт, 750 Вт.</p></div></div>
+<h3>Майстерня: спробуй зібрати</h3>
+<div class="parts">
+<label>Плата<select id="pb"><option>Плата А</option><option>Плата Б</option><option>Плата В</option></select></label>
+<label>Процесор<select id="pp"><option>Альфа-6</option><option>Альфа-8</option><option>Бета-6</option><option>Бета-12</option></select></label>
+<label>Модуль пам'яті<select id="pr"><option>8 ГБ DDR4</option><option>16 ГБ DDR4</option><option>16 ГБ DDR5</option><option>32 ГБ DDR5</option></select></label>
+<label>Скільки модулів<select id="pn"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+<label>Відеокарта<select id="pg2"><option>без відеокарти</option><option>Відео-1</option><option>Відео-2</option></select></label>
+<label>Блок живлення<select id="pw"><option>400 Вт</option><option>550 Вт</option><option>750 Вт</option></select></label>
+</div>
+<p id="pcm" aria-live="polite"></p>
+<div class="quiz"><div class="q" data-k="60"></div><div class="q" data-k="61"></div><div class="q" data-k="62"></div><div class="q" data-k="63"></div><div class="q" data-k="64"></div><div class="q" data-k="65"></div><div class="q" data-k="66"></div><div class="q" data-k="67"></div><div class="q" data-k="68"></div></div>
+<h3>Покоління комп'ютерів</h3>
+<div class="wrap"><table><tr><th>Покоління</th><th>З чого зроблені</th><th>Коли</th></tr>
+<tr><td>1</td><td>електронні лампи</td><td>1940–50-ті</td></tr>
+<tr><td>2</td><td>транзистори</td><td>1950–60-ті</td></tr>
+<tr><td>3</td><td>інтегральні мікросхеми</td><td>1960–70-ті</td></tr>
+<tr><td>4</td><td>мікропроцесори</td><td>з 1971 року</td></tr></table></div>
+<div class="quiz"><div class="q" data-k="69"></div><div class="q" data-k="70"></div></div>
+</section>
+<section id="s8"><h2><span class="no">8</span> Операційна система і файли</h2>
+<p><b>Операційна система (ОС)</b> — головна програма комп'ютера. Вона складається з частин. У кожної частини своя робота.</p>
+<div class="wrap"><table><tr><th>Частина ОС</th><th>Її робота</th></tr>
+<tr><td>ядро</td><td>роздає програмам процесор і оперативну пам'ять</td></tr>
+<tr><td>драйвер</td><td>«перекладач» між ОС і пристроєм</td></tr>
+<tr><td>файлова система</td><td>порядок, за яким файли й папки лежать на диску</td></tr>
+<tr><td>інтерфейс користувача</td><td>те, що ти бачиш і чим керуєш</td></tr>
+<tr><td>службова програма (утиліта)</td><td>обслуговує комп'ютер: перевіряє, чистить, показує його стан</td></tr>
+<tr><td>завантажувач</td><td>запускає ОС після ввімкнення</td></tr></table></div>
+<h3>Хто це зробив?</h3>
+<div class="quiz"><div class="q" data-k="71"></div><div class="q" data-k="72"></div><div class="q" data-k="73"></div><div class="q" data-k="74"></div><div class="q" data-k="75"></div><div class="q" data-k="76"></div><div class="q" data-k="77"></div></div>
+<h3>Шляхи до файлів</h3>
+<p>Ось папки на комп'ютері Олени. <b>Шлях</b> до файлу — це диск, потім усі папки по черзі, потім ім'я файлу. Між ними стоїть знак <code>\</code>.</p>
+<p>Приклад: <code>C:\Users\Olena\Music\pisnia.mp3</code>.</p>
+<p>Частина імені після крапки — <b>розширення</b>. Воно каже, що це за файл.</p>
+<svg class="fig" style="max-width:380px" viewBox="0 0 380 464" role="img" aria-label="Дерево папок на дисках C: і D:"><path d="M23 32 V52 H40" fill="none" stroke="#9aa4ae" stroke-width="2"/><path d="M51 62 V82 H68" fill="none" stroke="#9aa4ae" stroke-width="2"/><path d="M79 92 V112 H96" fill="none" stroke="#9aa4ae" stroke-width="2"/><path d="M107 122 V142 H124" fill="none" stroke="#9aa4ae" stroke-width="2"/><path d="M107 122 V172 H124" fill="none" stroke="#9aa4ae" stroke-width="2"/><path d="M135 182 V202 H152" fill="none" stroke="#9aa4ae" stroke-width="2"/><path d="M135 182 V232 H152" fill="none" stroke="#9aa4ae" stroke-width="2"/><path d="M79 92 V262 H96" fill="none" stroke="#9aa4ae" stroke-width="2"/><path d="M107 272 V292 H124" fill="none" stroke="#9aa4ae" stroke-width="2"/><path d="M79 92 V322 H96" fill="none" stroke="#9aa4ae" stroke-width="2"/><path d="M107 332 V352 H124" fill="none" stroke="#9aa4ae" stroke-width="2"/><path d="M23 392 V412 H40" fill="none" stroke="#9aa4ae" stroke-width="2"/><path d="M51 422 V442 H68" fill="none" stroke="#9aa4ae" stroke-width="2"/><rect x="14" y="13" width="22" height="16" rx="3" fill="#cbd5e1" stroke="#475569" stroke-width="2"/><circle cx="31" cy="24" r="2" fill="#16a34a"/><text x="44" y="28" font-size="17" font-weight="700" font-family="Consolas, Menlo, monospace">Диск C:</text><path d="M42 44 h8 l3 3 h11 v14 h-22z" fill="#fcd34d" stroke="#b45309" stroke-width="1.5"/><text x="72" y="58" font-size="17" font-weight="700" font-family="Consolas, Menlo, monospace">Users</text><path d="M70 74 h8 l3 3 h11 v14 h-22z" fill="#fcd34d" stroke="#b45309" stroke-width="1.5"/><text x="100" y="88" font-size="17" font-weight="700" font-family="Consolas, Menlo, monospace">Olena</text><path d="M98 104 h8 l3 3 h11 v14 h-22z" fill="#fcd34d" stroke="#b45309" stroke-width="1.5"/><text x="128" y="118" font-size="17" font-weight="700" font-family="Consolas, Menlo, monospace">Documents</text><path d="M129 131 h11 l5 5 v17 h-16z" fill="#fff" stroke="#6b7280" stroke-width="1.5"/><rect x="129" y="145" width="16" height="5" fill="#2563eb"/><text x="156" y="148" font-size="17" font-weight="400" font-family="Consolas, Menlo, monospace">referat.docx</text><path d="M126 164 h8 l3 3 h11 v14 h-22z" fill="#fcd34d" stroke="#b45309" stroke-width="1.5"/><text x="156" y="178" font-size="17" font-weight="700" font-family="Consolas, Menlo, monospace">Python</text><path d="M157 191 h11 l5 5 v17 h-16z" fill="#fff" stroke="#6b7280" stroke-width="1.5"/><rect x="157" y="205" width="16" height="5" fill="#ca8a04"/><text x="184" y="208" font-size="17" font-weight="400" font-family="Consolas, Menlo, monospace">zirky.py</text><path d="M157 221 h11 l5 5 v17 h-16z" fill="#fff" stroke="#6b7280" stroke-width="1.5"/><rect x="157" y="235" width="16" height="5" fill="#ca8a04"/><text x="184" y="238" font-size="17" font-weight="400" font-family="Consolas, Menlo, monospace">hra.py</text><path d="M98 254 h8 l3 3 h11 v14 h-22z" fill="#fcd34d" stroke="#b45309" stroke-width="1.5"/><text x="128" y="268" font-size="17" font-weight="700" font-family="Consolas, Menlo, monospace">Pictures</text><path d="M129 281 h11 l5 5 v17 h-16z" fill="#fff" stroke="#6b7280" stroke-width="1.5"/><rect x="129" y="295" width="16" height="5" fill="#16a34a"/><text x="156" y="298" font-size="17" font-weight="400" font-family="Consolas, Menlo, monospace">kit.png</text><path d="M98 314 h8 l3 3 h11 v14 h-22z" fill="#fcd34d" stroke="#b45309" stroke-width="1.5"/><text x="128" y="328" font-size="17" font-weight="700" font-family="Consolas, Menlo, monospace">Music</text><path d="M129 341 h11 l5 5 v17 h-16z" fill="#fff" stroke="#6b7280" stroke-width="1.5"/><rect x="129" y="355" width="16" height="5" fill="#db2777"/><text x="156" y="358" font-size="17" font-weight="400" font-family="Consolas, Menlo, monospace">pisnia.mp3</text><rect x="14" y="373" width="22" height="16" rx="3" fill="#cbd5e1" stroke="#475569" stroke-width="2"/><circle cx="31" cy="384" r="2" fill="#16a34a"/><text x="44" y="388" font-size="17" font-weight="700" font-family="Consolas, Menlo, monospace">Диск D:</text><path d="M42 404 h8 l3 3 h11 v14 h-22z" fill="#fcd34d" stroke="#b45309" stroke-width="1.5"/><text x="72" y="418" font-size="17" font-weight="700" font-family="Consolas, Menlo, monospace">Ihry</text><path d="M73 431 h11 l5 5 v17 h-16z" fill="#fff" stroke="#6b7280" stroke-width="1.5"/><rect x="73" y="445" width="16" height="5" fill="#6b7280"/><text x="100" y="448" font-size="17" font-weight="400" font-family="Consolas, Menlo, monospace">tanky.exe</text></svg>
+<div class="quiz"><div class="q" data-k="78"></div><div class="q" data-k="79"></div><div class="q" data-k="80"></div><div class="q" data-k="81"></div><div class="q" data-k="82"></div><div class="q" data-k="83"></div><div class="q" data-k="84"></div><div class="q" data-k="85"></div><div class="q" data-k="86"></div><div class="q" data-k="87"></div><div class="q" data-k="88"></div></div>
+</section>
+  <div class="score" id="score" aria-live="polite">Правильно: 0 з 89</div>
+</div>
+<script>
+const QUIZ = [{"q": "Яке число виведе програма?", "ok": ["MTg="], "show": "MTg=", "o": null, "code": "x = 7\ny = x * 2 - 3\nx = y + x\nprint(x)"}, {"q": "Яке число виведе програма?", "ok": ["MTU="], "show": "MTU=", "o": null, "code": "s = 0\nfor i in range(1, 6):\n    s = s + i\nprint(s)"}, {"q": "Скільки чисел виведе програма?", "ok": ["NA=="], "show": "NA==", "o": null, "code": "for i in range(2, 12, 3):\n    print(i, end=\" \")"}, {"q": "Яке останнє число виведе програма?", "ok": ["MTE="], "show": "MTE=", "o": null, "code": "for i in range(2, 12, 3):\n    print(i, end=\" \")"}, {"q": "Яку літеру виведе програма?", "ok": ["YQ=="], "show": "QQ==", "o": ["A", "B", "C"], "code": "a = 15\nif a > 10 and a % 5 == 0:\n    print(\"A\")\nelif a > 10:\n    print(\"B\")\nelse:\n    print(\"C\")"}, {"q": "Яке число виведе програма?", "ok": ["ODE="], "show": "ODE=", "o": null, "code": "n = 1\nwhile n < 50:\n    n = n * 3\nprint(n)"}, {"q": "Яке число виведе програма?", "ok": ["NA=="], "show": "NA==", "o": null, "code": "k = 0\nfor i in range(10):\n    if i % 3 == 0:\n        k = k + 1\nprint(k)"}, {"q": "Яке число виведе програма?", "ok": ["LTI="], "show": "LTI=", "o": null, "code": "x = 10\nwhile x > 0:\n    x = x - 4\nprint(x)"}, {"q": "Яке число виведе програма?", "ok": ["NDA="], "show": "NDA=", "o": null, "code": "t = 5\nfor i in range(3):\n    t = t * 2\nprint(t)"}, {"q": "Скільки зірочок виведе програма?", "ok": ["MTU="], "show": "MTU=", "o": null, "code": "for i in range(3):\n    for j in range(5):\n        print(\"*\", end=\"\")\n    print()"}, {"q": "Скільки знаків <code>#</code> буде в одному рядку?", "ok": ["NA=="], "show": "NA==", "o": null, "code": "for i in range(4):\n    for j in range(2, 6):\n        print(\"#\", end=\"\")\n    print()"}, {"q": "Скільки всього знаків <code>#</code> виведе програма?", "ok": ["MTY="], "show": "MTY=", "o": null, "code": "for i in range(4):\n    for j in range(2, 6):\n        print(\"#\", end=\"\")\n    print()"}, {"q": "Скільки зірочок буде в останньому рядку?", "ok": ["NA=="], "show": "NA==", "o": null, "code": "for i in range(1, 5):\n    for j in range(i):\n        print(\"*\", end=\"\")\n    print()"}, {"q": "Скільки всього зірочок виведе програма?", "ok": ["MTA="], "show": "MTA=", "o": null, "code": "for i in range(1, 5):\n    for j in range(i):\n        print(\"*\", end=\"\")\n    print()"}, {"q": "Скільки всього зірочок виведе програма?", "ok": ["MTU="], "show": "MTU=", "o": null, "code": "for i in range(5, 0, -1):\n    for j in range(i):\n        print(\"*\", end=\"\")\n    print()"}, {"q": "Програма друкує таблицю чисел. Яке число стоїть у другому рядку третім?", "ok": ["Ng=="], "show": "Ng==", "o": null, "code": "for i in range(1, 4):\n    for j in range(1, 4):\n        print(i * j, end=\" \")\n    print()"}, {"q": "Яке найбільше число надрукує ця програма?", "ok": ["OQ=="], "show": "OQ==", "o": null, "code": "for i in range(1, 4):\n    for j in range(1, 4):\n        print(i * j, end=\" \")\n    print()"}, {"q": "Яке число виведе програма?", "ok": ["NA=="], "show": "NA==", "o": null, "code": "k = 0\nfor i in range(1, 5):\n    for j in range(1, 5):\n        if i + j == 5:\n            k = k + 1\nprint(k)"}, {"q": "Тут три цикли один в одному. Скільки рядків виведе програма?", "ok": ["MjQ="], "show": "MjQ=", "o": null, "code": "for i in range(2):\n    for j in range(3):\n        for k in range(4):\n            print(\"*\")"}, {"q": "Програма вивела такий прямокутник. Які числа стоять у <code>for i in range(?)</code> і <code>for j in range(?)</code>? Зовнішній цикл — i.", "ok": ["NCVEMSU5NjM="], "show": "NCUyMCVEMSU5NiUyMDM=", "o": ["4 і 3", "3 і 4", "4 і 4", "3 і 3"], "code": "***\n***\n***\n***"}, {"q": "Зовнішній цикл робить 10 кроків. Внутрішній — 10 кроків. Скільки разів виконається тіло внутрішнього циклу?", "ok": ["MTAw"], "show": "MTAw", "o": null, "code": ""}, {"q": "Чому дорівнює <code>a</code> після кроку i = 2?", "ok": ["Mw=="], "show": "Mw==", "o": null, "code": ""}, {"q": "Чому дорівнює <code>b</code> після кроку i = 2?", "ok": ["NQ=="], "show": "NQ==", "o": null, "code": ""}, {"q": "Чому дорівнює <code>c</code> на кроці i = 3?", "ok": ["OA=="], "show": "OA==", "o": null, "code": ""}, {"q": "Яке число виведе програма «Кролики»?", "ok": ["MTM="], "show": "MTM=", "o": null, "code": ""}, {"q": "Чому дорівнює <code>n</code> після кроку 1?", "ok": ["MjAy"], "show": "MjAy", "o": null, "code": ""}, {"q": "Чому дорівнює <code>s</code> після кроку 2?", "ok": ["OA=="], "show": "OA==", "o": null, "code": ""}, {"q": "Скільки разів виконається тіло циклу?", "ok": ["NA=="], "show": "NA==", "o": null, "code": ""}, {"q": "Яке число виведе програма «Цифри»?", "ok": ["MTA="], "show": "MTA=", "o": null, "code": ""}, {"q": "Яке значення має <code>x</code> в кінці?", "ok": ["OQ=="], "show": "OQ==", "o": null, "code": "x = 5\ny = 9\nx = y\ny = x\nprint(x, y)"}, {"q": "Яке значення має <code>y</code> в кінці?", "ok": ["OQ=="], "show": "OQ==", "o": null, "code": "x = 5\ny = 9\nx = y\ny = x\nprint(x, y)"}, {"q": "Чого не вистачає в рядку 1?", "ok": ["JUQwJUI0JUQwJUIyJUQwJUJFJUQwJUJBJUQxJTgwJUQwJUIwJUQwJUJGJUQwJUJBJUQwJUI4"], "show": "JUQwJUI0JUQwJUIyJUQwJUJFJUQwJUJBJUQxJTgwJUQwJUIwJUQwJUJGJUQwJUJBJUQwJUI4", "o": ["двокрапки", "дужки", "лапок"], "code": ""}, {"q": "У якому рядку помилка? Вибери номер.", "ok": ["Mw=="], "show": "Mw==", "o": ["1", "2", "3"], "code": ""}, {"q": "Що треба поставити замість <code>=</code> у рядку 2? Введи знак.", "ok": ["JTNEJTNE"], "show": "JTNEJTNE", "o": null, "code": ""}, {"q": "Яке останнє число виведе ця програма?", "ok": ["OQ=="], "show": "OQ==", "o": null, "code": ""}, {"q": "Яке число треба поставити замість 10?", "ok": ["MTE="], "show": "MTE=", "o": null, "code": ""}, {"q": "Скільки рядків виведе ця програма?", "ok": ["MTY="], "show": "MTY=", "o": null, "code": ""}, {"q": "У якому рядку зайвий відступ? Вибери номер.", "ok": ["NA=="], "show": "NA==", "o": ["1", "2", "3", "4"], "code": ""}, {"q": "Скільки разів ця програма виведе число 1?", "ok": ["JUQwJUIxJUQwJUI1JUQwJUI3JUQwJUJBJUQxJTk2JUQwJUJEJUQxJTg2JUQxJThG"], "show": "JUQwJUIxJUQwJUI1JUQwJUI3JTIwJUQwJUJBJUQxJTk2JUQwJUJEJUQxJTg2JUQxJThG", "o": ["1", "9", "10", "без кінця"], "code": ""}, {"q": "Який рядок треба посунути вправо? Вибери номер.", "ok": ["NA=="], "show": "NA==", "o": ["1", "2", "3", "4"], "code": ""}, {"q": "У якому рядку помилка? Вибери номер.", "ok": ["Mg=="], "show": "Mg==", "o": ["1", "2"], "code": ""}, {"q": "3 байти — це скільки біт?", "ok": ["MjQ="], "show": "MjQ=", "o": null, "code": ""}, {"q": "16 біт — це скільки байт?", "ok": ["Mg=="], "show": "Mg==", "o": null, "code": ""}, {"q": "4096 байт — це скільки КБ?", "ok": ["NA=="], "show": "NA==", "o": null, "code": ""}, {"q": "2 МБ — це скільки КБ?", "ok": ["MjA0OA=="], "show": "MjA0OA==", "o": null, "code": ""}, {"q": "3 ГБ — це скільки МБ?", "ok": ["MzA3Mg=="], "show": "MzA3Mg==", "o": null, "code": ""}, {"q": "Слово <code>Python</code> займає 6 байт. Скільки це біт?", "ok": ["NDg="], "show": "NDg=", "o": null, "code": ""}, {"q": "Файл Олі — 2048 КБ. Файл Петра — 2 МБ. Чий файл більший?", "ok": ["JUQwJUJFJUQwJUI0JUQwJUJEJUQwJUIwJUQwJUJBJUQwJUJFJUQwJUIyJUQxJTk2"], "show": "JUQwJUJFJUQwJUI0JUQwJUJEJUQwJUIwJUQwJUJBJUQwJUJFJUQwJUIyJUQxJTk2", "o": ["Олин", "Петрів", "однакові"], "code": ""}, {"q": "Що більше: 1 ТБ чи 1000 ГБ?", "ok": ["MSVEMSU4MiVEMCVCMQ=="], "show": "MSUyMCVEMCVBMiVEMCU5MQ==", "o": ["1 ТБ", "1000 ГБ", "однакові"], "code": ""}, {"q": "Одне фото — 4 МБ. Флешка — 1 ГБ. Скільки таких фото поміститься на флешку?", "ok": ["MjU2"], "show": "MjU2", "o": null, "code": ""}, {"q": "Одна пісня — 5 МБ. Вільно 1 ГБ. Скільки цілих пісень поміститься?", "ok": ["MjA0"], "show": "MjA0", "o": null, "code": ""}, {"q": "Яке число записане як <code>00000101</code>?", "ok": ["NQ=="], "show": "NQ==", "o": null, "code": ""}, {"q": "Яке число записане як <code>00011010</code>?", "ok": ["MjY="], "show": "MjY=", "o": null, "code": ""}, {"q": "Яке число записане як <code>10000001</code>?", "ok": ["MTI5"], "show": "MTI5", "o": null, "code": ""}, {"q": "Переведи 13 у двійковий запис. Введи 8 цифр.", "ok": ["MDAwMDExMDE=", "MTEwMQ=="], "show": "MDAwMDExMDE=", "o": null, "code": ""}, {"q": "Переведи 40 у двійковий запис. Введи 8 цифр.", "ok": ["MDAxMDEwMDA=", "MTAxMDAw"], "show": "MDAxMDEwMDA=", "o": null, "code": ""}, {"q": "Скільки лампочок горить для числа 7?", "ok": ["Mw=="], "show": "Mw==", "o": null, "code": ""}, {"q": "Скільки лампочок горить для числа 64?", "ok": ["MQ=="], "show": "MQ==", "o": null, "code": ""}, {"q": "Яке найбільше число можна показати 4 лампочками?", "ok": ["MTU="], "show": "MTU=", "o": null, "code": ""}, {"q": "Скільки різних чисел можна показати 3 лампочками? Усі вимкнені — це число 0, його теж рахуй.", "ok": ["OA=="], "show": "OA==", "o": null, "code": ""}, {"q": "Яка плата підходить для процесора «Альфа-8»?", "ok": ["JUQwJUJGJUQwJUJCJUQwJUIwJUQxJTgyJUQwJUIwJUQwJUIw"], "show": "JUQwJTlGJUQwJUJCJUQwJUIwJUQxJTgyJUQwJUIwJTIwJUQwJTkw", "o": ["Плата А", "Плата Б", "Плата В"], "code": ""}, {"q": "Скільки процесорів із таблиці можна поставити на Плату В?", "ok": ["Mg=="], "show": "Mg==", "o": null, "code": ""}, {"q": "Який тип пам'яті приймає Плата Б?", "ok": ["ZGRyNA=="], "show": "RERSNA==", "o": ["DDR4", "DDR5"], "code": ""}, {"q": "Чи можна поставити модуль 16 ГБ DDR5 на Плату Б?", "ok": ["JUQwJUJEJUQxJTk2"], "show": "JUQwJUJEJUQxJTk2", "o": ["так", "ні"], "code": ""}, {"q": "На Платі Б усі слоти зайняті модулями 8 ГБ DDR4. Скільки ГБ пам'яті разом?", "ok": ["MzI="], "show": "MzI=", "o": null, "code": ""}, {"q": "Скільки найбільше ГБ пам'яті можна поставити на Плату А з модулів у таблиці?", "ok": ["NjQ="], "show": "NjQ=", "o": null, "code": ""}, {"q": "Збірка: «Бета-12» і «Відео-2». Скільки ват потрібно всій збірці?", "ok": ["NDQ1"], "show": "NDQ1", "o": null, "code": ""}, {"q": "Який найменший блок живлення з таблиці підійде цій збірці? Введи число ват.", "ok": ["NTUw"], "show": "NTUw", "o": null, "code": ""}, {"q": "Збірка: «Альфа-8», «Відео-2» і блок 400 Вт. Чи вистачить живлення?", "ok": ["JUQwJUJEJUQxJTk2"], "show": "JUQwJUJEJUQxJTk2", "o": ["так", "ні"], "code": ""}, {"q": "Комп'ютер займав цілу кімнату і грівся від ламп. Яке це покоління?", "ok": ["MQ=="], "show": "MQ==", "o": ["1", "2", "3", "4"], "code": ""}, {"q": "Весь процесор на одному кристалі. Яке це покоління?", "ok": ["NA=="], "show": "NA==", "o": ["1", "2", "3", "4"], "code": ""}, {"q": "Ти натиснув кнопку живлення. Ця частина знайшла ОС на диску і запустила її.", "ok": ["JUQwJUI3JUQwJUIwJUQwJUIyJUQwJUIwJUQwJUJEJUQxJTgyJUQwJUIwJUQwJUI2JUQxJTgzJUQwJUIyJUQwJUIwJUQxJTg3"], "show": "JUQwJUI3JUQwJUIwJUQwJUIyJUQwJUIwJUQwJUJEJUQxJTgyJUQwJUIwJUQwJUI2JUQxJTgzJUQwJUIyJUQwJUIwJUQxJTg3", "o": ["ядро", "драйвер", "файлова система", "інтерфейс користувача", "службова програма", "завантажувач"], "code": ""}, {"q": "Новий принтер не друкує. Після встановлення цієї програми — друкує.", "ok": ["JUQwJUI0JUQxJTgwJUQwJUIwJUQwJUI5JUQwJUIyJUQwJUI1JUQxJTgw"], "show": "JUQwJUI0JUQxJTgwJUQwJUIwJUQwJUI5JUQwJUIyJUQwJUI1JUQxJTgw", "o": ["ядро", "драйвер", "файлова система", "інтерфейс користувача", "службова програма", "завантажувач"], "code": ""}, {"q": "Відкрито гру й браузер. Ця частина вирішує, яка з них зараз працює на процесорі.", "ok": ["JUQxJThGJUQwJUI0JUQxJTgwJUQwJUJF"], "show": "JUQxJThGJUQwJUI0JUQxJTgwJUQwJUJF", "o": ["ядро", "драйвер", "файлова система", "інтерфейс користувача", "службова програма", "завантажувач"], "code": ""}, {"q": "Пам'ятає, що файл <code>kit.png</code> лежить у папці <code>Pictures</code>.", "ok": ["JUQxJTg0JUQwJUIwJUQwJUI5JUQwJUJCJUQwJUJFJUQwJUIyJUQwJUIwJUQxJTgxJUQwJUI4JUQxJTgxJUQxJTgyJUQwJUI1JUQwJUJDJUQwJUIw"], "show": "JUQxJTg0JUQwJUIwJUQwJUI5JUQwJUJCJUQwJUJFJUQwJUIyJUQwJUIwJTIwJUQxJTgxJUQwJUI4JUQxJTgxJUQxJTgyJUQwJUI1JUQwJUJDJUQwJUIw", "o": ["ядро", "драйвер", "файлова система", "інтерфейс користувача", "службова програма", "завантажувач"], "code": ""}, {"q": "Робочий стіл, меню «Пуск», вікна і значки.", "ok": ["JUQxJTk2JUQwJUJEJUQxJTgyJUQwJUI1JUQxJTgwJUQxJTg0JUQwJUI1JUQwJUI5JUQxJTgxJUQwJUJBJUQwJUJFJUQxJTgwJUQwJUI4JUQxJTgxJUQxJTgyJUQxJTgzJUQwJUIyJUQwJUIwJUQxJTg3JUQwJUIw"], "show": "JUQxJTk2JUQwJUJEJUQxJTgyJUQwJUI1JUQxJTgwJUQxJTg0JUQwJUI1JUQwJUI5JUQxJTgxJTIwJUQwJUJBJUQwJUJFJUQxJTgwJUQwJUI4JUQxJTgxJUQxJTgyJUQxJTgzJUQwJUIyJUQwJUIwJUQxJTg3JUQwJUIw", "o": ["ядро", "драйвер", "файлова система", "інтерфейс користувача", "службова програма", "завантажувач"], "code": ""}, {"q": "Ця програма перевіряє диск і виправляє на ньому помилки.", "ok": ["JUQxJTgxJUQwJUJCJUQxJTgzJUQwJUI2JUQwJUIxJUQwJUJFJUQwJUIyJUQwJUIwJUQwJUJGJUQxJTgwJUQwJUJFJUQwJUIzJUQxJTgwJUQwJUIwJUQwJUJDJUQwJUIw"], "show": "JUQxJTgxJUQwJUJCJUQxJTgzJUQwJUI2JUQwJUIxJUQwJUJFJUQwJUIyJUQwJUIwJTIwJUQwJUJGJUQxJTgwJUQwJUJFJUQwJUIzJUQxJTgwJUQwJUIwJUQwJUJDJUQwJUIw", "o": ["ядро", "драйвер", "файлова система", "інтерфейс користувача", "службова програма", "завантажувач"], "code": ""}, {"q": "Програма, яка зараз працює, — це…", "ok": ["JUQwJUJGJUQxJTgwJUQwJUJFJUQxJTg2JUQwJUI1JUQxJTgx"], "show": "JUQwJUJGJUQxJTgwJUQwJUJFJUQxJTg2JUQwJUI1JUQxJTgx", "o": ["процес", "драйвер", "файл"], "code": ""}, {"q": "Введи повний шлях до файлу <code>kit.png</code>.", "ok": ["YyUzQSU1Q3VzZXJzJTVDb2xlbmElNUNwaWN0dXJlcyU1Q2tpdC5wbmc=", "YyUzQSUyRnVzZXJzJTJGb2xlbmElMkZwaWN0dXJlcyUyRmtpdC5wbmc="], "show": "QyUzQSU1Q1VzZXJzJTVDT2xlbmElNUNQaWN0dXJlcyU1Q2tpdC5wbmc=", "o": null, "code": ""}, {"q": "Який шлях веде до файлу <code>hra.py</code>?", "ok": ["YyUzQSU1Q3VzZXJzJTVDb2xlbmElNUNkb2N1bWVudHMlNUNweXRob24lNUNocmEucHk="], "show": "QyUzQSU1Q1VzZXJzJTVDT2xlbmElNUNEb2N1bWVudHMlNUNQeXRob24lNUNocmEucHk=", "o": ["C:\\Users\\Olena\\Python\\hra.py", "C:\\Users\\Olena\\Documents\\Python\\hra.py", "C:\\Users\\Documents\\Python\\hra.py"], "code": ""}, {"q": "Скільки папок у шляху до <code>hra.py</code>? Диск не рахуй.", "ok": ["NA=="], "show": "NA==", "o": null, "code": ""}, {"q": "У якій папці лежить папка <code>Python</code>? Введи її назву.", "ok": ["ZG9jdW1lbnRz"], "show": "RG9jdW1lbnRz", "o": null, "code": ""}, {"q": "Чи лежить файл <code>zirky.py</code> прямо в папці <code>Documents</code>?", "ok": ["JUQwJUJEJUQxJTk2"], "show": "JUQwJUJEJUQxJTk2", "o": ["так", "ні"], "code": ""}, {"q": "Олена перенесла <code>kit.png</code> у папку <code>Python</code>. Який тепер шлях?", "ok": ["YyUzQSU1Q3VzZXJzJTVDb2xlbmElNUNkb2N1bWVudHMlNUNweXRob24lNUNraXQucG5n"], "show": "QyUzQSU1Q1VzZXJzJTVDT2xlbmElNUNEb2N1bWVudHMlNUNQeXRob24lNUNraXQucG5n", "o": ["C:\\Users\\Olena\\Documents\\Python\\kit.png", "C:\\Users\\Olena\\Pictures\\Python\\kit.png", "C:\\Python\\kit.png"], "code": ""}, {"q": "Чи можуть у папці <code>Python</code> лежати два різні файли з назвою <code>hra.py</code>?", "ok": ["JUQwJUJEJUQxJTk2"], "show": "JUQwJUJEJUQxJTk2", "o": ["так", "ні"], "code": ""}, {"q": "Яке розширення має файл <code>referat.docx</code>? Введи без крапки.", "ok": ["ZG9jeA=="], "show": "ZG9jeA==", "o": null, "code": ""}, {"q": "Що це за файл: <code>tanky.exe</code>?", "ok": ["JUQwJUJGJUQxJTgwJUQwJUJFJUQwJUIzJUQxJTgwJUQwJUIwJUQwJUJDJUQwJUIw"], "show": "JUQwJUJGJUQxJTgwJUQwJUJFJUQwJUIzJUQxJTgwJUQwJUIwJUQwJUJDJUQwJUIw", "o": ["програма", "малюнок", "музика", "текстовий документ", "код Python"], "code": ""}, {"q": "Що це за файл: <code>pisnia.mp3</code>?", "ok": ["JUQwJUJDJUQxJTgzJUQwJUI3JUQwJUI4JUQwJUJBJUQwJUIw"], "show": "JUQwJUJDJUQxJTgzJUQwJUI3JUQwJUI4JUQwJUJBJUQwJUIw", "o": ["програма", "малюнок", "музика", "текстовий документ", "код Python"], "code": ""}, {"q": "Що це за файл: <code>zirky.py</code>?", "ok": ["JUQwJUJBJUQwJUJFJUQwJUI0cHl0aG9u"], "show": "JUQwJUJBJUQwJUJFJUQwJUI0JTIwUHl0aG9u", "o": ["програма", "малюнок", "музика", "текстовий документ", "код Python"], "code": ""}];
+const $ = id => document.getElementById(id);
+const KW = /^(for|in|if|elif|else|while|and|or|import|print|input|int)$/;
+function drawCode(cv) {
+  const lines = JSON.parse(cv.dataset.code).split("\n");
+  const fs = 18, lh = 27, pad = 12, dpr = window.devicePixelRatio || 1;
+  const ctx = cv.getContext("2d");
+  const font = `${fs}px Menlo, Consolas, "DejaVu Sans Mono", monospace`;
+  ctx.font = font;
+  const cw = ctx.measureText("M").width;
+  const W = Math.ceil(pad * 2 + cw * (Math.max(...lines.map(l => l.length)) + 4));
+  const H = pad * 2 + lh * lines.length - 6;
+  cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + "px";
+  ctx.scale(dpr, dpr); ctx.font = font; ctx.textBaseline = "top";
+  lines.forEach((ln, i) => {
+    const y = pad + i * lh;
+    ctx.fillStyle = "#9ca3af"; ctx.fillText(String(i + 1).padStart(2), pad, y);
+    let x = pad + cw * 4;
+    for (const t of ln.match(/"[^"]*"|\w+|\s+|./g) || []) {
+      ctx.fillStyle = t[0] === '"' ? "#15803d" : KW.test(t) ? "#7e22ce" : /^\d+$/.test(t) ? "#c2410c" : "#111";
+      ctx.fillText(t, x, y); x += cw * t.length;
+    }
+  });
+}
+document.querySelectorAll("canvas.code").forEach(drawCode);
+const norm = v => v.toLowerCase().replace(/[\s"'«»]/g, "").replace(/,/g, ".").replace(/−/g, "-");
+const enc = v => btoa(encodeURIComponent(v));
+const dec = v => decodeURIComponent(atob(v));
+const esc = v => v.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+let right = 0;
+document.querySelectorAll(".q[data-k]").forEach(el => {
+  const k = +el.dataset.k, t = QUIZ[k];
+  const field = t.o ? `<select id="a${k}" aria-label="Відповідь ${k + 1}"><option value="">вибери</option>${t.o.map(o => `<option>${esc(o)}</option>`).join("")}</select>`
+    : `<input id="a${k}" autocomplete="off" spellcheck="false" aria-label="Відповідь ${k + 1}">`;
+  el.id = "q" + k;
+  el.innerHTML = `<p><b>${k + 1}.</b> ${t.q}</p>${t.code ? `<pre>${esc(t.code)}</pre>` : ""}<div class="ans">${field}<button data-q="${k}">Перевірити</button><span class="mark" id="m${k}"></span></div>`;
+});
+function check(k) {
+  const box = $("q" + k), f = $("a" + k), t = QUIZ[k];
+  if (box.classList.contains("yes") || box.classList.contains("no")) return;
+  if (!f.value.trim()) { f.focus(); return; }
+  const good = t.ok.includes(enc(norm(f.value)));
+  box.classList.add(good ? "yes" : "no");
+  f.disabled = true;
+  box.querySelector("button").disabled = true;
+  $("m" + k).textContent = good ? "✓ Правильно" : `✗ Правильно: ${dec(t.show)}`;
+  if (good) right++;
+  $("score").textContent = `Правильно: ${right} з ${QUIZ.length}`;
+}
+document.addEventListener("click", e => { const b = e.target.closest("button[data-q]"); if (b) check(+b.dataset.q); });
+document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id && /^a\d+$/.test(e.target.id)) check(+e.target.id.slice(1)); });
+
+{
+  const ids = ["i0", "i1", "j0", "j1"], sl = {};
+  ids.forEach(k => sl[k] = $(k));
+  const got = new Set();
+  const draw = () => {
+    const a = +sl.i0.value, b = +sl.i1.value, c = +sl.j0.value, d = +sl.j1.value, tri = $("jm").value === "t";
+    $("vi0").textContent = a; $("vi1").textContent = b; $("vj0").textContent = c; $("vj1").textContent = d;
+    sl.j0.disabled = sl.j1.disabled = tri;
+    $("nvcode").textContent = `for i in range(${a}, ${b}):\n    for j in ${tri ? "range(i + 1)" : `range(${c}, ${d})`}:\n        print("*", end="")\n    print()`;
+    let h = "", total = 0;
+    const rows = [];
+    for (let i = a; i < b; i++) {
+      const n = tri ? i + 1 : Math.max(0, d - c);
+      rows.push(n); total += n;
+      h += `<div><span class="il">i = ${i}</span>${n ? '<span class="st">*</span>'.repeat(n) : '<span class="em">порожній рядок</span>'}</div>`;
+    }
+    $("nvgrid").innerHTML = h || '<span class="em">Зовнішній цикл не зробив жодного кроку.</span>';
+    $("nvsum").textContent = `Рядків: ${rows.length}. Зірочок: ${total}.`;
+    const g = [rows.length === 3 && rows.every(x => x === 4), total === 24, tri && rows.length === 5, tri && total === 21, rows.length === 3 && total === 0, total === 1];
+    g.forEach((v, k) => { if (v) got.add(k); });
+    document.querySelectorAll("#goals .bug").forEach(e => e.classList.toggle("on", got.has(+e.dataset.g)));
+    $("gsum").textContent = got.size === 6 ? "🎉 Усі 6 цілей зібрано!" : `Зібрано цілей: ${got.size} з 6.`;
+  };
+  ids.forEach(k => sl[k].addEventListener("input", draw));
+  $("jm").addEventListener("change", draw);
+  draw();
+}
+{
+  const W = [128, 64, 32, 16, 8, 4, 2, 1], on = W.map(() => false), sv = $("bl");
+  let target = 0;
+  const draw = () => {
+    let h = "";
+    W.forEach((w, k) => {
+      const x = 45 + k * 84, lit = on[k];
+      h += `<g data-k="${k}" role="button" tabindex="0" aria-label="Лампочка ${w}, ${lit ? "горить" : "не горить"}">`
+        + (lit ? `<circle cx="${x}" cy="52" r="34" fill="#fde68a" opacity=".55"/>` : "")
+        + `<text x="${x}" y="16" font-size="18" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">${lit ? 1 : 0}</text>`
+        + `<circle cx="${x}" cy="52" r="24" fill="${lit ? "#facc15" : "#e5e7eb"}" stroke="${lit ? "#b45309" : "#9ca3af"}" stroke-width="2"/>`
+        + `<path d="M${x - 7} 60 q7 -18 14 0" fill="none" stroke="${lit ? "#b45309" : "#9ca3af"}" stroke-width="2"/>`
+        + `<rect x="${x - 12}" y="74" width="24" height="18" rx="3" fill="#9ca3af" stroke="#4b5563"/>`
+        + `<line x1="${x - 12}" y1="80" x2="${x + 12}" y2="80" stroke="#4b5563"/><line x1="${x - 12}" y1="86" x2="${x + 12}" y2="86" stroke="#4b5563"/>`
+        + `<text x="${x}" y="122" font-size="18" text-anchor="middle" font-family="Segoe UI, Arial" fill="#0f766e" font-weight="700">${w}</text>`
+        + `<text x="${x}" y="142" font-size="13" text-anchor="middle" font-family="Segoe UI, Arial" fill="#555">вага</text></g>`;
+    });
+    sv.innerHTML = h;
+    const v = W.reduce((s, w, k) => s + (on[k] ? w : 0), 0);
+    const bits = on.map(b => b ? 1 : 0).join("");
+    $("bv").textContent = `Двійковий запис: ${bits} → число ${v}`;
+    if (target) $("bg").textContent = v === target ? `🎉 Є! ${target} = ${bits}` : `Засвіти число ${target}.`;
+  };
+  const flip = e => { const g = e.target.closest("g[data-k]"); if (g) { on[+g.dataset.k] = !on[+g.dataset.k]; draw(); } };
+  sv.addEventListener("click", flip);
+  sv.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); const k = e.target.dataset.k; flip(e); const n = sv.querySelector(`g[data-k="${k}"]`); if (n) n.focus(); } });
+  $("bt").addEventListener("click", () => { target = 1 + Math.floor(Math.random() * 255); draw(); });
+  $("bz").addEventListener("click", () => { on.fill(false); draw(); });
+  draw();
+}
+{
+  const D = {"cpu": [["Альфа-6", "AM5", 6, 65], ["Альфа-8", "AM5", 8, 120], ["Бета-6", "LGA1700", 6, 65], ["Бета-12", "LGA1700", 12, 125]], "board": [["Плата А", "AM5", "DDR5", 2], ["Плата Б", "LGA1700", "DDR4", 4], ["Плата В", "LGA1700", "DDR5", 2]], "ram": [["8 ГБ DDR4", "DDR4", 8], ["16 ГБ DDR4", "DDR4", 16], ["16 ГБ DDR5", "DDR5", 16], ["32 ГБ DDR5", "DDR5", 32]], "gpu": [["без відеокарти", 0], ["Відео-1", 120], ["Відео-2", 220]], "rest": 100};
+  const find = (arr, name) => arr.find(x => x[0] === name);
+  const check = () => {
+    const b = find(D.board, $("pb").value), c = find(D.cpu, $("pp").value), r = find(D.ram, $("pr").value);
+    const n = +$("pn").value, g = find(D.gpu, $("pg2").value), w = parseInt($("pw").value);
+    const bad = [];
+    if (c[1] !== b[1]) bad.push(`Процесор не встане: у нього сокет ${c[1]}, а на платі ${b[1]}.`);
+    if (r[1] !== b[2]) bad.push(`Пам'ять не встане: плата приймає ${b[2]}, а модуль ${r[1]}.`);
+    if (n > b[3]) bad.push(`Стільки модулів не влізе: на платі лише ${b[3]} слоти.`);
+    if (c[3] + g[1] + D.rest > w) bad.push("Блок живлення заслабкий: комп'ютер вимикатиметься.");
+    const m = $("pcm");
+    m.className = bad.length ? "bad2" : "ok2";
+    m.textContent = bad.length ? "❌ " + bad.join(" ") : "✅ Усе сумісно. Комп'ютер збереться і запуститься.";
+  };
+  ["pb", "pp", "pr", "pn", "pg2", "pw"].forEach(k => $(k).addEventListener("change", check));
+  check();
+}
+
+</script>
+</body>
+</html>
