@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тренди: теорія · 10-Б</title>
+<style>
+  * { box-sizing: border-box; }
+  :root { --a: #0f766e; --a2: #ecfdf5; }
+  body { margin: 0; background: #e9ecef; color: #111; font: 19px/1.4 "Segoe UI", Roboto, Arial, sans-serif; }
+  .sheet { max-width: 1120px; margin: 12px auto; background: #fff; border: 1px solid #c9ced3; padding: 14px 24px 18px; }
+  section { margin-top: 20px; }
+  h1 { font-size: 30px; margin: 0 0 8px; text-wrap: balance; }
+  h1 span { font-weight: 400; color: #555; font-size: 19px; }
+  h2 { font-size: 23px; margin: 0 0 8px; color: var(--a); border-bottom: 3px solid var(--a); padding-bottom: 2px; text-wrap: balance; }
+  h2 .no { display: inline-block; background: var(--a); color: #fff; border-radius: 50%; width: 1.6em; line-height: 1.6em; text-align: center; font-size: 19px; margin-right: 4px; }
+  h3 { margin: 0 0 4px; font-size: 20px; color: var(--a); }
+  p { margin: 0 0 8px; }
+  ol, ul { margin: 0 0 8px; padding-left: 1.4em; } li { margin-bottom: 3px; }
+  code { font-family: Consolas, "Courier New", monospace; font-weight: 700; background: #f1f3f5; padding: 0 3px; border-radius: 3px; }
+  pre { font-family: Consolas, Menlo, "Courier New", monospace; font-weight: 700; font-size: 17px; line-height: 1.4; background: #f4f6f9; border-left: 6px solid var(--a); border-radius: 4px; padding: 10px 12px; margin: 4px 0 10px; overflow-x: auto; }
+  pre.out { background: #f3faf4; border-left-color: #1a7f37; color: #14532d; }
+  .q pre { font-size: 16px; padding: 4px 8px; margin: 0 0 6px; }
+  .big { background: #fff6dd; border-left: 5px solid #c79100; padding: 8px 12px; }
+  .star { background: #eef8ee; border-left: 5px solid #1a7f37; padding: 6px 12px; margin-top: 8px; }
+  .rule { background: var(--a2); border-left: 5px solid var(--a); padding: 8px 12px; }
+  .ok { color: #1a7f37; } .bad { color: #b42318; }
+  .three { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+  .card { border: 2px solid #d5dae0; border-radius: 10px; padding: 8px 12px; } .card p { margin: 0; font-size: 18px; }
+  .wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; margin: 0 0 10px; font-size: 18px; }
+  td, th { border: 1px solid #c9ced3; padding: 4px 9px; text-align: left; vertical-align: top; }
+  th { background: #eef2f6; }
+  .num td { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  canvas.code { display: block; max-width: 100%; background: #f4f6f9; border-left: 6px solid var(--a); border-radius: 4px; margin: 4px 0 10px; }
+  .shot { display: block; max-width: 760px; width: 100%; height: auto; border: 1px solid #d5dae0; border-radius: 6px; margin: 4px 0 10px; }
+  button { font: inherit; font-size: 17px; padding: 4px 12px; border: 2px solid var(--a); border-radius: 5px; background: var(--a); color: #fff; font-weight: 700; cursor: pointer; }
+  .q button, button.ghost { background: #fff; color: var(--a); }
+  button:disabled { opacity: .55; cursor: default; }
+  button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #f5b400; outline-offset: 1px; }
+  .quiz { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 8px; margin-bottom: 4px; }
+  .q { border: 1px solid #d5dae0; border-radius: 6px; padding: 8px 12px; min-width: 0; }
+  .q p { margin-bottom: 6px; }
+  .ans { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  input { font: 700 19px Consolas, "Courier New", monospace; width: 9em; max-width: 100%; padding: 4px 8px; border: 2px solid #9aa4ae; border-radius: 5px; }
+  select { font: 700 17px "Segoe UI", Arial, sans-serif; padding: 5px 6px; border: 2px solid #9aa4ae; border-radius: 6px; background: #fff; color: #111; max-width: 100%; cursor: pointer; }
+  .q.yes { border-color: #1a7f37; background: #f3faf4; }
+  .q.no { border-color: #b42318; background: #fdf3f2; }
+  .mark { font-weight: 700; }
+  .q.yes .mark { color: #1a7f37; } .q.no .mark { color: #b42318; }
+  .game { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: end; margin-bottom: 10px; }
+  .game label { display: flex; flex-direction: column; font-size: 17px; font-weight: 700; }
+  .bugs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+  .bug { border: 2px dashed #9aa4ae; border-radius: 8px; padding: 4px 12px; font-weight: 700; color: #666; }
+  .bug.on { border-style: solid; border-color: #1a7f37; background: #f3faf4; color: #1a7f37; }
+  .gm { font-weight: 700; min-height: 1.4em; }
+  .score { position: sticky; bottom: 0; background: #fff; border-top: 3px solid var(--a); padding: 6px 0; font-weight: 700; font-size: 21px; margin-top: 14px; }
+  @media (max-width: 600px) { .sheet { padding: 10px 14px; margin: 0; } h1 { font-size: 25px; } }
+
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 10px; margin-bottom: 10px; }
+  .layers { display: grid; gap: 6px; max-width: 760px; margin: 6px 0 12px; }
+  .layers div { border: 2px solid #9aa4ae; border-radius: 10px; padding: 8px 14px; text-align: center; font-weight: 700; }
+  .layers small { display: block; font-weight: 400; font-size: 16px; }
+  .layers .os { border-color: var(--a); background: var(--a2); border-width: 3px; }
+  .layers .arr { border: 0; padding: 0; color: #666; font-size: 18px; line-height: 1; }
+  .rep { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 8px; }
+  .rep label { display: block; font-weight: 700; font-size: 17px; }
+  .rep input { width: 100%; font-family: "Segoe UI", Arial, sans-serif; font-size: 18px; }
+  #rsum { border: 3px solid #1a7f37; background: #f3faf4; border-radius: 10px; padding: 10px 14px; font-weight: 700; margin-top: 8px; }
+  kbd { font: 700 16px Consolas, monospace; border: 2px solid #9aa4ae; border-bottom-width: 3px; border-radius: 5px; padding: 0 5px; background: #fff; }
+  .steps { counter-reset: s; list-style: none; padding-left: 0; }
+  .steps > li { counter-increment: s; position: relative; padding-left: 2.2em; margin-bottom: 8px; }
+  .steps > li::before { content: counter(s); position: absolute; left: 0; top: 0; background: var(--a); color: #fff; border-radius: 50%; width: 1.6em; line-height: 1.6em; text-align: center; font-weight: 700; font-size: 16px; }
+  .gseq { font: 700 17px Consolas, monospace; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <h1>Тренди: теорія і пастки <span>· 10-Б · 04.12 · додатково</span></h1>
+<style>
+.ch { width: 100%; height: auto; display: block; background: #fff; border: 2px solid #d5dae0; border-radius: 8px; margin: 8px 0 12px; }
+</style>
+<p class="big">Додаткова сторінка до уроку про тренди. Тут лише теорія: слова, які треба знати, і пастки, у які потрапляють навіть дорослі, коли читають числа в новинах. Таблиці відкривати не треба.</p>
+
+  <section><h2><span class="no">1</span> Слова, які треба знати</h2>
+<div class="wrap"><table><tr><th>Слово</th><th>Що означає</th></tr>
+<tr><td><b>ряд даних</b></td><td>значення, виміряні по черзі через однакові проміжки часу: щодня, щотижня, щомісяця</td></tr>
+<tr><td><b>тренд</b></td><td>загальний напрям зміни даних за довгий час: зростає, спадає або не змінюється</td></tr>
+<tr><td><b>сезонні коливання</b></td><td>та сама «хвиля», що повторюється щороку (щотижня, щодня)</td></tr>
+<tr><td><b>аномалія</b> (викид)</td><td>одне значення, яке дуже відрізняється від решти. Тренд воно не змінює</td></tr>
+<tr><td><b>прогноз</b></td><td>продовження тренду на час, якого ще не було. Це приблизне значення, а не точне число</td></tr></table></div>
+<div class="quiz"><div class="q" data-k="0"></div><div class="q" data-k="1"></div><div class="q" data-k="2"></div><div class="q" data-k="3"></div><div class="q" data-k="4"></div><div class="q" data-k="5"></div></div>
+  </section>
+
+  <section><h2><span class="no">2</span> Яка діаграма для чого</h2>
+<div class="wrap"><table><tr><th>Діаграма</th><th>Для чого</th></tr>
+<tr><td><b>графік</b> (лінійна)</td><td>як значення змінюється з часом. Найкраще показує тренд</td></tr>
+<tr><td><b>стовпчаста</b></td><td>порівняти кілька окремих речей між собою</td></tr>
+<tr><td><b>кругова</b></td><td>частини одного цілого. Усі частини разом — 100 %</td></tr></table></div>
+<div class="quiz"><div class="q" data-k="6"></div><div class="q" data-k="7"></div><div class="q" data-k="8"></div><div class="q" data-k="9"></div><div class="q" data-k="10"></div><div class="q" data-k="11"></div></div>
+  </section>
+
+  <section><h2><span class="no">3</span> Середнє і медіана</h2>
+<p><b>Середнє</b> — сума всіх чисел, поділена на їхню кількість.</p>
+<p><b>Медіана</b> — число посередині, коли всі числа поставили за зростанням. Якщо чисел парна кількість, посередині стоять два. Тоді медіана — їхнє середнє.</p>
+<p>Одне дуже велике число сильно тягне середнє вгору. Медіану воно майже не змінює. Тому про зарплати й ціни на житло в новинах часто кажуть саме медіану.</p>
+<p>У фірмі 5 працівників. Їхні зарплати, тис. грн: <b>10, 10, 12, 12, 156</b>. Найбільша — у директора.</p>
+<div class="quiz"><div class="q" data-k="12"></div><div class="q" data-k="13"></div><div class="q" data-k="14"></div><div class="q" data-k="15"></div></div>
+  </section>
+
+  <section><h2><span class="no">4</span> Разом — ще не означає «через»</h2>
+<p>Якщо два ряди ростуть і падають разом, між ними є <b>зв'язок</b> (по-науковому — <b>кореляція</b>). Але зв'язок не доводить, що одне <b>спричиняє</b> інше. Часто обидва ряди залежать від третього.</p>
+<svg class="ch" viewBox="0 0 640 250" role="img" aria-label="Два графіки по місяцях: продаж морозива і кількість опіків від сонця. Обидва найвищі влітку."><line x1="44" x2="624" y1="216.0" y2="216.0" stroke="#eef0f3"/><line x1="44" x2="624" y1="179.27272727272725" y2="179.27272727272725" stroke="#eef0f3"/><line x1="44" x2="624" y1="142.54545454545453" y2="142.54545454545453" stroke="#eef0f3"/><line x1="44" x2="624" y1="105.81818181818183" y2="105.81818181818183" stroke="#eef0f3"/><line x1="44" x2="624" y1="69.0909090909091" y2="69.0909090909091" stroke="#eef0f3"/><line x1="44" x2="624" y1="32.363636363636374" y2="32.363636363636374" stroke="#eef0f3"/><line x1="44" y1="14" x2="44" y2="216" stroke="#555"/><line x1="44" y1="216" x2="624" y2="216" stroke="#555"/><text x="44.0" y="238" font-size="13" text-anchor="middle" fill="#444">січ</text><text x="96.72727272727272" y="238" font-size="13" text-anchor="middle" fill="#444">лют</text><text x="149.45454545454544" y="238" font-size="13" text-anchor="middle" fill="#444">бер</text><text x="202.1818181818182" y="238" font-size="13" text-anchor="middle" fill="#444">кві</text><text x="254.9090909090909" y="238" font-size="13" text-anchor="middle" fill="#444">тра</text><text x="307.6363636363636" y="238" font-size="13" text-anchor="middle" fill="#444">чер</text><text x="360.3636363636364" y="238" font-size="13" text-anchor="middle" fill="#444">лип</text><text x="413.09090909090907" y="238" font-size="13" text-anchor="middle" fill="#444">сер</text><text x="465.8181818181818" y="238" font-size="13" text-anchor="middle" fill="#444">вер</text><text x="518.5454545454545" y="238" font-size="13" text-anchor="middle" fill="#444">жов</text><text x="571.2727272727273" y="238" font-size="13" text-anchor="middle" fill="#444">лис</text><text x="624.0" y="238" font-size="13" text-anchor="middle" fill="#444">гру</text><polyline fill="none" stroke="#2f6fd6" stroke-width="3.5" points="44.0,197.6 96.7,194.0 149.5,179.3 202.2,149.9 254.9,105.8 307.6,54.4 360.4,32.4 413.1,39.7 465.8,98.5 518.5,157.2 571.3,186.6 624.0,194.0"/><polyline fill="none" stroke="#d6453d" stroke-width="3.5" stroke-dasharray="8 5" points="44.0,216.0 96.7,212.3 149.5,208.7 202.2,194.0 254.9,164.6 307.6,127.9 360.4,105.8 413.1,113.2 465.8,160.9 518.5,201.3 571.3,212.3 624.0,216.0"/><rect x="54" y="18" width="16" height="4" fill="#2f6fd6"/><text x="76" y="25" font-size="14" fill="#222">продаж морозива</text><rect x="54" y="38" width="16" height="4" fill="#d6453d"/><text x="76" y="45" font-size="14" fill="#222">опіки від сонця</text></svg>
+<div class="quiz"><div class="q" data-k="16"></div><div class="q" data-k="17"></div><div class="q" data-k="18"></div><div class="q" data-k="19"></div></div>
+  </section>
+
+  <section><h2><span class="no">5</span> Межі прогнозу</h2>
+<p>Тренд працює, поки не змінилися умови. Чим далі в майбутнє, тим більше умов може змінитися. Тому прогноз на близький час надійніший, ніж на далекий.</p>
+<p>Зріст дитини: у 6 років — <b>116 см</b>, у 7 — <b>122 см</b>, у 8 — <b>128 см</b>. Пунктир продовжує цю пряму до 40 років.</p>
+<svg class="ch" viewBox="0 0 640 260" role="img" aria-label="Зріст дитини в 6, 7 і 8 років: 116, 122 і 128 см. Пунктир продовжує цю пряму до 40 років."><line x1="52" x2="620" y1="226.0" y2="226.0" stroke="#eef0f3"/><text x="46" y="231.0" font-size="13" text-anchor="end" fill="#444">100</text><line x1="52" x2="620" y1="181.83333333333331" y2="181.83333333333331" stroke="#eef0f3"/><text x="46" y="186.83333333333331" font-size="13" text-anchor="end" fill="#444">150</text><line x1="52" x2="620" y1="137.66666666666666" y2="137.66666666666666" stroke="#eef0f3"/><text x="46" y="142.66666666666666" font-size="13" text-anchor="end" fill="#444">200</text><line x1="52" x2="620" y1="93.5" y2="93.5" stroke="#eef0f3"/><text x="46" y="98.5" font-size="13" text-anchor="end" fill="#444">250</text><line x1="52" x2="620" y1="49.33333333333333" y2="49.33333333333333" stroke="#eef0f3"/><text x="46" y="54.33333333333333" font-size="13" text-anchor="end" fill="#444">300</text><text x="52.0" y="248" font-size="13" text-anchor="middle" fill="#444">6</text><text x="118.82352941176471" y="248" font-size="13" text-anchor="middle" fill="#444">10</text><text x="202.35294117647058" y="248" font-size="13" text-anchor="middle" fill="#444">15</text><text x="285.88235294117646" y="248" font-size="13" text-anchor="middle" fill="#444">20</text><text x="369.4117647058824" y="248" font-size="13" text-anchor="middle" fill="#444">25</text><text x="452.94117647058823" y="248" font-size="13" text-anchor="middle" fill="#444">30</text><text x="536.4705882352941" y="248" font-size="13" text-anchor="middle" fill="#444">35</text><text x="620.0" y="248" font-size="13" text-anchor="middle" fill="#444">40</text><line x1="52" y1="14" x2="52" y2="226" stroke="#555"/><line x1="52" y1="226" x2="620" y2="226" stroke="#555"/><line x1="85.41176470588235" y1="201.26666666666665" x2="620.0" y2="31.666666666666675" stroke="#d6453d" stroke-width="2.5" stroke-dasharray="7 6"/><text x="616.0" y="53.66666666666667" font-size="14" font-weight="700" text-anchor="end" fill="#d6453d">прогноз: ?</text><circle cx="52.0" cy="211.86666666666667" r="5.5" fill="#2f6fd6"/><circle cx="68.70588235294117" cy="206.56666666666666" r="5.5" fill="#2f6fd6"/><circle cx="85.41176470588235" cy="201.26666666666665" r="5.5" fill="#2f6fd6"/><text x="99.41176470588235" y="223.26666666666665" font-size="14" font-weight="700">116, 122, 128 см</text><text x="620" y="218" font-size="13" text-anchor="end" fill="#444">вік, років</text><text x="58" y="26" font-size="13" fill="#444">зріст, см</text></svg>
+<div class="quiz"><div class="q" data-k="20"></div><div class="q" data-k="21"></div><div class="q" data-k="22"></div><div class="q" data-k="23"></div></div>
+  </section>
+
+  <section><h2><span class="no">6</span> Чесні числа</h2>
+<p><b>Вісь не з нуля.</b> Якщо вертикальна вісь починається не з нуля, маленька різниця виглядає великою. Перед тим як порівнювати діаграми, дивись на числа на осях.</p>
+<p><b>Шматок ряду.</b> Можна показати лише кілька місяців і сказати «падає», хоча за рік ряд зростає.</p>
+<p><b>Абсолютні й відносні числа.</b> У великому місті всього більше, бо там більше людей. Чесно порівнювати «на кожні 10 000 жителів».</p>
+<p>Місто А: <b>1 000 000</b> жителів, <b>500</b> крадіжок за рік. Місто Б: <b>50 000</b> жителів, <b>100</b> крадіжок за рік.</p>
+<div class="quiz"><div class="q" data-k="24"></div><div class="q" data-k="25"></div><div class="q" data-k="26"></div><div class="q" data-k="27"></div><div class="q" data-k="28"></div><div class="q" data-k="29"></div></div>
+  </section>
+
+  <section><h2><span class="no">7</span> Рівняння тренду</h2>
+<p>Пряму лінію тренду записують так: <b>y = a·x + b</b>. Тут <b>x</b> — номер проміжку часу (тиждень, місяць), <b>y</b> — значення за трендом. Число <b>a</b> — на скільки змінюється y, коли x більший на 1. Число <b>b</b> — значення при x = 0.</p>
+<div class="quiz"><div class="q" data-k="30"></div><div class="q" data-k="31"></div><div class="q" data-k="32"></div><div class="q" data-k="33"></div><div class="q" data-k="34"></div><div class="q" data-k="35"></div></div>
+  </section>
+
+  <div class="score" id="score" aria-live="polite">Правильно: 0 з 36</div>
+</div>
+<script>
+const QUIZ = [{"q": "Ряд даних — це…", "ok": ["JUQwJUI3JUQwJUJEJUQwJUIwJUQxJTg3JUQwJUI1JUQwJUJEJUQwJUJEJUQxJThGLiVEMCVCMiVEMCVCOCVEMCVCQyVEMSU5NiVEMSU4MCVEMSU4RiVEMCVCRCVEMSU5NiVEMCVCRiVEMCVCRSVEMSU4NyVEMCVCNSVEMSU4MCVEMCVCNyVEMSU5NiVEMSU4NyVEMCVCNSVEMSU4MCVEMCVCNSVEMCVCNyVEMCVCRSVEMCVCNCVEMCVCRCVEMCVCMCVEMCVCQSVEMCVCRSVEMCVCMiVEMSU5NiVEMCVCRiVEMSU4MCVEMCVCRSVEMCVCQyVEMSU5NiVEMCVCNiVEMCVCQSVEMCVCOCVEMSU4NyVEMCVCMCVEMSU4MSVEMSU4Mw=="], "show": "JUQwJUI3JUQwJUJEJUQwJUIwJUQxJTg3JUQwJUI1JUQwJUJEJUQwJUJEJUQxJThGJTJDJTIwJUQwJUIyJUQwJUI4JUQwJUJDJUQxJTk2JUQxJTgwJUQxJThGJUQwJUJEJUQxJTk2JTIwJUQwJUJGJUQwJUJFJTIwJUQxJTg3JUQwJUI1JUQxJTgwJUQwJUI3JUQxJTk2JTIwJUQxJTg3JUQwJUI1JUQxJTgwJUQwJUI1JUQwJUI3JTIwJUQwJUJFJUQwJUI0JUQwJUJEJUQwJUIwJUQwJUJBJUQwJUJFJUQwJUIyJUQxJTk2JTIwJUQwJUJGJUQxJTgwJUQwJUJFJUQwJUJDJUQxJTk2JUQwJUI2JUQwJUJBJUQwJUI4JTIwJUQxJTg3JUQwJUIwJUQxJTgxJUQxJTgz", "o": ["значення, виміряні по черзі через однакові проміжки часу", "одне найбільше число", "назва діаграми"], "code": ""}, {"q": "Тренд — це…", "ok": ["JUQwJUI3JUQwJUIwJUQwJUIzJUQwJUIwJUQwJUJCJUQxJThDJUQwJUJEJUQwJUI4JUQwJUI5JUQwJUJEJUQwJUIwJUQwJUJGJUQxJTgwJUQxJThGJUQwJUJDJUQwJUI3JUQwJUJDJUQxJTk2JUQwJUJEJUQwJUI4JUQwJUI0JUQwJUIwJUQwJUJEJUQwJUI4JUQxJTg1JUQwJUI3JUQwJUIwJUQwJUI0JUQwJUJFJUQwJUIyJUQwJUIzJUQwJUI4JUQwJUI5JUQxJTg3JUQwJUIwJUQxJTgx"], "show": "JUQwJUI3JUQwJUIwJUQwJUIzJUQwJUIwJUQwJUJCJUQxJThDJUQwJUJEJUQwJUI4JUQwJUI5JTIwJUQwJUJEJUQwJUIwJUQwJUJGJUQxJTgwJUQxJThGJUQwJUJDJTIwJUQwJUI3JUQwJUJDJUQxJTk2JUQwJUJEJUQwJUI4JTIwJUQwJUI0JUQwJUIwJUQwJUJEJUQwJUI4JUQxJTg1JTIwJUQwJUI3JUQwJUIwJTIwJUQwJUI0JUQwJUJFJUQwJUIyJUQwJUIzJUQwJUI4JUQwJUI5JTIwJUQxJTg3JUQwJUIwJUQxJTgx", "o": ["загальний напрям зміни даних за довгий час", "найбільше значення в ряду", "один випадковий стрибок"], "code": ""}, {"q": "Одна точка різко вища за інші, а решта ряду йде вниз. Який тренд?", "ok": ["JUQxJTgxJUQwJUJGJUQwJUIwJUQwJUI0JUQwJUIwJUQxJTk0"], "show": "JUQxJTgxJUQwJUJGJUQwJUIwJUQwJUI0JUQwJUIwJUQxJTk0", "o": ["зростає", "спадає", "не змінюється", "сезонні коливання"], "code": ""}, {"q": "Та сама різко вища точка. Як вона називається?", "ok": ["JUQwJUIwJUQwJUJEJUQwJUJFJUQwJUJDJUQwJUIwJUQwJUJCJUQxJTk2JUQxJThG"], "show": "JUQwJUIwJUQwJUJEJUQwJUJFJUQwJUJDJUQwJUIwJUQwJUJCJUQxJTk2JUQxJThG", "o": ["аномалія", "тренд", "прогноз"], "code": ""}, {"q": "Середня температура по місяцях за 3 роки. Що видно на графіку?", "ok": ["JUQxJTgxJUQwJUI1JUQwJUI3JUQwJUJFJUQwJUJEJUQwJUJEJUQxJTk2JUQwJUJBJUQwJUJFJUQwJUJCJUQwJUI4JUQwJUIyJUQwJUIwJUQwJUJEJUQwJUJEJUQxJThG"], "show": "JUQxJTgxJUQwJUI1JUQwJUI3JUQwJUJFJUQwJUJEJUQwJUJEJUQxJTk2JTIwJUQwJUJBJUQwJUJFJUQwJUJCJUQwJUI4JUQwJUIyJUQwJUIwJUQwJUJEJUQwJUJEJUQxJThG", "o": ["зростає", "спадає", "не змінюється", "сезонні коливання"], "code": ""}, {"q": "Прогноз за трендом — це…", "ok": ["JUQwJUJGJUQxJTgwJUQwJUI4JUQwJUIxJUQwJUJCJUQwJUI4JUQwJUI3JUQwJUJEJUQwJUI1JUQwJUI3JUQwJUJEJUQwJUIwJUQxJTg3JUQwJUI1JUQwJUJEJUQwJUJEJUQxJThG"], "show": "JUQwJUJGJUQxJTgwJUQwJUI4JUQwJUIxJUQwJUJCJUQwJUI4JUQwJUI3JUQwJUJEJUQwJUI1JTIwJUQwJUI3JUQwJUJEJUQwJUIwJUQxJTg3JUQwJUI1JUQwJUJEJUQwJUJEJUQxJThG", "o": ["точне значення", "приблизне значення"], "code": ""}, {"q": "Яка діаграма найкраще показує тренд?", "ok": ["JUQwJUIzJUQxJTgwJUQwJUIwJUQxJTg0JUQxJTk2JUQwJUJB"], "show": "JUQwJUIzJUQxJTgwJUQwJUIwJUQxJTg0JUQxJTk2JUQwJUJB", "o": ["графік", "стовпчаста", "кругова"], "code": ""}, {"q": "Кругова діаграма показує…", "ok": ["JUQxJTg3JUQwJUIwJUQxJTgxJUQxJTgyJUQwJUI4JUQwJUJEJUQwJUI4JUQwJUJFJUQwJUI0JUQwJUJEJUQwJUJFJUQwJUIzJUQwJUJFJUQxJTg2JUQxJTk2JUQwJUJCJUQwJUJFJUQwJUIzJUQwJUJF"], "show": "JUQxJTg3JUQwJUIwJUQxJTgxJUQxJTgyJUQwJUI4JUQwJUJEJUQwJUI4JTIwJUQwJUJFJUQwJUI0JUQwJUJEJUQwJUJFJUQwJUIzJUQwJUJFJTIwJUQxJTg2JUQxJTk2JUQwJUJCJUQwJUJFJUQwJUIzJUQwJUJF", "o": ["частини одного цілого", "зміну з часом", "лише одне число"], "code": ""}, {"q": "Температура щодня протягом місяця. Яка діаграма?", "ok": ["JUQwJUIzJUQxJTgwJUQwJUIwJUQxJTg0JUQxJTk2JUQwJUJB"], "show": "JUQwJUIzJUQxJTgwJUQwJUIwJUQxJTg0JUQxJTk2JUQwJUJB", "o": ["графік", "стовпчаста", "кругова"], "code": ""}, {"q": "Кількість учнів у 5 різних класах. Яка діаграма?", "ok": ["JUQxJTgxJUQxJTgyJUQwJUJFJUQwJUIyJUQwJUJGJUQxJTg3JUQwJUIwJUQxJTgxJUQxJTgyJUQwJUIw"], "show": "JUQxJTgxJUQxJTgyJUQwJUJFJUQwJUIyJUQwJUJGJUQxJTg3JUQwJUIwJUQxJTgxJUQxJTgyJUQwJUIw", "o": ["графік", "стовпчаста", "кругова"], "code": ""}, {"q": "Як сім'я ділить свої витрати: їжа, житло, транспорт, інше. Яка діаграма?", "ok": ["JUQwJUJBJUQxJTgwJUQxJTgzJUQwJUIzJUQwJUJFJUQwJUIyJUQwJUIw"], "show": "JUQwJUJBJUQxJTgwJUQxJTgzJUQwJUIzJUQwJUJFJUQwJUIyJUQwJUIw", "o": ["графік", "стовпчаста", "кругова"], "code": ""}, {"q": "На круговій діаграмі частини разом дають 130 %. Чи може так бути?", "ok": ["JUQwJUJEJUQxJTk2"], "show": "JUQwJUJEJUQxJTk2", "o": ["так", "ні"], "code": ""}, {"q": "Яка середня зарплата у фірмі, тис. грн? Введи число.", "ok": ["NDA="], "show": "NDA=", "o": null, "code": ""}, {"q": "Яка медіана зарплат, тис. грн? Введи число.", "ok": ["MTI="], "show": "MTI=", "o": null, "code": ""}, {"q": "Скільки працівників отримують більше за середню зарплату? Введи число.", "ok": ["MQ=="], "show": "MQ==", "o": null, "code": ""}, {"q": "Ряд: 3, 7, 8, 100. Яка медіана? Введи число.", "ok": ["Ny41"], "show": "NyUyQzU=", "o": null, "code": ""}, {"q": "Обидва ряди на графіку ростуть і падають разом. Чи є між ними зв'язок?", "ok": ["JUQxJTgyJUQwJUIwJUQwJUJB"], "show": "JUQxJTgyJUQwJUIwJUQwJUJB", "o": ["так", "ні"], "code": ""}, {"q": "Чи спричиняє морозиво опіки від сонця?", "ok": ["JUQwJUJEJUQxJTk2"], "show": "JUQwJUJEJUQxJTk2", "o": ["так", "ні"], "code": ""}, {"q": "Від чого залежать обидва ряди?", "ok": ["JUQwJUIyJUQxJTk2JUQwJUI0JUQxJTgxJUQwJUJFJUQwJUJEJUQxJTg2JUQxJThGJUQxJTk2JUQxJTgxJUQwJUJGJUQwJUI1JUQwJUJBJUQwJUI4JUQwJUIyJUQwJUJCJUQxJTk2JUQxJTgyJUQwJUJBJUQxJTgz"], "show": "JUQwJUIyJUQxJTk2JUQwJUI0JTIwJUQxJTgxJUQwJUJFJUQwJUJEJUQxJTg2JUQxJThGJTIwJUQxJTk2JTIwJUQxJTgxJUQwJUJGJUQwJUI1JUQwJUJBJUQwJUI4JTIwJUQwJUIyJUQwJUJCJUQxJTk2JUQxJTgyJUQwJUJBJUQxJTgz", "o": ["від сонця і спеки влітку", "від ціни морозива", "від кількості аптек"], "code": ""}, {"q": "Два ряди ростуть разом. Чи доводить сам цей факт, що один спричиняє інший?", "ok": ["JUQwJUJEJUQxJTk2"], "show": "JUQwJUJEJUQxJTk2", "o": ["так", "ні"], "code": ""}, {"q": "Скільки сантиметрів за цим трендом буде в 9 років? Введи число.", "ok": ["MTM0"], "show": "MTM0", "o": null, "code": ""}, {"q": "Скільки сантиметрів за тим самим трендом буде в 40 років? Введи число.", "ok": ["MzIw"], "show": "MzIw", "o": null, "code": ""}, {"q": "Чи буде людина в 40 років такого зросту?", "ok": ["JUQwJUJEJUQxJTk2"], "show": "JUQwJUJEJUQxJTk2", "o": ["так", "ні"], "code": ""}, {"q": "Який прогноз надійніший?", "ok": ["JUQwJUJEJUQwJUIwJUQwJUIxJUQwJUJCJUQwJUI4JUQwJUI3JUQxJThDJUQwJUJBJUQwJUI4JUQwJUI5JUQxJTg3JUQwJUIwJUQxJTgx"], "show": "JUQwJUJEJUQwJUIwJTIwJUQwJUIxJUQwJUJCJUQwJUI4JUQwJUI3JUQxJThDJUQwJUJBJUQwJUI4JUQwJUI5JTIwJUQxJTg3JUQwJUIwJUQxJTgx", "o": ["на близький час", "на далекий час"], "code": ""}, {"q": "Вісь діаграми починається не з нуля. Що може статися?", "ok": ["JUQxJTgwJUQxJTk2JUQwJUI3JUQwJUJEJUQwJUI4JUQxJTg2JUQxJThGJUQwJUI3JUQwJUI0JUQwJUIwJUQxJTgxJUQxJTgyJUQxJThDJUQxJTgxJUQxJThGJUQwJUIxJUQxJTk2JUQwJUJCJUQxJThDJUQxJTg4JUQwJUJFJUQxJThFLiVEMCVCRCVEMSU5NiVEMCVCNiVEMSU5NA=="], "show": "JUQxJTgwJUQxJTk2JUQwJUI3JUQwJUJEJUQwJUI4JUQxJTg2JUQxJThGJTIwJUQwJUI3JUQwJUI0JUQwJUIwJUQxJTgxJUQxJTgyJUQxJThDJUQxJTgxJUQxJThGJTIwJUQwJUIxJUQxJTk2JUQwJUJCJUQxJThDJUQxJTg4JUQwJUJFJUQxJThFJTJDJTIwJUQwJUJEJUQxJTk2JUQwJUI2JTIwJUQxJTk0", "o": ["різниця здасться більшою, ніж є", "діаграма стане точнішою", "нічого не зміниться"], "code": ""}, {"q": "Перед тим як порівнювати дві діаграми, що треба перевірити?", "ok": ["JUQxJTg3JUQwJUI4JUQxJTgxJUQwJUJCJUQwJUIwJUQwJUJEJUQwJUIwJUQwJUJFJUQxJTgxJUQxJThGJUQxJTg1"], "show": "JUQxJTg3JUQwJUI4JUQxJTgxJUQwJUJCJUQwJUIwJTIwJUQwJUJEJUQwJUIwJTIwJUQwJUJFJUQxJTgxJUQxJThGJUQxJTg1", "o": ["числа на осях", "колір стовпчиків", "шрифт заголовка"], "code": ""}, {"q": "У якому місті більше крадіжок усього?", "ok": ["JUQwJUIw"], "show": "JUQwJTkw", "o": ["А", "Б"], "code": ""}, {"q": "Скільки крадіжок на 10 000 жителів у місті А? Введи число.", "ok": ["NQ=="], "show": "NQ==", "o": null, "code": ""}, {"q": "Скільки крадіжок на 10 000 жителів у місті Б? Введи число.", "ok": ["MjA="], "show": "MjA=", "o": null, "code": ""}, {"q": "У якому місті людина ризикує втратити річ більше?", "ok": ["JUQwJUIx"], "show": "JUQwJTkx", "o": ["А", "Б"], "code": ""}, {"q": "У рівнянні y = a·x + b що показує число a?", "ok": ["JUQwJUJEJUQwJUIwJUQxJTgxJUQwJUJBJUQxJTk2JUQwJUJCJUQxJThDJUQwJUJBJUQwJUI4JUQwJUI3JUQwJUJDJUQxJTk2JUQwJUJEJUQxJThFJUQxJTk0JUQxJTgyJUQxJThDJUQxJTgxJUQxJThGeS4lRDAlQkElRDAlQkUlRDAlQkIlRDAlQjh4JUQwJUIxJUQxJTk2JUQwJUJCJUQxJThDJUQxJTg4JUQwJUI4JUQwJUI5JUQwJUJEJUQwJUIwMQ=="], "show": "JUQwJUJEJUQwJUIwJTIwJUQxJTgxJUQwJUJBJUQxJTk2JUQwJUJCJUQxJThDJUQwJUJBJUQwJUI4JTIwJUQwJUI3JUQwJUJDJUQxJTk2JUQwJUJEJUQxJThFJUQxJTk0JUQxJTgyJUQxJThDJUQxJTgxJUQxJThGJTIweSUyQyUyMCVEMCVCQSVEMCVCRSVEMCVCQiVEMCVCOCUyMHglMjAlRDAlQjElRDElOTYlRDAlQkIlRDElOEMlRDElODglRDAlQjglRDAlQjklMjAlRDAlQkQlRDAlQjAlMjAx", "o": ["на скільки змінюється y, коли x більший на 1", "скільки точок на графіку", "найбільше значення ряду"], "code": ""}, {"q": "Лінія тренду: y = 10x + 50. Скільки буде при x = 7? Введи число.", "ok": ["MTIw"], "show": "MTIw", "o": null, "code": ""}, {"q": "Та сама лінія тренду. При якому x значення досягне 200? Введи число.", "ok": ["MTU="], "show": "MTU=", "o": null, "code": ""}, {"q": "Лінія тренду: y = −3x + 90. Який тренд?", "ok": ["JUQxJTgxJUQwJUJGJUQwJUIwJUQwJUI0JUQwJUIwJUQxJTk0"], "show": "JUQxJTgxJUQwJUJGJUQwJUIwJUQwJUI0JUQwJUIwJUQxJTk0", "o": ["зростає", "спадає", "не змінюється"], "code": ""}, {"q": "Ряд: 5, 9, 13, 17. Який тренд?", "ok": ["JUQwJUI3JUQxJTgwJUQwJUJFJUQxJTgxJUQxJTgyJUQwJUIwJUQxJTk0"], "show": "JUQwJUI3JUQxJTgwJUQwJUJFJUQxJTgxJUQxJTgyJUQwJUIwJUQxJTk0", "o": ["зростає", "спадає", "не змінюється", "сезонні коливання"], "code": ""}, {"q": "Ряд: 5, 9, 13, 17. Яке наступне значення, якщо зміна залишиться такою самою? Введи число.", "ok": ["MjE="], "show": "MjE=", "o": null, "code": ""}];
+const $ = id => document.getElementById(id);
+const KW = /^(for|in|if|elif|else|while|and|or|import|print|input|int)$/;
+function drawCode(cv) {
+  const lines = JSON.parse(cv.dataset.code).split("\n");
+  const fs = 18, lh = 27, pad = 12, dpr = window.devicePixelRatio || 1;
+  const ctx = cv.getContext("2d");
+  const font = `${fs}px Menlo, Consolas, "DejaVu Sans Mono", monospace`;
+  ctx.font = font;
+  const cw = ctx.measureText("M").width;
+  const W = Math.ceil(pad * 2 + cw * (Math.max(...lines.map(l => l.length)) + 4));
+  const H = pad * 2 + lh * lines.length - 6;
+  cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + "px";
+  ctx.scale(dpr, dpr); ctx.font = font; ctx.textBaseline = "top";
+  lines.forEach((ln, i) => {
+    const y = pad + i * lh;
+    ctx.fillStyle = "#9ca3af"; ctx.fillText(String(i + 1).padStart(2), pad, y);
+    let x = pad + cw * 4;
+    for (const t of ln.match(/"[^"]*"|\w+|\s+|./g) || []) {
+      ctx.fillStyle = t[0] === '"' ? "#15803d" : KW.test(t) ? "#7e22ce" : /^\d+$/.test(t) ? "#c2410c" : "#111";
+      ctx.fillText(t, x, y); x += cw * t.length;
+    }
+  });
+}
+document.querySelectorAll("canvas.code").forEach(drawCode);
+const norm = v => v.toLowerCase().replace(/[\s"'«»]/g, "").replace(/,/g, ".").replace(/−/g, "-");
+const enc = v => btoa(encodeURIComponent(v));
+const dec = v => decodeURIComponent(atob(v));
+const esc = v => v.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+let right = 0;
+document.querySelectorAll(".q[data-k]").forEach(el => {
+  const k = +el.dataset.k, t = QUIZ[k];
+  const field = t.o ? `<select id="a${k}" aria-label="Відповідь ${k + 1}"><option value="">вибери</option>${t.o.map(o => `<option>${esc(o)}</option>`).join("")}</select>`
+    : `<input id="a${k}" autocomplete="off" spellcheck="false" aria-label="Відповідь ${k + 1}">`;
+  el.id = "q" + k;
+  el.innerHTML = `<p><b>${k + 1}.</b> ${t.q}</p>${t.code ? `<pre>${esc(t.code)}</pre>` : ""}<div class="ans">${field}<button data-q="${k}">Перевірити</button><span class="mark" id="m${k}"></span></div>`;
+});
+function check(k) {
+  const box = $("q" + k), f = $("a" + k), t = QUIZ[k];
+  if (box.classList.contains("yes") || box.classList.contains("no")) return;
+  if (!f.value.trim()) { f.focus(); return; }
+  const good = t.ok.includes(enc(norm(f.value)));
+  box.classList.add(good ? "yes" : "no");
+  f.disabled = true;
+  box.querySelector("button").disabled = true;
+  $("m" + k).textContent = good ? "✓ Правильно" : `✗ Правильно: ${dec(t.show)}`;
+  if (good) right++;
+  $("score").textContent = `Правильно: ${right} з ${QUIZ.length}`;
+}
+document.addEventListener("click", e => { const b = e.target.closest("button[data-q]"); if (b) check(+b.dataset.q); });
+document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id && /^a\d+$/.test(e.target.id)) check(+e.target.id.slice(1)); });
+
+</script>
+</body>
+</html>
