@@ -24,8 +24,8 @@
   #qrurl { font: 700 24px Consolas, monospace; }
   .layout { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 22px; align-items: start; }
   @media (max-width: 860px) { .layout { grid-template-columns: minmax(0, 1fr); } }
-  aside { position: sticky; top: 10px; background: #f6f9fc; border: 1px solid #d5dae0; border-radius: 8px; padding: 10px 12px 12px; }
-  @media (max-width: 860px) { aside { position: static; } .tox { display: inline-block; } }
+  aside { position: sticky; top: 10px; background: #f6f9fc; border: 1px solid #d5dae0; border-radius: 8px; padding: 10px 12px 12px; max-height: calc(100vh - 20px); overflow-y: auto; overscroll-behavior: contain; }
+  @media (max-width: 860px) { aside { position: static; max-height: none; overflow: visible; } .tox { display: inline-block; } }
   .tox { display: none; margin: 0 0 8px; font-weight: 700; color: #0b5cad; }
   aside h2 { margin-top: 0; font-size: 20px; }
   aside .hint { font-size: 15px; color: #555; margin: 0 0 8px; }
