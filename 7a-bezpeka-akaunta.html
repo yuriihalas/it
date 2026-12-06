@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Безпека акаунта і VPN · 7-А</title>
+<style>
+  * { box-sizing: border-box; }
+  :root { --a: #0f766e; --a2: #ecfdf5; }
+  body { margin: 0; background: #e9ecef; color: #111; font: 19px/1.4 "Segoe UI", Roboto, Arial, sans-serif; }
+  .sheet { max-width: 1120px; margin: 12px auto; background: #fff; border: 1px solid #c9ced3; padding: 14px 24px 18px; }
+  section { margin-top: 20px; }
+  h1 { font-size: 30px; margin: 0 0 8px; text-wrap: balance; }
+  h1 span { font-weight: 400; color: #555; font-size: 19px; }
+  h2 { font-size: 23px; margin: 0 0 8px; color: var(--a); border-bottom: 3px solid var(--a); padding-bottom: 2px; text-wrap: balance; }
+  h2 .no { display: inline-block; background: var(--a); color: #fff; border-radius: 50%; width: 1.6em; line-height: 1.6em; text-align: center; font-size: 19px; margin-right: 4px; }
+  h3 { margin: 0 0 4px; font-size: 20px; color: var(--a); }
+  p { margin: 0 0 8px; }
+  ol, ul { margin: 0 0 8px; padding-left: 1.4em; } li { margin-bottom: 3px; }
+  code { font-family: Consolas, "Courier New", monospace; font-weight: 700; background: #f1f3f5; padding: 0 3px; border-radius: 3px; }
+  pre { font-family: Consolas, Menlo, "Courier New", monospace; font-weight: 700; font-size: 17px; line-height: 1.4; background: #f4f6f9; border-left: 6px solid var(--a); border-radius: 4px; padding: 10px 12px; margin: 4px 0 10px; overflow-x: auto; }
+  pre.out { background: #f3faf4; border-left-color: #1a7f37; color: #14532d; }
+  .q pre { font-size: 16px; padding: 4px 8px; margin: 0 0 6px; }
+  .big { background: #fff6dd; border-left: 5px solid #c79100; padding: 8px 12px; }
+  .star { background: #eef8ee; border-left: 5px solid #1a7f37; padding: 6px 12px; margin-top: 8px; }
+  .rule { background: var(--a2); border-left: 5px solid var(--a); padding: 8px 12px; }
+  .ok { color: #1a7f37; } .bad { color: #b42318; }
+  .three { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+  .card { border: 2px solid #d5dae0; border-radius: 10px; padding: 8px 12px; } .card p { margin: 0; font-size: 18px; }
+  .wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; margin: 0 0 10px; font-size: 18px; }
+  td, th { border: 1px solid #c9ced3; padding: 4px 9px; text-align: left; vertical-align: top; }
+  th { background: #eef2f6; }
+  .num td { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  canvas.code { display: block; max-width: 100%; background: #f4f6f9; border-left: 6px solid var(--a); border-radius: 4px; margin: 4px 0 10px; }
+  .shot { display: block; max-width: 760px; width: 100%; height: auto; border: 1px solid #d5dae0; border-radius: 6px; margin: 4px 0 10px; }
+  button { font: inherit; font-size: 17px; padding: 4px 12px; border: 2px solid var(--a); border-radius: 5px; background: var(--a); color: #fff; font-weight: 700; cursor: pointer; }
+  .q button, button.ghost { background: #fff; color: var(--a); }
+  button:disabled { opacity: .55; cursor: default; }
+  button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #f5b400; outline-offset: 1px; }
+  .quiz { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 8px; margin-bottom: 4px; }
+  .q { border: 1px solid #d5dae0; border-radius: 6px; padding: 8px 12px; min-width: 0; }
+  .q p { margin-bottom: 6px; }
+  .ans { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  input { font: 700 19px Consolas, "Courier New", monospace; width: 9em; max-width: 100%; padding: 4px 8px; border: 2px solid #9aa4ae; border-radius: 5px; }
+  select { font: 700 17px "Segoe UI", Arial, sans-serif; padding: 5px 6px; border: 2px solid #9aa4ae; border-radius: 6px; background: #fff; color: #111; max-width: 100%; cursor: pointer; }
+  .q.yes { border-color: #1a7f37; background: #f3faf4; }
+  .q.no { border-color: #b42318; background: #fdf3f2; }
+  .mark { font-weight: 700; }
+  .q.yes .mark { color: #1a7f37; } .q.no .mark { color: #b42318; }
+  .game { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: end; margin-bottom: 10px; }
+  .game label { display: flex; flex-direction: column; font-size: 17px; font-weight: 700; }
+  .bugs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+  .bug { border: 2px dashed #9aa4ae; border-radius: 8px; padding: 4px 12px; font-weight: 700; color: #666; }
+  .bug.on { border-style: solid; border-color: #1a7f37; background: #f3faf4; color: #1a7f37; }
+  .gm { font-weight: 700; min-height: 1.4em; }
+  .score { position: sticky; bottom: 0; background: #fff; border-top: 3px solid var(--a); padding: 6px 0; font-weight: 700; font-size: 21px; margin-top: 14px; }
+  @media (max-width: 600px) { .sheet { padding: 10px 14px; margin: 0; } h1 { font-size: 25px; } }
+
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 10px; margin-bottom: 10px; }
+  .layers { display: grid; gap: 6px; max-width: 760px; margin: 6px 0 12px; }
+  .layers div { border: 2px solid #9aa4ae; border-radius: 10px; padding: 8px 14px; text-align: center; font-weight: 700; }
+  .layers small { display: block; font-weight: 400; font-size: 16px; }
+  .layers .os { border-color: var(--a); background: var(--a2); border-width: 3px; }
+  .layers .arr { border: 0; padding: 0; color: #666; font-size: 18px; line-height: 1; }
+  .rep { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 8px; }
+  .rep label { display: block; font-weight: 700; font-size: 17px; }
+  .rep input { width: 100%; font-family: "Segoe UI", Arial, sans-serif; font-size: 18px; }
+  #rsum { border: 3px solid #1a7f37; background: #f3faf4; border-radius: 10px; padding: 10px 14px; font-weight: 700; margin-top: 8px; }
+  kbd { font: 700 16px Consolas, monospace; border: 2px solid #9aa4ae; border-bottom-width: 3px; border-radius: 5px; padding: 0 5px; background: #fff; }
+  .steps { counter-reset: s; list-style: none; padding-left: 0; }
+  .steps > li { counter-increment: s; position: relative; padding-left: 2.2em; margin-bottom: 8px; }
+  .steps > li::before { content: counter(s); position: absolute; left: 0; top: 0; background: var(--a); color: #fff; border-radius: 50%; width: 1.6em; line-height: 1.6em; text-align: center; font-weight: 700; font-size: 16px; }
+  .gseq { font: 700 17px Consolas, monospace; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <h1>Твій акаунт під замком: паролі, 2FA і VPN <span>· 7-А · 07.12</span></h1>
+<style>
+.fig { width: 100%; height: auto; display: block; max-width: 760px; margin: 8px 0 12px; background: #fff; border: 2px solid #d5dae0; border-radius: 8px; }
+.term { background: #0c0c0c; color: #d0d0d0; font: 15px/1.45 Consolas, "Courier New", monospace; border-radius: 6px; padding: 10px 12px; overflow-x: auto; white-space: pre; }
+.term b { color: #fff; }
+.meter { height: 14px; border-radius: 7px; background: #e6e9ed; overflow: hidden; margin: 6px 0; max-width: 520px; }
+.meter div { height: 100%; width: 0; transition: width .2s; }
+.chk { list-style: none; padding-left: 0; margin: 6px 0; }
+.chk li::before { content: "✗ "; color: #c0392b; font-weight: 700; }
+.chk li.ok::before { content: "✓ "; color: #1a7f37; }
+.panel { border: 2px solid #d5dae0; border-radius: 10px; padding: 10px 14px; background: #f8fafc; margin: 8px 0 12px; }
+.panel label { margin-right: 14px; display: inline-block; }
+.big2 { font: 700 20px Consolas, monospace; word-break: break-all; }
+.hx { font: 16px Consolas, monospace; word-break: break-all; }
+.vpnout { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 8px; }
+.vpnout div { border: 2px solid #d5dae0; border-radius: 8px; padding: 8px 12px; background: #fff; }
+input[type=range] { width: min(320px, 100%); vertical-align: middle; }
+</style>
+<p class="big">У тебе є акаунти: пошта, ігри, YouTube, шкільний журнал. Сьогодні з'ясуємо, як їх ламають і як їх захистити: надійний пароль, код з телефона, обережність із посиланнями. А ще — що таке VPN і що він робить насправді.</p>
+
+  <section><h2><span class="no">1</span> Обліковий запис</h2>
+<p><b>Обліковий запис</b> (акаунт) — твій особистий «кабінет» у системі: на сайті, у грі, на комп'ютері. У ньому твої листи, фото, ігрові предмети, налаштування.</p>
+<div class="wrap"><table><tr><th>Слово</th><th>Що означає</th></tr>
+<tr><td><b>логін</b></td><td>ім'я, за яким система знаходить твій акаунт. Його можуть знати інші</td></tr>
+<tr><td><b>пароль</b></td><td>секрет, яким ти доводиш, що це справді ти. Його знаєш лише ти</td></tr>
+<tr><td><b>автентифікація</b></td><td>перевірка «це справді власник акаунта?»</td></tr>
+<tr><td><b>конфіденційність</b></td><td>твої дані бачать лише ті, кому ти дозволив</td></tr></table></div>
+<div class="quiz"><div class="q" data-k="0"></div><div class="q" data-k="1"></div><div class="q" data-k="2"></div><div class="q" data-k="3"></div></div>
+  </section>
+
+  <section><h2><span class="no">2</span> Як підбирають паролі</h2>
+<p><b>Перебір.</b> Програма пробує всі паролі підряд: aaaa, aaab, aaac… Сучасний комп'ютер з потужною відеокартою може перевіряти <b>10 мільярдів</b> паролів за секунду.</p>
+<p><b>Словник.</b> Спершу пробують найпопулярніші паролі: 123456, qwerty, password, дати народження. Такий пароль зламують миттєво, хоч би яким довгим він був.</p>
+<p><b>Витік.</b> Сайт зламали, і паролі потрапили в інтернет. Якщо в тебе той самий пароль на інших сайтах — відкриються й вони.</p>
+<h3>Лічильник перебору</h3>
+<div class="panel" id="bf">
+<div><label><input type="checkbox" id="bl" checked> малі літери a–z</label><label><input type="checkbox" id="bu"> великі A–Z</label><label><input type="checkbox" id="bd"> цифри 0–9</label><label><input type="checkbox" id="bs"> символи ! ? # …</label></div>
+<p>Довжина пароля: <input type="range" id="blen" min="1" max="20" value="6"> <b id="blv">6</b></p>
+<p>Різних символів: <b id="bn"></b><br>Усіх варіантів: <b id="bc" class="hx"></b><br>Час, щоб перебрати всі: <b id="bt"></b></p>
+</div>
+<div class="quiz"><div class="q" data-k="4"></div><div class="q" data-k="5"></div><div class="q" data-k="6"></div><div class="q" data-k="7"></div><div class="q" data-k="8"></div><div class="q" data-k="9"></div><div class="q" data-k="10"></div><div class="q" data-k="11"></div></div>
+  </section>
+
+  <section><h2><span class="no">3</span> Надійний пароль: 3 правила</h2>
+<div class="two"><div class="card"><h3>1. Довгий</h3><p>Щонайменше 12 символів. Довжина важить більше, ніж хитрі значки. Зручно взяти <b>фразу з кількох слів</b>: zelenyi-kit-yist-syr.</p></div>
+<div class="card"><h3>2. Не про тебе</h3><p>Без імені, прізвища, клички кота, дати народження, номера телефона і слів зі словника популярних паролів.</p></div>
+<div class="card"><h3>3. Свій для кожного акаунта</h3><p>Один сайт зламали — решта акаунтів у безпеці. Пароль не кажуть нікому, навіть другу.</p></div></div>
+<h3>Тренажер пароля</h3>
+<p class="rule">Не вводь сюди свій справжній пароль. Придумай схожий. Сторінка нікуди нічого не надсилає.</p>
+<div class="panel"><input id="pw" autocomplete="off" spellcheck="false" style="width:min(420px,100%)" placeholder="придумай пароль">
+<div class="meter"><div id="pm2"></div></div><p>Рівень: <b id="pl">—</b></p>
+<ul class="chk" id="pc"></ul></div>
+<div class="quiz"><div class="q" data-k="12"></div><div class="q" data-k="13"></div><div class="q" data-k="14"></div><div class="q" data-k="15"></div><div class="q" data-k="16"></div><div class="q" data-k="17"></div></div>
+  </section>
+
+  <section><h2><span class="no">4</span> Друга перевірка: код з телефона</h2>
+<p><b>Двофакторна автентифікація</b> (2FA) — вхід у два кроки. Спершу пароль — <b>те, що ти знаєш</b>. Потім код з телефона — <b>те, що ти маєш</b>. Злодій, який дізнався пароль, без твого телефона не увійде.</p>
+<svg class="fig" viewBox="0 0 640 230" role="img" aria-label="Двофакторний вхід: на ноутбуці введено логін і пароль, сайт просить код. На телефон прийшов код 482 913.">
+<rect x="20" y="20" width="300" height="170" rx="10" fill="#e9edf2" stroke="#55606b" stroke-width="3"/>
+<rect x="34" y="34" width="272" height="142" rx="4" fill="#fff" stroke="#9aa4ae"/>
+<path d="M4 196 h332 l-16 18 h-300 z" fill="#c6ccd3" stroke="#55606b" stroke-width="2"/>
+<text x="170" y="58" font-size="15" font-weight="700" text-anchor="middle">Вхід</text>
+<rect x="56" y="70" width="228" height="24" rx="4" fill="#f6f8fa" stroke="#9aa4ae"/><text x="64" y="87" font-size="13" fill="#444">логін: kit_master</text>
+<rect x="56" y="100" width="228" height="24" rx="4" fill="#f6f8fa" stroke="#9aa4ae"/><text x="64" y="117" font-size="13" fill="#444">пароль: ••••••••••••</text>
+<rect x="56" y="130" width="228" height="30" rx="4" fill="#fff5d6" stroke="#c99a00" stroke-width="2"/><text x="64" y="150" font-size="13" font-weight="700" fill="#6b5100">Введи код з телефона: _ _ _ _ _ _</text>
+<path d="M330 105 h120" stroke="#2f6fd6" stroke-width="3" stroke-dasharray="7 5"/><path d="M450 105 l-12 -7 v14 z" fill="#2f6fd6"/>
+<text x="390" y="95" font-size="13" text-anchor="middle" fill="#2f6fd6">код</text>
+<rect x="468" y="12" width="120" height="206" rx="16" fill="#2b2f36"/><rect x="478" y="34" width="100" height="160" rx="4" fill="#fff"/>
+<circle cx="528" cy="205" r="6" fill="#55606b"/>
+<rect x="486" y="60" width="84" height="64" rx="8" fill="#eaf3ff" stroke="#2f6fd6"/>
+<text x="528" y="80" font-size="11" text-anchor="middle" fill="#444">SMS</text>
+<text x="528" y="104" font-size="18" font-weight="700" text-anchor="middle" fill="#1d4f9a">482 913</text>
+<text x="528" y="146" font-size="11" text-anchor="middle" fill="#444">Нікому не кажи</text><text x="528" y="160" font-size="11" text-anchor="middle" fill="#444">цей код</text>
+</svg>
+<div class="quiz"><div class="q" data-k="18"></div><div class="q" data-k="19"></div><div class="q" data-k="20"></div><div class="q" data-k="21"></div></div>
+  </section>
+
+  <section><h2><span class="no">5</span> Фішинг: підроблені сайти</h2>
+<p><b>Фішинг</b> — обман, коли тебе заманюють на підроблену сторінку входу і просять ввести пароль. Посилання приходить у повідомленні: «Ти виграв скін!», «Твій акаунт заблокують!».</p>
+<p><b>Як читати адресу.</b> Знайди першу косу риску <b>/</b> після <b>https://</b>. Перед нею — назва сайту. Справжній власник — <b>дві останні частини</b> цієї назви (через крапку).</p>
+<div class="wrap"><table><tr><th>Адреса</th><th>Дві останні частини</th><th>Чий сайт</th></tr>
+<tr><td><code>https://accounts.google.com/signin</code></td><td><b>google.com</b></td><td>справжній</td></tr>
+<tr><td><code>https://google.com.secure-login.top/signin</code></td><td><b>secure-login.top</b></td><td>чужий, підробка</td></tr></table></div>
+<p>Ще пастки: цифра 0 замість літери o, літера l замість i. І пам'ятай: <b>замочок</b> біля адреси лише шифрує дані. Він не каже, що сайт справжній: підробка теж може мати замочок.</p>
+<div class="quiz"><div class="q" data-k="22"></div><div class="q" data-k="23"></div><div class="q" data-k="24"></div><div class="q" data-k="25"></div><div class="q" data-k="26"></div><div class="q" data-k="27"></div><div class="q" data-k="28"></div><div class="q" data-k="29"></div></div>
+  </section>
+
+  <section><h2><span class="no">6</span> Конфіденційність</h2>
+<p><b>Особисті дані</b> — усе, за чим тебе можна знайти: ім'я з прізвищем, адреса, номер телефона, школа, фото документів, місце, де ти зараз.</p>
+<p>У налаштуваннях приватності можна вибрати, <b>хто бачить</b> твої дописи і фото. <b>Закритий профіль</b> — дописи бачать лише друзі, яких ти прийняв. На чужому чи шкільному комп'ютері в кінці завжди натискай <b>«Вийти»</b>.</p>
+<div class="quiz"><div class="q" data-k="30"></div><div class="q" data-k="31"></div><div class="q" data-k="32"></div><div class="q" data-k="33"></div></div>
+  </section>
+
+  <section><h2><span class="no">7</span> Технологія VPN</h2>
+<p><b>VPN</b> (Virtual Private Network) — <b>віртуальна приватна мережа</b>. Твій пристрій з'єднується з <b>VPN-сервером</b> через шифрований «тунель». Далі в інтернет іде вже VPN-сервер.</p>
+<p>Через це: сусід у тому самому Wi-Fi бачить лише шифровані дані; сайт бачить IP-адресу VPN-сервера, а не твою. Але тепер усе, куди ти ходиш, бачить <b>VPN-сервер</b>. Тому VPN беруть лише від відомої, надійної фірми.</p>
+<p><button id="vb">Увімкнути VPN</button></p>
+<svg class="fig" id="vpn" viewBox="0 0 700 270" role="img" aria-label="Шлях даних від ноутбука через Wi-Fi кафе в інтернет до сайту. З VPN дані йдуть у захищеному тунелі до VPN-сервера.">
+<g id="tun" opacity="0"><path d="M88 128 C 200 96, 330 96, 452 112" fill="none" stroke="#1a7f37" stroke-width="26" stroke-linecap="round" opacity=".22"/>
+<path d="M88 128 C 200 96, 330 96, 452 112" fill="none" stroke="#1a7f37" stroke-width="3" stroke-dasharray="9 6"/>
+<text x="270" y="86" font-size="14" font-weight="700" text-anchor="middle" fill="#1a7f37">🔒 шифрований тунель</text></g>
+<rect x="20" y="104" width="76" height="50" rx="5" fill="#e9edf2" stroke="#55606b" stroke-width="3"/><path d="M10 158 h96 l-8 9 h-80 z" fill="#c6ccd3" stroke="#55606b" stroke-width="2"/>
+<text x="58" y="190" font-size="14" font-weight="700" text-anchor="middle">Ти</text>
+<rect x="160" y="138" width="70" height="26" rx="6" fill="#dfe6ee" stroke="#55606b" stroke-width="2"/><path d="M178 138 v-20 M212 138 v-20" stroke="#55606b" stroke-width="3"/>
+<circle cx="172" cy="151" r="3" fill="#1a7f37"/><circle cx="184" cy="151" r="3" fill="#1a7f37"/>
+<text x="195" y="184" font-size="13" text-anchor="middle">Wi-Fi кафе</text>
+<circle cx="195" cy="216" r="11" fill="#f2c9a0" stroke="#55606b" stroke-width="2"/><path d="M178 250 q17 -26 34 0" fill="#9aa4ae" stroke="#55606b" stroke-width="2"/>
+<circle cx="215" cy="222" r="7" fill="none" stroke="#c0392b" stroke-width="3"/><path d="M220 227 l7 7" stroke="#c0392b" stroke-width="3"/>
+<text x="240" y="236" font-size="13" fill="#c0392b">сусід у Wi-Fi</text>
+<path d="M300 150 q-6 -26 22 -26 q8 -22 36 -12 q20 -10 32 8 q26 2 20 30 z" fill="#f1f5fb" stroke="#55606b" stroke-width="2"/>
+<text x="352" y="146" font-size="13" text-anchor="middle">Інтернет</text>
+<g id="srv" opacity=".25"><rect x="440" y="84" width="64" height="70" rx="6" fill="#e6f4ea" stroke="#1a7f37" stroke-width="3"/>
+<path d="M450 102 h44 M450 118 h44 M450 134 h44" stroke="#1a7f37" stroke-width="2"/>
+<text x="472" y="172" font-size="13" font-weight="700" text-anchor="middle" fill="#1a7f37">VPN-сервер</text></g>
+<rect x="580" y="88" width="100" height="66" rx="6" fill="#fff" stroke="#2f6fd6" stroke-width="3"/><rect x="580" y="88" width="100" height="14" fill="#2f6fd6"/>
+<text x="630" y="132" font-size="14" font-weight="700" text-anchor="middle" fill="#1d4f9a">Сайт</text>
+<path id="plain" d="M96 140 L160 151 M230 151 L300 140 M408 138 L580 122" stroke="#55606b" stroke-width="3"/>
+<path d="M504 118 L580 118" stroke="#1a7f37" stroke-width="3" id="srvl" opacity=".25"/>
+</svg>
+<div class="vpnout"><div><b>Сусід у Wi-Fi бачить:</b><br><span id="v1"></span></div><div><b>Сайт бачить IP-адресу:</b><br><span id="v2" class="hx"></span></div><div><b>Хто бачить, які сайти ти відкриваєш:</b><br><span id="v3"></span></div></div>
+<p><b>Чого VPN не робить:</b> не робить слабкий пароль надійним; не рятує, якщо ти сам ввів пароль на підробленому сайті; не прибирає віруси.</p>
+<div class="quiz"><div class="q" data-k="34"></div><div class="q" data-k="35"></div><div class="q" data-k="36"></div><div class="q" data-k="37"></div><div class="q" data-k="38"></div><div class="q" data-k="39"></div><div class="q" data-k="40"></div><div class="q" data-k="41"></div></div>
+  </section>
+
+  <section><h2><span class="no">8</span> Термінал: як сайт зберігає пароль</h2>
+<p>Чесний сайт не зберігає твій пароль. Він зберігає <b>хеш</b> — довгий «відбиток» пароля. Той самий пароль завжди дає той самий хеш. Зміниш один символ — зміниться весь хеш. А з хешу назад пароль не отримати. Коли ти входиш, сайт рахує хеш того, що ти ввів, і порівнює з тим, що зберігав.</p>
+<h3>Спробуй у cmd</h3>
+<ol class="steps">
+<li>Натисни <kbd>Win</kbd> + <kbd>R</kbd>, введи <code>cmd</code>, натисни <kbd>Enter</kbd>.</li>
+<li>Введи <code>whoami</code> — побачиш назву комп'ютера і свій обліковий запис.</li>
+<li>Введи <code>echo kit123&gt; p.txt</code> — у файл p.txt потрапить вигаданий пароль kit123.</li>
+<li>Введи <code>certutil -hashfile p.txt SHA256</code> — команда порахує хеш файлу.</li>
+<li>Введи <code>echo kit124&gt; p.txt</code> і знову <code>certutil -hashfile p.txt SHA256</code>.</li>
+<li>Наприкінці прибери файл: <code>del p.txt</code></li>
+</ol>
+<p>Так це виглядає (рядки навколо хешу можуть бути іншою мовою, а у старій Windows між парами символів бувають пробіли):</p>
+<pre class="term">C:\Users\uchen&gt;<b>whoami</b>
+pc-12\uchen
+
+C:\Users\uchen&gt;<b>echo kit123&gt; p.txt</b>
+
+C:\Users\uchen&gt;<b>certutil -hashfile p.txt SHA256</b>
+SHA256 hash of p.txt:
+56c72a735e73189d144ce1f1da39b1e0da34afa71f0c265aa674434a06e0dc59
+CertUtil: -hashfile command completed successfully.</pre>
+<h3>Хеш-машинка на сторінці</h3>
+<p>Тут хеш рахується від самого тексту. Команда <code>echo</code> у cmd ще додає невидимий кінець рядка, тому хеш kit123 тут і в cmd різний. Це якраз і показує: інший хоч один символ — інший весь хеш.</p>
+<div class="panel"><input id="hin" autocomplete="off" spellcheck="false" style="width:min(320px,100%)" placeholder="введи текст"><p>SHA256: <span id="hout" class="hx">—</span></p></div>
+<div class="quiz"><div class="q" data-k="42"></div><div class="q" data-k="43"></div><div class="q" data-k="44"></div><div class="q" data-k="45"></div><div class="q" data-k="46"></div><div class="q" data-k="47"></div><div class="q" data-k="48"></div><div class="q" data-k="49"></div><div class="q" data-k="50"></div></div>
+  </section>
+
+  <section><h2>Домашнє завдання</h2>
+<p>Вивчити 3 правила надійного пароля. Вивчити, що таке VPN.</p>
+  </section>
+
+  <div class="score" id="score" aria-live="polite">Правильно: 0 з 51</div>
+</div>
+<script>
+const QUIZ = [{"q": "Логін — це…", "ok": ["JUQxJTk2JUQwJUJDJUQxJThGLiVEMCVCNyVEMCVCMCVEMSU4RiVEMCVCQSVEMCVCOCVEMCVCQyVEMSU4MSVEMCVCOCVEMSU4MSVEMSU4MiVEMCVCNSVEMCVCQyVEMCVCMCVEMCVCNyVEMCVCRCVEMCVCMCVEMSU4NSVEMCVCRSVEMCVCNCVEMCVCOCVEMSU4MiVEMSU4QyVEMCVCMCVEMCVCQSVEMCVCMCVEMSU4MyVEMCVCRCVEMSU4Mg=="], "show": "JUQxJTk2JUQwJUJDJyVEMSU4RiUyQyUyMCVEMCVCNyVEMCVCMCUyMCVEMSU4RiVEMCVCQSVEMCVCOCVEMCVCQyUyMCVEMSU4MSVEMCVCOCVEMSU4MSVEMSU4MiVEMCVCNSVEMCVCQyVEMCVCMCUyMCVEMCVCNyVEMCVCRCVEMCVCMCVEMSU4NSVEMCVCRSVEMCVCNCVEMCVCOCVEMSU4MiVEMSU4QyUyMCVEMCVCMCVEMCVCQSVEMCVCMCVEMSU4MyVEMCVCRCVEMSU4Mg==", "o": ["ім'я, за яким система знаходить акаунт", "секрет, який знаєш лише ти", "назва сайту"], "code": ""}, {"q": "Пароль — це…", "ok": ["JUQxJTgxJUQwJUI1JUQwJUJBJUQxJTgwJUQwJUI1JUQxJTgyLiVEMSU4RiVEMCVCQSVEMCVCOCVEMCVCOSVEMCVCNyVEMCVCRCVEMCVCMCVEMSU5NCVEMSU4OCVEMCVCQiVEMCVCOCVEMSU4OCVEMCVCNSVEMSU4MiVEMCVCOA=="], "show": "JUQxJTgxJUQwJUI1JUQwJUJBJUQxJTgwJUQwJUI1JUQxJTgyJTJDJTIwJUQxJThGJUQwJUJBJUQwJUI4JUQwJUI5JTIwJUQwJUI3JUQwJUJEJUQwJUIwJUQxJTk0JUQxJTg4JTIwJUQwJUJCJUQwJUI4JUQxJTg4JUQwJUI1JTIwJUQxJTgyJUQwJUI4", "o": ["ім'я, за яким система знаходить акаунт", "секрет, який знаєш лише ти", "назва сайту"], "code": ""}, {"q": "Перевірка «це справді власник акаунта?» називається…", "ok": ["JUQwJUIwJUQwJUIyJUQxJTgyJUQwJUI1JUQwJUJEJUQxJTgyJUQwJUI4JUQxJTg0JUQxJTk2JUQwJUJBJUQwJUIwJUQxJTg2JUQxJTk2JUQxJThG"], "show": "JUQwJUIwJUQwJUIyJUQxJTgyJUQwJUI1JUQwJUJEJUQxJTgyJUQwJUI4JUQxJTg0JUQxJTk2JUQwJUJBJUQwJUIwJUQxJTg2JUQxJTk2JUQxJThG", "o": ["автентифікація", "конфіденційність", "реєстрація"], "code": ""}, {"q": "Твої дані бачать лише ті, кому ти дозволив. Як це називається?", "ok": ["JUQwJUJBJUQwJUJFJUQwJUJEJUQxJTg0JUQxJTk2JUQwJUI0JUQwJUI1JUQwJUJEJUQxJTg2JUQxJTk2JUQwJUI5JUQwJUJEJUQxJTk2JUQxJTgxJUQxJTgyJUQxJThD"], "show": "JUQwJUJBJUQwJUJFJUQwJUJEJUQxJTg0JUQxJTk2JUQwJUI0JUQwJUI1JUQwJUJEJUQxJTg2JUQxJTk2JUQwJUI5JUQwJUJEJUQxJTk2JUQxJTgxJUQxJTgyJUQxJThD", "o": ["автентифікація", "конфіденційність", "реєстрація"], "code": ""}, {"q": "Увімкни лише «цифри», довжина 4 (як PIN-код). Скільки всього варіантів? Введи число.", "ok": ["MTAwMDA="], "show": "MTAwMDA=", "o": null, "code": ""}, {"q": "Увімкни лише «малі літери». Скільки різних символів показує лічильник? Введи число.", "ok": ["MjY="], "show": "MjY=", "o": null, "code": ""}, {"q": "Увімкни малі, великі й цифри. Скільки різних символів? Введи число.", "ok": ["NjI="], "show": "NjI=", "o": null, "code": ""}, {"q": "Увімкни всі чотири види. Скільки різних символів? Введи число.", "ok": ["OTQ="], "show": "OTQ=", "o": null, "code": ""}, {"q": "6 малих літер. Скільки часу на перебір?", "ok": ["JUQwJUJDJUQwJUI1JUQwJUJEJUQxJTg4JUQwJUI1JUQwJUI3JUQwJUIwJUQxJTgxJUQwJUI1JUQwJUJBJUQxJTgzJUQwJUJEJUQwJUI0JUQxJTgz"], "show": "JUQwJUJDJUQwJUI1JUQwJUJEJUQxJTg4JUQwJUI1JTIwJUQwJUI3JUQwJUIwJTIwJUQxJTgxJUQwJUI1JUQwJUJBJUQxJTgzJUQwJUJEJUQwJUI0JUQxJTgz", "o": ["менше за секунду", "кілька днів", "понад мільйон років"], "code": ""}, {"q": "8 символів, усі чотири види. Скільки часу на перебір?", "ok": ["JUQwJUJBJUQxJTk2JUQwJUJCJUQxJThDJUQwJUJBJUQwJUIwJUQwJUI0JUQwJUJEJUQxJTk2JUQwJUIy"], "show": "JUQwJUJBJUQxJTk2JUQwJUJCJUQxJThDJUQwJUJBJUQwJUIwJTIwJUQwJUI0JUQwJUJEJUQxJTk2JUQwJUIy", "o": ["менше за секунду", "кілька днів", "понад мільйон років"], "code": ""}, {"q": "Лише малі літери, довжина 17 (стільки літер у фразі zelenyikityistsyr). Скільки часу на перебір?", "ok": ["JUQwJUJGJUQwJUJFJUQwJUJEJUQwJUIwJUQwJUI0JUQwJUJDJUQxJTk2JUQwJUJCJUQxJThDJUQwJUI5JUQwJUJFJUQwJUJEJUQxJTgwJUQwJUJFJUQwJUJBJUQxJTk2JUQwJUIy"], "show": "JUQwJUJGJUQwJUJFJUQwJUJEJUQwJUIwJUQwJUI0JTIwJUQwJUJDJUQxJTk2JUQwJUJCJUQxJThDJUQwJUI5JUQwJUJFJUQwJUJEJTIwJUQxJTgwJUQwJUJFJUQwJUJBJUQxJTk2JUQwJUIy", "o": ["менше за секунду", "кілька днів", "понад мільйон років"], "code": ""}, {"q": "Пароль qwerty123 перевіряють першим, бо він у словнику найпопулярніших. Чи допоможе йому довжина?", "ok": ["JUQwJUJEJUQxJTk2"], "show": "JUQwJUJEJUQxJTk2", "o": ["так", "ні"], "code": ""}, {"q": "Введи в тренажер Kit2013. Який рівень?", "ok": ["JUQxJTgxJUQwJUJCJUQwJUIwJUQwJUIxJUQwJUJBJUQwJUI4JUQwJUI5"], "show": "JUQxJTgxJUQwJUJCJUQwJUIwJUQwJUIxJUQwJUJBJUQwJUI4JUQwJUI5", "o": ["слабкий", "середній", "надійний"], "code": ""}, {"q": "Введи qwertyuiop. Який рівень?", "ok": ["JUQxJTgxJUQwJUJCJUQwJUIwJUQwJUIxJUQwJUJBJUQwJUI4JUQwJUI5"], "show": "JUQxJTgxJUQwJUJCJUQwJUIwJUQwJUIxJUQwJUJBJUQwJUI4JUQwJUI5", "o": ["слабкий", "середній", "надійний"], "code": ""}, {"q": "Введи zelenyi-kit-yist-syr. Який рівень?", "ok": ["JUQwJUJEJUQwJUIwJUQwJUI0JUQxJTk2JUQwJUI5JUQwJUJEJUQwJUI4JUQwJUI5"], "show": "JUQwJUJEJUQwJUIwJUQwJUI0JUQxJTk2JUQwJUI5JUQwJUJEJUQwJUI4JUQwJUI5", "o": ["слабкий", "середній", "надійний"], "code": ""}, {"q": "Чому qwertyuiop слабкий, хоча в ньому 10 літер?", "ok": ["JUQwJUIyJUQxJTk2JUQwJUJEJUQxJTk0JUQxJTgzJUQxJTgxJUQwJUJGJUQwJUI4JUQxJTgxJUQwJUJBJUQxJTgzJUQwJUJGJUQwJUJFJUQwJUJGJUQxJTgzJUQwJUJCJUQxJThGJUQxJTgwJUQwJUJEJUQwJUI4JUQxJTg1JUQwJUJGJUQwJUIwJUQxJTgwJUQwJUJFJUQwJUJCJUQxJTk2JUQwJUIy"], "show": "JUQwJUIyJUQxJTk2JUQwJUJEJTIwJUQxJTk0JTIwJUQxJTgzJTIwJUQxJTgxJUQwJUJGJUQwJUI4JUQxJTgxJUQwJUJBJUQxJTgzJTIwJUQwJUJGJUQwJUJFJUQwJUJGJUQxJTgzJUQwJUJCJUQxJThGJUQxJTgwJUQwJUJEJUQwJUI4JUQxJTg1JTIwJUQwJUJGJUQwJUIwJUQxJTgwJUQwJUJFJUQwJUJCJUQxJTk2JUQwJUIy", "o": ["він є у списку популярних паролів", "у ньому немає пробілу", "він занадто довгий"], "code": ""}, {"q": "Скільки символів щонайменше має бути в надійному паролі? Введи число.", "ok": ["MTI="], "show": "MTI=", "o": null, "code": ""}, {"q": "Чи можна мати один пароль для пошти, гри і YouTube?", "ok": ["JUQwJUJEJUQxJTk2"], "show": "JUQwJUJEJUQxJTk2", "o": ["так", "ні"], "code": ""}, {"q": "Злодій знає твій пароль. 2FA увімкнена. Чи зможе він увійти без твого телефона?", "ok": ["JUQwJUJEJUQxJTk2"], "show": "JUQwJUJEJUQxJTk2", "o": ["так", "ні"], "code": ""}, {"q": "Що з цього — «те, що ти маєш»?", "ok": ["JUQxJTgyJUQwJUI1JUQwJUJCJUQwJUI1JUQxJTg0JUQwJUJFJUQwJUJE"], "show": "JUQxJTgyJUQwJUI1JUQwJUJCJUQwJUI1JUQxJTg0JUQwJUJFJUQwJUJE", "o": ["пароль", "телефон", "логін"], "code": ""}, {"q": "Тобі пишуть: «Я з підтримки гри. Скажи код з SMS». Чи можна сказати код?", "ok": ["JUQwJUJEJUQxJTk2"], "show": "JUQwJUJEJUQxJTk2", "o": ["так", "ні"], "code": ""}, {"q": "Скільки кроків у вході з 2FA? Введи число.", "ok": ["Mg=="], "show": "Mg==", "o": null, "code": ""}, {"q": "https://accounts.google.com/signin", "ok": ["JUQxJTgxJUQwJUJGJUQxJTgwJUQwJUIwJUQwJUIyJUQwJUI2JUQwJUJEJUQxJTk2JUQwJUI5"], "show": "JUQxJTgxJUQwJUJGJUQxJTgwJUQwJUIwJUQwJUIyJUQwJUI2JUQwJUJEJUQxJTk2JUQwJUI5", "o": ["справжній", "підробка"], "code": ""}, {"q": "https://g00gle.com/signin", "ok": ["JUQwJUJGJUQxJTk2JUQwJUI0JUQxJTgwJUQwJUJFJUQwJUIxJUQwJUJBJUQwJUIw"], "show": "JUQwJUJGJUQxJTk2JUQwJUI0JUQxJTgwJUQwJUJFJUQwJUIxJUQwJUJBJUQwJUIw", "o": ["справжній", "підробка"], "code": ""}, {"q": "https://steamcommunity.com/login", "ok": ["JUQxJTgxJUQwJUJGJUQxJTgwJUQwJUIwJUQwJUIyJUQwJUI2JUQwJUJEJUQxJTk2JUQwJUI5"], "show": "JUQxJTgxJUQwJUJGJUQxJTgwJUQwJUIwJUQwJUIyJUQwJUI2JUQwJUJEJUQxJTk2JUQwJUI5", "o": ["справжній", "підробка"], "code": ""}, {"q": "https://steamcommunlty.com/login", "ok": ["JUQwJUJGJUQxJTk2JUQwJUI0JUQxJTgwJUQwJUJFJUQwJUIxJUQwJUJBJUQwJUIw"], "show": "JUQwJUJGJUQxJTk2JUQwJUI0JUQxJTgwJUQwJUJFJUQwJUIxJUQwJUJBJUQwJUIw", "o": ["справжній", "підробка"], "code": ""}, {"q": "https://www.instagram.com.verify-account.net/", "ok": ["JUQwJUJGJUQxJTk2JUQwJUI0JUQxJTgwJUQwJUJFJUQwJUIxJUQwJUJBJUQwJUIw"], "show": "JUQwJUJGJUQxJTk2JUQwJUI0JUQxJTgwJUQwJUJFJUQwJUIxJUQwJUJBJUQwJUIw", "o": ["справжній", "підробка"], "code": ""}, {"q": "Хто справжній власник адреси https://mail.google.com.free-gift.xyz/win? Введи дві останні частини.", "ok": ["ZnJlZS1naWZ0Lnh5eg=="], "show": "ZnJlZS1naWZ0Lnh5eg==", "o": null, "code": ""}, {"q": "Біля адреси є замочок. Чи означає це, що сайт точно справжній?", "ok": ["JUQwJUJEJUQxJTk2"], "show": "JUQwJUJEJUQxJTk2", "o": ["так", "ні"], "code": ""}, {"q": "«Адміністратор гри» пише: «Твій акаунт заблокують. Напиши пароль». Що робити?", "ok": ["JUQwJUJEJUQxJTk2JUQwJUJBJUQwJUJFJUQwJUJDJUQxJTgzJUQwJUJEJUQwJUI1JUQwJUJBJUQwJUIwJUQwJUI3JUQwJUIwJUQxJTgyJUQwJUI4JUQwJUJGJUQwJUIwJUQxJTgwJUQwJUJFJUQwJUJCJUQxJThD"], "show": "JUQwJUJEJUQxJTk2JUQwJUJBJUQwJUJFJUQwJUJDJUQxJTgzJTIwJUQwJUJEJUQwJUI1JTIwJUQwJUJBJUQwJUIwJUQwJUI3JUQwJUIwJUQxJTgyJUQwJUI4JTIwJUQwJUJGJUQwJUIwJUQxJTgwJUQwJUJFJUQwJUJCJUQxJThD", "o": ["написати пароль", "нікому не казати пароль", "надіслати пароль другові"], "code": ""}, {"q": "Чи варто показувати в профілі домашню адресу?", "ok": ["JUQwJUJEJUQxJTk2"], "show": "JUQwJUJEJUQxJTk2", "o": ["так", "ні"], "code": ""}, {"q": "Незнайомець у грі просить фото твоєї ID-картки. Чи можна надіслати?", "ok": ["JUQwJUJEJUQxJTk2"], "show": "JUQwJUJEJUQxJTk2", "o": ["так", "ні"], "code": ""}, {"q": "Закритий профіль — дописи бачать…", "ok": ["JUQwJUJCJUQwJUI4JUQxJTg4JUQwJUI1JUQwJUI0JUQxJTgwJUQxJTgzJUQwJUI3JUQxJTk2LiVEMSU4RiVEMCVCQSVEMCVCOCVEMSU4NSVEMSU4MiVEMCVCOCVEMCVCRiVEMSU4MCVEMCVCOCVEMCVCOSVEMCVCRCVEMSU4RiVEMCVCMg=="], "show": "JUQwJUJCJUQwJUI4JUQxJTg4JUQwJUI1JTIwJUQwJUI0JUQxJTgwJUQxJTgzJUQwJUI3JUQxJTk2JTJDJTIwJUQxJThGJUQwJUJBJUQwJUI4JUQxJTg1JTIwJUQxJTgyJUQwJUI4JTIwJUQwJUJGJUQxJTgwJUQwJUI4JUQwJUI5JUQwJUJEJUQxJThGJUQwJUIy", "o": ["усі в інтернеті", "лише друзі, яких ти прийняв", "лише незнайомці"], "code": ""}, {"q": "Ти відкрив пошту на шкільному комп'ютері. Що зробити в кінці?", "ok": ["JUQwJUJEJUQwJUIwJUQxJTgyJUQwJUI4JUQxJTgxJUQwJUJEJUQxJTgzJUQxJTgyJUQwJUI4JUQwJUIyJUQwJUI4JUQwJUI5JUQxJTgyJUQwJUI4"], "show": "JUQwJUJEJUQwJUIwJUQxJTgyJUQwJUI4JUQxJTgxJUQwJUJEJUQxJTgzJUQxJTgyJUQwJUI4JTIwJUMyJUFCJUQwJTkyJUQwJUI4JUQwJUI5JUQxJTgyJUQwJUI4JUMyJUJC", "o": ["просто закрити вкладку", "натиснути «Вийти»", "залишити як є"], "code": ""}, {"q": "VPN — це…", "ok": ["JUQwJUIyJUQxJTk2JUQxJTgwJUQxJTgyJUQxJTgzJUQwJUIwJUQwJUJCJUQxJThDJUQwJUJEJUQwJUIwJUQwJUJGJUQxJTgwJUQwJUI4JUQwJUIyJUQwJUIwJUQxJTgyJUQwJUJEJUQwJUIwJUQwJUJDJUQwJUI1JUQxJTgwJUQwJUI1JUQwJUI2JUQwJUIw"], "show": "JUQwJUIyJUQxJTk2JUQxJTgwJUQxJTgyJUQxJTgzJUQwJUIwJUQwJUJCJUQxJThDJUQwJUJEJUQwJUIwJTIwJUQwJUJGJUQxJTgwJUQwJUI4JUQwJUIyJUQwJUIwJUQxJTgyJUQwJUJEJUQwJUIwJTIwJUQwJUJDJUQwJUI1JUQxJTgwJUQwJUI1JUQwJUI2JUQwJUIw", "o": ["віртуальна приватна мережа", "вірус для паролів", "вид Wi-Fi роутера"], "code": ""}, {"q": "VPN вимкнено. Яку IP-адресу бачить сайт? Введи її.", "ok": ["MjAzLjAuMTEzLjI1"], "show": "MjAzLjAuMTEzLjI1", "o": null, "code": ""}, {"q": "VPN увімкнено. Яку IP-адресу бачить сайт? Введи її.", "ok": ["MTk4LjUxLjEwMC43"], "show": "MTk4LjUxLjEwMC43", "o": null, "code": ""}, {"q": "VPN увімкнено. Що бачить сусід у Wi-Fi?", "ok": ["JUQwJUJCJUQwJUI4JUQxJTg4JUQwJUI1JUQxJTg4JUQwJUI4JUQxJTg0JUQxJTgwJUQwJUJFJUQwJUIyJUQwJUIwJUQwJUJEJUQxJTk2JUQwJUI0JUQwJUIwJUQwJUJEJUQxJTk2"], "show": "JUQwJUJCJUQwJUI4JUQxJTg4JUQwJUI1JTIwJUQxJTg4JUQwJUI4JUQxJTg0JUQxJTgwJUQwJUJFJUQwJUIyJUQwJUIwJUQwJUJEJUQxJTk2JTIwJUQwJUI0JUQwJUIwJUQwJUJEJUQxJTk2", "o": ["лише шифровані дані", "усі твої паролі", "назви всіх сайтів"], "code": ""}, {"q": "VPN увімкнено. Хто бачить, які сайти ти відкриваєш?", "ok": ["dnBuLSVEMSU4MSVEMCVCNSVEMSU4MCVEMCVCMiVEMCVCNSVEMSU4MA=="], "show": "VlBOLSVEMSU4MSVEMCVCNSVEMSU4MCVEMCVCMiVEMCVCNSVEMSU4MA==", "o": ["VPN-сервер", "сусід у Wi-Fi", "ніхто"], "code": ""}, {"q": "Чи робить VPN слабкий пароль надійним?", "ok": ["JUQwJUJEJUQxJTk2"], "show": "JUQwJUJEJUQxJTk2", "o": ["так", "ні"], "code": ""}, {"q": "VPN увімкнено. Ти сам ввів пароль на підробленому сайті. Чи отримали шахраї пароль?", "ok": ["JUQxJTgyJUQwJUIwJUQwJUJB"], "show": "JUQxJTgyJUQwJUIwJUQwJUJB", "o": ["так", "ні"], "code": ""}, {"q": "Де VPN найкорисніший?", "ok": ["JUQxJTgzJUQwJUIyJUQxJTk2JUQwJUI0JUQwJUJBJUQxJTgwJUQwJUI4JUQxJTgyJUQwJUJFJUQwJUJDJUQxJTgzd2ktZmklRDAlQjIlRDAlQkElRDAlQjAlRDElODQlRDAlQjUlRDElODclRDAlQjglRDAlQkQlRDAlQjAlRDAlQjIlRDAlQkUlRDAlQkElRDAlQjclRDAlQjAlRDAlQkIlRDElOTY="], "show": "JUQxJTgzJTIwJUQwJUIyJUQxJTk2JUQwJUI0JUQwJUJBJUQxJTgwJUQwJUI4JUQxJTgyJUQwJUJFJUQwJUJDJUQxJTgzJTIwV2ktRmklMjAlRDAlQjIlMjAlRDAlQkElRDAlQjAlRDElODQlRDAlQjUlMjAlRDElODclRDAlQjglMjAlRDAlQkQlRDAlQjAlMjAlRDAlQjIlRDAlQkUlRDAlQkElRDAlQjclRDAlQjAlRDAlQkIlRDElOTY=", "o": ["у відкритому Wi-Fi в кафе чи на вокзалі", "коли інтернет вимкнений", "у грі без інтернету"], "code": ""}, {"q": "Яка команда показує назву твого облікового запису? Введи її.", "ok": ["d2hvYW1p"], "show": "d2hvYW1p", "o": null, "code": ""}, {"q": "Хеш для kit123 у cmd. Введи перші 4 символи.", "ok": ["NTZjNw=="], "show": "NTZjNw==", "o": null, "code": ""}, {"q": "Хеш для kit124 у cmd. Введи перші 4 символи.", "ok": ["NzVjZA=="], "show": "NzVjZA==", "o": null, "code": ""}, {"q": "Пароль змінився на одну цифру. Як змінився хеш?", "ok": ["JUQwJUJGJUQwJUJFJUQwJUIyJUQwJUJEJUQxJTk2JUQxJTgxJUQxJTgyJUQxJThF"], "show": "JUQwJUJGJUQwJUJFJUQwJUIyJUQwJUJEJUQxJTk2JUQxJTgxJUQxJTgyJUQxJThF", "o": ["на один символ", "повністю", "не змінився"], "code": ""}, {"q": "Скільки символів у хеші SHA256? Введи число.", "ok": ["NjQ="], "show": "NjQ=", "o": null, "code": ""}, {"q": "У хеш-машинці введи kot. Введи перші 4 символи хешу.", "ok": ["YjZhNQ=="], "show": "YjZhNQ==", "o": null, "code": ""}, {"q": "Тепер введи Kot (велика К). Введи перші 4 символи хешу.", "ok": ["YWVkYQ=="], "show": "YWVkYQ==", "o": null, "code": ""}, {"q": "Чи можна з хешу легко отримати пароль назад?", "ok": ["JUQwJUJEJUQxJTk2"], "show": "JUQwJUJEJUQxJTk2", "o": ["так", "ні"], "code": ""}, {"q": "Що зберігає чесний сайт замість твого пароля?", "ok": ["JUQxJTg1JUQwJUI1JUQxJTg4JUQwJUJGJUQwJUIwJUQxJTgwJUQwJUJFJUQwJUJCJUQxJThG"], "show": "JUQxJTg1JUQwJUI1JUQxJTg4JTIwJUQwJUJGJUQwJUIwJUQxJTgwJUQwJUJFJUQwJUJCJUQxJThG", "o": ["сам пароль", "хеш пароля", "фото пароля"], "code": ""}];
+const $ = id => document.getElementById(id);
+const KW = /^(for|in|if|elif|else|while|and|or|import|print|input|int)$/;
+function drawCode(cv) {
+  const lines = JSON.parse(cv.dataset.code).split("\n");
+  const fs = 18, lh = 27, pad = 12, dpr = window.devicePixelRatio || 1;
+  const ctx = cv.getContext("2d");
+  const font = `${fs}px Menlo, Consolas, "DejaVu Sans Mono", monospace`;
+  ctx.font = font;
+  const cw = ctx.measureText("M").width;
+  const W = Math.ceil(pad * 2 + cw * (Math.max(...lines.map(l => l.length)) + 4));
+  const H = pad * 2 + lh * lines.length - 6;
+  cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + "px";
+  ctx.scale(dpr, dpr); ctx.font = font; ctx.textBaseline = "top";
+  lines.forEach((ln, i) => {
+    const y = pad + i * lh;
+    ctx.fillStyle = "#9ca3af"; ctx.fillText(String(i + 1).padStart(2), pad, y);
+    let x = pad + cw * 4;
+    for (const t of ln.match(/"[^"]*"|\w+|\s+|./g) || []) {
+      ctx.fillStyle = t[0] === '"' ? "#15803d" : KW.test(t) ? "#7e22ce" : /^\d+$/.test(t) ? "#c2410c" : "#111";
+      ctx.fillText(t, x, y); x += cw * t.length;
+    }
+  });
+}
+document.querySelectorAll("canvas.code").forEach(drawCode);
+const norm = v => v.toLowerCase().replace(/[\s"'«»]/g, "").replace(/,/g, ".").replace(/−/g, "-");
+const enc = v => btoa(encodeURIComponent(v));
+const dec = v => decodeURIComponent(atob(v));
+const esc = v => v.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+let right = 0;
+document.querySelectorAll(".q[data-k]").forEach(el => {
+  const k = +el.dataset.k, t = QUIZ[k];
+  const field = t.o ? `<select id="a${k}" aria-label="Відповідь ${k + 1}"><option value="">вибери</option>${t.o.map(o => `<option>${esc(o)}</option>`).join("")}</select>`
+    : `<input id="a${k}" autocomplete="off" spellcheck="false" aria-label="Відповідь ${k + 1}">`;
+  el.id = "q" + k;
+  el.innerHTML = `<p><b>${k + 1}.</b> ${t.q}</p>${t.code ? `<pre>${esc(t.code)}</pre>` : ""}<div class="ans">${field}<button data-q="${k}">Перевірити</button><span class="mark" id="m${k}"></span></div>`;
+});
+function check(k) {
+  const box = $("q" + k), f = $("a" + k), t = QUIZ[k];
+  if (box.classList.contains("yes") || box.classList.contains("no")) return;
+  if (!f.value.trim()) { f.focus(); return; }
+  const good = t.ok.includes(enc(norm(f.value)));
+  box.classList.add(good ? "yes" : "no");
+  f.disabled = true;
+  box.querySelector("button").disabled = true;
+  $("m" + k).textContent = good ? "✓ Правильно" : `✗ Правильно: ${dec(t.show)}`;
+  if (good) right++;
+  $("score").textContent = `Правильно: ${right} з ${QUIZ.length}`;
+}
+document.addEventListener("click", e => { const b = e.target.closest("button[data-q]"); if (b) check(+b.dataset.q); });
+document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id && /^a\d+$/.test(e.target.id)) check(+e.target.id.slice(1)); });
+
+{
+  const ksets = [["bl", 26], ["bu", 26], ["bd", 10], ["bs", 32]];
+  const fmt = n => n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+  const pl = (n, a, b, c) => { const m = n % 10, h = n % 100; return m === 1 && h !== 11 ? a : m >= 2 && m <= 4 && (h < 12 || h > 14) ? b : c; };
+  const human = s => {
+    if (s < 1) return "менше за секунду";
+    const Y = 365 * 24 * 3600;
+    if (s < 60) { const n = Math.round(s); return `${n} ${pl(n, "секунда", "секунди", "секунд")}`; }
+    if (s < 3600) { const n = Math.round(s / 60); return `${n} ${pl(n, "хвилина", "хвилини", "хвилин")}`; }
+    if (s < 86400) { const n = Math.round(s / 3600); return `${n} ${pl(n, "година", "години", "годин")}`; }
+    if (s < Y) { const n = Math.round(s / 86400); return `${n} ${pl(n, "день", "дні", "днів")}`; }
+    if (s < 1e6 * Y) { const n = Math.round(s / Y); return `${fmt(n)} ${pl(n, "рік", "роки", "років")}`; }
+    return "понад мільйон років";
+  };
+  const bf = () => {
+    const n = ksets.reduce((a, [id, k]) => a + ($(id).checked ? k : 0), 0), L = +$("blen").value;
+    $("blv").textContent = L; $("bn").textContent = n;
+    if (!n) { $("bc").textContent = "0"; $("bt").textContent = "увімкни хоч один вид символів"; return; }
+    $("bc").textContent = fmt(BigInt(n) ** BigInt(L));
+    $("bt").textContent = human(Math.pow(n, L) / 1e10);
+  };
+  ["bl", "bu", "bd", "bs", "blen"].forEach(id => $(id).addEventListener("input", bf)); bf();
+
+  const COMMON = ["123456", "123456789", "12345678", "1234567890", "12345", "password", "password1", "qwerty", "qwerty123", "qwertyuiop", "111111", "000000", "123123", "abc123", "1q2w3e4r", "zaq12wsx", "iloveyou", "admin", "letmein", "football", "dragon", "monkey", "minecraft", "fortnite", "roblox", "11111111", "654321", "asdfgh", "asdfghjkl", "superman"];
+  const rules = [
+    ["щонайменше 12 символів", w => w.length >= 12],
+    ["є малі літери", w => /[a-zа-яіїєґ]/.test(w)],
+    ["є великі літери", w => /[A-ZА-ЯІЇЄҐ]/.test(w)],
+    ["є цифри", w => /\d/.test(w)],
+    ["є інші символи: - ! ? # …", w => /[^A-Za-zА-Яа-яІіЇїЄєҐґ0-9]/.test(w)],
+    ["немає в списку популярних паролів", w => !COMMON.includes(w.toLowerCase())],
+    ["немає року (1990, 2013…)", w => !/(19|20)\d\d/.test(w)],
+  ];
+  const level = w => {
+    const kinds = [/[a-zа-яіїєґ]/, /[A-ZА-ЯІЇЄҐ]/, /\d/, /[^A-Za-zА-Яа-яІіЇїЄєҐґ0-9]/].filter(r => r.test(w)).length;
+    if (COMMON.includes(w.toLowerCase()) || w.length < 8) return 0;
+    if (w.length >= 12 && (kinds >= 3 || w.length >= 16)) return 2;
+    return 1;
+  };
+  const pw = () => {
+    const w = $("pw").value;
+    $("pc").innerHTML = rules.map(([t, f]) => `<li class="${w && f(w) ? "ok" : ""}">${t}</li>`).join("");
+    if (!w) { $("pl").textContent = "—"; $("pm2").style.width = "0"; return; }
+    const L = level(w);
+    $("pl").textContent = ["слабкий", "середній", "надійний"][L];
+    $("pm2").style.width = ["25%", "60%", "100%"][L];
+    $("pm2").style.background = ["#c0392b", "#d68a00", "#1a7f37"][L];
+  };
+  $("pw").addEventListener("input", pw); pw();
+
+  let on = false;
+  const vpn = () => {
+    $("vb").textContent = on ? "Вимкнути VPN" : "Увімкнути VPN";
+    $("tun").setAttribute("opacity", on ? 1 : 0);
+    $("srv").setAttribute("opacity", on ? 1 : .25);
+    $("srvl").setAttribute("opacity", on ? 1 : .25);
+    $("plain").setAttribute("stroke", on ? "#d5dae0" : "#55606b");
+    $("v1").textContent = on ? "лише шифровані дані до VPN-сервера" : "назви сайтів, які ти відкриваєш; на сайтах без https — ще й те, що ти вводиш";
+    $("v2").textContent = on ? "198.51.100.7 (VPN-сервер)" : "203.0.113.25 (твоя)";
+    $("v3").textContent = on ? "VPN-сервер" : "сусід у Wi-Fi і твій інтернет-провайдер";
+  };
+  $("vb").addEventListener("click", () => { on = !on; vpn(); }); vpn();
+
+  const hash = async () => {
+    const t = $("hin").value;
+    if (!t) { $("hout").textContent = "—"; return; }
+    if (!(window.crypto && crypto.subtle)) { $("hout").textContent = "цей браузер не вміє рахувати хеш — спробуй у cmd"; return; }
+    const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t));
+    if ($("hin").value === t) $("hout").textContent = [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("");
+  };
+  $("hin").addEventListener("input", hash);
+}
+
+</script>
+</body>
+</html>
