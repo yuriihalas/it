@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Таємні коди: додатково · 6 клас</title>
+<style>
+  * { box-sizing: border-box; }
+  :root { --a: #0f766e; --a2: #ecfdf5; }
+  body { margin: 0; background: #e9ecef; color: #111; font: 19px/1.4 "Segoe UI", Roboto, Arial, sans-serif; }
+  .sheet { max-width: 1120px; margin: 12px auto; background: #fff; border: 1px solid #c9ced3; padding: 14px 24px 18px; }
+  section { margin-top: 20px; }
+  h1 { font-size: 30px; margin: 0 0 8px; text-wrap: balance; }
+  h1 span { font-weight: 400; color: #555; font-size: 19px; }
+  h2 { font-size: 23px; margin: 0 0 8px; color: var(--a); border-bottom: 3px solid var(--a); padding-bottom: 2px; text-wrap: balance; }
+  h2 .no { display: inline-block; background: var(--a); color: #fff; border-radius: 50%; width: 1.6em; line-height: 1.6em; text-align: center; font-size: 19px; margin-right: 4px; }
+  h3 { margin: 0 0 4px; font-size: 20px; color: var(--a); }
+  p { margin: 0 0 8px; }
+  ol, ul { margin: 0 0 8px; padding-left: 1.4em; } li { margin-bottom: 3px; }
+  code { font-family: Consolas, "Courier New", monospace; font-weight: 700; background: #f1f3f5; padding: 0 3px; border-radius: 3px; }
+  pre { font-family: Consolas, Menlo, "Courier New", monospace; font-weight: 700; font-size: 17px; line-height: 1.4; background: #f4f6f9; border-left: 6px solid var(--a); border-radius: 4px; padding: 10px 12px; margin: 4px 0 10px; overflow-x: auto; }
+  pre.out { background: #f3faf4; border-left-color: #1a7f37; color: #14532d; }
+  .q pre { font-size: 16px; padding: 4px 8px; margin: 0 0 6px; }
+  .big { background: #fff6dd; border-left: 5px solid #c79100; padding: 8px 12px; }
+  .star { background: #eef8ee; border-left: 5px solid #1a7f37; padding: 6px 12px; margin-top: 8px; }
+  .rule { background: var(--a2); border-left: 5px solid var(--a); padding: 8px 12px; }
+  .ok { color: #1a7f37; } .bad { color: #b42318; }
+  .three { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+  .card { border: 2px solid #d5dae0; border-radius: 10px; padding: 8px 12px; } .card p { margin: 0; font-size: 18px; }
+  .wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; margin: 0 0 10px; font-size: 18px; }
+  td, th { border: 1px solid #c9ced3; padding: 4px 9px; text-align: left; vertical-align: top; }
+  th { background: #eef2f6; }
+  .num td { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  canvas.code { display: block; max-width: 100%; background: #f4f6f9; border-left: 6px solid var(--a); border-radius: 4px; margin: 4px 0 10px; }
+  .shot { display: block; max-width: 760px; width: 100%; height: auto; border: 1px solid #d5dae0; border-radius: 6px; margin: 4px 0 10px; }
+  button { font: inherit; font-size: 17px; padding: 4px 12px; border: 2px solid var(--a); border-radius: 5px; background: var(--a); color: #fff; font-weight: 700; cursor: pointer; }
+  .q button, button.ghost { background: #fff; color: var(--a); }
+  button:disabled { opacity: .55; cursor: default; }
+  button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #f5b400; outline-offset: 1px; }
+  .quiz { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 8px; margin-bottom: 4px; }
+  .q { border: 1px solid #d5dae0; border-radius: 6px; padding: 8px 12px; min-width: 0; }
+  .q p { margin-bottom: 6px; }
+  .ans { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  input { font: 700 19px Consolas, "Courier New", monospace; width: 9em; max-width: 100%; padding: 4px 8px; border: 2px solid #9aa4ae; border-radius: 5px; }
+  select { font: 700 17px "Segoe UI", Arial, sans-serif; padding: 5px 6px; border: 2px solid #9aa4ae; border-radius: 6px; background: #fff; color: #111; max-width: 100%; cursor: pointer; }
+  .q.yes { border-color: #1a7f37; background: #f3faf4; }
+  .q.no { border-color: #b42318; background: #fdf3f2; }
+  .mark { font-weight: 700; }
+  .q.yes .mark { color: #1a7f37; } .q.no .mark { color: #b42318; }
+  .game { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: end; margin-bottom: 10px; }
+  .game label { display: flex; flex-direction: column; font-size: 17px; font-weight: 700; }
+  .bugs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+  .bug { border: 2px dashed #9aa4ae; border-radius: 8px; padding: 4px 12px; font-weight: 700; color: #666; }
+  .bug.on { border-style: solid; border-color: #1a7f37; background: #f3faf4; color: #1a7f37; }
+  .gm { font-weight: 700; min-height: 1.4em; }
+  .score { position: sticky; bottom: 0; background: #fff; border-top: 3px solid var(--a); padding: 6px 0; font-weight: 700; font-size: 21px; margin-top: 14px; }
+  @media (max-width: 600px) { .sheet { padding: 10px 14px; margin: 0; } h1 { font-size: 25px; } }
+
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 10px; margin-bottom: 10px; }
+  .layers { display: grid; gap: 6px; max-width: 760px; margin: 6px 0 12px; }
+  .layers div { border: 2px solid #9aa4ae; border-radius: 10px; padding: 8px 14px; text-align: center; font-weight: 700; }
+  .layers small { display: block; font-weight: 400; font-size: 16px; }
+  .layers .os { border-color: var(--a); background: var(--a2); border-width: 3px; }
+  .layers .arr { border: 0; padding: 0; color: #666; font-size: 18px; line-height: 1; }
+  .rep { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 8px; }
+  .rep label { display: block; font-weight: 700; font-size: 17px; }
+  .rep input { width: 100%; font-family: "Segoe UI", Arial, sans-serif; font-size: 18px; }
+  #rsum { border: 3px solid #1a7f37; background: #f3faf4; border-radius: 10px; padding: 10px 14px; font-weight: 700; margin-top: 8px; }
+  kbd { font: 700 16px Consolas, monospace; border: 2px solid #9aa4ae; border-bottom-width: 3px; border-radius: 5px; padding: 0 5px; background: #fff; }
+  .steps { counter-reset: s; list-style: none; padding-left: 0; }
+  .steps > li { counter-increment: s; position: relative; padding-left: 2.2em; margin-bottom: 8px; }
+  .steps > li::before { content: counter(s); position: absolute; left: 0; top: 0; background: var(--a); color: #fff; border-radius: 50%; width: 1.6em; line-height: 1.6em; text-align: center; font-weight: 700; font-size: 16px; }
+  .gseq { font: 700 17px Consolas, monospace; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <h1>Таємні коди: як усе ховається в 0 і 1 <span>· 6-А, 6-Б · додатково</span></h1>
+<style>
+.fig { width: 100%; height: auto; display: block; max-width: 700px; margin: 8px 0 12px; }
+.cards { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.bc { width: min(96px, 15vw); min-height: 120px; border: 3px solid #55606b; border-radius: 10px; background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 8px 4px; cursor: pointer; font: inherit; }
+.bc b { font-size: 20px; }
+.bc.off { background: #3d4650; border-color: #3d4650; }
+.bc.off * { visibility: hidden; }
+.dots { display: grid; gap: 4px; justify-content: center; }
+.dots i { width: 10px; height: 10px; border-radius: 50%; background: #c0392b; display: block; }
+.d16 { grid-template-columns: repeat(4, 10px); } .d8 { grid-template-columns: repeat(2, 10px); } .d4 { grid-template-columns: repeat(2, 10px); }
+.cardout { font-size: 20px; } .cardout b { font-family: Consolas, monospace; }
+.abc { display: flex; flex-wrap: wrap; gap: 4px; margin: 8px 0 12px; }
+.abc span { display: inline-flex; flex-direction: column; align-items: center; min-width: 34px; padding: 3px 2px; border: 2px solid #d5dae0; border-radius: 6px; background: #fff; font: 14px Consolas, monospace; }
+.abc b { font-size: 18px; color: #1d4f9a; }
+.panel { border: 2px solid #d5dae0; border-radius: 10px; padding: 10px 14px; background: #f8fafc; margin: 8px 0 12px; }
+.panel label { display: inline-block; margin: 0 14px 6px 0; }
+.cout { font: 700 22px Consolas, monospace; letter-spacing: 1px; word-break: break-all; }
+.pix, .draw { display: inline-block; margin: 6px 0 12px; }
+.prow { display: flex; align-items: center; gap: 2px; }
+.prow .rn { width: 22px; text-align: right; margin-right: 6px; color: #55606b; font-size: 15px; }
+.prow i, .prow button { width: min(30px, 7vw); height: min(30px, 7vw); border: 1px solid #9aa4ae; background: #fff; display: block; padding: 0; border-radius: 0; }
+.prow i.b, .prow button.b { background: #222; }
+.prow code { margin-left: 10px; font-size: min(17px, 4vw); }
+.codes { display: inline-block; font: 700 20px/1.35 Consolas, monospace; background: #f3f6fa; border: 2px solid #d5dae0; border-radius: 8px; padding: 8px 14px; }
+.par { display: inline-grid; grid-template-columns: repeat(6, min(40px, 11vw)); gap: 3px; margin: 8px 0; }
+.par button { height: min(40px, 11vw); border: 2px solid #9aa4ae; background: #fff; border-radius: 4px; padding: 0; }
+.par button.b { background: #222; border-color: #222; }
+.par button.chk { border-color: #2f6fd6; border-style: dashed; border-width: 3px; }
+.par button.found { outline: 4px solid #1a7f37; }
+#pmsg { font-weight: 700; min-height: 1.4em; }
+.three { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr)); gap: 10px; }
+</style>
+<p class="big">Комп'ютер не знає ні літер, ні картинок, ні чисел, як ми. Він знає лише два стани: <b>0</b> і <b>1</b>. Сьогодні розгадаємо, як у нулях і одиницях ховаються числа, слова, картинки й таємні повідомлення. Без програмування — лише лампочки, картки і клітинки.</p>
+
+  <section><h2><span class="no">1</span> Біт: лампочка, яка вміє лише два стани</h2>
+<p>Уяви лампочку. Вона або <b>вимкнена</b>, або <b>увімкнена</b>. Третього немає. Вимкнена — це <b>0</b>, увімкнена — це <b>1</b>.</p>
+<p>Одна така «лампочка» в комп'ютері називається <b>біт</b>. Біт — найменша порція інформації: 0 або 1.</p>
+<p>Дві лампочки разом уже можуть показати 4 різні комбінації:</p>
+<svg class="fig" viewBox="0 0 700 136" role="img" aria-label="Дві лампочки: 4 комбінації 00, 01, 10, 11"><rect x="8" y="4" width="160" height="128" rx="10" fill="#fff" stroke="#d5dae0" stroke-width="2"/><circle cx="53" cy="46" r="24" fill="#d9dde2" stroke="#55606b" stroke-width="3"/><rect x="42" y="68" width="22" height="18" rx="3" fill="#9aa4ae" stroke="#55606b" stroke-width="2"/><path d="M42 74 h22 M42 80 h22" stroke="#55606b" stroke-width="2"/><circle cx="123" cy="46" r="24" fill="#d9dde2" stroke="#55606b" stroke-width="3"/><rect x="112" y="68" width="22" height="18" rx="3" fill="#9aa4ae" stroke="#55606b" stroke-width="2"/><path d="M112 74 h22 M112 80 h22" stroke="#55606b" stroke-width="2"/><text x="88" y="120" font-family="Consolas, monospace" font-size="22" font-weight="700" text-anchor="middle">00</text><rect x="180" y="4" width="160" height="128" rx="10" fill="#fff" stroke="#d5dae0" stroke-width="2"/><circle cx="225" cy="46" r="24" fill="#d9dde2" stroke="#55606b" stroke-width="3"/><rect x="214" y="68" width="22" height="18" rx="3" fill="#9aa4ae" stroke="#55606b" stroke-width="2"/><path d="M214 74 h22 M214 80 h22" stroke="#55606b" stroke-width="2"/><circle cx="295" cy="46" r="34" fill="#fff3b0"/><circle cx="295" cy="46" r="24" fill="#ffd84d" stroke="#55606b" stroke-width="3"/><rect x="284" y="68" width="22" height="18" rx="3" fill="#9aa4ae" stroke="#55606b" stroke-width="2"/><path d="M284 74 h22 M284 80 h22" stroke="#55606b" stroke-width="2"/><text x="260" y="120" font-family="Consolas, monospace" font-size="22" font-weight="700" text-anchor="middle">01</text><rect x="352" y="4" width="160" height="128" rx="10" fill="#fff" stroke="#d5dae0" stroke-width="2"/><circle cx="397" cy="46" r="34" fill="#fff3b0"/><circle cx="397" cy="46" r="24" fill="#ffd84d" stroke="#55606b" stroke-width="3"/><rect x="386" y="68" width="22" height="18" rx="3" fill="#9aa4ae" stroke="#55606b" stroke-width="2"/><path d="M386 74 h22 M386 80 h22" stroke="#55606b" stroke-width="2"/><circle cx="467" cy="46" r="24" fill="#d9dde2" stroke="#55606b" stroke-width="3"/><rect x="456" y="68" width="22" height="18" rx="3" fill="#9aa4ae" stroke="#55606b" stroke-width="2"/><path d="M456 74 h22 M456 80 h22" stroke="#55606b" stroke-width="2"/><text x="432" y="120" font-family="Consolas, monospace" font-size="22" font-weight="700" text-anchor="middle">10</text><rect x="524" y="4" width="160" height="128" rx="10" fill="#fff" stroke="#d5dae0" stroke-width="2"/><circle cx="569" cy="46" r="34" fill="#fff3b0"/><circle cx="569" cy="46" r="24" fill="#ffd84d" stroke="#55606b" stroke-width="3"/><rect x="558" y="68" width="22" height="18" rx="3" fill="#9aa4ae" stroke="#55606b" stroke-width="2"/><path d="M558 74 h22 M558 80 h22" stroke="#55606b" stroke-width="2"/><circle cx="639" cy="46" r="34" fill="#fff3b0"/><circle cx="639" cy="46" r="24" fill="#ffd84d" stroke="#55606b" stroke-width="3"/><rect x="628" y="68" width="22" height="18" rx="3" fill="#9aa4ae" stroke="#55606b" stroke-width="2"/><path d="M628 74 h22 M628 80 h22" stroke="#55606b" stroke-width="2"/><text x="604" y="120" font-family="Consolas, monospace" font-size="22" font-weight="700" text-anchor="middle">11</text></svg>
+<p>Кожна нова лампочка <b>подвоює</b> кількість комбінацій: 1 лампочка — 2 комбінації, 2 лампочки — 4 комбінації, і так далі.</p>
+<p><b>8 бітів</b> разом називають <b>байт</b>. Байт — це вже «слово» з восьми нулів і одиниць, наприклад <code>01000001</code>.</p>
+<div class="quiz"><div class="q" data-k="0"></div><div class="q" data-k="1"></div><div class="q" data-k="2"></div><div class="q" data-k="3"></div><div class="q" data-k="4"></div></div>
+  </section>
+
+  <section><h2><span class="no">2</span> Числа з карток</h2>
+<p>Ось 5 карток. На них 16, 8, 4, 2 і 1 крапка. Кожна наступна картка вдвічі менша за попередню.</p>
+<p>Картка лицем догори — це <b>1</b>. Картка перевернута (темна) — це <b>0</b>. Число — це сума крапок на картках, що лежать лицем догори.</p>
+<p>Натискай на картки, щоб перевертати їх:</p>
+<div class="cards" id="cards"><button class="bc" data-v="16" aria-pressed="true"><span class="dots d16"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>16</b></button><button class="bc" data-v="8" aria-pressed="true"><span class="dots d8"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>8</b></button><button class="bc" data-v="4" aria-pressed="true"><span class="dots d4"><i></i><i></i><i></i><i></i></span><b>4</b></button><button class="bc" data-v="2" aria-pressed="true"><span class="dots d2"><i></i><i></i></span><b>2</b></button><button class="bc" data-v="1" aria-pressed="true"><span class="dots d1"><i></i></span><b>1</b></button></div><p class="cardout">Код: <b id="cbin">11111</b> · Число: <b id="cnum">31</b></p>
+<p>Приклад: код <code>00101</code>. Лицем догори лежать картки 4 і 1. 4 + 1 = <b>5</b>.</p>
+<p>Такий запис числа нулями й одиницями називають <b>двійковим кодом</b>. Саме так комп'ютер зберігає всі числа.</p>
+<div class="quiz"><div class="q" data-k="5"></div><div class="q" data-k="6"></div><div class="q" data-k="7"></div><div class="q" data-k="8"></div><div class="q" data-k="9"></div><div class="q" data-k="10"></div><div class="q" data-k="11"></div><div class="q" data-k="12"></div><div class="q" data-k="13"></div><div class="q" data-k="14"></div></div>
+  </section>
+
+  <section><h2><span class="no">3</span> Слова з чисел</h2>
+<p>Літери комп'ютер теж зберігає числами. Кожна літера має свій номер. Таблицю «літера → номер» називають <b>кодуванням</b>.</p>
+<p>Ось наше шкільне кодування: номер літери в українській абетці.</p>
+<div class="abc"><span><b>А</b>1</span><span><b>Б</b>2</span><span><b>В</b>3</span><span><b>Г</b>4</span><span><b>Ґ</b>5</span><span><b>Д</b>6</span><span><b>Е</b>7</span><span><b>Є</b>8</span><span><b>Ж</b>9</span><span><b>З</b>10</span><span><b>И</b>11</span><span><b>І</b>12</span><span><b>Ї</b>13</span><span><b>Й</b>14</span><span><b>К</b>15</span><span><b>Л</b>16</span><span><b>М</b>17</span><span><b>Н</b>18</span><span><b>О</b>19</span><span><b>П</b>20</span><span><b>Р</b>21</span><span><b>С</b>22</span><span><b>Т</b>23</span><span><b>У</b>24</span><span><b>Ф</b>25</span><span><b>Х</b>26</span><span><b>Ц</b>27</span><span><b>Ч</b>28</span><span><b>Ш</b>29</span><span><b>Щ</b>30</span><span><b>Ь</b>31</span><span><b>Ю</b>32</span><span><b>Я</b>33</span></div>
+<p>Приклад: слово <code>ДІМ</code> → Д = 6, І = 12, М = 17 → <b>6 12 17</b>.</p>
+<p>У справжньому комп'ютері номери інші й більші. Найвідоміше кодування — <b>Unicode</b>: у ньому є номер для кожної літери всіх мов світу і навіть для смайликів.</p>
+<div class="quiz"><div class="q" data-k="15"></div><div class="q" data-k="16"></div><div class="q" data-k="17"></div><div class="q" data-k="18"></div></div>
+  </section>
+
+  <section><h2><span class="no">4</span> Таємне повідомлення: шифр Цезаря</h2>
+<p>Понад 2000 років тому римський полководець Юлій Цезар писав таємні листи так: кожну літеру замінював на ту, що стоїть у абетці на кілька місць далі. Число, на скільки місць зсуваємо, називають <b>зсувом</b>. Це <b>ключ</b> шифру.</p>
+<p>Зсув 1: А → Б, Б → В, К → Л. Після останньої літери Я абетка починається знову: Я → А.</p>
+<p>Щоб <b>розшифрувати</b>, зсуваємо назад на те саме число.</p>
+<div class="panel"><label>Текст <input id="ct" value="КІТ" autocomplete="off" spellcheck="false" style="width:min(260px,100%)"></label>
+<label>Зсув <input id="ck" type="number" min="1" max="33" value="1" style="width:70px"></label>
+<label><select id="cd"><option value="1">зашифрувати</option><option value="-1">розшифрувати</option></select></label>
+<p>Результат: <span id="co" class="cout"></span></p></div>
+<div class="quiz"><div class="q" data-k="19"></div><div class="q" data-k="20"></div><div class="q" data-k="21"></div><div class="q" data-k="22"></div><div class="q" data-k="23"></div><div class="q" data-k="24"></div><div class="q" data-k="25"></div></div>
+  </section>
+
+  <section><h2><span class="no">5</span> Картинка з клітинок</h2>
+<p>Картинка на екрані складається з дрібних клітинок — <b>пікселів</b>. У найпростішій картинці піксель або чорний, або білий. Чорний — <b>1</b>, білий — <b>0</b>. Кожен рядок картинки — це рядок нулів і одиниць.</p>
+<p>Ось сердечко 8 × 8. Рядки пронумеровано зліва, код кожного рядка — справа.</p>
+<div class="pix"><div class="prow"><span class="rn">1</span><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><code>00000000</code></div><div class="prow"><span class="rn">2</span><i class=""></i><i class="b"></i><i class="b"></i><i class=""></i><i class=""></i><i class="b"></i><i class="b"></i><i class=""></i><code>01100110</code></div><div class="prow"><span class="rn">3</span><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><code>11111111</code></div><div class="prow"><span class="rn">4</span><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><code>11111111</code></div><div class="prow"><span class="rn">5</span><i class=""></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class=""></i><code>01111110</code></div><div class="prow"><span class="rn">6</span><i class=""></i><i class=""></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class=""></i><i class=""></i><code>00111100</code></div><div class="prow"><span class="rn">7</span><i class=""></i><i class=""></i><i class=""></i><i class="b"></i><i class="b"></i><i class=""></i><i class=""></i><i class=""></i><code>00011000</code></div><div class="prow"><span class="rn">8</span><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><code>00000000</code></div></div>
+<p>Тут кожен піксель — 1 біт. Справжні кольорові фото мають мільйони пікселів, і на кожен іде по кілька байтів.</p>
+<h3>Намалюй сам</h3>
+<p>Натискай на клітинки. Справа одразу з'являється код рядка.</p>
+<div class="draw" id="draw"></div>
+<p><button id="dclr" class="ghost">Очистити</button></p>
+<h3>Розгадай картинку за кодом</h3>
+<div class="three"><div class="card"><h3>Картинка А</h3><pre class="codes">11111
+00100
+00100
+00100
+00100</pre></div><div class="card"><h3>Картинка Б</h3><pre class="codes">11111
+10001
+10001
+10001
+10001</pre></div></div>
+<p>Перенеси код у сітку вище (лише перші 5 стовпців, рядки 1–5) і подивись, що вийде.</p>
+<div class="quiz"><div class="q" data-k="26"></div><div class="q" data-k="27"></div><div class="q" data-k="28"></div><div class="q" data-k="29"></div><div class="q" data-k="30"></div><div class="q" data-k="31"></div><div class="q" data-k="32"></div></div>
+  </section>
+
+  <section><h2><span class="no">6</span> Фокус: знайди перевернуту клітинку</h2>
+<p>Дані іноді псуються: подряпався диск, перешкода в Wi-Fi. Як комп'ютер помічає помилку? Ось фокус, який показує ідею.</p>
+<ol class="steps">
+<li>Є картинка 5 × 5 з чорних і білих клітинок.</li>
+<li>До кожного рядка дописуємо ще одну клітинку справа. Правило: у рядку має бути <b>парна</b> кількість чорних (0, 2, 4, 6). Якщо чорних непарно — дописуємо чорну. Якщо парно — білу.</li>
+<li>Так само дописуємо ще один рядок знизу — для стовпців.</li>
+<li>Тепер хтось перевертає <b>одну</b> клітинку. В одному рядку і в одному стовпці стає непарна кількість чорних. Де вони перетинаються — там і перевернута клітинка!</li>
+</ol>
+<p>Дописані клітинки обведено синім пунктиром. Їх називають <b>перевірочними бітами</b>.</p>
+<div class="panel"><p><button id="pnew">Нова картинка</button> <button id="pflip">Перевернути одну (не дивись!)</button></p>
+<div class="par" id="par"></div>
+<p id="pmsg" aria-live="polite">Натисни «Перевернути одну», а потім клацни на клітинку, яку перевернули.</p></div>
+<div class="quiz"><div class="q" data-k="33"></div><div class="q" data-k="34"></div><div class="q" data-k="35"></div><div class="q" data-k="36"></div></div>
+  </section>
+
+  <div class="score" id="score" aria-live="polite">Правильно: 0 з 37</div>
+</div>
+<script>
+const QUIZ = [{"q": "Біт може бути…", "ok": ["MCVEMCVCMCVEMCVCMSVEMCVCRTE="], "show": "MCUyMCVEMCVCMCVEMCVCMSVEMCVCRSUyMDE=", "o": ["0 або 1", "будь-яким числом від 0 до 9", "будь-якою літерою"], "code": ""}, {"q": "Скільки різних станів має одна лампочка? Введи число.", "ok": ["Mg=="], "show": "Mg==", "o": null, "code": ""}, {"q": "Скільки різних комбінацій у двох лампочок? Подивись на картинку і введи число.", "ok": ["NA=="], "show": "NA==", "o": null, "code": ""}, {"q": "Скільки різних комбінацій у трьох лампочок? Введи число.", "ok": ["OA=="], "show": "OA==", "o": null, "code": ""}, {"q": "Скільки бітів в одному байті? Введи число.", "ok": ["OA=="], "show": "OA==", "o": null, "code": ""}, {"q": "Яке число означає код 01010? Введи число.", "ok": ["MTA="], "show": "MTA=", "o": null, "code": ""}, {"q": "Яке число означає код 10011? Введи число.", "ok": ["MTk="], "show": "MTk=", "o": null, "code": ""}, {"q": "Яке число означає код 10000? Введи число.", "ok": ["MTY="], "show": "MTY=", "o": null, "code": ""}, {"q": "Яке число означає код 11111? Введи число.", "ok": ["MzE="], "show": "MzE=", "o": null, "code": ""}, {"q": "Покажи число 6 п'ятьма картками. Введи код з 5 цифр.", "ok": ["MDAxMTA="], "show": "MDAxMTA=", "o": null, "code": ""}, {"q": "Покажи число 13 п'ятьма картками. Введи код з 5 цифр.", "ok": ["MDExMDE="], "show": "MDExMDE=", "o": null, "code": ""}, {"q": "Яке найбільше число можна показати цими 5 картками? Введи число.", "ok": ["MzE="], "show": "MzE=", "o": null, "code": ""}, {"q": "Ми хочемо додати шосту картку зліва. Скільки крапок має бути на ній? Введи число.", "ok": ["MzI="], "show": "MzI=", "o": null, "code": ""}, {"q": "Код 00000 — усі картки перевернуті. Яке це число? Введи число.", "ok": ["MA=="], "show": "MA==", "o": null, "code": ""}, {"q": "Як називають запис числа нулями й одиницями?", "ok": ["JUQwJUI0JUQwJUIyJUQxJTk2JUQwJUI5JUQwJUJBJUQwJUJFJUQwJUIyJUQwJUI4JUQwJUI5JUQwJUJBJUQwJUJFJUQwJUI0"], "show": "JUQwJUI0JUQwJUIyJUQxJTk2JUQwJUI5JUQwJUJBJUQwJUJFJUQwJUIyJUQwJUI4JUQwJUI5JTIwJUQwJUJBJUQwJUJFJUQwJUI0", "o": ["двійковий код", "азбука Морзе", "пароль"], "code": ""}, {"q": "Розшифруй: 15 12 23. Введи слово.", "ok": ["JUQwJUJBJUQxJTk2JUQxJTgy"], "show": "JUQwJUJBJUQxJTk2JUQxJTgy", "o": null, "code": ""}, {"q": "Розшифруй: 21 19 2 19 23. Введи слово.", "ok": ["JUQxJTgwJUQwJUJFJUQwJUIxJUQwJUJFJUQxJTgy"], "show": "JUQxJTgwJUQwJUJFJUQwJUIxJUQwJUJFJUQxJTgy", "o": null, "code": ""}, {"q": "Закодуй слово КОД. Введи три числа через пробіл.", "ok": ["MTUxOTY=", "MTUuMTkuNg=="], "show": "MTUlMjAxOSUyMDY=", "o": null, "code": ""}, {"q": "Таблицю «літера → номер» називають…", "ok": ["JUQwJUJBJUQwJUJFJUQwJUI0JUQxJTgzJUQwJUIyJUQwJUIwJUQwJUJEJUQwJUJEJUQxJThGJUQwJUJD"], "show": "JUQwJUJBJUQwJUJFJUQwJUI0JUQxJTgzJUQwJUIyJUQwJUIwJUQwJUJEJUQwJUJEJUQxJThGJUQwJUJD", "o": ["кодуванням", "алгоритмом", "байтом"], "code": ""}, {"q": "Зсув 1. Зашифруй слово КІТ. Введи результат.", "ok": ["JUQwJUJCJUQxJTk3JUQxJTgz"], "show": "JUQwJTlCJUQwJTg3JUQwJUEz", "o": null, "code": ""}, {"q": "Зсув 3. Зашифруй слово ДІМ. Введи результат.", "ok": ["JUQwJUI2JUQwJUJBJUQwJUJG"], "show": "JUQwJTk2JUQwJTlBJUQwJTlG", "o": null, "code": ""}, {"q": "Зсув 1. Розшифруй слово ЛПЕ. Введи слово.", "ok": ["JUQwJUJBJUQwJUJFJUQwJUI0"], "show": "JUQwJTlBJUQwJTlFJUQwJTk0", "o": null, "code": ""}, {"q": "Зсув 2. На яку літеру заміниться Я? Введи літеру.", "ok": ["JUQwJUIx"], "show": "JUQwJTkx", "o": null, "code": ""}, {"q": "В абетці 33 літери. Зсув 33. Що станеться зі словом СОНЦЕ?", "ok": ["JUQwJUI3JUQwJUIwJUQwJUJCJUQwJUI4JUQxJTg4JUQwJUI4JUQxJTgyJUQxJThDJUQxJTgxJUQxJThGJUQxJTgyJUQwJUI1JUQxJTgxJUQwJUIwJUQwJUJDJUQwJUI1JUQxJTgxJUQwJUJCJUQwJUJFJUQwJUIyJUQwJUJF"], "show": "JUQwJUI3JUQwJUIwJUQwJUJCJUQwJUI4JUQxJTg4JUQwJUI4JUQxJTgyJUQxJThDJUQxJTgxJUQxJThGJTIwJUQxJTgyJUQwJUI1JTIwJUQxJTgxJUQwJUIwJUQwJUJDJUQwJUI1JTIwJUQxJTgxJUQwJUJCJUQwJUJFJUQwJUIyJUQwJUJF", "o": ["залишиться те саме слово", "стане зовсім іншим", "зникне"], "code": ""}, {"q": "Шпигун не знає зсуву. Скільки зсувів, від 1 до 32, йому треба перепробувати, щоб точно знайти правильний? Введи число.", "ok": ["MzI="], "show": "MzI=", "o": null, "code": ""}, {"q": "Комп'ютер перепробує 32 зсуви менше ніж за секунду. Чи надійний шифр Цезаря сьогодні?", "ok": ["JUQwJUJEJUQxJTk2"], "show": "JUQwJUJEJUQxJTk2", "o": ["так", "ні"], "code": ""}, {"q": "Скільки чорних клітинок у рядку 3 сердечка? Введи число.", "ok": ["OA=="], "show": "OA==", "o": null, "code": ""}, {"q": "Який код рядка 7 сердечка? Введи 8 цифр.", "ok": ["MDAwMTEwMDA="], "show": "MDAwMTEwMDA=", "o": null, "code": ""}, {"q": "У картинці 8 × 8 на кожну клітинку — 1 біт. Скільки всього бітів? Введи число.", "ok": ["NjQ="], "show": "NjQ=", "o": null, "code": ""}, {"q": "Скільки це байтів (у байті 8 бітів)? Введи число.", "ok": ["OA=="], "show": "OA==", "o": null, "code": ""}, {"q": "У рядку 1 сітки зафарбуй лише першу і останню клітинки. Який код рядка 1? Введи 8 цифр.", "ok": ["MTAwMDAwMDE="], "show": "MTAwMDAwMDE=", "o": null, "code": ""}, {"q": "Яку літеру видно на картинці А?", "ok": ["JUQxJTgy"], "show": "JUQwJUEy", "o": ["Т", "Н", "П"], "code": ""}, {"q": "Яку літеру видно на картинці Б?", "ok": ["JUQwJUJG"], "show": "JUQwJTlG", "o": ["Т", "Н", "П"], "code": ""}, {"q": "У рядку 3 чорні клітинки. Яку клітинку дописати справа?", "ok": ["JUQxJTg3JUQwJUJFJUQxJTgwJUQwJUJEJUQxJTgz"], "show": "JUQxJTg3JUQwJUJFJUQxJTgwJUQwJUJEJUQxJTgz", "o": ["чорну", "білу"], "code": ""}, {"q": "У рядку 4 чорні клітинки. Яку клітинку дописати справа?", "ok": ["JUQwJUIxJUQxJTk2JUQwJUJCJUQxJTgz"], "show": "JUQwJUIxJUQxJTk2JUQwJUJCJUQxJTgz", "o": ["чорну", "білу"], "code": ""}, {"q": "Після фокусу непарна кількість чорних стала в рядку 2 і в стовпці 4. Де перевернута клітинка?", "ok": ["JUQxJTgwJUQxJThGJUQwJUI0JUQwJUJFJUQwJUJBMi4lRDElODElRDElODIlRDAlQkUlRDAlQjIlRDAlQkYlRDAlQjUlRDElODYlRDElOEM0"], "show": "JUQxJTgwJUQxJThGJUQwJUI0JUQwJUJFJUQwJUJBJTIwMiUyQyUyMCVEMSU4MSVEMSU4MiVEMCVCRSVEMCVCMiVEMCVCRiVEMCVCNSVEMSU4NiVEMSU4QyUyMDQ=", "o": ["рядок 2, стовпець 4", "рядок 4, стовпець 2", "рядок 2, стовпець 2"], "code": ""}, {"q": "Навіщо комп'ютеру перевірочні біти?", "ok": ["JUQxJTg5JUQwJUJFJUQwJUIxJUQwJUJGJUQwJUJFJUQwJUJDJUQxJTk2JUQxJTgyJUQwJUI4JUQxJTgyJUQwJUI4JUQwJUJGJUQwJUJFJUQwJUJDJUQwJUI4JUQwJUJCJUQwJUJBJUQxJTgzJUQwJUIyJUQwJUI0JUQwJUIwJUQwJUJEJUQwJUI4JUQxJTg1"], "show": "JUQxJTg5JUQwJUJFJUQwJUIxJTIwJUQwJUJGJUQwJUJFJUQwJUJDJUQxJTk2JUQxJTgyJUQwJUI4JUQxJTgyJUQwJUI4JTIwJUQwJUJGJUQwJUJFJUQwJUJDJUQwJUI4JUQwJUJCJUQwJUJBJUQxJTgzJTIwJUQwJUIyJTIwJUQwJUI0JUQwJUIwJUQwJUJEJUQwJUI4JUQxJTg1", "o": ["щоб помітити помилку в даних", "щоб картинка була красивішою", "щоб зашифрувати пароль"], "code": ""}];
+const $ = id => document.getElementById(id);
+const KW = /^(for|in|if|elif|else|while|and|or|import|print|input|int)$/;
+function drawCode(cv) {
+  const lines = JSON.parse(cv.dataset.code).split("\n");
+  const fs = 18, lh = 27, pad = 12, dpr = window.devicePixelRatio || 1;
+  const ctx = cv.getContext("2d");
+  const font = `${fs}px Menlo, Consolas, "DejaVu Sans Mono", monospace`;
+  ctx.font = font;
+  const cw = ctx.measureText("M").width;
+  const W = Math.ceil(pad * 2 + cw * (Math.max(...lines.map(l => l.length)) + 4));
+  const H = pad * 2 + lh * lines.length - 6;
+  cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + "px";
+  ctx.scale(dpr, dpr); ctx.font = font; ctx.textBaseline = "top";
+  lines.forEach((ln, i) => {
+    const y = pad + i * lh;
+    ctx.fillStyle = "#9ca3af"; ctx.fillText(String(i + 1).padStart(2), pad, y);
+    let x = pad + cw * 4;
+    for (const t of ln.match(/"[^"]*"|\w+|\s+|./g) || []) {
+      ctx.fillStyle = t[0] === '"' ? "#15803d" : KW.test(t) ? "#7e22ce" : /^\d+$/.test(t) ? "#c2410c" : "#111";
+      ctx.fillText(t, x, y); x += cw * t.length;
+    }
+  });
+}
+document.querySelectorAll("canvas.code").forEach(drawCode);
+const norm = v => v.toLowerCase().replace(/[\s"'«»]/g, "").replace(/,/g, ".").replace(/−/g, "-");
+const enc = v => btoa(encodeURIComponent(v));
+const dec = v => decodeURIComponent(atob(v));
+const esc = v => v.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+let right = 0;
+document.querySelectorAll(".q[data-k]").forEach(el => {
+  const k = +el.dataset.k, t = QUIZ[k];
+  const field = t.o ? `<select id="a${k}" aria-label="Відповідь ${k + 1}"><option value="">вибери</option>${t.o.map(o => `<option>${esc(o)}</option>`).join("")}</select>`
+    : `<input id="a${k}" autocomplete="off" spellcheck="false" aria-label="Відповідь ${k + 1}">`;
+  el.id = "q" + k;
+  el.innerHTML = `<p><b>${k + 1}.</b> ${t.q}</p>${t.code ? `<pre>${esc(t.code)}</pre>` : ""}<div class="ans">${field}<button data-q="${k}">Перевірити</button><span class="mark" id="m${k}"></span></div>`;
+});
+function check(k) {
+  const box = $("q" + k), f = $("a" + k), t = QUIZ[k];
+  if (box.classList.contains("yes") || box.classList.contains("no")) return;
+  if (!f.value.trim()) { f.focus(); return; }
+  const good = t.ok.includes(enc(norm(f.value)));
+  box.classList.add(good ? "yes" : "no");
+  f.disabled = true;
+  box.querySelector("button").disabled = true;
+  $("m" + k).textContent = good ? "✓ Правильно" : `✗ Правильно: ${dec(t.show)}`;
+  if (good) right++;
+  $("score").textContent = `Правильно: ${right} з ${QUIZ.length}`;
+}
+document.addEventListener("click", e => { const b = e.target.closest("button[data-q]"); if (b) check(+b.dataset.q); });
+document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id && /^a\d+$/.test(e.target.id)) check(+e.target.id.slice(1)); });
+
+{
+  const cards = [...document.querySelectorAll(".bc")];
+  const showCards = () => {
+    const bits = cards.map(c => c.classList.contains("off") ? "0" : "1");
+    $("cbin").textContent = bits.join("");
+    $("cnum").textContent = cards.reduce((a, c) => a + (c.classList.contains("off") ? 0 : +c.dataset.v), 0);
+  };
+  cards.forEach(c => c.addEventListener("click", () => { c.classList.toggle("off"); c.setAttribute("aria-pressed", !c.classList.contains("off")); showCards(); }));
+  showCards();
+
+  const AB = "АБВГҐДЕЄЖЗИІЇЙКЛМНОПРСТУФХЦЧШЩЬЮЯ";
+  const cz = () => {
+    let k = Math.round(+$("ck").value) || 0;
+    k = k * +$("cd").value;
+    $("co").textContent = [...$("ct").value.toUpperCase()].map(ch => { const i = AB.indexOf(ch); return i < 0 ? ch : AB[((i + k) % 33 + 33) % 33]; }).join("") || "—";
+  };
+  ["ct", "ck", "cd"].forEach(id => $(id).addEventListener("input", cz)); cz();
+
+  const N = 8, dr = [];
+  for (let r = 0; r < N; r++) {
+    const row = document.createElement("div"); row.className = "prow";
+    row.innerHTML = `<span class="rn">${r + 1}</span>`;
+    const cells = [];
+    for (let c = 0; c < N; c++) {
+      const b = document.createElement("button"); b.setAttribute("aria-label", `рядок ${r + 1}, клітинка ${c + 1}`);
+      b.addEventListener("click", () => { b.classList.toggle("b"); upd(); });
+      row.appendChild(b); cells.push(b);
+    }
+    const code = document.createElement("code"); row.appendChild(code);
+    dr.push({ cells, code }); $("draw").appendChild(row);
+  }
+  const upd = () => dr.forEach(({ cells, code }) => code.textContent = cells.map(b => b.classList.contains("b") ? 1 : 0).join(""));
+  $("dclr").addEventListener("click", () => { dr.forEach(r => r.cells.forEach(b => b.classList.remove("b"))); upd(); });
+  upd();
+
+  let g = [], flipped = null;
+  const P = 6, pbtn = [];
+  for (let i = 0; i < P * P; i++) {
+    const b = document.createElement("button"), r = Math.floor(i / P), c = i % P;
+    b.setAttribute("aria-label", `рядок ${r + 1}, стовпець ${c + 1}`);
+    if (r === P - 1 || c === P - 1) b.classList.add("chk");
+    b.addEventListener("click", () => {
+      if (!flipped) { $("pmsg").textContent = "Спершу натисни «Перевернути одну»."; return; }
+      if (r === flipped[0] && c === flipped[1]) { b.classList.add("found"); $("pmsg").textContent = `✓ Знайшов! Перевернули клітинку: рядок ${r + 1}, стовпець ${c + 1}.`; flipped = null; }
+      else $("pmsg").textContent = "✗ Не ця. Порахуй чорні в кожному рядку і стовпці: де їх непарно?";
+    });
+    pbtn.push(b); $("par").appendChild(b);
+  }
+  const paint = () => pbtn.forEach((b, i) => b.classList.toggle("b", g[Math.floor(i / P)][i % P] === 1));
+  const fresh = () => {
+    g = Array.from({ length: P }, () => Array(P).fill(0));
+    for (let r = 0; r < P - 1; r++) for (let c = 0; c < P - 1; c++) g[r][c] = Math.random() < .45 ? 1 : 0;
+    for (let r = 0; r < P - 1; r++) g[r][P - 1] = g[r].slice(0, P - 1).reduce((a, x) => a + x, 0) % 2;
+    for (let c = 0; c < P; c++) g[P - 1][c] = g.slice(0, P - 1).reduce((a, row) => a + row[c], 0) % 2;
+    flipped = null; pbtn.forEach(b => b.classList.remove("found")); paint();
+    $("pmsg").textContent = "Натисни «Перевернути одну», а потім клацни на клітинку, яку перевернули.";
+  };
+  $("pnew").addEventListener("click", fresh);
+  $("pflip").addEventListener("click", () => {
+    if (flipped) { $("pmsg").textContent = "Одну вже перевернуто. Знайди її або натисни «Нова картинка»."; return; }
+    pbtn.forEach(b => b.classList.remove("found"));
+    const r = Math.floor(Math.random() * (P - 1)), c = Math.floor(Math.random() * (P - 1));
+    g[r][c] ^= 1; flipped = [r, c]; paint();
+    $("pmsg").textContent = "Готово, одну клітинку перевернуто. Яку?";
+  });
+  fresh();
+}
+
+</script>
+</body>
+</html>
