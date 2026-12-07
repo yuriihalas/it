@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Безпека акаунта: додатково · 7-А</title>
+<style>
+  * { box-sizing: border-box; }
+  :root { --a: #0f766e; --a2: #ecfdf5; }
+  body { margin: 0; background: #e9ecef; color: #111; font: 19px/1.4 "Segoe UI", Roboto, Arial, sans-serif; }
+  .sheet { max-width: 1120px; margin: 12px auto; background: #fff; border: 1px solid #c9ced3; padding: 14px 24px 18px; }
+  section { margin-top: 20px; }
+  h1 { font-size: 30px; margin: 0 0 8px; text-wrap: balance; }
+  h1 span { font-weight: 400; color: #555; font-size: 19px; }
+  h2 { font-size: 23px; margin: 0 0 8px; color: var(--a); border-bottom: 3px solid var(--a); padding-bottom: 2px; text-wrap: balance; }
+  h2 .no { display: inline-block; background: var(--a); color: #fff; border-radius: 50%; width: 1.6em; line-height: 1.6em; text-align: center; font-size: 19px; margin-right: 4px; }
+  h3 { margin: 0 0 4px; font-size: 20px; color: var(--a); }
+  p { margin: 0 0 8px; }
+  ol, ul { margin: 0 0 8px; padding-left: 1.4em; } li { margin-bottom: 3px; }
+  code { font-family: Consolas, "Courier New", monospace; font-weight: 700; background: #f1f3f5; padding: 0 3px; border-radius: 3px; }
+  pre { font-family: Consolas, Menlo, "Courier New", monospace; font-weight: 700; font-size: 17px; line-height: 1.4; background: #f4f6f9; border-left: 6px solid var(--a); border-radius: 4px; padding: 10px 12px; margin: 4px 0 10px; overflow-x: auto; }
+  pre.out { background: #f3faf4; border-left-color: #1a7f37; color: #14532d; }
+  .q pre { font-size: 16px; padding: 4px 8px; margin: 0 0 6px; }
+  .big { background: #fff6dd; border-left: 5px solid #c79100; padding: 8px 12px; }
+  .star { background: #eef8ee; border-left: 5px solid #1a7f37; padding: 6px 12px; margin-top: 8px; }
+  .rule { background: var(--a2); border-left: 5px solid var(--a); padding: 8px 12px; }
+  .ok { color: #1a7f37; } .bad { color: #b42318; }
+  .three { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+  .card { border: 2px solid #d5dae0; border-radius: 10px; padding: 8px 12px; } .card p { margin: 0; font-size: 18px; }
+  .wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; margin: 0 0 10px; font-size: 18px; }
+  td, th { border: 1px solid #c9ced3; padding: 4px 9px; text-align: left; vertical-align: top; }
+  th { background: #eef2f6; }
+  .num td { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  canvas.code { display: block; max-width: 100%; background: #f4f6f9; border-left: 6px solid var(--a); border-radius: 4px; margin: 4px 0 10px; }
+  .shot { display: block; max-width: 760px; width: 100%; height: auto; border: 1px solid #d5dae0; border-radius: 6px; margin: 4px 0 10px; }
+  button { font: inherit; font-size: 17px; padding: 4px 12px; border: 2px solid var(--a); border-radius: 5px; background: var(--a); color: #fff; font-weight: 700; cursor: pointer; }
+  .q button, button.ghost { background: #fff; color: var(--a); }
+  button:disabled { opacity: .55; cursor: default; }
+  button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #f5b400; outline-offset: 1px; }
+  .quiz { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 8px; margin-bottom: 4px; }
+  .q { border: 1px solid #d5dae0; border-radius: 6px; padding: 8px 12px; min-width: 0; }
+  .q p { margin-bottom: 6px; }
+  .ans { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  input { font: 700 19px Consolas, "Courier New", monospace; width: 9em; max-width: 100%; padding: 4px 8px; border: 2px solid #9aa4ae; border-radius: 5px; }
+  select { font: 700 17px "Segoe UI", Arial, sans-serif; padding: 5px 6px; border: 2px solid #9aa4ae; border-radius: 6px; background: #fff; color: #111; max-width: 100%; cursor: pointer; }
+  .q.yes { border-color: #1a7f37; background: #f3faf4; }
+  .q.no { border-color: #b42318; background: #fdf3f2; }
+  .mark { font-weight: 700; }
+  .q.yes .mark { color: #1a7f37; } .q.no .mark { color: #b42318; }
+  .game { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: end; margin-bottom: 10px; }
+  .game label { display: flex; flex-direction: column; font-size: 17px; font-weight: 700; }
+  .bugs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+  .bug { border: 2px dashed #9aa4ae; border-radius: 8px; padding: 4px 12px; font-weight: 700; color: #666; }
+  .bug.on { border-style: solid; border-color: #1a7f37; background: #f3faf4; color: #1a7f37; }
+  .gm { font-weight: 700; min-height: 1.4em; }
+  .score { position: sticky; bottom: 0; background: #fff; border-top: 3px solid var(--a); padding: 6px 0; font-weight: 700; font-size: 21px; margin-top: 14px; }
+  @media (max-width: 600px) { .sheet { padding: 10px 14px; margin: 0; } h1 { font-size: 25px; } }
+
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 10px; margin-bottom: 10px; }
+  .layers { display: grid; gap: 6px; max-width: 760px; margin: 6px 0 12px; }
+  .layers div { border: 2px solid #9aa4ae; border-radius: 10px; padding: 8px 14px; text-align: center; font-weight: 700; }
+  .layers small { display: block; font-weight: 400; font-size: 16px; }
+  .layers .os { border-color: var(--a); background: var(--a2); border-width: 3px; }
+  .layers .arr { border: 0; padding: 0; color: #666; font-size: 18px; line-height: 1; }
+  .rep { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 8px; }
+  .rep label { display: block; font-weight: 700; font-size: 17px; }
+  .rep input { width: 100%; font-family: "Segoe UI", Arial, sans-serif; font-size: 18px; }
+  #rsum { border: 3px solid #1a7f37; background: #f3faf4; border-radius: 10px; padding: 10px 14px; font-weight: 700; margin-top: 8px; }
+  kbd { font: 700 16px Consolas, monospace; border: 2px solid #9aa4ae; border-bottom-width: 3px; border-radius: 5px; padding: 0 5px; background: #fff; }
+  .steps { counter-reset: s; list-style: none; padding-left: 0; }
+  .steps > li { counter-increment: s; position: relative; padding-left: 2.2em; margin-bottom: 8px; }
+  .steps > li::before { content: counter(s); position: absolute; left: 0; top: 0; background: var(--a); color: #fff; border-radius: 50%; width: 1.6em; line-height: 1.6em; text-align: center; font-weight: 700; font-size: 16px; }
+  .gseq { font: 700 17px Consolas, monospace; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <h1>Безпека акаунта: додатково <span>· 7-А · додатково</span></h1>
+<style>
+.fig { width: 100%; height: auto; display: block; max-width: 760px; margin: 8px 0 12px; background: #fff; border: 2px solid #d5dae0; border-radius: 8px; }
+.panel { border: 2px solid #d5dae0; border-radius: 10px; padding: 10px 14px; background: #f8fafc; margin: 8px 0 12px; }
+.sess { list-style: none; padding: 0; margin: 6px 0; }
+.sess li { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; border: 2px solid #d5dae0; border-radius: 8px; padding: 6px 10px; margin-bottom: 6px; background: #fff; }
+.sess li span.t { flex: 1 1 200px; }
+.sess li.me { border-color: #1a7f37; }
+.perm { border-collapse: collapse; width: auto; max-width: 100%; font-size: 17px; }
+.perm th, .perm td { text-align: center; padding: 4px 6px; }
+.perm td:first-child, .perm th:first-child { text-align: left; }
+.perm .pm { font-size: 15px; font-weight: 700; }
+.perm input { width: 22px; height: 22px; padding: 0; }
+.perm tr.yes td { background: #f3faf4; } .perm tr.no td { background: #fdf3f2; }
+.sorter { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr)); gap: 8px; }
+.sc { border: 2px solid #d5dae0; border-radius: 10px; padding: 8px 12px; background: #fff; }
+.sc p { margin: 0 0 6px; }
+.sc .bt { display: flex; flex-wrap: wrap; gap: 6px; }
+.sc.yes { border-color: #1a7f37; background: #f3faf4; } .sc.no { border-color: #b42318; background: #fdf3f2; }
+.sc .why { font-size: 17px; font-weight: 700; margin-top: 6px; }
+.leak { border: 3px solid #c0392b; border-radius: 10px; padding: 8px 12px; background: #fff8f7; margin: 8px 0 12px; }
+.photo { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 10px; align-items: start; margin: 8px 0 12px; }
+.meta { border: 2px solid #d5dae0; border-radius: 10px; padding: 8px 12px; background: #f8fafc; }
+.meta p { margin: 0 0 4px; }
+</style>
+<p class="big">Додаткова сторінка про безпеку акаунта. Тут 11 коротких розділів: сейф для паролів, вхід без пароля, що робити, якщо акаунт зламали, дозволи застосунків, обман у повідомленнях, публічний Wi-Fi, витоки, фото і кукі. Прочитай теорію в розділі й відповідай на питання під нею. Розділи можна робити в будь-якому порядку.</p>
+
+  <section><h2><span class="no">1</span> Менеджер паролів</h2>
+<p>Для кожного акаунта потрібен свій пароль. Запам'ятати двадцять довгих паролів важко. Тому є <b>менеджер паролів</b> — програма-сейф, яка зберігає всі твої паролі.</p>
+<p>Сейф відкривається одним головним паролем. Його називають <b>майстер-паролем</b>. Цей пароль знаєш лише ти. Фірма, що зробила менеджер, його не знає і не зберігає. Тому, якщо ти забудеш майстер-пароль, ніхто не відкриє сейф.</p>
+<p>Що ще вміє менеджер:</p>
+<ul><li>сам <b>створює</b> довгі випадкові паролі, наприклад <code>k7#Vq9!mZ2@x</code>;</li>
+<li>сам <b>підставляє</b> пароль на сторінці входу. Він робить це лише на сайті з тією самою адресою, для якої пароль збережено. На підробленому сайті з іншою адресою менеджер пароль не підставить.</li></ul>
+<svg class="fig" viewBox="0 0 520 300" role="img" aria-label="Менеджер паролів на телефоні. Ліворуч: вхід у сейф майстер-паролем. Праворуч: список паролів до пошти, гри, YouTube і журналу та кнопка, що створює новий випадковий пароль.">
+<rect x="16" y="10" width="196" height="280" rx="18" fill="#2b2f36"/><rect x="25" y="32" width="178" height="236" rx="4" fill="#fff"/><rect x="96.0" y="19" width="36" height="5" rx="2.5" fill="#55606b"/><path d="M102.8 98 v-9.600000000000001 a11.200000000000001 11.200000000000001 0 0 1 22.400000000000002 0 v9.600000000000001" fill="none" stroke="#1d4f9a" stroke-width="4.16"/><rect x="98.0" y="98" width="32.0" height="24.0" rx="4.0" fill="#1d4f9a"/><text x="114" y="64" font-size="17" font-weight="700" text-anchor="middle">Сейф паролів</text><text x="114" y="140" font-size="14" text-anchor="middle" fill="#444">Майстер-пароль</text><rect x="36" y="150" width="156" height="32" rx="5" fill="#f6f8fa" stroke="#9aa4ae"/><text x="114" y="172" font-size="16" text-anchor="middle">••••••••••••</text><rect x="56" y="196" width="116" height="34" rx="17" fill="#1d4f9a"/><text x="114" y="219" font-size="16" font-weight="700" text-anchor="middle" fill="#fff">Відкрити</text>
+<path d="M222 150 h56" stroke="#2f6fd6" stroke-width="4"/><path d="M290 150 l-14 -9 v18 z" fill="#2f6fd6"/>
+<rect x="304" y="10" width="200" height="280" rx="18" fill="#2b2f36"/><rect x="313" y="32" width="182" height="236" rx="4" fill="#fff"/><rect x="386.0" y="19" width="36" height="5" rx="2.5" fill="#55606b"/><text x="404" y="56" font-size="16" font-weight="700" text-anchor="middle">Мої паролі</text><rect x="322" y="68" width="164" height="32" rx="5" fill="#f6f8fa" stroke="#d5dae0"/><text x="330" y="89" font-size="14" font-weight="700">пошта</text><text x="478" y="90" font-size="14" text-anchor="end" fill="#555">••••••••</text><rect x="322" y="106" width="164" height="32" rx="5" fill="#f6f8fa" stroke="#d5dae0"/><text x="330" y="127" font-size="14" font-weight="700">гра</text><text x="478" y="128" font-size="14" text-anchor="end" fill="#555">••••••••</text><rect x="322" y="144" width="164" height="32" rx="5" fill="#f6f8fa" stroke="#d5dae0"/><text x="330" y="165" font-size="14" font-weight="700">YouTube</text><text x="478" y="166" font-size="14" text-anchor="end" fill="#555">••••••••</text><rect x="322" y="182" width="164" height="32" rx="5" fill="#f6f8fa" stroke="#d5dae0"/><text x="330" y="203" font-size="14" font-weight="700">журнал</text><text x="478" y="204" font-size="14" text-anchor="end" fill="#555">••••••••</text><rect x="322" y="224" width="164" height="38" rx="5" fill="#e6f4ea" stroke="#1a7f37"/><text x="404" y="239" font-size="12" text-anchor="middle" fill="#1a7f37">новий пароль:</text><text x="404" y="256" font-size="14" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">k7#Vq9!mZ2@x</text>
+</svg>
+<div class="quiz"><div class="q" data-k="0"></div><div class="q" data-k="1"></div><div class="q" data-k="2"></div><div class="q" data-k="3"></div><div class="q" data-k="4"></div></div>
+  </section>
+
+  <section><h2><span class="no">2</span> Ключ доступу: вхід без пароля</h2>
+<p><b>Ключ доступу</b> (англійською passkey) — спосіб увійти в акаунт без пароля. Ти прикладаєш палець, показуєш обличчя або вводиш PIN-код свого телефона. І вже ввійшов.</p>
+<p>Ключ складається з двох частин:</p>
+<ul><li><b>секретна частина</b> лежить лише в твоєму телефоні чи комп'ютері і нікуди не передається;</li>
+<li><b>відкрита частина</b> зберігається на сайті. Нею сайт лише перевіряє, що до нього прийшов власник секретної частини.</li></ul>
+<p>Відбиток пальця чи обличчя не виходять із телефона. Телефон сам перевіряє, що це ти, і каже сайту лише «так, це власник».</p>
+<p>Кожен ключ прив'язаний до адреси сайту. На підробленому сайті з іншою адресою ключ просто не спрацює. Вигадувати і пам'ятати нічого не треба.</p>
+<svg class="fig" viewBox="0 0 520 290" role="img" aria-label="Вхід ключем доступу. Телефон питає: увійти на example.com? Прикладіть палець. Секретна частина ключа лишається в телефоні. Сайт зберігає лише відкриту частину.">
+<rect x="16" y="10" width="186" height="270" rx="18" fill="#2b2f36"/><rect x="25" y="32" width="168" height="226" rx="4" fill="#fff"/><rect x="91.0" y="19" width="36" height="5" rx="2.5" fill="#55606b"/><text x="109" y="60" font-size="15" font-weight="700" text-anchor="middle">Увійти на</text><text x="109" y="80" font-size="15" font-weight="700" text-anchor="middle">example.com?</text><text x="109" y="104" font-size="13" text-anchor="middle" fill="#444">ключ доступу</text><path d="M103 178 a6 6 0 0 1 12 0 v2" fill="none" stroke="#1d4f9a" stroke-width="3" stroke-linecap="round"/><path d="M96 178 a13 13 0 0 1 26 0 v4" fill="none" stroke="#1d4f9a" stroke-width="3" stroke-linecap="round"/><path d="M89 178 a20 20 0 0 1 40 0 v6" fill="none" stroke="#1d4f9a" stroke-width="3" stroke-linecap="round"/><path d="M82 178 a27 27 0 0 1 54 0 v9" fill="none" stroke="#1d4f9a" stroke-width="3" stroke-linecap="round"/><text x="109" y="226" font-size="13" text-anchor="middle" fill="#444">Приклади палець</text>
+<g transform="translate(232 214)"><circle cx="10" cy="10" r="9" fill="none" stroke="#c99a00" stroke-width="4"/><path d="M19 10 h28 v8 M38 10 v6" stroke="#c99a00" stroke-width="4" fill="none"/></g>
+<text x="230" y="250" font-size="14" font-weight="700" fill="#6b5100">секретна частина —</text>
+<text x="230" y="268" font-size="14" font-weight="700" fill="#6b5100">лише в телефоні</text>
+<rect x="352" y="40" width="150" height="150" rx="8" fill="#eaf3ff" stroke="#2f6fd6" stroke-width="3"/>
+<rect x="352" y="40" width="150" height="26" rx="8" fill="#2f6fd6"/><text x="427" y="59" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">example.com</text>
+<path d="M372 90 h110 M372 112 h110 M372 134 h110" stroke="#9fc0ef" stroke-width="3"/>
+<g transform="translate(400 150)"><circle cx="8" cy="8" r="7" fill="none" stroke="#2f6fd6" stroke-width="3"/><path d="M15 8 h24" stroke="#2f6fd6" stroke-width="3"/></g>
+<text x="427" y="212" font-size="14" font-weight="700" text-anchor="middle" fill="#1d4f9a">відкрита частина</text>
+<text x="427" y="230" font-size="14" font-weight="700" text-anchor="middle" fill="#1d4f9a">— на сайті</text>
+<path d="M212 120 C 260 100, 300 100, 344 112" fill="none" stroke="#1a7f37" stroke-width="3" stroke-dasharray="8 5"/><path d="M346 113 l-14 -2 l7 -11 z" fill="#1a7f37"/>
+<text x="276" y="92" font-size="13" text-anchor="middle" fill="#1a7f37">лише «так, це я»</text>
+</svg>
+<div class="quiz"><div class="q" data-k="5"></div><div class="q" data-k="6"></div><div class="q" data-k="7"></div><div class="q" data-k="8"></div><div class="q" data-k="9"></div></div>
+  </section>
+
+  <section><h2><span class="no">3</span> Якщо забув пароль: відновлення</h2>
+<p>Повернути доступ до акаунта допомагають три речі. Їх додають у налаштуваннях акаунта заздалегідь, поки все добре:</p>
+<div class="wrap"><table><tr><th>Що</th><th>Як допомагає</th></tr>
+<tr><td><b>пошта для відновлення</b></td><td>на неї приходить лист із посиланням, щоб задати новий пароль</td></tr>
+<tr><td><b>номер телефона</b></td><td>на нього приходить SMS із кодом. Номер має бути той, яким ти зараз користуєшся</td></tr>
+<tr><td><b>резервні коди</b></td><td>сайт один раз видає список кодів. Кожен код спрацьовує лише один раз. Вони рятують, коли телефона немає під рукою</td></tr></table></div>
+<p>Резервні коди зберігають у менеджері паролів або роздруковують і ховають удома. Їх нікому не показують: хто має код, той може увійти.</p>
+<svg class="fig" style="max-width:520px" viewBox="0 0 440 290" role="img" aria-label="Аркуш з 10 резервними кодами. Три з них закреслені червоним, бо їх уже використали."><rect x="16" y="10" width="408" height="270" rx="6" fill="#fffef6" stroke="#9aa4ae" stroke-width="2"/><text x="220" y="40" font-size="17" font-weight="700" text-anchor="middle">Резервні коди акаунта</text><text x="220" y="62" font-size="13" text-anchor="middle" fill="#555">Кожен код спрацьовує лише один раз</text><text x="50" y="100" font-size="19" font-family="Consolas, monospace" font-weight="700">1. 4821 9037</text><path d="M46 93 h152" stroke="#c0392b" stroke-width="3"/><text x="240" y="100" font-size="19" font-family="Consolas, monospace" font-weight="700">2. 7310 2264</text><text x="50" y="138" font-size="19" font-family="Consolas, monospace" font-weight="700">3. 5096 1873</text><text x="240" y="138" font-size="19" font-family="Consolas, monospace" font-weight="700">4. 2648 7715</text><path d="M236 131 h152" stroke="#c0392b" stroke-width="3"/><text x="50" y="176" font-size="19" font-family="Consolas, monospace" font-weight="700">5. 9182 4430</text><text x="240" y="176" font-size="19" font-family="Consolas, monospace" font-weight="700">6. 3357 0691</text><text x="50" y="214" font-size="19" font-family="Consolas, monospace" font-weight="700">7. 6024 8159</text><path d="M46 207 h152" stroke="#c0392b" stroke-width="3"/><text x="240" y="214" font-size="19" font-family="Consolas, monospace" font-weight="700">8. 1479 3326</text><text x="50" y="252" font-size="19" font-family="Consolas, monospace" font-weight="700">9. 8813 5042</text><text x="240" y="252" font-size="19" font-family="Consolas, monospace" font-weight="700">10. 0265 9978</text></svg>
+<div class="quiz"><div class="q" data-k="10"></div><div class="q" data-k="11"></div><div class="q" data-k="12"></div><div class="q" data-k="13"></div></div>
+  </section>
+
+  <section><h2><span class="no">4</span> Акаунт зламали: що робити</h2>
+<p><b>Ознаки, що акаунт зламали:</b></p>
+<ul><li>прийшов лист «Новий вхід у твій акаунт», а ти не входив;</li>
+<li>друзі отримують від тебе дивні повідомлення, яких ти не надсилав;</li>
+<li>твій пароль раптом не підходить;</li>
+<li>змінилися ім'я, фото чи пошта акаунта;</li>
+<li>у списку входів є пристрій, якого в тебе немає.</li></ul>
+<p><b>Що робити, по черзі:</b></p>
+<ol class="steps">
+<li><b>Змінити пароль.</b> Новий, довгий, ніде раніше не використаний. Якщо увійти вже не вдається — натиснути на сторінці входу «Забули пароль?».</li>
+<li><b>Вийти з усіх інших пристроїв.</b> Так злодія викине з акаунта.</li>
+<li><b>Увімкнути код з телефона</b> під час входу (двофакторну перевірку).</li>
+<li><b>Перевірити пошту і телефон для відновлення.</b> Злодій міг замінити їх на свої.</li>
+<li><b>Попередити друзів.</b> Злодій міг писати їм від твого імені.</li>
+<li>Якщо цей пароль був і на інших сайтах — <b>змінити його й там</b>.</li></ol>
+<h3>Де ти зараз увійшов</h3>
+<p><b>Сесія</b> — це вхід в акаунт на одному пристрої. Поки ти не натиснув «Вийти», сайт пам'ятає, що на цьому пристрої вже ввійшли. У налаштуваннях акаунта є список сесій: пристрій, програма, місто, час. Кнопка <b>«Вийти з усіх інших пристроїв»</b> закриває всі сесії, крім тієї, де ти зараз. Але пароль вона не змінює.</p>
+<div class="panel"><p><b>Акаунт kit_master — активні сесії: <span id="sn"></span></b></p>
+<ul class="sess" id="sess"></ul>
+<p><button id="sall">Вийти з усіх інших пристроїв</button> <button id="sreset" class="ghost">Показати як було</button></p></div>
+<div class="quiz"><div class="q" data-k="14"></div><div class="q" data-k="15"></div><div class="q" data-k="16"></div><div class="q" data-k="17"></div><div class="q" data-k="18"></div><div class="q" data-k="19"></div><div class="q" data-k="20"></div></div>
+  </section>
+
+  <section><h2><span class="no">5</span> Дозволи застосунків</h2>
+<p>Застосунок на телефоні питає <b>дозвіл</b>, коли хоче щось із цього:</p>
+<div class="wrap"><table><tr><th></th><th>Дозвіл</th><th>Що застосунок отримує</th></tr>
+<tr><td>📷</td><td><b>камера</b></td><td>бачить те, що бачить камера</td></tr>
+<tr><td>🎤</td><td><b>мікрофон</b></td><td>чує все, що звучить поруч</td></tr>
+<tr><td>📍</td><td><b>геолокація</b></td><td>знає, де ти зараз</td></tr>
+<tr><td>👥</td><td><b>контакти</b></td><td>бачить імена й номери всіх, хто є в телефоні</td></tr>
+<tr><td>🖼️</td><td><b>фото</b></td><td>бачить твою галерею</td></tr></table></div>
+<p class="rule"><b>Правило:</b> дозвіл дають, лише якщо без нього не працює головне, що робить застосунок. Решту — «Заборонити».</p>
+<p>Для геолокації є ще варіант <b>«Лише під час використання»</b>. Тоді застосунок знає, де ти, тільки поки він відкритий на екрані.</p>
+<div class="wrap"><table><tr><th>Застосунок</th><th>Що робить</th></tr>
+<tr><td><b>Калькулятор</b></td><td>рахує числа</td></tr><tr><td><b>Навігатор</b></td><td>показує, де ти на карті, і веде маршрутом</td></tr><tr><td><b>Диктофон</b></td><td>зберігає твій голос у звуковий файл</td></tr><tr><td><b>Сканер QR-кодів</b></td><td>читає QR-код через камеру</td></tr><tr><td><b>Відеодзвінки</b></td><td>показує тебе співрозмовнику і передає твій голос</td></tr><tr><td><b>Фоторедактор</b></td><td>змінює фото, які вже є в галереї</td></tr><tr><td><b>Гра «Кубики»</b></td><td>головоломка, працює без інтернету</td></tr></table></div>
+<h3>Тренажер: які дозволи дати?</h3>
+<p>Постав галочки лише там, без чого застосунок не зробить свою головну справу. Потім натисни «Перевірити дозволи».</p>
+<p>📷 камера · 🎤 мікрофон · 📍 геолокація · 👥 контакти · 🖼️ фото</p>
+<div class="wrap"><table class="perm" id="perm"><tr><th>Застосунок</th><th title="камера">📷</th><th title="мікрофон">🎤</th><th title="геолокація">📍</th><th title="контакти">👥</th><th title="фото">🖼️</th></tr><tr data-a="0"><td>Калькулятор<div class="pm"></div></td><td><input type="checkbox" data-p="cam" aria-label="Калькулятор: камера"></td><td><input type="checkbox" data-p="mic" aria-label="Калькулятор: мікрофон"></td><td><input type="checkbox" data-p="geo" aria-label="Калькулятор: геолокація"></td><td><input type="checkbox" data-p="con" aria-label="Калькулятор: контакти"></td><td><input type="checkbox" data-p="pho" aria-label="Калькулятор: фото"></td></tr><tr data-a="1"><td>Навігатор<div class="pm"></div></td><td><input type="checkbox" data-p="cam" aria-label="Навігатор: камера"></td><td><input type="checkbox" data-p="mic" aria-label="Навігатор: мікрофон"></td><td><input type="checkbox" data-p="geo" aria-label="Навігатор: геолокація"></td><td><input type="checkbox" data-p="con" aria-label="Навігатор: контакти"></td><td><input type="checkbox" data-p="pho" aria-label="Навігатор: фото"></td></tr><tr data-a="2"><td>Диктофон<div class="pm"></div></td><td><input type="checkbox" data-p="cam" aria-label="Диктофон: камера"></td><td><input type="checkbox" data-p="mic" aria-label="Диктофон: мікрофон"></td><td><input type="checkbox" data-p="geo" aria-label="Диктофон: геолокація"></td><td><input type="checkbox" data-p="con" aria-label="Диктофон: контакти"></td><td><input type="checkbox" data-p="pho" aria-label="Диктофон: фото"></td></tr><tr data-a="3"><td>Сканер QR-кодів<div class="pm"></div></td><td><input type="checkbox" data-p="cam" aria-label="Сканер QR-кодів: камера"></td><td><input type="checkbox" data-p="mic" aria-label="Сканер QR-кодів: мікрофон"></td><td><input type="checkbox" data-p="geo" aria-label="Сканер QR-кодів: геолокація"></td><td><input type="checkbox" data-p="con" aria-label="Сканер QR-кодів: контакти"></td><td><input type="checkbox" data-p="pho" aria-label="Сканер QR-кодів: фото"></td></tr><tr data-a="4"><td>Відеодзвінки<div class="pm"></div></td><td><input type="checkbox" data-p="cam" aria-label="Відеодзвінки: камера"></td><td><input type="checkbox" data-p="mic" aria-label="Відеодзвінки: мікрофон"></td><td><input type="checkbox" data-p="geo" aria-label="Відеодзвінки: геолокація"></td><td><input type="checkbox" data-p="con" aria-label="Відеодзвінки: контакти"></td><td><input type="checkbox" data-p="pho" aria-label="Відеодзвінки: фото"></td></tr><tr data-a="5"><td>Фоторедактор<div class="pm"></div></td><td><input type="checkbox" data-p="cam" aria-label="Фоторедактор: камера"></td><td><input type="checkbox" data-p="mic" aria-label="Фоторедактор: мікрофон"></td><td><input type="checkbox" data-p="geo" aria-label="Фоторедактор: геолокація"></td><td><input type="checkbox" data-p="con" aria-label="Фоторедактор: контакти"></td><td><input type="checkbox" data-p="pho" aria-label="Фоторедактор: фото"></td></tr><tr data-a="6"><td>Гра «Кубики»<div class="pm"></div></td><td><input type="checkbox" data-p="cam" aria-label="Гра «Кубики»: камера"></td><td><input type="checkbox" data-p="mic" aria-label="Гра «Кубики»: мікрофон"></td><td><input type="checkbox" data-p="geo" aria-label="Гра «Кубики»: геолокація"></td><td><input type="checkbox" data-p="con" aria-label="Гра «Кубики»: контакти"></td><td><input type="checkbox" data-p="pho" aria-label="Гра «Кубики»: фото"></td></tr></table></div>
+<p><button id="pchk">Перевірити дозволи</button> <span id="pres" class="gm"></span></p>
+<div class="quiz"><div class="q" data-k="21"></div><div class="q" data-k="22"></div><div class="q" data-k="23"></div><div class="q" data-k="24"></div><div class="q" data-k="25"></div></div>
+  </section>
+
+  <section><h2><span class="no">6</span> Обман у повідомленнях</h2>
+<p><b>Соціальна інженерія</b> — обман, коли злодій не ламає комп'ютер. Він змушує людину <b>саму</b> віддати пароль, код, гроші чи особисті дані.</p>
+<div class="wrap"><table><tr><th>Ознака обману</th><th>Як звучить</th></tr>
+<tr><td><b>поспіх</b></td><td>«Терміново!», «Лише 10 хвилин!»</td></tr>
+<tr><td><b>страх</b></td><td>«Акаунт заблокують», «Тебе видалять»</td></tr>
+<tr><td><b>занадто добре</b></td><td>«Ти виграв!», «Безкоштовно!» — хоча ти ніде не брав участі</td></tr>
+<tr><td><b>прохання</b></td><td>просять пароль, код з SMS, гроші, фото документа чи домашню адресу</td></tr>
+<tr><td><b>незнайомий відправник</b></td><td>новий номер, «друг» з іншого акаунта, чуже посилання</td></tr></table></div>
+<p class="rule"><b>Правило:</b> перевір іншим шляхом. Друг просить гроші з нового номера — подзвони йому на старий, відомий номер. Справжня служба підтримки ніколи не просить пароль чи код з SMS.</p>
+<h3>Сортувальник: звичайне чи обман?</h3>
+<p>Прочитай повідомлення й натисни одну з двох кнопок.</p>
+<div class="sorter" id="sorter"><div class="sc" data-i="0"><p><b>1.</b> «Вітаємо! Ти виграв новий смартфон. Оплати лише доставку — 99 грн за посиланням».</p><div class="bt"><button class="ghost" data-v="звичайне">Звичайне</button><button class="ghost" data-v="обман">Обман</button></div><div class="why"></div></div><div class="sc" data-i="1"><p><b>2.</b> Повідомлення з незнайомого номера: «Привіт, це я, твій друг. Загубив телефон. Терміново скинь 500 грн на картку».</p><div class="bt"><button class="ghost" data-v="звичайне">Звичайне</button><button class="ghost" data-v="обман">Обман</button></div><div class="why"></div></div><div class="sc" data-i="2"><p><b>3.</b> «Служба підтримки гри: підтверди акаунт — надішли нам код з SMS».</p><div class="bt"><button class="ghost" data-v="звичайне">Звичайне</button><button class="ghost" data-v="обман">Обман</button></div><div class="why"></div></div><div class="sc" data-i="3"><p><b>4.</b> Мама пише зі свого звичайного номера: «Я затримуюсь. Обід у холодильнику».</p><div class="bt"><button class="ghost" data-v="звичайне">Звичайне</button><button class="ghost" data-v="обман">Обман</button></div><div class="why"></div></div><div class="sc" data-i="4"><p><b>5.</b> «Твій акаунт заблокують через 10 хвилин! Увійди тут: insta-help-login.xyz».</p><div class="bt"><button class="ghost" data-v="звичайне">Звичайне</button><button class="ghost" data-v="обман">Обман</button></div><div class="why"></div></div><div class="sc" data-i="5"><p><b>6.</b> Незнайомець у грі: «Дам рідкісний скін, якщо скажеш свій логін і пароль».</p><div class="bt"><button class="ghost" data-v="звичайне">Звичайне</button><button class="ghost" data-v="обман">Обман</button></div><div class="why"></div></div><div class="sc" data-i="6"><p><b>7.</b> Шкільна бібліотека нагадує: «Книжку треба повернути до п'ятниці».</p><div class="bt"><button class="ghost" data-v="звичайне">Звичайне</button><button class="ghost" data-v="обман">Обман</button></div><div class="why"></div></div><div class="sc" data-i="7"><p><b>8.</b> «Ти пройшов відбір у модельну агенцію! Надішли своє фото і домашню адресу».</p><div class="bt"><button class="ghost" data-v="звичайне">Звичайне</button><button class="ghost" data-v="обман">Обман</button></div><div class="why"></div></div><div class="sc" data-i="8"><p><b>9.</b> Повідомлення в самій грі: «Завтра з 10:00 до 12:00 технічні роботи. Гра не працюватиме».</p><div class="bt"><button class="ghost" data-v="звичайне">Звичайне</button><button class="ghost" data-v="обман">Обман</button></div><div class="why"></div></div></div>
+<p id="sres" class="gm" aria-live="polite"></p>
+<div class="quiz"><div class="q" data-k="26"></div><div class="q" data-k="27"></div><div class="q" data-k="28"></div><div class="q" data-k="29"></div><div class="q" data-k="30"></div><div class="q" data-k="31"></div></div>
+  </section>
+
+  <section><h2><span class="no">7</span> Публічний Wi-Fi і https</h2>
+<p><b>Публічний Wi-Fi</b> — мережа в кафе, на вокзалі, в торговому центрі. Часто вона <b>відкрита</b>, тобто без пароля. До неї під'єднуються всі охочі.</p>
+<p>Зловмисник може створити свою мережу зі схожою назвою — <b>мережу-двійника</b>. Хто під'єднався до неї, той передає всі дані через зловмисника.</p>
+<p><b>Правила:</b></p>
+<ul><li>назву мережі питай у працівників закладу;</li>
+<li>у публічному Wi-Fi не входь у банк і важливі акаунти без потреби;</li>
+<li>автопідключення до відкритих мереж має бути вимкнене, інакше телефон сам під'єднається до двійника;</li>
+<li>дивись на початок адреси сайту.</li></ul>
+<p><b>http</b> — дані йдуть від тебе до сайту відкритим текстом. Їх може прочитати будь-хто в тій самій мережі. Браузер пише біля такої адреси <b>«Не захищено»</b>.</p>
+<p><b>https</b> — дані шифровані. Буква <b>s</b> — від англійського <b>secure</b>, «захищений». Сусід у мережі бачить лише незрозумілий набір символів.</p>
+<svg class="fig" viewBox="0 0 520 150" role="img" aria-label="Два рядки адреси в браузері. Верхній: попередження «Не захищено» і адреса http://shop.example.com/login. Нижній: замочок і адреса https://shop.example.com/login.">
+<rect x="10" y="14" width="500" height="50" rx="25" fill="#f1f3f5" stroke="#c9ced3" stroke-width="2"/>
+<path d="M36 50 l12 -22 l12 22 z" fill="#c0392b"/><text x="48" y="47" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">!</text>
+<text x="68" y="45" font-size="15" font-weight="700" fill="#c0392b">Не захищено</text>
+<text x="170" y="45" font-size="16" font-family="Consolas, monospace">http://shop.example.com/login</text>
+<rect x="10" y="88" width="500" height="50" rx="25" fill="#f1f3f5" stroke="#c9ced3" stroke-width="2"/>
+<path d="M41 113 v-5 a7 7 0 0 1 14 0 v5" fill="none" stroke="#444" stroke-width="2.4"/><rect x="37" y="112" width="22" height="15" rx="2.5" fill="#444"/>
+<text x="72" y="119" font-size="16" font-family="Consolas, monospace">https://shop.example.com/login</text>
+</svg>
+<p>Працівник кафе «Кава» сказав: «Наша мережа — <b>Kava_Guest</b>». Ось що бачить телефон:</p>
+<svg class="fig" style="max-width:300px" viewBox="0 0 300 330" role="img" aria-label="Список мереж Wi-Fi у телефоні: Kava_Guest із замочком, Kava_Guest_Free без пароля, Home_5G із замочком.">
+<rect x="40" y="8" width="220" height="314" rx="18" fill="#2b2f36"/><rect x="49" y="30" width="202" height="270" rx="4" fill="#fff"/><rect x="132.0" y="17" width="36" height="5" rx="2.5" fill="#55606b"/><text x="150" y="60" font-size="18" font-weight="700" text-anchor="middle">Wi-Fi</text><text x="62" y="92" font-size="13" fill="#555">Доступні мережі</text><rect x="56" y="104" width="188" height="46" rx="6" fill="#f6f8fa" stroke="#d5dae0"/><path d="M75.8 130.8 A6 6 0 0 1 84.2 130.8" fill="none" stroke="#1d4f9a" stroke-width="2.6" stroke-linecap="round"/><path d="M72.2 127.2 A11 11 0 0 1 87.8 127.2" fill="none" stroke="#1d4f9a" stroke-width="2.6" stroke-linecap="round"/><path d="M68.7 123.7 A16 16 0 0 1 91.3 123.7" fill="none" stroke="#1d4f9a" stroke-width="2.6" stroke-linecap="round"/><circle cx="80" cy="135" r="2.6" fill="#1d4f9a"/><text x="102" y="124" font-size="15" font-weight="700">Kava_Guest</text><text x="102" y="142" font-size="12" fill="#555">захищена паролем</text><path d="M221.1 122 v-4.199999999999999 a4.8999999999999995 4.8999999999999995 0 0 1 9.799999999999999 0 v4.199999999999999" fill="none" stroke="#444" stroke-width="1.8199999999999998"/><rect x="219.0" y="122" width="14.0" height="10.5" rx="1.75" fill="#444"/><rect x="56" y="160" width="188" height="46" rx="6" fill="#f6f8fa" stroke="#d5dae0"/><path d="M75.8 186.8 A6 6 0 0 1 84.2 186.8" fill="none" stroke="#1d4f9a" stroke-width="2.6" stroke-linecap="round"/><path d="M72.2 183.2 A11 11 0 0 1 87.8 183.2" fill="none" stroke="#1d4f9a" stroke-width="2.6" stroke-linecap="round"/><path d="M68.7 179.7 A16 16 0 0 1 91.3 179.7" fill="none" stroke="#1d4f9a" stroke-width="2.6" stroke-linecap="round"/><circle cx="80" cy="191" r="2.6" fill="#1d4f9a"/><text x="102" y="180" font-size="15" font-weight="700">Kava_Guest_Free</text><text x="102" y="198" font-size="12" fill="#555">відкрита мережа</text><rect x="56" y="216" width="188" height="46" rx="6" fill="#f6f8fa" stroke="#d5dae0"/><path d="M75.8 242.8 A6 6 0 0 1 84.2 242.8" fill="none" stroke="#1d4f9a" stroke-width="2.6" stroke-linecap="round"/><path d="M72.2 239.2 A11 11 0 0 1 87.8 239.2" fill="none" stroke="#1d4f9a" stroke-width="2.6" stroke-linecap="round"/><path d="M68.7 235.7 A16 16 0 0 1 91.3 235.7" fill="none" stroke="#1d4f9a" stroke-width="2.6" stroke-linecap="round"/><circle cx="80" cy="247" r="2.6" fill="#1d4f9a"/><text x="102" y="236" font-size="15" font-weight="700">Home_5G</text><text x="102" y="254" font-size="12" fill="#555">захищена паролем</text><path d="M221.1 234 v-4.199999999999999 a4.8999999999999995 4.8999999999999995 0 0 1 9.799999999999999 0 v4.199999999999999" fill="none" stroke="#444" stroke-width="1.8199999999999998"/><rect x="219.0" y="234" width="14.0" height="10.5" rx="1.75" fill="#444"/>
+</svg>
+<div class="quiz"><div class="q" data-k="32"></div><div class="q" data-k="33"></div><div class="q" data-k="34"></div><div class="q" data-k="35"></div><div class="q" data-k="36"></div></div>
+  </section>
+
+  <section><h2><span class="no">8</span> Оновлення і блокування екрана</h2>
+<p><b>Вразливість</b> — помилка в програмі, через яку зловмисник може пролізти в пристрій. <b>Оновлення</b> виправляють такі помилки. Тому оновлення ставлять якнайшвидше.</p>
+<p>Оновлення беруть лише з офіційного магазину застосунків або з налаштувань самої програми. Вікно на сайті «Твій браузер застарів! Завантаж оновлення» — обман: так підсовують віруси.</p>
+<p><b>Блокування екрана</b> — PIN-код, пароль, графічний ключ, відбиток пальця або обличчя. Без них ніхто не відкриє телефон, навіть якщо візьме його в руки. <b>Автоблокування</b> — телефон сам блокується, якщо його не чіпати заданий час, наприклад 30 секунд.</p>
+<p>Якщо хтось підгледів твій PIN-код чи графічний ключ, їх змінюють.</p>
+<svg class="fig" viewBox="0 0 520 300" role="img" aria-label="Ліворуч: екран блокування телефона з полем для PIN-коду. Праворуч: фальшиве вікно на сайті з червоним написом «Твій браузер застарів! Завантаж оновлення».">
+<rect x="16" y="10" width="196" height="280" rx="18" fill="#2b2f36"/><rect x="25" y="32" width="178" height="236" rx="4" fill="#fff"/><rect x="96.0" y="19" width="36" height="5" rx="2.5" fill="#55606b"/><text x="114" y="68" font-size="30" font-weight="300" text-anchor="middle">09:41</text><text x="114" y="96" font-size="13" text-anchor="middle" fill="#555">Введи PIN-код</text><circle cx="74" cy="112" r="5" fill="#2b2f36" stroke="#2b2f36" stroke-width="1.5"/><circle cx="90" cy="112" r="5" fill="#2b2f36" stroke="#2b2f36" stroke-width="1.5"/><circle cx="106" cy="112" r="5" fill="none" stroke="#2b2f36" stroke-width="1.5"/><circle cx="122" cy="112" r="5" fill="none" stroke="#2b2f36" stroke-width="1.5"/><circle cx="138" cy="112" r="5" fill="none" stroke="#2b2f36" stroke-width="1.5"/><circle cx="154" cy="112" r="5" fill="none" stroke="#2b2f36" stroke-width="1.5"/><circle cx="74" cy="148" r="14" fill="#eef2f6"/><text x="74" y="154" font-size="16" text-anchor="middle">1</text><circle cx="114" cy="148" r="14" fill="#eef2f6"/><text x="114" y="154" font-size="16" text-anchor="middle">2</text><circle cx="154" cy="148" r="14" fill="#eef2f6"/><text x="154" y="154" font-size="16" text-anchor="middle">3</text><circle cx="74" cy="182" r="14" fill="#eef2f6"/><text x="74" y="188" font-size="16" text-anchor="middle">4</text><circle cx="114" cy="182" r="14" fill="#eef2f6"/><text x="114" y="188" font-size="16" text-anchor="middle">5</text><circle cx="154" cy="182" r="14" fill="#eef2f6"/><text x="154" y="188" font-size="16" text-anchor="middle">6</text><circle cx="74" cy="216" r="14" fill="#eef2f6"/><text x="74" y="222" font-size="16" text-anchor="middle">7</text><circle cx="114" cy="216" r="14" fill="#eef2f6"/><text x="114" y="222" font-size="16" text-anchor="middle">8</text><circle cx="154" cy="216" r="14" fill="#eef2f6"/><text x="154" y="222" font-size="16" text-anchor="middle">9</text><circle cx="114" cy="250" r="14" fill="#eef2f6"/><text x="114" y="256" font-size="16" text-anchor="middle">0</text>
+<rect x="236" y="40" width="268" height="220" rx="6" fill="#fff" stroke="#9aa4ae" stroke-width="2"/>
+<rect x="236" y="40" width="268" height="24" rx="6" fill="#e9edf2"/><circle cx="252" cy="52" r="5" fill="#c0392b"/><circle cx="268" cy="52" r="5" fill="#d68a00"/><circle cx="284" cy="52" r="5" fill="#1a7f37"/>
+<rect x="256" y="84" width="228" height="156" rx="6" fill="#fff0f0" stroke="#c0392b" stroke-width="3"/>
+<path d="M352 128 l18 -32 l18 32 z" fill="#c0392b"/><text x="370" y="124" font-size="20" font-weight="700" text-anchor="middle" fill="#fff">!</text>
+<text x="370" y="152" font-size="15" font-weight="700" text-anchor="middle" fill="#c0392b">Твій браузер застарів!</text>
+<text x="370" y="172" font-size="14" text-anchor="middle" fill="#c0392b">Терміново завантаж оновлення</text>
+<rect x="300" y="188" width="140" height="34" rx="6" fill="#c0392b"/><text x="370" y="211" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">Завантажити</text>
+</svg>
+<div class="quiz"><div class="q" data-k="37"></div><div class="q" data-k="38"></div><div class="q" data-k="39"></div><div class="q" data-k="40"></div><div class="q" data-k="41"></div></div>
+  </section>
+
+  <section><h2><span class="no">9</span> Витоки даних</h2>
+<p><b>Витік даних</b> — коли зловмисники зламали сайт і забрали його базу: пошти, логіни, телефони. Іноді там є і <b>хеш пароля</b> — зашифрований «відбиток» пароля. Простий пароль за хешем іноді вгадують.</p>
+<p>Є сервіси перевірки витоків. Ти вводиш лише свою <b>адресу пошти</b>. Сервіс показує, у яких відомих витоках вона була. Пароль такий сервіс не просить ніколи. Багато менеджерів паролів теж попереджають про витоки.</p>
+<p>Якщо твоя пошта є у витоку з паролем — зміни пароль на тому сайті і всюди, де був такий самий. Увімкни код з телефона.</p>
+<div class="leak"><p><b>Результат перевірки: kit@example.com</b></p>
+<p>⚠ Знайдено у витоках: 3</p>
+<div class="wrap"><table><tr><th>Сайт</th><th>Рік</th><th>Що витекло</th></tr>
+<tr><td>Гра «Кубик-Світ»</td><td>2023</td><td>пошта, логін, хеш пароля</td></tr><tr><td>Форум «ФотоКлуб»</td><td>2024</td><td>пошта, ім'я</td></tr><tr><td>Магазин «Шкарпетки»</td><td>2025</td><td>пошта, телефон, домашня адреса</td></tr></table></div></div>
+<div class="quiz"><div class="q" data-k="42"></div><div class="q" data-k="43"></div><div class="q" data-k="44"></div><div class="q" data-k="45"></div><div class="q" data-k="46"></div></div>
+  </section>
+
+  <section><h2><span class="no">10</span> Що розповідає фото</h2>
+<p>До кожного фото телефон додає <b>приховані дані</b> (метадані): дату, час, модель телефона. Якщо в камері ввімкнене місце, додається ще й <b>геотег</b> — точка на карті, де зроблено фото.</p>
+<p>Деякі соцмережі прибирають ці дані під час завантаження. А коли фото надсилають <b>«як файл»</b>, приховані дані лишаються.</p>
+<p>Адресу може видати і саме фото: табличка з номером будинку, назва школи, краєвид з вікна, документ на столі.</p>
+<div class="photo"><svg class="fig" style="max-width:460px;margin:0" viewBox="0 0 360 270" role="img" aria-label="Фото з вікна: будинок навпроти з табличкою «вул. Сонячна, 12», дерево, хмари, на підвіконні сидить кіт.">
+<rect x="0" y="0" width="360" height="270" fill="#cfe6fb"/>
+<ellipse cx="80" cy="40" rx="40" ry="14" fill="#fff"/><ellipse cx="110" cy="34" rx="30" ry="12" fill="#fff"/><ellipse cx="270" cy="52" rx="36" ry="12" fill="#fff"/>
+<rect x="150" y="70" width="170" height="160" fill="#e8d2b0" stroke="#a07c50" stroke-width="2"/><path d="M140 72 L235 30 L330 72 z" fill="#b5523b"/>
+<rect x="170" y="96" width="36" height="40" fill="#9fc6ea" stroke="#fff" stroke-width="3"/><rect x="264" y="96" width="36" height="40" fill="#9fc6ea" stroke="#fff" stroke-width="3"/>
+<rect x="216" y="160" width="40" height="70" fill="#7a4e2d"/>
+<rect x="250" y="146" width="66" height="28" rx="3" fill="#1d4f9a"/><text x="283" y="158" font-size="9" font-weight="700" text-anchor="middle" fill="#fff">вул. Сонячна</text><text x="283" y="170" font-size="11" font-weight="700" text-anchor="middle" fill="#fff">12</text>
+<rect x="60" y="130" width="14" height="100" fill="#7a4e2d"/><circle cx="67" cy="118" r="40" fill="#4f9a4a"/>
+<rect x="0" y="230" width="360" height="40" fill="#f3efe7" stroke="#bbb"/>
+<rect x="0" y="0" width="360" height="270" fill="none" stroke="#f3efe7" stroke-width="18"/><path d="M180 0 v230" stroke="#f3efe7" stroke-width="10"/>
+<g transform="translate(40 188)"><ellipse cx="30" cy="34" rx="26" ry="18" fill="#555"/><circle cx="46" cy="14" r="13" fill="#555"/><path d="M36 6 l3 -12 l7 9 z M50 3 l7 -10 l2 12 z" fill="#555"/><circle cx="42" cy="13" r="2" fill="#f5d000"/><circle cx="51" cy="13" r="2" fill="#f5d000"/><path d="M6 40 q-16 -4 -10 -24" stroke="#555" stroke-width="5" fill="none"/></g>
+</svg>
+<div class="meta"><p><b>Відомості про фото</b></p>
+<p>📅 Дата: 05.12.2026</p><p>🕑 Час: 14:32</p><p>📱 Телефон: Phone X</p>
+<p id="geo">📍 Місце: вул. Сонячна, 12</p>
+<p><button id="gbtn">Прибрати місце</button></p></div></div>
+<div class="quiz"><div class="q" data-k="47"></div><div class="q" data-k="48"></div><div class="q" data-k="49"></div><div class="q" data-k="50"></div><div class="q" data-k="51"></div></div>
+  </section>
+
+  <section><h2><span class="no">11</span> Кукі простими словами</h2>
+<p><b>Кукі</b> (англійською cookie, «печиво») — маленький файл, який сайт зберігає у твоєму браузері. З ним сайт тебе «впізнає», коли ти приходиш знову.</p>
+<div class="wrap"><table><tr><th>Які кукі</th><th>Що пам'ятають</th></tr>
+<tr><td><b>обов'язкові</b></td><td>що ти ввійшов в акаунт, мову сайту, що лежить у кошику магазину</td></tr>
+<tr><td><b>сторонні</b> (рекламні)</td><td>їх ставлять інші фірми. Вони стежать, які сайти ти відкриваєш, і підбирають рекламу</td></tr></table></div>
+<p>Сайт показує банер про кукі. Кнопка «Відхилити необов'язкові» вимикає рекламні кукі. Сайт при цьому працює.</p>
+<p>Якщо очистити кукі в браузері, сайти тебе «забудуть»: на них треба буде увійти знову.</p>
+<svg class="fig" viewBox="0 0 520 250" role="img" aria-label="Вікно сайту. Унизу банер «Ми використовуємо кукі» і три кнопки: «Прийняти все», «Відхилити необов'язкові», «Налаштувати».">
+<rect x="10" y="10" width="500" height="230" rx="8" fill="#fff" stroke="#9aa4ae" stroke-width="2"/>
+<rect x="10" y="10" width="500" height="30" rx="8" fill="#e9edf2"/><rect x="60" y="16" width="380" height="18" rx="9" fill="#fff"/><text x="74" y="30" font-size="12" fill="#555">https://news.example.com</text>
+<rect x="34" y="56" width="300" height="16" rx="3" fill="#d5dae0"/><rect x="34" y="80" width="440" height="10" rx="3" fill="#eef0f3"/><rect x="34" y="96" width="400" height="10" rx="3" fill="#eef0f3"/>
+<rect x="10" y="118" width="500" height="122" fill="#1f2933"/>
+<text x="30" y="146" font-size="16" font-weight="700" fill="#fff">Ми використовуємо кукі</text>
+<text x="30" y="168" font-size="13" fill="#d5dae0">Обов'язкові — щоб сайт працював. Інші — для реклами.</text>
+<rect x="24" y="186" width="130" height="38" rx="6" fill="#2f6fd6"/><text x="89" y="210" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">Прийняти все</text>
+<rect x="164" y="186" width="214" height="38" rx="6" fill="#fff"/><text x="271" y="210" font-size="14" font-weight="700" text-anchor="middle" fill="#1f2933">Відхилити необов'язкові</text>
+<rect x="388" y="186" width="110" height="38" rx="6" fill="none" stroke="#fff" stroke-width="2"/><text x="443" y="210" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">Налаштувати</text>
+</svg>
+<div class="quiz"><div class="q" data-k="52"></div><div class="q" data-k="53"></div><div class="q" data-k="54"></div><div class="q" data-k="55"></div><div class="q" data-k="56"></div></div>
+  </section>
+
+  <div class="score" id="score" aria-live="polite">Правильно: 0 з 57</div>
+</div>
+<script>
+const QUIZ = [{"q": "Менеджер паролів — це…", "ok": ["JUQwJUJGJUQxJTgwJUQwJUJFJUQwJUIzJUQxJTgwJUQwJUIwJUQwJUJDJUQwJUIwLSVEMSU4MSVEMCVCNSVEMCVCOSVEMSU4NC4lRDElOEYlRDAlQkElRDAlQjAlRDAlQjclRDAlQjElRDAlQjUlRDElODAlRDElOTYlRDAlQjMlRDAlQjAlRDElOTQlRDAlQjIlRDElODElRDElOTYlRDElODIlRDAlQjIlRDAlQkUlRDElOTclRDAlQkYlRDAlQjAlRDElODAlRDAlQkUlRDAlQkIlRDElOTY="], "show": "JUQwJUJGJUQxJTgwJUQwJUJFJUQwJUIzJUQxJTgwJUQwJUIwJUQwJUJDJUQwJUIwLSVEMSU4MSVEMCVCNSVEMCVCOSVEMSU4NCUyQyUyMCVEMSU4RiVEMCVCQSVEMCVCMCUyMCVEMCVCNyVEMCVCMSVEMCVCNSVEMSU4MCVEMSU5NiVEMCVCMyVEMCVCMCVEMSU5NCUyMCVEMCVCMiVEMSU4MSVEMSU5NiUyMCVEMSU4MiVEMCVCMiVEMCVCRSVEMSU5NyUyMCVEMCVCRiVEMCVCMCVEMSU4MCVEMCVCRSVEMCVCQiVEMSU5Ng==", "o": ["програма-сейф, яка зберігає всі твої паролі", "список паролів твоїх друзів", "сайт, де підбирають чужі паролі"], "code": ""}, {"q": "Скільки паролів треба пам'ятати самому, якщо всі інші лежать у менеджері? Введи число.", "ok": ["MQ=="], "show": "MQ==", "o": null, "code": ""}, {"q": "Як називається пароль, що відкриває менеджер паролів?", "ok": ["JUQwJUJDJUQwJUIwJUQwJUI5JUQxJTgxJUQxJTgyJUQwJUI1JUQxJTgwLSVEMCVCRiVEMCVCMCVEMSU4MCVEMCVCRSVEMCVCQiVEMSU4Qw=="], "show": "JUQwJUJDJUQwJUIwJUQwJUI5JUQxJTgxJUQxJTgyJUQwJUI1JUQxJTgwLSVEMCVCRiVEMCVCMCVEMSU4MCVEMCVCRSVEMCVCQiVEMSU4Qw==", "o": ["майстер-пароль", "PIN-код", "логін"], "code": ""}, {"q": "Ти забув майстер-пароль. Чи може фірма менеджера показати тобі твої паролі?", "ok": ["JUQwJUJEJUQxJTk2"], "show": "JUQwJUJEJUQxJTk2", "o": ["так", "ні"], "code": ""}, {"q": "На справжньому сайті менеджер завжди підставляє пароль. На схожій сторінці входу він пароль не підставив. Що, найімовірніше, не так?", "ok": ["JUQwJUIwJUQwJUI0JUQxJTgwJUQwJUI1JUQxJTgxJUQwJUIwJUQxJTgxJUQwJUIwJUQwJUI5JUQxJTgyJUQxJTgzJUQwJUJGJUQxJTk2JUQwJUI0JUQxJTgwJUQwJUJFJUQwJUIxJUQwJUJCJUQwJUI1JUQwJUJEJUQwJUIw"], "show": "JUQwJUIwJUQwJUI0JUQxJTgwJUQwJUI1JUQxJTgxJUQwJUIwJTIwJUQxJTgxJUQwJUIwJUQwJUI5JUQxJTgyJUQxJTgzJTIwJUQwJUJGJUQxJTk2JUQwJUI0JUQxJTgwJUQwJUJFJUQwJUIxJUQwJUJCJUQwJUI1JUQwJUJEJUQwJUIw", "o": ["адреса сайту підроблена", "розрядився телефон", "пароль став надто довгим"], "code": ""}, {"q": "Де лежить секретна частина ключа доступу?", "ok": ["JUQxJTgzJUQxJTgyJUQwJUIyJUQwJUJFJUQxJTk0JUQwJUJDJUQxJTgzJUQxJTgyJUQwJUI1JUQwJUJCJUQwJUI1JUQxJTg0JUQwJUJFJUQwJUJEJUQxJTk2JUQxJTg3JUQwJUI4JUQwJUJBJUQwJUJFJUQwJUJDJUQwJUJGJUQxJThFJUQxJTgyJUQwJUI1JUQxJTgwJUQxJTk2"], "show": "JUQxJTgzJTIwJUQxJTgyJUQwJUIyJUQwJUJFJUQxJTk0JUQwJUJDJUQxJTgzJTIwJUQxJTgyJUQwJUI1JUQwJUJCJUQwJUI1JUQxJTg0JUQwJUJFJUQwJUJEJUQxJTk2JTIwJUQxJTg3JUQwJUI4JTIwJUQwJUJBJUQwJUJFJUQwJUJDJUQwJUJGJyVEMSU4RSVEMSU4MiVEMCVCNSVEMSU4MCVEMSU5Ng==", "o": ["на сайті", "у твоєму телефоні чи комп'ютері", "у листі на пошті"], "code": ""}, {"q": "Що зберігає сайт?", "ok": ["JUQwJUJCJUQwJUI4JUQxJTg4JUQwJUI1JUQwJUIyJUQxJTk2JUQwJUI0JUQwJUJBJUQxJTgwJUQwJUI4JUQxJTgyJUQxJTgzJUQxJTg3JUQwJUIwJUQxJTgxJUQxJTgyJUQwJUI4JUQwJUJEJUQxJTgzJUQwJUJBJUQwJUJCJUQxJThFJUQxJTg3JUQwJUIw"], "show": "JUQwJUJCJUQwJUI4JUQxJTg4JUQwJUI1JTIwJUQwJUIyJUQxJTk2JUQwJUI0JUQwJUJBJUQxJTgwJUQwJUI4JUQxJTgyJUQxJTgzJTIwJUQxJTg3JUQwJUIwJUQxJTgxJUQxJTgyJUQwJUI4JUQwJUJEJUQxJTgzJTIwJUQwJUJBJUQwJUJCJUQxJThFJUQxJTg3JUQwJUIw", "o": ["твій відбиток пальця", "лише відкриту частину ключа", "секретну частину ключа"], "code": ""}, {"q": "Чи спрацює ключ доступу на підробленому сайті з іншою адресою?", "ok": ["JUQwJUJEJUQxJTk2"], "show": "JUQwJUJEJUQxJTk2", "o": ["так", "ні"], "code": ""}, {"q": "Чи отримує сайт твій відбиток пальця?", "ok": ["JUQwJUJEJUQxJTk2"], "show": "JUQwJUJEJUQxJTk2", "o": ["так", "ні"], "code": ""}, {"q": "Чи треба вигадувати пароль, коли входиш ключем доступу?", "ok": ["JUQwJUJEJUQxJTk2"], "show": "JUQwJUJEJUQxJTk2", "o": ["так", "ні"], "code": ""}, {"q": "Скільки разів спрацьовує один резервний код? Введи число.", "ok": ["MQ=="], "show": "MQ==", "o": null, "code": ""}, {"q": "На аркуші закреслені коди, які вже використали. Скільки кодів ще працюють? Введи число.", "ok": ["Nw=="], "show": "Nw==", "o": null, "code": ""}, {"q": "У налаштуваннях вказано старий номер телефона. Ти ним уже не користуєшся. Чи отримаєш ти SMS для відновлення?", "ok": ["JUQwJUJEJUQxJTk2"], "show": "JUQwJUJEJUQxJTk2", "o": ["так", "ні"], "code": ""}, {"q": "Чи можна показати свої резервні коди другу?", "ok": ["JUQwJUJEJUQxJTk2"], "show": "JUQwJUJEJUQxJTk2", "o": ["так", "ні"], "code": ""}, {"q": "Прийшов лист «Новий вхід у твій акаунт з Windows». Ти не входив. Що це означає?", "ok": ["JUQxJTg1JUQxJTgyJUQwJUJFJUQxJTgxJUQxJThDJUQxJTk2JUQwJUJEJUQxJTg4JUQwJUI4JUQwJUI5JUQwJUI3JUQwJUJEJUQwJUIwJUQxJTk0JUQxJTgyJUQwJUIyJUQxJTk2JUQwJUI5JUQwJUJGJUQwJUIwJUQxJTgwJUQwJUJFJUQwJUJCJUQxJThD"], "show": "JUQxJTg1JUQxJTgyJUQwJUJFJUQxJTgxJUQxJThDJTIwJUQxJTk2JUQwJUJEJUQxJTg4JUQwJUI4JUQwJUI5JTIwJUQwJUI3JUQwJUJEJUQwJUIwJUQxJTk0JTIwJUQxJTgyJUQwJUIyJUQxJTk2JUQwJUI5JTIwJUQwJUJGJUQwJUIwJUQxJTgwJUQwJUJFJUQwJUJCJUQxJThD", "o": ["у тебе оновився телефон", "хтось інший знає твій пароль", "пошта переповнена"], "code": ""}, {"q": "Що треба зробити першим, коли акаунт зламали?", "ok": ["JUQwJUI3JUQwJUJDJUQxJTk2JUQwJUJEJUQwJUI4JUQxJTgyJUQwJUI4JUQwJUJGJUQwJUIwJUQxJTgwJUQwJUJFJUQwJUJCJUQxJThD"], "show": "JUQwJUI3JUQwJUJDJUQxJTk2JUQwJUJEJUQwJUI4JUQxJTgyJUQwJUI4JTIwJUQwJUJGJUQwJUIwJUQxJTgwJUQwJUJFJUQwJUJCJUQxJThD", "o": ["попередити друзів", "змінити пароль", "видалити всі фото"], "code": ""}, {"q": "Навіщо перевіряти пошту і телефон для відновлення?", "ok": ["JUQwJUI3JUQwJUJCJUQwJUJFJUQwJUI0JUQxJTk2JUQwJUI5JUQwJUJDJUQxJTk2JUQwJUIzJUQwJUI3JUQwJUIwJUQwJUJDJUQxJTk2JUQwJUJEJUQwJUI4JUQxJTgyJUQwJUI4JUQxJTk3JUQxJTg1JUQwJUJEJUQwJUIwJUQxJTgxJUQwJUIyJUQwJUJFJUQxJTk3"], "show": "JUQwJUI3JUQwJUJCJUQwJUJFJUQwJUI0JUQxJTk2JUQwJUI5JTIwJUQwJUJDJUQxJTk2JUQwJUIzJTIwJUQwJUI3JUQwJUIwJUQwJUJDJUQxJTk2JUQwJUJEJUQwJUI4JUQxJTgyJUQwJUI4JTIwJUQxJTk3JUQxJTg1JTIwJUQwJUJEJUQwJUIwJTIwJUQxJTgxJUQwJUIyJUQwJUJFJUQxJTk3", "o": ["злодій міг замінити їх на свої", "щоб звільнити місце", "щоб змінити мову"], "code": ""}, {"q": "Скільки сесій у списку, поки ти нічого не натискав? Введи число.", "ok": ["Mw=="], "show": "Mw==", "o": null, "code": ""}, {"q": "Яка сесія не твоя? У тебе комп'ютер з Windows і телефон з Android, ти живеш у Львові.", "ok": ["bGludXglQzIlQjdmaXJlZm94JUMyJUI3JUQxJTgxJUQwJUIwJUQwJUJELSVEMCVCRiVEMCVCMCVEMSU4MyVEMCVCQiVEMSU4Mw=="], "show": "TGludXglMjAlQzIlQjclMjBGaXJlZm94JTIwJUMyJUI3JTIwJUQwJUExJUQwJUIwJUQwJUJELSVEMCU5RiVEMCVCMCVEMSU4MyVEMCVCQiVEMSU4Mw==", "o": ["Windows · Chrome · Львів", "Android · застосунок · Львів", "Linux · Firefox · Сан-Паулу"], "code": ""}, {"q": "Натисни «Вийти з усіх інших пристроїв». Скільки сесій лишилося? Введи число.", "ok": ["MQ=="], "show": "MQ==", "o": null, "code": ""}, {"q": "Злодій знає пароль. Ти вийшов з усіх інших пристроїв, але пароль не змінив. Чи зможе злодій увійти знову?", "ok": ["JUQxJTgyJUQwJUIwJUQwJUJB"], "show": "JUQxJTgyJUQwJUIwJUQwJUJB", "o": ["так", "ні"], "code": ""}, {"q": "Скільки дозволів потрібно застосунку «Відеодзвінки»? Введи число.", "ok": ["Mg=="], "show": "Mg==", "o": null, "code": ""}, {"q": "Який дозвіл потрібен навігатору?", "ok": ["JUQwJUIzJUQwJUI1JUQwJUJFJUQwJUJCJUQwJUJFJUQwJUJBJUQwJUIwJUQxJTg2JUQxJTk2JUQxJThG"], "show": "JUQwJUIzJUQwJUI1JUQwJUJFJUQwJUJCJUQwJUJFJUQwJUJBJUQwJUIwJUQxJTg2JUQxJTk2JUQxJThG", "o": ["камера", "мікрофон", "геолокація", "контакти"], "code": ""}, {"q": "Гра «Кубики» просить доступ до контактів. Чи потрібен він для гри?", "ok": ["JUQwJUJEJUQxJTk2"], "show": "JUQwJUJEJUQxJTk2", "o": ["так", "ні"], "code": ""}, {"q": "Калькулятор просить доступ до мікрофона. Що натиснути?", "ok": ["JUQwJUI3JUQwJUIwJUQwJUIxJUQwJUJFJUQxJTgwJUQwJUJFJUQwJUJEJUQwJUI4JUQxJTgyJUQwJUI4"], "show": "JUMyJUFCJUQwJTk3JUQwJUIwJUQwJUIxJUQwJUJFJUQxJTgwJUQwJUJFJUQwJUJEJUQwJUI4JUQxJTgyJUQwJUI4JUMyJUJC", "o": ["«Дозволити»", "«Заборонити»"], "code": ""}, {"q": "Навігатору дали геолокацію «Лише під час використання». Навігатор закритий. Чи знає він, де ти?", "ok": ["JUQwJUJEJUQxJTk2"], "show": "JUQwJUJEJUQxJTk2", "o": ["так", "ні"], "code": ""}, {"q": "Соціальна інженерія — це…", "ok": ["JUQwJUJFJUQwJUIxJUQwJUJDJUQwJUIwJUQwJUJELiVEMCVCQSVEMCVCRSVEMCVCQiVEMCVCOCVEMCVCQiVEMSU4RSVEMCVCNCVEMCVCOCVEMCVCRCVEMSU4MyVEMCVCNyVEMCVCQyVEMSU4MyVEMSU4OCVEMSU4MyVEMSU4RSVEMSU4MiVEMSU4QyVEMSU4MSVEMCVCMCVEMCVCQyVEMSU4MyVEMCVCMiVEMSU5NiVEMCVCNCVEMCVCNCVEMCVCMCVEMSU4MiVEMCVCOCVEMCVCRiVEMCVCMCVEMSU4MCVEMCVCRSVEMCVCQiVEMSU4Qy4lRDAlQkElRDAlQkUlRDAlQjQlRDElODclRDAlQjglRDAlQjMlRDElODAlRDAlQkUlRDElODglRDElOTY="], "show": "JUQwJUJFJUQwJUIxJUQwJUJDJUQwJUIwJUQwJUJEJTJDJTIwJUQwJUJBJUQwJUJFJUQwJUJCJUQwJUI4JTIwJUQwJUJCJUQxJThFJUQwJUI0JUQwJUI4JUQwJUJEJUQxJTgzJTIwJUQwJUI3JUQwJUJDJUQxJTgzJUQxJTg4JUQxJTgzJUQxJThFJUQxJTgyJUQxJThDJTIwJUQxJTgxJUQwJUIwJUQwJUJDJUQxJTgzJTIwJUQwJUIyJUQxJTk2JUQwJUI0JUQwJUI0JUQwJUIwJUQxJTgyJUQwJUI4JTIwJUQwJUJGJUQwJUIwJUQxJTgwJUQwJUJFJUQwJUJCJUQxJThDJTJDJTIwJUQwJUJBJUQwJUJFJUQwJUI0JTIwJUQxJTg3JUQwJUI4JTIwJUQwJUIzJUQxJTgwJUQwJUJFJUQxJTg4JUQxJTk2", "o": ["обман, коли людину змушують саму віддати пароль, код чи гроші", "ремонт комп'ютера", "урок суспільствознавства"], "code": ""}, {"q": "«Лише 10 хвилин! Потім пропозиція зникне». Яку ознаку обману тут видно?", "ok": ["JUQwJUJGJUQwJUJFJUQxJTgxJUQwJUJGJUQxJTk2JUQxJTg1"], "show": "JUQwJUJGJUQwJUJFJUQxJTgxJUQwJUJGJUQxJTk2JUQxJTg1", "o": ["поспіх", "страх", "прохання"], "code": ""}, {"q": "«Якщо не підтвердиш пароль, твій акаунт видалять». Яку ознаку обману тут видно?", "ok": ["JUQxJTgxJUQxJTgyJUQxJTgwJUQwJUIwJUQxJTg1"], "show": "JUQxJTgxJUQxJTgyJUQxJTgwJUQwJUIwJUQxJTg1", "o": ["поспіх", "страх", "занадто добре"], "code": ""}, {"q": "Друг пише з незнайомого номера й просить гроші. Що зробити спершу?", "ok": ["JUQwJUJGJUQwJUJFJUQwJUI0JUQwJUI3JUQwJUIyJUQwJUJFJUQwJUJEJUQwJUI4JUQxJTgyJUQwJUI4JUQwJUI0JUQxJTgwJUQxJTgzJUQwJUIzJUQwJUJFJUQwJUIyJUQxJTk2JUQwJUJEJUQwJUIwJUQwJUI5JUQwJUJFJUQwJUIzJUQwJUJFJUQxJTgxJUQxJTgyJUQwJUIwJUQxJTgwJUQwJUI4JUQwJUI5JUQwJUJEJUQwJUJFJUQwJUJDJUQwJUI1JUQxJTgw"], "show": "JUQwJUJGJUQwJUJFJUQwJUI0JUQwJUI3JUQwJUIyJUQwJUJFJUQwJUJEJUQwJUI4JUQxJTgyJUQwJUI4JTIwJUQwJUI0JUQxJTgwJUQxJTgzJUQwJUIzJUQwJUJFJUQwJUIyJUQxJTk2JTIwJUQwJUJEJUQwJUIwJTIwJUQwJUI5JUQwJUJFJUQwJUIzJUQwJUJFJTIwJUQxJTgxJUQxJTgyJUQwJUIwJUQxJTgwJUQwJUI4JUQwJUI5JTIwJUQwJUJEJUQwJUJFJUQwJUJDJUQwJUI1JUQxJTgw", "o": ["надіслати гроші", "подзвонити другові на його старий номер", "переслати повідомлення всім"], "code": ""}, {"q": "Чи просить справжня служба підтримки твій пароль або код з SMS?", "ok": ["JUQwJUJEJUQxJTk2"], "show": "JUQwJUJEJUQxJTk2", "o": ["так", "ні"], "code": ""}, {"q": "Тобі пишуть: «Ти виграв навушники в конкурсі». Ти не брав участі в жодному конкурсі. Чи міг ти виграти?", "ok": ["JUQwJUJEJUQxJTk2"], "show": "JUQwJUJEJUQxJTk2", "o": ["так", "ні"], "code": ""}, {"q": "Що означає буква s в https?", "ok": ["c2VjdXJlJUUyJTgwJTk0JUQwJUI3JUQwJUIwJUQxJTg1JUQwJUI4JUQxJTg5JUQwJUI1JUQwJUJEJUQwJUI4JUQwJUI5"], "show": "c2VjdXJlJTIwJUUyJTgwJTk0JTIwJUQwJUI3JUQwJUIwJUQxJTg1JUQwJUI4JUQxJTg5JUQwJUI1JUQwJUJEJUQwJUI4JUQwJUI5", "o": ["secure — захищений", "site — сайт", "speed — швидкість"], "code": ""}, {"q": "Біля адреси браузер пише «Не захищено». Як починається така адреса?", "ok": ["aHR0cCUzQSUyRiUyRg=="], "show": "aHR0cCUzQSUyRiUyRg==", "o": ["http://", "https://"], "code": ""}, {"q": "Адреса починається з http://. Ти у відкритому Wi-Fi кафе вводиш пароль. Чи може інша людина в цій мережі прочитати пароль?", "ok": ["JUQxJTgyJUQwJUIwJUQwJUJB"], "show": "JUQxJTgyJUQwJUIwJUQwJUJB", "o": ["так", "ні"], "code": ""}, {"q": "До якої мережі на картинці треба під'єднатися в кафе «Кава»?", "ok": ["a2F2YV9ndWVzdA=="], "show": "S2F2YV9HdWVzdA==", "o": ["Kava_Guest", "Kava_Guest_Free", "Home_5G"], "code": ""}, {"q": "Чи має бути ввімкнене автопідключення до відкритих мереж?", "ok": ["JUQwJUJEJUQxJTk2"], "show": "JUQwJUJEJUQxJTk2", "o": ["так", "ні"], "code": ""}, {"q": "Вразливість — це…", "ok": ["JUQwJUJGJUQwJUJFJUQwJUJDJUQwJUI4JUQwJUJCJUQwJUJBJUQwJUIwJUQwJUIyJUQwJUJGJUQxJTgwJUQwJUJFJUQwJUIzJUQxJTgwJUQwJUIwJUQwJUJDJUQxJTk2LiVEMSU4NyVEMCVCNSVEMSU4MCVEMCVCNSVEMCVCNyVEMSU4RiVEMCVCQSVEMSU4MyVEMCVCQyVEMCVCRSVEMCVCNiVEMCVCNSVEMCVCRiVEMSU4MCVEMCVCRSVEMCVCQiVEMSU5NiVEMCVCNyVEMSU4MiVEMCVCOCVEMCVCNyVEMCVCQiVEMCVCRSVEMCVCMiVEMCVCQyVEMCVCOCVEMSU4MSVEMCVCRCVEMCVCOCVEMCVCQQ=="], "show": "JUQwJUJGJUQwJUJFJUQwJUJDJUQwJUI4JUQwJUJCJUQwJUJBJUQwJUIwJTIwJUQwJUIyJTIwJUQwJUJGJUQxJTgwJUQwJUJFJUQwJUIzJUQxJTgwJUQwJUIwJUQwJUJDJUQxJTk2JTJDJTIwJUQxJTg3JUQwJUI1JUQxJTgwJUQwJUI1JUQwJUI3JTIwJUQxJThGJUQwJUJBJUQxJTgzJTIwJUQwJUJDJUQwJUJFJUQwJUI2JUQwJUI1JTIwJUQwJUJGJUQxJTgwJUQwJUJFJUQwJUJCJUQxJTk2JUQwJUI3JUQxJTgyJUQwJUI4JTIwJUQwJUI3JUQwJUJCJUQwJUJFJUQwJUIyJUQwJUJDJUQwJUI4JUQxJTgxJUQwJUJEJUQwJUI4JUQwJUJB", "o": ["помилка в програмі, через яку може пролізти зловмисник", "нова гра в магазині", "заряд батареї"], "code": ""}, {"q": "На сайті вискакує вікно: «Твій браузер застарів! Завантаж оновлення». Чи завантажувати?", "ok": ["JUQwJUJEJUQxJTk2"], "show": "JUQwJUJEJUQxJTk2", "o": ["так", "ні"], "code": ""}, {"q": "Звідки безпечно брати оновлення застосунків на телефоні?", "ok": ["JUQwJUI3JUQwJUJFJUQxJTg0JUQxJTk2JUQxJTg2JUQxJTk2JUQwJUI5JUQwJUJEJUQwJUJFJUQwJUIzJUQwJUJFJUQwJUJDJUQwJUIwJUQwJUIzJUQwJUIwJUQwJUI3JUQwJUI4JUQwJUJEJUQxJTgzJUQwJUI3JUQwJUIwJUQxJTgxJUQxJTgyJUQwJUJFJUQxJTgxJUQxJTgzJUQwJUJEJUQwJUJBJUQxJTk2JUQwJUIy"], "show": "JUQwJUI3JTIwJUQwJUJFJUQxJTg0JUQxJTk2JUQxJTg2JUQxJTk2JUQwJUI5JUQwJUJEJUQwJUJFJUQwJUIzJUQwJUJFJTIwJUQwJUJDJUQwJUIwJUQwJUIzJUQwJUIwJUQwJUI3JUQwJUI4JUQwJUJEJUQxJTgzJTIwJUQwJUI3JUQwJUIwJUQxJTgxJUQxJTgyJUQwJUJFJUQxJTgxJUQxJTgzJUQwJUJEJUQwJUJBJUQxJTk2JUQwJUIy", "o": ["з офіційного магазину застосунків", "з реклами на сайті", "з посилання в чаті"], "code": ""}, {"q": "Автоблокування — 30 секунд. Телефон 2 хвилини лежить на парті, його ніхто не чіпає. Чи заблокований він?", "ok": ["JUQxJTgyJUQwJUIwJUQwJUJB"], "show": "JUQxJTgyJUQwJUIwJUQwJUJB", "o": ["так", "ні"], "code": ""}, {"q": "Однокласник бачив, як ти вводиш графічний ключ. Що зробити?", "ok": ["JUQwJUI3JUQwJUJDJUQxJTk2JUQwJUJEJUQwJUI4JUQxJTgyJUQwJUI4JUQwJUIzJUQxJTgwJUQwJUIwJUQxJTg0JUQxJTk2JUQxJTg3JUQwJUJEJUQwJUI4JUQwJUI5JUQwJUJBJUQwJUJCJUQxJThFJUQxJTg3"], "show": "JUQwJUI3JUQwJUJDJUQxJTk2JUQwJUJEJUQwJUI4JUQxJTgyJUQwJUI4JTIwJUQwJUIzJUQxJTgwJUQwJUIwJUQxJTg0JUQxJTk2JUQxJTg3JUQwJUJEJUQwJUI4JUQwJUI5JTIwJUQwJUJBJUQwJUJCJUQxJThFJUQxJTg3", "o": ["змінити графічний ключ", "нічого", "вимкнути блокування екрана"], "code": ""}, {"q": "У скількох витоках була пошта kit@example.com? Введи число.", "ok": ["Mw=="], "show": "Mw==", "o": null, "code": ""}, {"q": "У якому витоку був хеш пароля?", "ok": ["JUQwJUIzJUQxJTgwJUQwJUIwJUQwJUJBJUQxJTgzJUQwJUIxJUQwJUI4JUQwJUJBLSVEMSU4MSVEMCVCMiVEMSU5NiVEMSU4Mg=="], "show": "JUQwJTkzJUQxJTgwJUQwJUIwJTIwJUMyJUFCJUQwJTlBJUQxJTgzJUQwJUIxJUQwJUI4JUQwJUJBLSVEMCVBMSVEMCVCMiVEMSU5NiVEMSU4MiVDMiVCQg==", "o": ["Гра «Кубик-Світ»", "Форум «ФотоКлуб»", "Магазин «Шкарпетки»"], "code": ""}, {"q": "У якому витоку є домашня адреса?", "ok": ["JUQwJUJDJUQwJUIwJUQwJUIzJUQwJUIwJUQwJUI3JUQwJUI4JUQwJUJEJUQxJTg4JUQwJUJBJUQwJUIwJUQxJTgwJUQwJUJGJUQwJUI1JUQxJTgyJUQwJUJBJUQwJUI4"], "show": "JUQwJTlDJUQwJUIwJUQwJUIzJUQwJUIwJUQwJUI3JUQwJUI4JUQwJUJEJTIwJUMyJUFCJUQwJUE4JUQwJUJBJUQwJUIwJUQxJTgwJUQwJUJGJUQwJUI1JUQxJTgyJUQwJUJBJUQwJUI4JUMyJUJC", "o": ["Гра «Кубик-Світ»", "Форум «ФотоКлуб»", "Магазин «Шкарпетки»"], "code": ""}, {"q": "Сервіс перевірки витоків просить пароль від твоєї пошти. Чи вводити?", "ok": ["JUQwJUJEJUQxJTk2"], "show": "JUQwJUJEJUQxJTk2", "o": ["так", "ні"], "code": ""}, {"q": "У «Кубик-Світі» і в пошті був однаковий пароль. Де його треба змінити?", "ok": ["JUQwJUIyJUQwJUJFJUQwJUIxJUQwJUJFJUQxJTg1JUQwJUJDJUQxJTk2JUQxJTgxJUQxJTg2JUQxJThGJUQxJTg1"], "show": "JUQwJUIyJTIwJUQwJUJFJUQwJUIxJUQwJUJFJUQxJTg1JTIwJUQwJUJDJUQxJTk2JUQxJTgxJUQxJTg2JUQxJThGJUQxJTg1", "o": ["лише в грі", "лише в пошті", "в обох місцях"], "code": ""}, {"q": "Геотег — це…", "ok": ["JUQwJUJDJUQxJTk2JUQxJTgxJUQxJTg2JUQwJUI1LiVEMCVCNCVEMCVCNSVEMCVCNyVEMSU4MCVEMCVCRSVEMCVCMSVEMCVCQiVEMCVCNSVEMCVCRCVEMCVCRSVEMSU4NCVEMCVCRSVEMSU4MiVEMCVCRQ=="], "show": "JUQwJUJDJUQxJTk2JUQxJTgxJUQxJTg2JUQwJUI1JTJDJTIwJUQwJUI0JUQwJUI1JTIwJUQwJUI3JUQxJTgwJUQwJUJFJUQwJUIxJUQwJUJCJUQwJUI1JUQwJUJEJUQwJUJFJTIwJUQxJTg0JUQwJUJFJUQxJTgyJUQwJUJF", "o": ["місце, де зроблено фото", "назва фото", "розмір фото"], "code": ""}, {"q": "О котрій годині зроблено це фото? Введи час, як у відомостях, наприклад 09:15.", "ok": ["MTQlM0EzMg==", "MTQuMzI="], "show": "MTQlM0EzMg==", "o": null, "code": ""}, {"q": "Натисни «Прибрати місце». Чи лишилася у відомостях дата?", "ok": ["JUQxJTgyJUQwJUIwJUQwJUJB"], "show": "JUQxJTgyJUQwJUIwJUQwJUJB", "o": ["так", "ні"], "code": ""}, {"q": "Що на самому фото видає адресу?", "ok": ["JUQxJTgyJUQwJUIwJUQwJUIxJUQwJUJCJUQwJUI4JUQxJTg3JUQwJUJBJUQwJUIwJUQwJUJEJUQwJUIwJUQwJUIxJUQxJTgzJUQwJUI0JUQwJUI4JUQwJUJEJUQwJUJBJUQxJTgz"], "show": "JUQxJTgyJUQwJUIwJUQwJUIxJUQwJUJCJUQwJUI4JUQxJTg3JUQwJUJBJUQwJUIwJTIwJUQwJUJEJUQwJUIwJTIwJUQwJUIxJUQxJTgzJUQwJUI0JUQwJUI4JUQwJUJEJUQwJUJBJUQxJTgz", "o": ["хмари", "табличка на будинку", "кіт на підвіконні"], "code": ""}, {"q": "Фото надіслали «як файл». Чи лишаються в ньому приховані дані?", "ok": ["JUQxJTgyJUQwJUIwJUQwJUJB"], "show": "JUQxJTgyJUQwJUIwJUQwJUJB", "o": ["так", "ні"], "code": ""}, {"q": "Кукі — це…", "ok": ["JUQwJUJDJUQwJUIwJUQwJUJCJUQwJUI1JUQwJUJEJUQxJThDJUQwJUJBJUQwJUI4JUQwJUI5JUQxJTg0JUQwJUIwJUQwJUI5JUQwJUJCLiVEMSU4RiVEMCVCQSVEMCVCOCVEMCVCOSVEMSU4MSVEMCVCMCVEMCVCOSVEMSU4MiVEMCVCNyVEMCVCMSVEMCVCNSVEMSU4MCVEMSU5NiVEMCVCMyVEMCVCMCVEMSU5NCVEMSU4MyVEMSU4MiVEMCVCMiVEMCVCRSVEMSU5NCVEMCVCQyVEMSU4MyVEMCVCMSVEMSU4MCVEMCVCMCVEMSU4MyVEMCVCNyVEMCVCNSVEMSU4MCVEMSU5Ng=="], "show": "JUQwJUJDJUQwJUIwJUQwJUJCJUQwJUI1JUQwJUJEJUQxJThDJUQwJUJBJUQwJUI4JUQwJUI5JTIwJUQxJTg0JUQwJUIwJUQwJUI5JUQwJUJCJTJDJTIwJUQxJThGJUQwJUJBJUQwJUI4JUQwJUI5JTIwJUQxJTgxJUQwJUIwJUQwJUI5JUQxJTgyJTIwJUQwJUI3JUQwJUIxJUQwJUI1JUQxJTgwJUQxJTk2JUQwJUIzJUQwJUIwJUQxJTk0JTIwJUQxJTgzJTIwJUQxJTgyJUQwJUIyJUQwJUJFJUQxJTk0JUQwJUJDJUQxJTgzJTIwJUQwJUIxJUQxJTgwJUQwJUIwJUQxJTgzJUQwJUI3JUQwJUI1JUQxJTgwJUQxJTk2", "o": ["маленький файл, який сайт зберігає у твоєму браузері", "вірус для телефона", "пароль від Wi-Fi"], "code": ""}, {"q": "Що пам'ятають обов'язкові кукі?", "ok": ["JUQxJTg5JUQwJUJFJUQxJTgyJUQwJUI4JUQwJUIyJUQwJUIyJUQxJTk2JUQwJUI5JUQxJTg4JUQwJUJFJUQwJUIyJUQwJUIyJUQwJUIwJUQwJUJBJUQwJUIwJUQxJTgzJUQwJUJEJUQxJTgy"], "show": "JUQxJTg5JUQwJUJFJTIwJUQxJTgyJUQwJUI4JTIwJUQwJUIyJUQwJUIyJUQxJTk2JUQwJUI5JUQxJTg4JUQwJUJFJUQwJUIyJTIwJUQwJUIyJTIwJUQwJUIwJUQwJUJBJUQwJUIwJUQxJTgzJUQwJUJEJUQxJTgy", "o": ["що ти ввійшов в акаунт", "твої паролі від усіх сайтів", "твої фото"], "code": ""}, {"q": "Які кукі стежать, які сайти ти відкриваєш, заради реклами?", "ok": ["JUQxJTgxJUQxJTgyJUQwJUJFJUQxJTgwJUQwJUJFJUQwJUJEJUQwJUJEJUQxJTk2"], "show": "JUQxJTgxJUQxJTgyJUQwJUJFJUQxJTgwJUQwJUJFJUQwJUJEJUQwJUJEJUQxJTk2", "o": ["обов'язкові", "сторонні"], "code": ""}, {"q": "Ти очистив кукі в браузері. Що станеться з входом на сайти?", "ok": ["JUQwJUI0JUQwJUJFJUQwJUIyJUQwJUI1JUQwJUI0JUQwJUI1JUQxJTgyJUQxJThDJUQxJTgxJUQxJThGJUQxJTgzJUQwJUIyJUQxJTk2JUQwJUI5JUQxJTgyJUQwJUI4JUQwJUI3JUQwJUJEJUQwJUJFJUQwJUIyJUQxJTgz"], "show": "JUQwJUI0JUQwJUJFJUQwJUIyJUQwJUI1JUQwJUI0JUQwJUI1JUQxJTgyJUQxJThDJUQxJTgxJUQxJThGJTIwJUQxJTgzJUQwJUIyJUQxJTk2JUQwJUI5JUQxJTgyJUQwJUI4JTIwJUQwJUI3JUQwJUJEJUQwJUJFJUQwJUIyJUQxJTgz", "o": ["доведеться увійти знову", "паролі зміняться самі", "нічого"], "code": ""}, {"q": "Яку кнопку на банері натиснути, щоб відмовитися від рекламних кукі?", "ok": ["JUQwJUIyJUQxJTk2JUQwJUI0JUQxJTg1JUQwJUI4JUQwJUJCJUQwJUI4JUQxJTgyJUQwJUI4JUQwJUJEJUQwJUI1JUQwJUJFJUQwJUIxJUQwJUJFJUQwJUIyJUQxJThGJUQwJUI3JUQwJUJBJUQwJUJFJUQwJUIyJUQxJTk2"], "show": "JUMyJUFCJUQwJTkyJUQxJTk2JUQwJUI0JUQxJTg1JUQwJUI4JUQwJUJCJUQwJUI4JUQxJTgyJUQwJUI4JTIwJUQwJUJEJUQwJUI1JUQwJUJFJUQwJUIxJUQwJUJFJUQwJUIyJyVEMSU4RiVEMCVCNyVEMCVCQSVEMCVCRSVEMCVCMiVEMSU5NiVDMiVCQg==", "o": ["«Прийняти все»", "«Відхилити необов'язкові»"], "code": ""}];
+const $ = id => document.getElementById(id);
+const KW = /^(for|in|if|elif|else|while|and|or|import|print|input|int)$/;
+function drawCode(cv) {
+  const lines = JSON.parse(cv.dataset.code).split("\n");
+  const fs = 18, lh = 27, pad = 12, dpr = window.devicePixelRatio || 1;
+  const ctx = cv.getContext("2d");
+  const font = `${fs}px Menlo, Consolas, "DejaVu Sans Mono", monospace`;
+  ctx.font = font;
+  const cw = ctx.measureText("M").width;
+  const W = Math.ceil(pad * 2 + cw * (Math.max(...lines.map(l => l.length)) + 4));
+  const H = pad * 2 + lh * lines.length - 6;
+  cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + "px";
+  ctx.scale(dpr, dpr); ctx.font = font; ctx.textBaseline = "top";
+  lines.forEach((ln, i) => {
+    const y = pad + i * lh;
+    ctx.fillStyle = "#9ca3af"; ctx.fillText(String(i + 1).padStart(2), pad, y);
+    let x = pad + cw * 4;
+    for (const t of ln.match(/"[^"]*"|\w+|\s+|./g) || []) {
+      ctx.fillStyle = t[0] === '"' ? "#15803d" : KW.test(t) ? "#7e22ce" : /^\d+$/.test(t) ? "#c2410c" : "#111";
+      ctx.fillText(t, x, y); x += cw * t.length;
+    }
+  });
+}
+document.querySelectorAll("canvas.code").forEach(drawCode);
+const norm = v => v.toLowerCase().replace(/[\s"'«»]/g, "").replace(/,/g, ".").replace(/−/g, "-");
+const enc = v => btoa(encodeURIComponent(v));
+const dec = v => decodeURIComponent(atob(v));
+const esc = v => v.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+let right = 0;
+document.querySelectorAll(".q[data-k]").forEach(el => {
+  const k = +el.dataset.k, t = QUIZ[k];
+  const field = t.o ? `<select id="a${k}" aria-label="Відповідь ${k + 1}"><option value="">вибери</option>${t.o.map(o => `<option>${esc(o)}</option>`).join("")}</select>`
+    : `<input id="a${k}" autocomplete="off" spellcheck="false" aria-label="Відповідь ${k + 1}">`;
+  el.id = "q" + k;
+  el.innerHTML = `<p><b>${k + 1}.</b> ${t.q}</p>${t.code ? `<pre>${esc(t.code)}</pre>` : ""}<div class="ans">${field}<button data-q="${k}">Перевірити</button><span class="mark" id="m${k}"></span></div>`;
+});
+function check(k) {
+  const box = $("q" + k), f = $("a" + k), t = QUIZ[k];
+  if (box.classList.contains("yes") || box.classList.contains("no")) return;
+  if (!f.value.trim()) { f.focus(); return; }
+  const good = t.ok.includes(enc(norm(f.value)));
+  box.classList.add(good ? "yes" : "no");
+  f.disabled = true;
+  box.querySelector("button").disabled = true;
+  $("m" + k).textContent = good ? "✓ Правильно" : `✗ Правильно: ${dec(t.show)}`;
+  if (good) right++;
+  $("score").textContent = `Правильно: ${right} з ${QUIZ.length}`;
+}
+document.addEventListener("click", e => { const b = e.target.closest("button[data-q]"); if (b) check(+b.dataset.q); });
+document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id && /^a\d+$/.test(e.target.id)) check(+e.target.id.slice(1)); });
+
+{
+  const SESS = [["💻", "Windows · Chrome · Львів · зараз", true], ["📱", "Android · застосунок · Львів · вчора о 19:40", false], ["🖥️", "Linux · Firefox · Сан-Паулу, Бразилія · сьогодні о 03:12", false]];
+  let live;
+  const sdraw = () => {
+    $("sess").innerHTML = live.map((s, i) => `<li class="${s[2] ? "me" : ""}"><span>${s[0]}</span><span class="t">${s[1]}${s[2] ? " — <b>цей пристрій</b>" : ""}</span>${s[2] ? "" : `<button class="ghost" data-s="${i}">Вийти</button>`}</li>`).join("");
+    $("sn").textContent = live.length;
+  };
+  $("sess").addEventListener("click", e => { const b = e.target.closest("button[data-s]"); if (b) { live.splice(+b.dataset.s, 1); sdraw(); } });
+  $("sall").addEventListener("click", () => { live = live.filter(s => s[2]); sdraw(); });
+  $("sreset").addEventListener("click", () => { live = SESS.slice(); sdraw(); });
+  live = SESS.slice(); sdraw();
+
+  const NEED = [[], ["geo"], ["mic"], ["cam"], ["cam", "mic"], ["pho"], []], PN = {"cam": "камера", "mic": "мікрофон", "geo": "геолокація", "con": "контакти", "pho": "фото"};
+  $("pchk").addEventListener("click", () => {
+    let ok = 0;
+    document.querySelectorAll("#perm tr[data-a]").forEach(tr => {
+      const i = +tr.dataset.a, got = [...tr.querySelectorAll("input")].filter(c => c.checked).map(c => c.dataset.p);
+      const good = got.length === NEED[i].length && got.every(x => NEED[i].includes(x));
+      tr.className = good ? "yes" : "no";
+      tr.querySelector(".pm").textContent = good ? "✓" : "✗ " + (NEED[i].length ? NEED[i].map(k => PN[k]).join(", ") : "нічого");
+      if (good) ok++;
+    });
+    $("pres").textContent = `Правильно: ${ok} з ${NEED.length} застосунків`;
+  });
+
+  const ANS = [["обман", "Занадто добре, щоб бути правдою, і просять гроші."], ["обман", "Прохання про гроші, поспіх, новий номер. Подзвони другові на його старий номер."], ["обман", "Справжня підтримка ніколи не просить код чи пароль."], ["звичайне", "Знайомий номер і нічого в тебе не просять."], ["обман", "Страх, поспіх і чуже посилання для входу."], ["обман", "Пароль не кажуть нікому."], ["звичайне", "Нічого не просять: ні пароля, ні коду, ні грошей."], ["обман", "Просять особисті дані. Ти нікуди не подавався."], ["звичайне", "Лише новина. Нічого не просять і нікуди не ведуть."]];
+  let done = 0, good = 0;
+  $("sorter").addEventListener("click", e => {
+    const b = e.target.closest("button[data-v]"); if (!b) return;
+    const c = b.closest(".sc"); if (c.classList.contains("yes") || c.classList.contains("no")) return;
+    const i = +c.dataset.i, ok = b.dataset.v === ANS[i][0];
+    c.classList.add(ok ? "yes" : "no");
+    c.querySelectorAll("button").forEach(x => x.disabled = true);
+    c.querySelector(".why").textContent = (ok ? "✓ " : "✗ Це " + ANS[i][0] + ". ") + ANS[i][1];
+    done++; if (ok) good++;
+    $("sres").textContent = `Розібрано: ${done} з ${ANS.length}. Правильно: ${good}.`;
+  });
+
+  let geo = true;
+  $("gbtn").addEventListener("click", () => {
+    geo = !geo;
+    $("geo").textContent = geo ? "📍 Місце: вул. Сонячна, 12" : "📍 Місце: —";
+    $("gbtn").textContent = geo ? "Прибрати місце" : "Повернути місце";
+  });
+}
+
+</script>
+</body>
+</html>
