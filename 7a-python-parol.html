@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python: перевірка пароля · 7-А</title>
+<style>
+  * { box-sizing: border-box; }
+  :root { --a: #0f766e; --a2: #ecfdf5; }
+  body { margin: 0; background: #e9ecef; color: #111; font: 19px/1.4 "Segoe UI", Roboto, Arial, sans-serif; }
+  .sheet { max-width: 1120px; margin: 12px auto; background: #fff; border: 1px solid #c9ced3; padding: 14px 24px 18px; }
+  section { margin-top: 20px; }
+  h1 { font-size: 30px; margin: 0 0 8px; text-wrap: balance; }
+  h1 span { font-weight: 400; color: #555; font-size: 19px; }
+  h2 { font-size: 23px; margin: 0 0 8px; color: var(--a); border-bottom: 3px solid var(--a); padding-bottom: 2px; text-wrap: balance; }
+  h2 .no { display: inline-block; background: var(--a); color: #fff; border-radius: 50%; width: 1.6em; line-height: 1.6em; text-align: center; font-size: 19px; margin-right: 4px; }
+  h3 { margin: 0 0 4px; font-size: 20px; color: var(--a); }
+  p { margin: 0 0 8px; }
+  ol, ul { margin: 0 0 8px; padding-left: 1.4em; } li { margin-bottom: 3px; }
+  code { font-family: Consolas, "Courier New", monospace; font-weight: 700; background: #f1f3f5; padding: 0 3px; border-radius: 3px; }
+  pre { font-family: Consolas, Menlo, "Courier New", monospace; font-weight: 700; font-size: 17px; line-height: 1.4; background: #f4f6f9; border-left: 6px solid var(--a); border-radius: 4px; padding: 10px 12px; margin: 4px 0 10px; overflow-x: auto; }
+  pre.out { background: #f3faf4; border-left-color: #1a7f37; color: #14532d; }
+  .q pre { font-size: 16px; padding: 4px 8px; margin: 0 0 6px; }
+  .big { background: #fff6dd; border-left: 5px solid #c79100; padding: 8px 12px; }
+  .star { background: #eef8ee; border-left: 5px solid #1a7f37; padding: 6px 12px; margin-top: 8px; }
+  .rule { background: var(--a2); border-left: 5px solid var(--a); padding: 8px 12px; }
+  .ok { color: #1a7f37; } .bad { color: #b42318; }
+  .three { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+  .card { border: 2px solid #d5dae0; border-radius: 10px; padding: 8px 12px; } .card p { margin: 0; font-size: 18px; }
+  .wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; margin: 0 0 10px; font-size: 18px; }
+  td, th { border: 1px solid #c9ced3; padding: 4px 9px; text-align: left; vertical-align: top; }
+  th { background: #eef2f6; }
+  .num td { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  canvas.code { display: block; max-width: 100%; background: #f4f6f9; border-left: 6px solid var(--a); border-radius: 4px; margin: 4px 0 10px; }
+  .shot { display: block; max-width: 760px; width: 100%; height: auto; border: 1px solid #d5dae0; border-radius: 6px; margin: 4px 0 10px; }
+  button { font: inherit; font-size: 17px; padding: 4px 12px; border: 2px solid var(--a); border-radius: 5px; background: var(--a); color: #fff; font-weight: 700; cursor: pointer; }
+  .q button, button.ghost { background: #fff; color: var(--a); }
+  button:disabled { opacity: .55; cursor: default; }
+  button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #f5b400; outline-offset: 1px; }
+  .quiz { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 8px; margin-bottom: 4px; }
+  .q { border: 1px solid #d5dae0; border-radius: 6px; padding: 8px 12px; min-width: 0; }
+  .q p { margin-bottom: 6px; }
+  .ans { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  input { font: 700 19px Consolas, "Courier New", monospace; width: 9em; max-width: 100%; padding: 4px 8px; border: 2px solid #9aa4ae; border-radius: 5px; }
+  select { font: 700 17px "Segoe UI", Arial, sans-serif; padding: 5px 6px; border: 2px solid #9aa4ae; border-radius: 6px; background: #fff; color: #111; max-width: 100%; cursor: pointer; }
+  .q.yes { border-color: #1a7f37; background: #f3faf4; }
+  .q.no { border-color: #b42318; background: #fdf3f2; }
+  .mark { font-weight: 700; }
+  .q.yes .mark { color: #1a7f37; } .q.no .mark { color: #b42318; }
+  .game { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: end; margin-bottom: 10px; }
+  .game label { display: flex; flex-direction: column; font-size: 17px; font-weight: 700; }
+  .bugs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+  .bug { border: 2px dashed #9aa4ae; border-radius: 8px; padding: 4px 12px; font-weight: 700; color: #666; }
+  .bug.on { border-style: solid; border-color: #1a7f37; background: #f3faf4; color: #1a7f37; }
+  .gm { font-weight: 700; min-height: 1.4em; }
+  .score { position: sticky; bottom: 0; background: #fff; border-top: 3px solid var(--a); padding: 6px 0; font-weight: 700; font-size: 21px; margin-top: 14px; }
+  @media (max-width: 600px) { .sheet { padding: 10px 14px; margin: 0; } h1 { font-size: 25px; } }
+
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 10px; margin-bottom: 10px; }
+  .layers { display: grid; gap: 6px; max-width: 760px; margin: 6px 0 12px; }
+  .layers div { border: 2px solid #9aa4ae; border-radius: 10px; padding: 8px 14px; text-align: center; font-weight: 700; }
+  .layers small { display: block; font-weight: 400; font-size: 16px; }
+  .layers .os { border-color: var(--a); background: var(--a2); border-width: 3px; }
+  .layers .arr { border: 0; padding: 0; color: #666; font-size: 18px; line-height: 1; }
+  .rep { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 8px; }
+  .rep label { display: block; font-weight: 700; font-size: 17px; }
+  .rep input { width: 100%; font-family: "Segoe UI", Arial, sans-serif; font-size: 18px; }
+  #rsum { border: 3px solid #1a7f37; background: #f3faf4; border-radius: 10px; padding: 10px 14px; font-weight: 700; margin-top: 8px; }
+  kbd { font: 700 16px Consolas, monospace; border: 2px solid #9aa4ae; border-bottom-width: 3px; border-radius: 5px; padding: 0 5px; background: #fff; }
+  .steps { counter-reset: s; list-style: none; padding-left: 0; }
+  .steps > li { counter-increment: s; position: relative; padding-left: 2.2em; margin-bottom: 8px; }
+  .steps > li::before { content: counter(s); position: absolute; left: 0; top: 0; background: var(--a); color: #fff; border-radius: 50%; width: 1.6em; line-height: 1.6em; text-align: center; font-weight: 700; font-size: 16px; }
+  .gseq { font: 700 17px Consolas, monospace; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <h1>Python: перевірка пароля і хеш <span>· 7-А · додатково</span></h1>
+
+<p class="lead">Сьогодні на уроці ти дізнався, що таке надійний пароль і що таке хеш. Тепер напишеш це сам у Python: програму, яка каже, чи надійний пароль, і маленький «сайт», що пускає за хешем.</p>
+
+  <section><h2><span class="no">1</span> Команди, які знадобляться</h2>
+<p>Відкрий Thonny. Кожну команду з таблиці можна спершу спробувати в Shell (нижнє вікно Thonny): набери і натисни <kbd>Enter</kbd>.</p>
+<div class="wrap"><table><tr><th>Команда</th><th>Що робить</th><th>Приклад</th></tr>
+<tr><td><code>input("текст")</code></td><td>просить людину щось ввести і повертає те, що вона ввела</td><td><code>p = input("Пароль: ")</code></td></tr>
+<tr><td><code>len(p)</code></td><td>скільки символів у тексті</td><td><code>len("abc")</code> дає 3</td></tr>
+<tr><td><code>for c in p:</code></td><td>бере символи тексту по одному: спершу перший, потім другий…</td><td>див. приклад нижче</td></tr>
+<tr><td><code>c.isdigit()</code></td><td>каже <code>True</code>, якщо символ — цифра, і <code>False</code>, якщо ні</td><td><code>"7".isdigit()</code> дає True</td></tr>
+<tr><td><code>if … elif … else</code></td><td>вибір: якщо так — роби одне, інакше якщо — друге, інакше — третє</td><td></td></tr>
+<tr><td><code>ord(c) - 96</code></td><td>номер малої англійської літери: a = 1, b = 2 … z = 26</td><td><code>ord("c") - 96</code> дає 3</td></tr>
+</table></div>
+<h3>Приклад: порахувати літери a</h3>
+<p>Ця програма не з твого завдання. Вона показує, як рахувати щось у циклі.</p>
+<pre>word = input("Слово: ")
+count = 0
+for c in word:
+    if c == "a":
+        count = count + 1
+print("Літер a:", count)</pre>
+<div class="wrap"><table><tr><th>Рядок</th><th>Що робить</th></tr><tr><td><code>count = 0</code></td><td>лічильник: поки що нуль</td></tr><tr><td><code>for c in word:</code></td><td>бере кожну літеру слова по черзі</td></tr><tr><td><code>if c == "a":</code></td><td>якщо ця літера — a…</td></tr><tr><td><code>count = count + 1</code></td><td>…додає до лічильника 1</td></tr><tr><td><code>print("Літер a:", count)</code></td><td>після циклу друкує, скільки набралось</td></tr></table></div>
+<p>Введи <code>banana</code> — програма надрукує <code>Літер a: 3</code>. Відступи (4 пробіли) показують, що рядок усередині <code>for</code> чи <code>if</code>.</p>
+<div class="quiz"><div class="q" data-k="0"></div><div class="q" data-k="1"></div><div class="q" data-k="2"></div><div class="q" data-k="3"></div><div class="q" data-k="4"></div></div>
+  </section>
+
+  <section><h2><span class="no">2</span> Програма «Перевірка пароля»</h2>
+<ol class="steps">
+<li><b>Довжина.</b> Програма просить ввести пароль і друкує <code>Довжина: 6</code> (своє число).</li>
+<li><b>Цифри.</b> Допиши цикл, як у прикладі вище, але рахуй цифри (<code>c.isdigit()</code>). Програма друкує <code>Цифр: 3</code>.</li>
+<li><b>Слабкий чи надійний.</b> Допиши в кінець <code>if</code>, <code>elif</code>, <code>else</code>:
+  <ul><li>коротше 8 символів — друкує <code>Слабкий</code>;</li>
+  <li>12 символів або більше <b>і</b> є хоч одна цифра — друкує <code>Надійний</code>;</li>
+  <li>усе інше — друкує <code>Середній</code>.</li></ul>
+  Дві умови разом з'єднує слово <code>and</code>: <code>if a &gt;= 12 and b &gt; 0:</code></li>
+</ol>
+<h3>Перевір свою програму</h3>
+<div class="wrap"><table><tr><th>Введи</th><th>Має надрукувати</th></tr><tr><td><code>kit123</code></td><td>Довжина: 6, Цифр: 3, Слабкий</td></tr><tr><td><code>kotyk123</code></td><td>Довжина: 8, Цифр: 3, Середній</td></tr><tr><td><code>zelenyikit2025</code></td><td>Довжина: 14, Цифр: 4, Надійний</td></tr></table></div>
+<p>Свій справжній пароль у програму не вводь — лише вигадані.</p>
+<div class="quiz"><div class="q" data-k="5"></div><div class="q" data-k="6"></div><div class="q" data-k="7"></div><div class="q" data-k="8"></div><div class="q" data-k="9"></div></div>
+  </section>
+
+  <section><h2><span class="no">3</span> Іграшковий хеш і вхід на «сайт»</h2>
+<p>Справжній сайт не зберігає твій пароль. Він зберігає лише <b>хеш</b> — число, яке вийшло з пароля. Коли ти входиш, сайт рахує хеш того, що ти ввів, і порівнює зі збереженим.</p>
+<p>Наш іграшковий хеш — сума номерів літер. Ось номери кількох літер:</p>
+<div class="wrap"><table><tr><th>Літера</th><th>Номер</th></tr><tr><td><code>a</code></td><td>1</td></tr><tr><td><code>b</code></td><td>2</td></tr><tr><td><code>c</code></td><td>3</td></tr><tr><td><code>k</code></td><td>11</td></tr><tr><td><code>o</code></td><td>15</td></tr><tr><td><code>t</code></td><td>20</td></tr></table></div>
+<p>Наприклад, хеш слова <code>cab</code> = 3 + 1 + 2 = 6.</p>
+<ol class="steps">
+<li>Нова програма. Попроси ввести пароль малими англійськими літерами.</li>
+<li>У циклі додай номери всіх літер (<code>ord(c) - 96</code>). Надрукуй <code>Хеш: …</code></li>
+<li>«Сайт» зберігає лише хеш: на початку програми постав <code>saved = 46</code>. Якщо твій хеш дорівнює <code>saved</code> (порівнюють двома знаками: <code>==</code>), друкуй <code>Вхід дозволено</code>, інакше — <code>Невірний пароль</code>.</li>
+</ol>
+<h3>Перевір</h3>
+<div class="wrap"><table><tr><th>Введи</th><th>Має надрукувати</th></tr>
+<tr><td><code>kot</code></td><td>Хеш: 46, Вхід дозволено</td></tr>
+<tr><td><code>kit</code></td><td>Хеш: 40, Невірний пароль</td></tr></table></div>
+<div class="quiz"><div class="q" data-k="10"></div><div class="q" data-k="11"></div><div class="q" data-k="12"></div><div class="q" data-k="13"></div><div class="q" data-k="14"></div></div>
+<p>Справжні сайти беруть хеш без таких збігів, наприклад SHA-256: інша хоч одна літера — зовсім інший хеш.</p>
+  </section>
+
+  <section><h2><span class="no">4</span> Для найсильніших</h2>
+<ol class="steps">
+<li>Додай у «Перевірку пароля» лічильник великих літер (<code>c.isupper()</code>) і друкуй <code>Великих: …</code></li>
+<li>Зроби у «сайті» три спроби: використай <code>for i in range(3):</code>, а після вдалого входу — <code>break</code> (зупиняє цикл).</li>
+</ol>
+<div class="quiz"><div class="q" data-k="15"></div><div class="q" data-k="16"></div></div>
+  </section>
+
+  <div class="score" id="score" aria-live="polite">Правильно: 0 з 17</div>
+</div>
+<script>
+const QUIZ = [{"q": "Скільки дає len(\"kit123\")? Введи число.", "ok": ["Ng=="], "show": "Ng==", "o": null, "code": ""}, {"q": "Що дає \"5\".isdigit()?", "ok": ["dHJ1ZQ=="], "show": "VHJ1ZQ==", "o": ["True", "False"], "code": ""}, {"q": "Що дає \"k\".isdigit()?", "ok": ["ZmFsc2U="], "show": "RmFsc2U=", "o": ["True", "False"], "code": ""}, {"q": "Скільки дає ord(\"b\") - 96? Введи число.", "ok": ["Mg=="], "show": "Mg==", "o": null, "code": ""}, {"q": "У прикладі введи слово abracadabra. Скільки літер a надрукує програма? Введи число.", "ok": ["NQ=="], "show": "NQ==", "o": null, "code": ""}, {"q": "Введи у свою програму qwerty. Що вона надрукувала в останньому рядку?", "ok": ["JUQxJTgxJUQwJUJCJUQwJUIwJUQwJUIxJUQwJUJBJUQwJUI4JUQwJUI5"], "show": "JUQwJUExJUQwJUJCJUQwJUIwJUQwJUIxJUQwJUJBJUQwJUI4JUQwJUI5", "o": ["Слабкий", "Середній", "Надійний"], "code": ""}, {"q": "Введи sonechko2012. Скільки цифр? Введи число.", "ok": ["NA=="], "show": "NA==", "o": null, "code": ""}, {"q": "Введи sonechko2012. Що надрукувала програма в останньому рядку?", "ok": ["JUQwJUJEJUQwJUIwJUQwJUI0JUQxJTk2JUQwJUI5JUQwJUJEJUQwJUI4JUQwJUI5"], "show": "JUQwJTlEJUQwJUIwJUQwJUI0JUQxJTk2JUQwJUI5JUQwJUJEJUQwJUI4JUQwJUI5", "o": ["Слабкий", "Середній", "Надійний"], "code": ""}, {"q": "Введи zelenyikityistsyr (17 літер, без цифр). Що надрукувала програма?", "ok": ["JUQxJTgxJUQwJUI1JUQxJTgwJUQwJUI1JUQwJUI0JUQwJUJEJUQxJTk2JUQwJUI5"], "show": "JUQwJUExJUQwJUI1JUQxJTgwJUQwJUI1JUQwJUI0JUQwJUJEJUQxJTk2JUQwJUI5", "o": ["Слабкий", "Середній", "Надійний"], "code": ""}, {"q": "Введи 12345678. Що надрукувала програма?", "ok": ["JUQxJTgxJUQwJUI1JUQxJTgwJUQwJUI1JUQwJUI0JUQwJUJEJUQxJTk2JUQwJUI5"], "show": "JUQwJUExJUQwJUI1JUQxJTgwJUQwJUI1JUQwJUI0JUQwJUJEJUQxJTk2JUQwJUI5", "o": ["Слабкий", "Середній", "Надійний"], "code": ""}, {"q": "Порахуй хеш слова abc без програми. Введи число.", "ok": ["Ng=="], "show": "Ng==", "o": null, "code": ""}, {"q": "Введи у програму dog. Який хеш? Введи число.", "ok": ["MjY="], "show": "MjY=", "o": null, "code": ""}, {"q": "Введи у програму tok. Що надрукувала програма?", "ok": ["JUQwJUIyJUQxJTg1JUQxJTk2JUQwJUI0JUQwJUI0JUQwJUJFJUQwJUI3JUQwJUIyJUQwJUJFJUQwJUJCJUQwJUI1JUQwJUJEJUQwJUJF"], "show": "JUQwJTkyJUQxJTg1JUQxJTk2JUQwJUI0JTIwJUQwJUI0JUQwJUJFJUQwJUI3JUQwJUIyJUQwJUJFJUQwJUJCJUQwJUI1JUQwJUJEJUQwJUJF", "o": ["Вхід дозволено", "Невірний пароль"], "code": ""}, {"q": "Пароль був kot, а пустило й з tok. Чи добрий такий хеш для справжнього сайту?", "ok": ["JUQwJUJEJUQxJTk2"], "show": "JUQwJUJEJUQxJTk2", "o": ["так", "ні"], "code": ""}, {"q": "Чому tok пустило? Бо в kot і tok…", "ok": ["JUQwJUJFJUQwJUI0JUQwJUJEJUQwJUIwJUQwJUJBJUQwJUJFJUQwJUIyJUQwJUI4JUQwJUI5JUQxJTg1JUQwJUI1JUQxJTg4"], "show": "JUQwJUJFJUQwJUI0JUQwJUJEJUQwJUIwJUQwJUJBJUQwJUJFJUQwJUIyJUQwJUI4JUQwJUI5JTIwJUQxJTg1JUQwJUI1JUQxJTg4", "o": ["однаковий хеш", "однакова довжина", "немає цифр"], "code": ""}, {"q": "Що дає \"K\".isupper()?", "ok": ["dHJ1ZQ=="], "show": "VHJ1ZQ==", "o": ["True", "False"], "code": ""}, {"q": "Скільки разів виконається цикл for i in range(3)? Введи число.", "ok": ["Mw=="], "show": "Mw==", "o": null, "code": ""}];
+const $ = id => document.getElementById(id);
+const KW = /^(for|in|if|elif|else|while|and|or|import|print|input|int)$/;
+function drawCode(cv) {
+  const lines = JSON.parse(cv.dataset.code).split("\n");
+  const fs = 18, lh = 27, pad = 12, dpr = window.devicePixelRatio || 1;
+  const ctx = cv.getContext("2d");
+  const font = `${fs}px Menlo, Consolas, "DejaVu Sans Mono", monospace`;
+  ctx.font = font;
+  const cw = ctx.measureText("M").width;
+  const W = Math.ceil(pad * 2 + cw * (Math.max(...lines.map(l => l.length)) + 4));
+  const H = pad * 2 + lh * lines.length - 6;
+  cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + "px";
+  ctx.scale(dpr, dpr); ctx.font = font; ctx.textBaseline = "top";
+  lines.forEach((ln, i) => {
+    const y = pad + i * lh;
+    ctx.fillStyle = "#9ca3af"; ctx.fillText(String(i + 1).padStart(2), pad, y);
+    let x = pad + cw * 4;
+    for (const t of ln.match(/"[^"]*"|\w+|\s+|./g) || []) {
+      ctx.fillStyle = t[0] === '"' ? "#15803d" : KW.test(t) ? "#7e22ce" : /^\d+$/.test(t) ? "#c2410c" : "#111";
+      ctx.fillText(t, x, y); x += cw * t.length;
+    }
+  });
+}
+document.querySelectorAll("canvas.code").forEach(drawCode);
+const norm = v => v.toLowerCase().replace(/[\s"'«»]/g, "").replace(/,/g, ".").replace(/−/g, "-");
+const enc = v => btoa(encodeURIComponent(v));
+const dec = v => decodeURIComponent(atob(v));
+const esc = v => v.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+let right = 0;
+document.querySelectorAll(".q[data-k]").forEach(el => {
+  const k = +el.dataset.k, t = QUIZ[k];
+  const field = t.o ? `<select id="a${k}" aria-label="Відповідь ${k + 1}"><option value="">вибери</option>${t.o.map(o => `<option>${esc(o)}</option>`).join("")}</select>`
+    : `<input id="a${k}" autocomplete="off" spellcheck="false" aria-label="Відповідь ${k + 1}">`;
+  el.id = "q" + k;
+  el.innerHTML = `<p><b>${k + 1}.</b> ${t.q}</p>${t.code ? `<pre>${esc(t.code)}</pre>` : ""}<div class="ans">${field}<button data-q="${k}">Перевірити</button><span class="mark" id="m${k}"></span></div>`;
+});
+function check(k) {
+  const box = $("q" + k), f = $("a" + k), t = QUIZ[k];
+  if (box.classList.contains("yes") || box.classList.contains("no")) return;
+  if (!f.value.trim()) { f.focus(); return; }
+  const good = t.ok.includes(enc(norm(f.value)));
+  box.classList.add(good ? "yes" : "no");
+  f.disabled = true;
+  box.querySelector("button").disabled = true;
+  $("m" + k).textContent = good ? "✓ Правильно" : `✗ Правильно: ${dec(t.show)}`;
+  if (good) right++;
+  $("score").textContent = `Правильно: ${right} з ${QUIZ.length}`;
+}
+document.addEventListener("click", e => { const b = e.target.closest("button[data-q]"); if (b) check(+b.dataset.q); });
+document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id && /^a\d+$/.test(e.target.id)) check(+e.target.id.slice(1)); });
+
+</script>
+</body>
+</html>
