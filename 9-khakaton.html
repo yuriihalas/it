@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Міні-хакатон: зроби гру · 9 клас</title>
+<style>
+  * { box-sizing: border-box; }
+  :root { --a: #0f766e; --a2: #ecfdf5; }
+  body { margin: 0; background: #e9ecef; color: #111; font: 19px/1.4 "Segoe UI", Roboto, Arial, sans-serif; }
+  .sheet { max-width: 1120px; margin: 12px auto; background: #fff; border: 1px solid #c9ced3; padding: 14px 24px 18px; }
+  section { margin-top: 20px; }
+  h1 { font-size: 30px; margin: 0 0 8px; text-wrap: balance; }
+  h1 span { font-weight: 400; color: #555; font-size: 19px; }
+  h2 { font-size: 23px; margin: 0 0 8px; color: var(--a); border-bottom: 3px solid var(--a); padding-bottom: 2px; text-wrap: balance; }
+  h2 .no { display: inline-block; background: var(--a); color: #fff; border-radius: 50%; width: 1.6em; line-height: 1.6em; text-align: center; font-size: 19px; margin-right: 4px; }
+  h3 { margin: 0 0 4px; font-size: 20px; color: var(--a); }
+  p { margin: 0 0 8px; }
+  ol, ul { margin: 0 0 8px; padding-left: 1.4em; } li { margin-bottom: 3px; }
+  code { font-family: Consolas, "Courier New", monospace; font-weight: 700; background: #f1f3f5; padding: 0 3px; border-radius: 3px; }
+  pre { font-family: Consolas, Menlo, "Courier New", monospace; font-weight: 700; font-size: 17px; line-height: 1.4; background: #f4f6f9; border-left: 6px solid var(--a); border-radius: 4px; padding: 10px 12px; margin: 4px 0 10px; overflow-x: auto; }
+  pre.out { background: #f3faf4; border-left-color: #1a7f37; color: #14532d; }
+  .q pre { font-size: 16px; padding: 4px 8px; margin: 0 0 6px; }
+  .big { background: #fff6dd; border-left: 5px solid #c79100; padding: 8px 12px; }
+  .star { background: #eef8ee; border-left: 5px solid #1a7f37; padding: 6px 12px; margin-top: 8px; }
+  .rule { background: var(--a2); border-left: 5px solid var(--a); padding: 8px 12px; }
+  .ok { color: #1a7f37; } .bad { color: #b42318; }
+  .three { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+  .card { border: 2px solid #d5dae0; border-radius: 10px; padding: 8px 12px; } .card p { margin: 0; font-size: 18px; }
+  .wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; margin: 0 0 10px; font-size: 18px; }
+  td, th { border: 1px solid #c9ced3; padding: 4px 9px; text-align: left; vertical-align: top; }
+  th { background: #eef2f6; }
+  .num td { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  canvas.code { display: block; max-width: 100%; background: #f4f6f9; border-left: 6px solid var(--a); border-radius: 4px; margin: 4px 0 10px; }
+  .shot { display: block; max-width: 760px; width: 100%; height: auto; border: 1px solid #d5dae0; border-radius: 6px; margin: 4px 0 10px; }
+  button { font: inherit; font-size: 17px; padding: 4px 12px; border: 2px solid var(--a); border-radius: 5px; background: var(--a); color: #fff; font-weight: 700; cursor: pointer; }
+  .q button, button.ghost { background: #fff; color: var(--a); }
+  button:disabled { opacity: .55; cursor: default; }
+  button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #f5b400; outline-offset: 1px; }
+  .quiz { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 8px; margin-bottom: 4px; }
+  .q { border: 1px solid #d5dae0; border-radius: 6px; padding: 8px 12px; min-width: 0; }
+  .q p { margin-bottom: 6px; }
+  .ans { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  input { font: 700 19px Consolas, "Courier New", monospace; width: 9em; max-width: 100%; padding: 4px 8px; border: 2px solid #9aa4ae; border-radius: 5px; }
+  select { font: 700 17px "Segoe UI", Arial, sans-serif; padding: 5px 6px; border: 2px solid #9aa4ae; border-radius: 6px; background: #fff; color: #111; max-width: 100%; cursor: pointer; }
+  .q.yes { border-color: #1a7f37; background: #f3faf4; }
+  .q.no { border-color: #b42318; background: #fdf3f2; }
+  .mark { font-weight: 700; }
+  .q.yes .mark { color: #1a7f37; } .q.no .mark { color: #b42318; }
+  .game { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: end; margin-bottom: 10px; }
+  .game label { display: flex; flex-direction: column; font-size: 17px; font-weight: 700; }
+  .bugs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+  .bug { border: 2px dashed #9aa4ae; border-radius: 8px; padding: 4px 12px; font-weight: 700; color: #666; }
+  .bug.on { border-style: solid; border-color: #1a7f37; background: #f3faf4; color: #1a7f37; }
+  .gm { font-weight: 700; min-height: 1.4em; }
+  .score { position: sticky; bottom: 0; background: #fff; border-top: 3px solid var(--a); padding: 6px 0; font-weight: 700; font-size: 21px; margin-top: 14px; }
+  @media (max-width: 600px) { .sheet { padding: 10px 14px; margin: 0; } h1 { font-size: 25px; } }
+
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 10px; margin-bottom: 10px; }
+  .layers { display: grid; gap: 6px; max-width: 760px; margin: 6px 0 12px; }
+  .layers div { border: 2px solid #9aa4ae; border-radius: 10px; padding: 8px 14px; text-align: center; font-weight: 700; }
+  .layers small { display: block; font-weight: 400; font-size: 16px; }
+  .layers .os { border-color: var(--a); background: var(--a2); border-width: 3px; }
+  .layers .arr { border: 0; padding: 0; color: #666; font-size: 18px; line-height: 1; }
+  .rep { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 8px; }
+  .rep label { display: block; font-weight: 700; font-size: 17px; }
+  .rep input { width: 100%; font-family: "Segoe UI", Arial, sans-serif; font-size: 18px; }
+  #rsum { border: 3px solid #1a7f37; background: #f3faf4; border-radius: 10px; padding: 10px 14px; font-weight: 700; margin-top: 8px; }
+  kbd { font: 700 16px Consolas, monospace; border: 2px solid #9aa4ae; border-bottom-width: 3px; border-radius: 5px; padding: 0 5px; background: #fff; }
+  .steps { counter-reset: s; list-style: none; padding-left: 0; }
+  .steps > li { counter-increment: s; position: relative; padding-left: 2.2em; margin-bottom: 8px; }
+  .steps > li::before { content: counter(s); position: absolute; left: 0; top: 0; background: var(--a); color: #fff; border-radius: 50%; width: 1.6em; line-height: 1.6em; text-align: center; font-weight: 700; font-size: 16px; }
+  .gseq { font: 700 17px Consolas, monospace; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <h1>Міні-хакатон: зроби свою гру <span>· 9-А, 9-Б · 10.12</span></h1>
+
+<style>
+  .stp { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); gap: 8px; margin: 8px 0 12px; }
+  .stp .card { border-color: var(--a); background: var(--a2); }
+  .panel { border: 2px solid var(--a); border-radius: 10px; padding: 10px 14px; margin-bottom: 10px; }
+  .set { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); gap: 10px; margin-bottom: 10px; }
+  .set label { display: flex; flex-direction: column; gap: 3px; font-weight: 700; font-size: 17px; }
+  .set input, .set select { width: 100%; font-family: "Segoe UI", Arial, sans-serif; }
+  .btns { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
+  #gc { display: block; width: 100%; max-width: 720px; height: auto; border: 3px solid #334155; border-radius: 8px; background: #e0f2fe; touch-action: none; }
+  .prog { list-style: none; padding: 10px 14px; margin: 0; background: #f4f6f9; border-left: 6px solid var(--a); border-radius: 4px; }
+  .prog li { margin-bottom: 5px; } .prog b { color: #b45309; } .prog .w { color: #7e22ce; font-weight: 700; }
+  #rob { font-weight: 700; min-height: 1.4em; }
+  .vo { display: flex; gap: 8px; align-items: center; margin-top: 6px; } .vo input[type=radio] { width: 22px; height: 22px; flex: none; }
+  .vt { width: 100%; font: 18px "Segoe UI", Arial, sans-serif; }
+  #vplay button.va { display: block; width: 100%; max-width: 520px; text-align: left; background: #fff; color: #111; margin-bottom: 6px; }
+  #vplay button.va.g { border-color: #1a7f37; background: #f3faf4; opacity: 1; } #vplay button.va.r { border-color: #b42318; background: #fdf3f2; opacity: 1; }
+  .q select { max-width: 100%; }
+</style>
+<p>Сьогодні в нас міні-хакатон. Ти зробиш свою гру. Програмувати не треба: усе робиш на цій сторінці.</p>
+
+  <section><h2><span class="no">1</span> Що таке хакатон</h2>
+<p><b>Хакатон</b> — це змагання. Учасники за короткий час роблять проєкт. Можна працювати самому. Можна працювати в команді.</p>
+<p><b>Прототип</b> — це перша проста версія проєкту. Вона вже працює, але її ще покращують.</p>
+<div class="stp"><div class="card"><h3>1. Ідея</h3><p>Придумай, що робить проєкт.</p></div><div class="card"><h3>2. Прототип</h3><p>Зроби першу просту версію.</p></div><div class="card"><h3>3. Перевірка</h3><p>Знайди помилки. Виправ їх.</p></div><div class="card"><h3>4. Показ</h3><p>Покажи проєкт іншим.</p></div></div>
+<div class="quiz"><div class="q" data-k="0"></div><div class="q" data-k="1"></div><div class="q" data-k="2"></div></div>
+  </section>
+
+  <section><h2><span class="no">2</span> Раунд 1. Зроби свою гру</h2>
+<p>Герой ловить корисні предмети. Від поганих предметів він тікає. Правила гри встановлюєш ти.</p>
+<p><b>Керування:</b> рухай мишкою над полем або натискай стрілки <kbd>←</kbd> <kbd>→</kbd>.</p>
+<div class="panel">
+<div class="set">
+<label>Назва гри<input id="g_name" maxlength="30" value="Моя гра"></label>
+<label>Герой<select id="g_hero"><option selected>🐱</option><option>🤖</option><option>🦊</option><option>🐼</option><option>🚀</option></select></label>
+<label>Що ловити<select id="g_good"><option selected>🍎</option><option>🍕</option><option>⭐</option><option>🎁</option><option>⚽</option></select></label>
+<label>Від чого тікати<select id="g_bad"><option selected>💣</option><option>👻</option><option>🐛</option></select></label>
+<label>Скільки корисних предметів упаде<select id="g_n"><option selected>10</option><option>15</option><option>20</option><option>30</option></select></label>
+<label>Очок за один предмет<select id="g_pt"><option selected>1</option><option>2</option><option>3</option><option>5</option></select></label>
+<label>Очок для перемоги<input id="g_goal" type="number" min="1" max="150" value="30"></label>
+<label>Життів на початку<select id="g_life"><option>1</option><option selected>3</option><option>5</option></select></label>
+<label>Швидкість<select id="g_sp"><option>повільно</option><option selected>середньо</option><option>швидко</option></select></label>
+</div>
+<div class="btns"><button id="g_play">Грати</button><button id="g_test" class="ghost">Перевірити гру роботом</button><button id="g_reset" class="ghost">Початкові правила</button></div>
+<p id="rob" aria-live="polite"></p>
+<canvas id="gc" width="720" height="400" role="img" aria-label="Поле гри"></canvas>
+</div>
+<h3>Програма твоєї гри</h3>
+<p>Ось що виконує комп'ютер. Зміни правила — і програма теж зміниться.</p>
+<ul class="prog" id="g_prog"></ul>
+<p style="margin-top:10px">У програмі є три важливі речі.</p>
+<div class="wrap"><table><tr><th>Слово</th><th>Що означає</th><th>Де це в грі</th></tr>
+<tr><td><b>змінна</b></td><td>коробка з назвою, у якій лежить число; число може мінятися</td><td>очки, життя</td></tr>
+<tr><td><b>умова</b></td><td>команда, яка починається зі слова «Якщо»</td><td>«Якщо життя = 0, покажи…»</td></tr>
+<tr><td><b>цикл</b></td><td>команда, яка починається зі слова «Повтори»</td><td>«Повтори 10 разів…»</td></tr></table></div>
+<p>Спершу натисни «Початкові правила». Потім відповідай по черзі.</p>
+<div class="quiz"><div class="q" data-k="3"></div><div class="q" data-k="4"></div><div class="q" data-k="5"></div><div class="q" data-k="6"></div><div class="q" data-k="7"></div><div class="q" data-k="8"></div><div class="q" data-k="9"></div></div>
+<p class="star"><b>Тепер твоя черга.</b> Придумай свою гру: вибери назву, героя і правила. Зроби так, щоб робот сказав «гру можна виграти». Потім виграй сам.</p>
+  </section>
+
+  <section><h2><span class="no">3</span> Раунд 2. Перевір чужу гру</h2>
+<p>Інші команди теж зробили ігри. Перевір їхні правила. У цих іграх погані предмети не падають.</p>
+<div class="wrap"><table><tr><th>Гра</th><th>Скільки яблук упаде</th><th>Очок за одне яблуко</th><th>Очок для перемоги</th></tr>
+<tr><td><b>Гра А</b></td><td>20</td><td>1</td><td>25</td></tr><tr><td><b>Гра Б</b></td><td>30</td><td>2</td><td>50</td></tr><tr><td><b>Гра В</b></td><td>15</td><td>3</td><td>45</td></tr></table></div>
+<div class="quiz"><div class="q" data-k="10"></div><div class="q" data-k="11"></div><div class="q" data-k="12"></div><div class="q" data-k="13"></div></div>
+<h3>Знайди помилку</h3>
+<p>У грі Г бомба має <b>забирати</b> життя. Але команда помилилася в програмі.</p>
+<ul class="prog"><li>1. Постав: життя = <b>3</b>.</li><li>2. Коли герой торкнувся 🍎 — збільш очки на <b>1</b>.</li><li>3. Коли герой торкнувся 💣 — збільш життя на <b>1</b>.</li><li>4. <span class="w">Якщо</span> життя = <b>0</b>, покажи «Гра закінчена».</li></ul>
+<br>
+<div class="quiz"><div class="q" data-k="14"></div><div class="q" data-k="15"></div><div class="q" data-k="16"></div></div>
+  </section>
+
+  <section><h2><span class="no">4</span> Раунд 3. Вікторина в парі</h2>
+<p>Це робота для двох. Придумайте три питання про все на світі: ігри, спорт, музику, школу.</p>
+<ol class="steps"><li>Введіть питання і три відповіді.</li><li>Кружечком позначте правильну відповідь.</li><li>Натисніть «Грати».</li><li>Запросіть сусідів пройти вашу вікторину.</li></ol>
+<div class="panel"><div class="pics3 three"><div class="card"><h3>Питання 1</h3><input class="vt" id="vq0" maxlength="120" placeholder="текст питання" aria-label="Текст питання 1"><div class="vo"><input type="radio" name="vr0" id="vr0_0" value="0" checked aria-label="Правильна відповідь 1"><input class="vt" id="vt0_0" maxlength="60" placeholder="відповідь 1" aria-label="Питання 1, відповідь 1"></div><div class="vo"><input type="radio" name="vr0" id="vr0_1" value="1" aria-label="Правильна відповідь 2"><input class="vt" id="vt0_1" maxlength="60" placeholder="відповідь 2" aria-label="Питання 1, відповідь 2"></div><div class="vo"><input type="radio" name="vr0" id="vr0_2" value="2" aria-label="Правильна відповідь 3"><input class="vt" id="vt0_2" maxlength="60" placeholder="відповідь 3" aria-label="Питання 1, відповідь 3"></div></div><div class="card"><h3>Питання 2</h3><input class="vt" id="vq1" maxlength="120" placeholder="текст питання" aria-label="Текст питання 2"><div class="vo"><input type="radio" name="vr1" id="vr1_0" value="0" checked aria-label="Правильна відповідь 1"><input class="vt" id="vt1_0" maxlength="60" placeholder="відповідь 1" aria-label="Питання 2, відповідь 1"></div><div class="vo"><input type="radio" name="vr1" id="vr1_1" value="1" aria-label="Правильна відповідь 2"><input class="vt" id="vt1_1" maxlength="60" placeholder="відповідь 2" aria-label="Питання 2, відповідь 2"></div><div class="vo"><input type="radio" name="vr1" id="vr1_2" value="2" aria-label="Правильна відповідь 3"><input class="vt" id="vt1_2" maxlength="60" placeholder="відповідь 3" aria-label="Питання 2, відповідь 3"></div></div><div class="card"><h3>Питання 3</h3><input class="vt" id="vq2" maxlength="120" placeholder="текст питання" aria-label="Текст питання 3"><div class="vo"><input type="radio" name="vr2" id="vr2_0" value="0" checked aria-label="Правильна відповідь 1"><input class="vt" id="vt2_0" maxlength="60" placeholder="відповідь 1" aria-label="Питання 3, відповідь 1"></div><div class="vo"><input type="radio" name="vr2" id="vr2_1" value="1" aria-label="Правильна відповідь 2"><input class="vt" id="vt2_1" maxlength="60" placeholder="відповідь 2" aria-label="Питання 3, відповідь 2"></div><div class="vo"><input type="radio" name="vr2" id="vr2_2" value="2" aria-label="Правильна відповідь 3"><input class="vt" id="vt2_2" maxlength="60" placeholder="відповідь 3" aria-label="Питання 3, відповідь 3"></div></div></div>
+<div class="btns" style="margin-top:10px"><button id="v_play">Грати</button><button id="v_clear" class="ghost">Стерти все</button><span id="v_msg" class="gm" aria-live="polite"></span></div>
+<div id="vplay" aria-live="polite"></div></div>
+  </section>
+
+  <section><h2><span class="no">5</span> Раунд 4. Повторення розділу</h2>
+<h3>Список</h3>
+<p><b>Список</b> (або масив) — це ряд коробок. У кожній коробці лежить одне значення. Кожне значення називають <b>елементом</b>.</p>
+<p>Номер коробки називають <b>індексом</b>. Рахунок індексів починається <b>з нуля</b>. У Java і в Python це однаково.</p>
+<p>Команда зіграла 5 матчів. У списку — скільки голів вона забила в кожному матчі. Маленькі числа під коробками — це індекси.</p>
+<svg viewBox="0 0 432 108" style="width:100%;max-width:432px;height:auto" role="img" aria-label="Список голів: 2, 0, 3, 1, 4. Індекси від 0 до 4" font-family="Segoe UI, Arial, sans-serif"><rect x="6" y="4" width="78" height="62" rx="8" fill="#ecfdf5" stroke="#0f766e" stroke-width="3"/><text x="45" y="46" text-anchor="middle" font-size="30" font-weight="700">2</text><text x="45" y="96" text-anchor="middle" font-size="20" fill="#b45309" font-weight="700">0</text><rect x="90" y="4" width="78" height="62" rx="8" fill="#ecfdf5" stroke="#0f766e" stroke-width="3"/><text x="129" y="46" text-anchor="middle" font-size="30" font-weight="700">0</text><text x="129" y="96" text-anchor="middle" font-size="20" fill="#b45309" font-weight="700">1</text><rect x="174" y="4" width="78" height="62" rx="8" fill="#ecfdf5" stroke="#0f766e" stroke-width="3"/><text x="213" y="46" text-anchor="middle" font-size="30" font-weight="700">3</text><text x="213" y="96" text-anchor="middle" font-size="20" fill="#b45309" font-weight="700">2</text><rect x="258" y="4" width="78" height="62" rx="8" fill="#ecfdf5" stroke="#0f766e" stroke-width="3"/><text x="297" y="46" text-anchor="middle" font-size="30" font-weight="700">1</text><text x="297" y="96" text-anchor="middle" font-size="20" fill="#b45309" font-weight="700">3</text><rect x="342" y="4" width="78" height="62" rx="8" fill="#ecfdf5" stroke="#0f766e" stroke-width="3"/><text x="381" y="46" text-anchor="middle" font-size="30" font-weight="700">4</text><text x="381" y="96" text-anchor="middle" font-size="20" fill="#b45309" font-weight="700">4</text></svg>
+<p><b>Сортування</b> — це коли елементи розставляють по порядку. За зростанням — це від найменшого до найбільшого.</p>
+<div class="quiz"><div class="q" data-k="17"></div><div class="q" data-k="18"></div><div class="q" data-k="19"></div><div class="q" data-k="20"></div><div class="q" data-k="21"></div><div class="q" data-k="22"></div><div class="q" data-k="23"></div><div class="q" data-k="24"></div></div>
+<h3>Рядок</h3>
+<p><b>Рядок</b> — це текст. Він складається із символів: літер, цифр, пробілів. Символи теж мають індекси. <b>Довжина рядка</b> — це кількість символів.</p>
+<svg viewBox="0 0 600 108" style="width:100%;max-width:600px;height:auto" role="img" aria-label="Слово ХАКАТОН, індекси від 0 до 6" font-family="Segoe UI, Arial, sans-serif"><rect x="6" y="4" width="78" height="62" rx="8" fill="#ecfdf5" stroke="#0f766e" stroke-width="3"/><text x="45" y="46" text-anchor="middle" font-size="30" font-weight="700">Х</text><text x="45" y="96" text-anchor="middle" font-size="20" fill="#b45309" font-weight="700">0</text><rect x="90" y="4" width="78" height="62" rx="8" fill="#ecfdf5" stroke="#0f766e" stroke-width="3"/><text x="129" y="46" text-anchor="middle" font-size="30" font-weight="700">А</text><text x="129" y="96" text-anchor="middle" font-size="20" fill="#b45309" font-weight="700">1</text><rect x="174" y="4" width="78" height="62" rx="8" fill="#ecfdf5" stroke="#0f766e" stroke-width="3"/><text x="213" y="46" text-anchor="middle" font-size="30" font-weight="700">К</text><text x="213" y="96" text-anchor="middle" font-size="20" fill="#b45309" font-weight="700">2</text><rect x="258" y="4" width="78" height="62" rx="8" fill="#ecfdf5" stroke="#0f766e" stroke-width="3"/><text x="297" y="46" text-anchor="middle" font-size="30" font-weight="700">А</text><text x="297" y="96" text-anchor="middle" font-size="20" fill="#b45309" font-weight="700">3</text><rect x="342" y="4" width="78" height="62" rx="8" fill="#ecfdf5" stroke="#0f766e" stroke-width="3"/><text x="381" y="46" text-anchor="middle" font-size="30" font-weight="700">Т</text><text x="381" y="96" text-anchor="middle" font-size="20" fill="#b45309" font-weight="700">4</text><rect x="426" y="4" width="78" height="62" rx="8" fill="#ecfdf5" stroke="#0f766e" stroke-width="3"/><text x="465" y="46" text-anchor="middle" font-size="30" font-weight="700">О</text><text x="465" y="96" text-anchor="middle" font-size="20" fill="#b45309" font-weight="700">5</text><rect x="510" y="4" width="78" height="62" rx="8" fill="#ecfdf5" stroke="#0f766e" stroke-width="3"/><text x="549" y="46" text-anchor="middle" font-size="30" font-weight="700">Н</text><text x="549" y="96" text-anchor="middle" font-size="20" fill="#b45309" font-weight="700">6</text></svg>
+<div class="quiz"><div class="q" data-k="25"></div><div class="q" data-k="26"></div><div class="q" data-k="27"></div></div>
+<h3>Функція</h3>
+<p><b>Функція</b> — це частина програми, яка має назву і виконує одну роботу. Вона схожа на машину. Число, яке заходить у функцію, називають <b>параметром</b>. Функція <b>повертає</b> результат.</p>
+<svg viewBox="0 0 560 110" style="width:100%;max-width:560px;height:auto" role="img" aria-label="Число 5 заходить у функцію подвоїти, з неї виходить 10" font-family="Segoe UI, Arial, sans-serif"><circle cx="50" cy="52" r="32" fill="#fff6dd" stroke="#b45309" stroke-width="3"/><text x="50" y="62" text-anchor="middle" font-size="28" font-weight="700">5</text><path d="M88 52h68" stroke="#334155" stroke-width="4"/><path d="M154 43l16 9-16 9z" fill="#334155"/><rect x="176" y="14" width="208" height="76" rx="12" fill="#0f766e"/><text x="280" y="46" text-anchor="middle" font-size="19" fill="#fff">функція</text><text x="280" y="74" text-anchor="middle" font-size="23" font-weight="700" fill="#fff">подвоїти</text><path d="M390 52h68" stroke="#334155" stroke-width="4"/><path d="M456 43l16 9-16 9z" fill="#334155"/><circle cx="512" cy="52" r="32" fill="#ecfdf5" stroke="#0f766e" stroke-width="3"/><text x="512" y="62" text-anchor="middle" font-size="28" font-weight="700">10</text></svg>
+<div class="quiz"><div class="q" data-k="28"></div><div class="q" data-k="29"></div><div class="q" data-k="30"></div></div>
+<h3>Коментар і тест</h3>
+<p><b>Коментар</b> — це пояснення в програмі для людей. Комп'ютер коментар пропускає.</p>
+<p><b>Тест</b> — це перевірка програми. Ти наперед знаєш правильну відповідь. Потім порівнюєш її з відповіддю програми.</p>
+<div class="quiz"><div class="q" data-k="31"></div><div class="q" data-k="32"></div></div>
+  </section>
+
+  <section><h2><span class="no">6</span> Показ</h2>
+<p>Ось готова розповідь про твою гру з раунду 1. Хто хоче — показує свою гру класу.</p>
+<p class="big" id="g_talk"></p>
+  </section>
+
+  <section><h2>Домашнє завдання</h2>
+<p>Повторити вивчене за розділ: список, індекс, сортування, рядок, функція, коментар, тест.</p>
+  </section>
+
+  <div class="score" id="score" aria-live="polite">Правильно: 0 з 33</div>
+</div>
+<script>
+const QUIZ = [{"q": "Хакатон — це…", "ok": ["JUQwJUI3JUQwJUJDJUQwJUIwJUQwJUIzJUQwJUIwJUQwJUJEJUQwJUJEJUQxJThGLiVEMCVCNCVEMCVCNSVEMSU4MCVEMCVCRSVEMCVCMSVEMCVCQiVEMSU4RiVEMSU4MiVEMSU4QyVEMCVCRiVEMSU4MCVEMCVCRSVEMSU5NCVEMCVCQSVEMSU4Mg=="], "show": "JUQwJUI3JUQwJUJDJUQwJUIwJUQwJUIzJUQwJUIwJUQwJUJEJUQwJUJEJUQxJThGJTJDJTIwJUQwJUI0JUQwJUI1JTIwJUQxJTgwJUQwJUJFJUQwJUIxJUQwJUJCJUQxJThGJUQxJTgyJUQxJThDJTIwJUQwJUJGJUQxJTgwJUQwJUJFJUQxJTk0JUQwJUJBJUQxJTgy", "o": ["комп'ютерний вірус", "змагання, де роблять проєкт", "вид клавіатури"], "code": ""}, {"q": "Прототип — це…", "ok": ["JUQwJUJGJUQwJUI1JUQxJTgwJUQxJTg4JUQwJUIwJUQwJUJGJUQxJTgwJUQwJUJFJUQxJTgxJUQxJTgyJUQwJUIwJUQwJUIyJUQwJUI1JUQxJTgwJUQxJTgxJUQxJTk2JUQxJThGJUQwJUJGJUQxJTgwJUQwJUJFJUQxJTk0JUQwJUJBJUQxJTgyJUQxJTgz"], "show": "JUQwJUJGJUQwJUI1JUQxJTgwJUQxJTg4JUQwJUIwJTIwJUQwJUJGJUQxJTgwJUQwJUJFJUQxJTgxJUQxJTgyJUQwJUIwJTIwJUQwJUIyJUQwJUI1JUQxJTgwJUQxJTgxJUQxJTk2JUQxJThGJTIwJUQwJUJGJUQxJTgwJUQwJUJFJUQxJTk0JUQwJUJBJUQxJTgyJUQxJTgz", "o": ["перша проста версія проєкту", "назва команди", "приз за перемогу"], "code": ""}, {"q": "Який крок іде одразу після прототипу?", "ok": ["JUQwJUJGJUQwJUI1JUQxJTgwJUQwJUI1JUQwJUIyJUQxJTk2JUQxJTgwJUQwJUJBJUQwJUIw"], "show": "JUQwJUJGJUQwJUI1JUQxJTgwJUQwJUI1JUQwJUIyJUQxJTk2JUQxJTgwJUQwJUJBJUQwJUIw", "o": ["ідея", "перевірка", "показ"], "code": ""}, {"q": "Натисни «Перевірити гру роботом». Що каже робот?", "ok": ["JUQwJUIyJUQwJUI4JUQwJUIzJUQxJTgwJUQwJUIwJUQxJTgyJUQwJUI4JUQwJUJEJUQwJUI1JUQwJUJDJUQwJUJFJUQwJUI2JUQwJUJCJUQwJUI4JUQwJUIyJUQwJUJF"], "show": "JUQwJUIyJUQwJUI4JUQwJUIzJUQxJTgwJUQwJUIwJUQxJTgyJUQwJUI4JTIwJUQwJUJEJUQwJUI1JUQwJUJDJUQwJUJFJUQwJUI2JUQwJUJCJUQwJUI4JUQwJUIyJUQwJUJF", "o": ["виграти неможливо", "гру можна виграти", "виграти занадто легко"], "code": ""}, {"q": "Постав «Очок за один предмет» — 3. Більше нічого не змінюй. Знову перевір гру роботом. Що він каже?", "ok": ["JUQwJUIzJUQxJTgwJUQxJTgzJUQwJUJDJUQwJUJFJUQwJUI2JUQwJUJEJUQwJUIwJUQwJUIyJUQwJUI4JUQwJUIzJUQxJTgwJUQwJUIwJUQxJTgyJUQwJUI4"], "show": "JUQwJUIzJUQxJTgwJUQxJTgzJTIwJUQwJUJDJUQwJUJFJUQwJUI2JUQwJUJEJUQwJUIwJTIwJUQwJUIyJUQwJUI4JUQwJUIzJUQxJTgwJUQwJUIwJUQxJTgyJUQwJUI4", "o": ["виграти неможливо", "гру можна виграти", "виграти занадто легко"], "code": ""}, {"q": "Правила ті самі: упаде 10 предметів, 3 очки за предмет, для перемоги треба 30 очок. Скільки предметів можна пропустити і все одно виграти? Введи число.", "ok": ["MA=="], "show": "MA==", "o": null, "code": ""}, {"q": "Постав «Очок для перемоги» — 24. Скільки предметів треба зловити, щоб виграти? Введи число.", "ok": ["OA=="], "show": "OA==", "o": null, "code": ""}, {"q": "«Життя» в цій грі — це…", "ok": ["JUQwJUI3JUQwJUJDJUQxJTk2JUQwJUJEJUQwJUJEJUQwJUIw"], "show": "JUQwJUI3JUQwJUJDJUQxJTk2JUQwJUJEJUQwJUJEJUQwJUIw", "o": ["змінна", "умова", "цикл"], "code": ""}, {"q": "«Якщо очок 30 або більше, покажи „Перемога!“» — це…", "ok": ["JUQxJTgzJUQwJUJDJUQwJUJFJUQwJUIyJUQwJUIw"], "show": "JUQxJTgzJUQwJUJDJUQwJUJFJUQwJUIyJUQwJUIw", "o": ["змінна", "умова", "цикл"], "code": ""}, {"q": "«Повтори 10 разів: кинь предмет» — це…", "ok": ["JUQxJTg2JUQwJUI4JUQwJUJBJUQwJUJC"], "show": "JUQxJTg2JUQwJUI4JUQwJUJBJUQwJUJC", "o": ["змінна", "умова", "цикл"], "code": ""}, {"q": "Гравець зловив усі яблука в грі А. Чи виграв він?", "ok": ["JUQwJUJEJUQxJTk2"], "show": "JUQwJUJEJUQxJTk2", "o": ["так", "ні"], "code": ""}, {"q": "Гравець зловив усі яблука в грі Б. Скільки очок він набрав? Введи число.", "ok": ["NjA="], "show": "NjA=", "o": null, "code": ""}, {"q": "У грі Б гравець пропустив 5 яблук, а решту зловив. Чи виграв він?", "ok": ["JUQxJTgyJUQwJUIwJUQwJUJB"], "show": "JUQxJTgyJUQwJUIwJUQwJUJB", "o": ["так", "ні"], "code": ""}, {"q": "У грі В гравець пропустив 1 яблуко, а решту зловив. Чи виграв він?", "ok": ["JUQwJUJEJUQxJTk2"], "show": "JUQwJUJEJUQxJTk2", "o": ["так", "ні"], "code": ""}, {"q": "У якому рядку помилка? Введи номер рядка.", "ok": ["Mw=="], "show": "Mw==", "o": null, "code": ""}, {"q": "Помилку ще не виправили. Герой торкнувся двох бомб. Скільки в нього життів? Введи число.", "ok": ["NQ=="], "show": "NQ==", "o": null, "code": ""}, {"q": "Помилку виправили: тепер бомба зменшує життя на 1. Після якої за рахунком бомби гра закінчиться? Введи число.", "ok": ["Mw=="], "show": "Mw==", "o": null, "code": ""}, {"q": "Скільки елементів у списку? Введи число.", "ok": ["NQ=="], "show": "NQ==", "o": null, "code": ""}, {"q": "Який елемент має індекс 0? Введи число.", "ok": ["Mg=="], "show": "Mg==", "o": null, "code": ""}, {"q": "Який індекс має елемент 3? Введи число.", "ok": ["Mg=="], "show": "Mg==", "o": null, "code": ""}, {"q": "Скільки голів команда забила за всі 5 матчів? Введи число.", "ok": ["MTA="], "show": "MTA=", "o": null, "code": ""}, {"q": "Який елемент найбільший? Введи число.", "ok": ["NA=="], "show": "NA==", "o": null, "code": ""}, {"q": "У скількох матчах команда забила більше ніж 1 гол? Введи число.", "ok": ["Mw=="], "show": "Mw==", "o": null, "code": ""}, {"q": "Список відсортували за зростанням. Який елемент тепер має індекс 0? Введи число.", "ok": ["MA=="], "show": "MA==", "o": null, "code": ""}, {"q": "Візьми список з малюнка, не відсортований. З нього видалили число 0. Який елемент тепер має індекс 1? Введи число.", "ok": ["Mw=="], "show": "Mw==", "o": null, "code": ""}, {"q": "Яка довжина рядка ХАКАТОН? Введи число.", "ok": ["Nw=="], "show": "Nw==", "o": null, "code": ""}, {"q": "Який символ має індекс 4? Введи літеру.", "ok": ["JUQxJTgy", "dA=="], "show": "JUQwJUEy", "o": null, "code": ""}, {"q": "Який індекс має останній символ? Введи число.", "ok": ["Ng=="], "show": "Ng==", "o": null, "code": ""}, {"q": "На малюнку у функцію зайшло число 5. Яке число вона повернула? Введи число.", "ok": ["MTA="], "show": "MTA=", "o": null, "code": ""}, {"q": "У функцію «подвоїти» зайшло число 8. Яке число вона поверне? Введи число.", "ok": ["MTY="], "show": "MTY=", "o": null, "code": ""}, {"q": "Функція «подвоїти» повернула 14. Яке число в неї зайшло? Введи число.", "ok": ["Nw=="], "show": "Nw==", "o": null, "code": ""}, {"q": "Для кого пишуть коментарі?", "ok": ["JUQwJUI0JUQwJUJCJUQxJThGJUQwJUJCJUQxJThFJUQwJUI0JUQwJUI1JUQwJUI5"], "show": "JUQwJUI0JUQwJUJCJUQxJThGJTIwJUQwJUJCJUQxJThFJUQwJUI0JUQwJUI1JUQwJUI5", "o": ["для людей", "для комп'ютера"], "code": ""}, {"q": "Функція «подвоїти» має працювати правильно. Вона отримала 6 і повернула 8. Чи пройшла вона тест?", "ok": ["JUQwJUJEJUQxJTk2"], "show": "JUQwJUJEJUQxJTk2", "o": ["так", "ні"], "code": ""}];
+const $ = id => document.getElementById(id);
+const KW = /^(for|in|if|elif|else|while|and|or|import|print|input|int)$/;
+function drawCode(cv) {
+  const lines = JSON.parse(cv.dataset.code).split("\n");
+  const fs = 18, lh = 27, pad = 12, dpr = window.devicePixelRatio || 1;
+  const ctx = cv.getContext("2d");
+  const font = `${fs}px Menlo, Consolas, "DejaVu Sans Mono", monospace`;
+  ctx.font = font;
+  const cw = ctx.measureText("M").width;
+  const W = Math.ceil(pad * 2 + cw * (Math.max(...lines.map(l => l.length)) + 4));
+  const H = pad * 2 + lh * lines.length - 6;
+  cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + "px";
+  ctx.scale(dpr, dpr); ctx.font = font; ctx.textBaseline = "top";
+  lines.forEach((ln, i) => {
+    const y = pad + i * lh;
+    ctx.fillStyle = "#9ca3af"; ctx.fillText(String(i + 1).padStart(2), pad, y);
+    let x = pad + cw * 4;
+    for (const t of ln.match(/"[^"]*"|\w+|\s+|./g) || []) {
+      ctx.fillStyle = t[0] === '"' ? "#15803d" : KW.test(t) ? "#7e22ce" : /^\d+$/.test(t) ? "#c2410c" : "#111";
+      ctx.fillText(t, x, y); x += cw * t.length;
+    }
+  });
+}
+document.querySelectorAll("canvas.code").forEach(drawCode);
+const norm = v => v.toLowerCase().replace(/[\s"'«»]/g, "").replace(/,/g, ".").replace(/−/g, "-");
+const enc = v => btoa(encodeURIComponent(v));
+const dec = v => decodeURIComponent(atob(v));
+const esc = v => v.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+let right = 0;
+document.querySelectorAll(".q[data-k]").forEach(el => {
+  const k = +el.dataset.k, t = QUIZ[k];
+  const field = t.o ? `<select id="a${k}" aria-label="Відповідь ${k + 1}"><option value="">вибери</option>${t.o.map(o => `<option>${esc(o)}</option>`).join("")}</select>`
+    : `<input id="a${k}" autocomplete="off" spellcheck="false" aria-label="Відповідь ${k + 1}">`;
+  el.id = "q" + k;
+  el.innerHTML = `<p><b>${k + 1}.</b> ${t.q}</p>${t.code ? `<pre>${esc(t.code)}</pre>` : ""}<div class="ans">${field}<button data-q="${k}">Перевірити</button><span class="mark" id="m${k}"></span></div>`;
+});
+function check(k) {
+  const box = $("q" + k), f = $("a" + k), t = QUIZ[k];
+  if (box.classList.contains("yes") || box.classList.contains("no")) return;
+  if (!f.value.trim()) { f.focus(); return; }
+  const good = t.ok.includes(enc(norm(f.value)));
+  box.classList.add(good ? "yes" : "no");
+  f.disabled = true;
+  box.querySelector("button").disabled = true;
+  $("m" + k).textContent = good ? "✓ Правильно" : `✗ Правильно: ${dec(t.show)}`;
+  if (good) right++;
+  $("score").textContent = `Правильно: ${right} з ${QUIZ.length}`;
+}
+document.addEventListener("click", e => { const b = e.target.closest("button[data-q]"); if (b) check(+b.dataset.q); });
+document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id && /^a\d+$/.test(e.target.id)) check(+e.target.id.slice(1)); });
+
+{
+  const START = { g_name: "Моя гра", g_hero: "🐱", g_good: "🍎", g_bad: "💣", g_n: "10", g_pt: "1", g_goal: "30", g_life: "3", g_sp: "середньо" };
+  const ids = Object.keys(START), KEY = "khak-game";
+  const cv = $("gc"), x = cv.getContext("2d"), W = 720, H = 400;
+  const rules = () => ({ name: $("g_name").value.trim() || "Моя гра", hero: $("g_hero").value, good: $("g_good").value, bad: $("g_bad").value, n: +$("g_n").value, pt: +$("g_pt").value,
+    goal: Math.min(150, Math.max(1, Math.round(+$("g_goal").value) || 1)), life: +$("g_life").value, sp: $("g_sp").value });
+  const word = (n, a, b, c) => { const m = n % 10, h = n % 100; return m === 1 && h !== 11 ? a : m >= 2 && m <= 4 && (h < 12 || h > 14) ? b : c; };
+  const show = () => {
+    const r = rules(), och = n => `<b>${n}</b> ${word(n, "очко", "очки", "очок")}`;
+    $("g_prog").innerHTML = [
+      `Постав: очки = <b>0</b>, життя = <b>${r.life}</b>.`,
+      `<span class="w">Повтори</span> <b>${r.n}</b> разів: кинь зверху один предмет ${r.good}, а за ним інколи ${r.bad}.`,
+      `Коли ${r.hero} торкнувся ${r.good} — додай ${och(r.pt)}.`,
+      `Коли ${r.hero} торкнувся ${r.bad} — зменш життя на <b>1</b>.`,
+      `<span class="w">Якщо</span> очок <b>${r.goal}</b> або більше, покажи «Перемога!».`,
+      `<span class="w">Якщо</span> життя = <b>0</b>, покажи «Гра закінчена».`,
+      `<span class="w">Якщо</span> усі предмети впали, а очок мало, покажи «Не вистачило очок».`].map(t => `<li>${t}</li>`).join("");
+    $("g_talk").textContent = `Моя гра називається «${r.name}». Герой ${r.hero} ловить ${r.good} і тікає від ${r.bad}. За один предмет гравець отримує ${r.pt} ${word(r.pt, "очко", "очки", "очок")}. Для перемоги треба ${r.goal} ${word(r.goal, "очко", "очки", "очок")}. На початку є ${r.life} ${word(r.life, "життя", "життя", "життів")}.`;
+    try { sessionStorage.setItem(KEY, JSON.stringify(Object.fromEntries(ids.map(i => [i, $(i).value])))); } catch (e) {}
+  };
+  const robot = () => {
+    const r = rules(), max = r.n * r.pt;
+    $("rob").textContent = "🤖 Робот: " + (max < r.goal ? "виграти неможливо. Зміни правила." : r.goal <= max * .2 ? "виграти занадто легко. Зміни правила." : "гру можна виграти.");
+  };
+
+  let g = null, raf = 0, last = 0, hx = W / 2;
+  const keys = { l: false, r: false };
+  const emo = (t, px, py, s) => { x.font = `${s}px "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif`; x.textAlign = "center"; x.textBaseline = "middle"; x.fillStyle = "#111"; x.fillText(t, px, py); };
+  const txt = (t, px, py, s, al, c) => { x.font = `700 ${s}px "Segoe UI", Arial, sans-serif`; x.textAlign = al; x.textBaseline = "middle"; x.fillStyle = c || "#111"; x.fillText(t, px, py); };
+  const paint = () => {
+    const r = g ? g.r : rules();
+    x.fillStyle = "#e0f2fe"; x.fillRect(0, 0, W, H);
+    x.fillStyle = "#86b86b"; x.fillRect(0, H - 26, W, 26);
+    if (g) g.items.forEach(o => emo(o.bad ? r.bad : r.good, o.x, o.y, 38));
+    emo(r.hero, hx, H - 48, 52);
+    txt(`Очки: ${g ? g.sc : 0} з ${r.goal}`, 14, 24, 22, "left"); txt(`Життя: ${g ? g.life : r.life}`, W - 14, 24, 22, "right");
+    txt(r.name, W / 2, 24, 22, "center", "#0f766e");
+    if (!g || g.end) {
+      x.fillStyle = "rgba(255,255,255,.85)"; x.fillRect(110, 130, W - 220, 100);
+      txt(g ? g.end : r.name, W / 2, 165, 32, "center", g && g.end !== "Перемога!" ? "#b42318" : "#0f766e");
+      txt(g ? "Натисни «Грати», щоб почати знову" : "Натисни «Грати»", W / 2, 206, 20, "center");
+    }
+  };
+  const step = dt => {
+    const r = g.r, v = { повільно: 120, середньо: 190, швидко: 290 }[r.sp], gap = { повільно: 1.3, середньо: .95, швидко: .7 }[r.sp];
+    if (keys.l) hx -= 560 * dt; if (keys.r) hx += 560 * dt;
+    hx = Math.max(30, Math.min(W - 30, hx));
+    g.t += dt;
+    if (g.made < r.n && g.t >= g.next) {
+      const nx = 40 + Math.random() * (W - 80);
+      g.items.push({ x: nx, y: 50, bad: false }); g.made++; g.next = g.t + gap;
+      if (g.made % 2 === 0) { let bx; do { bx = 40 + Math.random() * (W - 80); } while (Math.abs(bx - nx) < 190); g.items.push({ x: bx, y: 50 - gap * v * .5, bad: true }); }
+    }
+    for (const o of g.items) {
+      o.y += v * dt;
+      if (Math.abs(o.x - hx) < 46 && o.y > H - 82 && o.y < H - 22) { o.hit = true; if (o.bad) g.life--; else g.sc += r.pt; }
+    }
+    g.items = g.items.filter(o => !o.hit && o.y < H - 10);
+    if (g.sc >= r.goal) g.end = "Перемога!";
+    else if (g.life <= 0) g.end = "Гра закінчена";
+    else if (g.made >= r.n && !g.items.some(o => !o.bad)) g.end = "Не вистачило очок";
+  };
+  const loop = now => {
+    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    step(dt); paint();
+    if (!g.end) raf = requestAnimationFrame(loop);
+  };
+  const play = () => {
+    cancelAnimationFrame(raf); const r = rules(); $("g_goal").value = r.goal;
+    g = { r, t: 0, next: .4, made: 0, sc: 0, life: r.life, items: [], end: "" }; hx = W / 2;
+    document.activeElement && document.activeElement.blur();
+    cv.scrollIntoView({ block: "center" }); last = performance.now(); raf = requestAnimationFrame(loop);
+  };
+  $("g_play").addEventListener("click", play);
+  $("g_test").addEventListener("click", robot);
+  const changed = () => { cancelAnimationFrame(raf); g = null; $("rob").textContent = ""; show(); paint(); };
+  ids.forEach(i => $(i).addEventListener("input", changed));
+  $("g_reset").addEventListener("click", () => { ids.forEach(i => { $(i).value = START[i]; }); changed(); });
+  cv.addEventListener("pointermove", e => { const b = cv.getBoundingClientRect(); hx = Math.max(30, Math.min(W - 30, (e.clientX - b.left) / b.width * W)); });
+  cv.addEventListener("pointerdown", e => { const b = cv.getBoundingClientRect(); hx = Math.max(30, Math.min(W - 30, (e.clientX - b.left) / b.width * W)); });
+  const key = down => e => {
+    if (!g || g.end || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) { keys.l = keys.r = false; return; }
+    if (e.key === "ArrowLeft") { keys.l = down; e.preventDefault(); } else if (e.key === "ArrowRight") { keys.r = down; e.preventDefault(); }
+  };
+  addEventListener("keydown", key(true)); addEventListener("keyup", key(false));
+  try { const s = JSON.parse(sessionStorage.getItem(KEY)); if (s) ids.forEach(i => { if (s[i]) $(i).value = s[i]; }); } catch (e) {}
+  show(); paint();
+  window.__game = { step, paint, get g() { return g; }, hero: v => { hx = v; }, stop: () => cancelAnimationFrame(raf) };
+
+  const VK = "khak-viktoryna", vt = [...document.querySelectorAll(".vt")], vr = [...document.querySelectorAll("input[type=radio]")];
+  const vsave = () => { try { sessionStorage.setItem(VK, JSON.stringify([vt.map(e => e.value), vr.map(e => e.checked)])); } catch (e) {} };
+  try { const s = JSON.parse(sessionStorage.getItem(VK)); if (s) { vt.forEach((e, i) => { e.value = s[0][i] || ""; }); vr.forEach((e, i) => { e.checked = s[1][i]; }); } } catch (e) {}
+  [...vt, ...vr].forEach(e => e.addEventListener("input", vsave));
+  $("v_clear").addEventListener("click", () => { vt.forEach(e => { e.value = ""; }); $("vplay").textContent = ""; $("v_msg").textContent = ""; vsave(); });
+  $("v_play").addEventListener("click", () => {
+    const empty = vt.find(e => !e.value.trim());
+    $("v_msg").textContent = empty ? "Заповніть усі поля." : "";
+    if (empty) { empty.focus(); return; }
+    const qs = [0, 1, 2].map(i => ({ q: $("vq" + i).value, o: [0, 1, 2].map(j => $(`vt${i}_${j}`).value), ok: [0, 1, 2].find(j => $(`vr${i}_${j}`).checked) }));
+    const box = $("vplay"); let n = 0, sc = 0;
+    const el = (t, s, c) => { const e = document.createElement(t); e.textContent = s; if (c) e.className = c; return e; };
+    const next = () => {
+      box.textContent = "";
+      if (n === 3) { box.append(el("p", `Кінець. Правильних відповідей: ${sc} з 3.`, "big")); return; }
+      const q = qs[n]; box.append(el("h3", `${n + 1}. ${q.q}`));
+      const bs = q.o.map((o, j) => { const b = el("button", o, "va"); b.addEventListener("click", () => {
+        bs.forEach((z, k) => { z.disabled = true; if (k === q.ok) z.classList.add("g"); });
+        if (j === q.ok) sc++; else b.classList.add("r");
+        const nx = el("button", n === 2 ? "Результат" : "Далі"); nx.addEventListener("click", () => { n++; next(); }); box.append(nx); nx.focus();
+      }); return b; });
+      box.append(...bs);
+    };
+    next();
+  });
+}
+
+</script>
+</body>
+</html>

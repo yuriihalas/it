@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Резервні копії і стиснення · 8-А</title>
+<style>
+  * { box-sizing: border-box; }
+  :root { --a: #0f766e; --a2: #ecfdf5; }
+  body { margin: 0; background: #e9ecef; color: #111; font: 19px/1.4 "Segoe UI", Roboto, Arial, sans-serif; }
+  .sheet { max-width: 1120px; margin: 12px auto; background: #fff; border: 1px solid #c9ced3; padding: 14px 24px 18px; }
+  section { margin-top: 20px; }
+  h1 { font-size: 30px; margin: 0 0 8px; text-wrap: balance; }
+  h1 span { font-weight: 400; color: #555; font-size: 19px; }
+  h2 { font-size: 23px; margin: 0 0 8px; color: var(--a); border-bottom: 3px solid var(--a); padding-bottom: 2px; text-wrap: balance; }
+  h2 .no { display: inline-block; background: var(--a); color: #fff; border-radius: 50%; width: 1.6em; line-height: 1.6em; text-align: center; font-size: 19px; margin-right: 4px; }
+  h3 { margin: 0 0 4px; font-size: 20px; color: var(--a); }
+  p { margin: 0 0 8px; }
+  ol, ul { margin: 0 0 8px; padding-left: 1.4em; } li { margin-bottom: 3px; }
+  code { font-family: Consolas, "Courier New", monospace; font-weight: 700; background: #f1f3f5; padding: 0 3px; border-radius: 3px; }
+  pre { font-family: Consolas, Menlo, "Courier New", monospace; font-weight: 700; font-size: 17px; line-height: 1.4; background: #f4f6f9; border-left: 6px solid var(--a); border-radius: 4px; padding: 10px 12px; margin: 4px 0 10px; overflow-x: auto; }
+  pre.out { background: #f3faf4; border-left-color: #1a7f37; color: #14532d; }
+  .q pre { font-size: 16px; padding: 4px 8px; margin: 0 0 6px; }
+  .big { background: #fff6dd; border-left: 5px solid #c79100; padding: 8px 12px; }
+  .star { background: #eef8ee; border-left: 5px solid #1a7f37; padding: 6px 12px; margin-top: 8px; }
+  .rule { background: var(--a2); border-left: 5px solid var(--a); padding: 8px 12px; }
+  .ok { color: #1a7f37; } .bad { color: #b42318; }
+  .three { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+  .card { border: 2px solid #d5dae0; border-radius: 10px; padding: 8px 12px; } .card p { margin: 0; font-size: 18px; }
+  .wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; margin: 0 0 10px; font-size: 18px; }
+  td, th { border: 1px solid #c9ced3; padding: 4px 9px; text-align: left; vertical-align: top; }
+  th { background: #eef2f6; }
+  .num td { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  canvas.code { display: block; max-width: 100%; background: #f4f6f9; border-left: 6px solid var(--a); border-radius: 4px; margin: 4px 0 10px; }
+  .shot { display: block; max-width: 760px; width: 100%; height: auto; border: 1px solid #d5dae0; border-radius: 6px; margin: 4px 0 10px; }
+  button { font: inherit; font-size: 17px; padding: 4px 12px; border: 2px solid var(--a); border-radius: 5px; background: var(--a); color: #fff; font-weight: 700; cursor: pointer; }
+  .q button, button.ghost { background: #fff; color: var(--a); }
+  button:disabled { opacity: .55; cursor: default; }
+  button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #f5b400; outline-offset: 1px; }
+  .quiz { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 8px; margin-bottom: 4px; }
+  .q { border: 1px solid #d5dae0; border-radius: 6px; padding: 8px 12px; min-width: 0; }
+  .q p { margin-bottom: 6px; }
+  .ans { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  input { font: 700 19px Consolas, "Courier New", monospace; width: 9em; max-width: 100%; padding: 4px 8px; border: 2px solid #9aa4ae; border-radius: 5px; }
+  select { font: 700 17px "Segoe UI", Arial, sans-serif; padding: 5px 6px; border: 2px solid #9aa4ae; border-radius: 6px; background: #fff; color: #111; max-width: 100%; cursor: pointer; }
+  .q.yes { border-color: #1a7f37; background: #f3faf4; }
+  .q.no { border-color: #b42318; background: #fdf3f2; }
+  .mark { font-weight: 700; }
+  .q.yes .mark { color: #1a7f37; } .q.no .mark { color: #b42318; }
+  .game { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: end; margin-bottom: 10px; }
+  .game label { display: flex; flex-direction: column; font-size: 17px; font-weight: 700; }
+  .bugs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+  .bug { border: 2px dashed #9aa4ae; border-radius: 8px; padding: 4px 12px; font-weight: 700; color: #666; }
+  .bug.on { border-style: solid; border-color: #1a7f37; background: #f3faf4; color: #1a7f37; }
+  .gm { font-weight: 700; min-height: 1.4em; }
+  .score { position: sticky; bottom: 0; background: #fff; border-top: 3px solid var(--a); padding: 6px 0; font-weight: 700; font-size: 21px; margin-top: 14px; }
+  @media (max-width: 600px) { .sheet { padding: 10px 14px; margin: 0; } h1 { font-size: 25px; } }
+
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 10px; margin-bottom: 10px; }
+  .layers { display: grid; gap: 6px; max-width: 760px; margin: 6px 0 12px; }
+  .layers div { border: 2px solid #9aa4ae; border-radius: 10px; padding: 8px 14px; text-align: center; font-weight: 700; }
+  .layers small { display: block; font-weight: 400; font-size: 16px; }
+  .layers .os { border-color: var(--a); background: var(--a2); border-width: 3px; }
+  .layers .arr { border: 0; padding: 0; color: #666; font-size: 18px; line-height: 1; }
+  .rep { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 8px; }
+  .rep label { display: block; font-weight: 700; font-size: 17px; }
+  .rep input { width: 100%; font-family: "Segoe UI", Arial, sans-serif; font-size: 18px; }
+  #rsum { border: 3px solid #1a7f37; background: #f3faf4; border-radius: 10px; padding: 10px 14px; font-weight: 700; margin-top: 8px; }
+  kbd { font: 700 16px Consolas, monospace; border: 2px solid #9aa4ae; border-bottom-width: 3px; border-radius: 5px; padding: 0 5px; background: #fff; }
+  .steps { counter-reset: s; list-style: none; padding-left: 0; }
+  .steps > li { counter-increment: s; position: relative; padding-left: 2.2em; margin-bottom: 8px; }
+  .steps > li::before { content: counter(s); position: absolute; left: 0; top: 0; background: var(--a); color: #fff; border-radius: 50%; width: 1.6em; line-height: 1.6em; text-align: center; font-weight: 700; font-size: 16px; }
+  .gseq { font: 700 17px Consolas, monospace; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <h1>Резервні копії і стиснення даних <span>· 8-А · 10.12</span></h1>
+
+<style>
+  .keep { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 10px; margin: 10px 0; }
+  .keep .card { text-align: center; } .keep b { display: block; }
+  .keep .card.live { border-color: #1a7f37; background: #f3faf4; } .keep .card.dead { border-color: #b42318; background: #fdf3f2; }
+  .keep .card.dead svg { opacity: .3; }
+  .st { font-weight: 700; min-height: 1.4em; } .live .st { color: #1a7f37; } .dead .st { color: #b42318; }
+  .btns { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+  .btns button { background: #fff; color: var(--a); text-align: left; } .btns button[aria-pressed="true"] { background: var(--a); color: #fff; }
+  .panel { border: 2px solid var(--a); border-radius: 10px; padding: 10px 14px; margin-bottom: 10px; }
+  textarea { width: 100%; height: 110px; font: 17px/1.4 Consolas, Menlo, monospace; border: 2px solid #9aa4ae; border-radius: 6px; padding: 6px 8px; resize: vertical; }
+  .bar2 { height: 24px; background: #94a3b8; border-radius: 4px; min-width: 3px; } .bar2.z { background: var(--a); }
+  .pics { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 12px; }
+  .pics canvas { width: 100%; height: auto; display: block; border: 1px solid #9aa4ae; border-radius: 6px; image-rendering: pixelated; }
+  #jq { width: 100%; padding: 0; }
+</style>
+<p>Диск може зламатися будь-якого дня. Сьогодні дізнаєшся, як не втратити свої файли і як зробити файли меншими.</p>
+
+  <section><h2><span class="no">1</span> Резервна копія</h2>
+<p><b>Резервна копія</b> — це ще один примірник твоїх файлів. Він лежить в <b>іншому місці</b>. Якщо файли зникнуть, ти візьмеш їх з копії.</p>
+<p>Англійською резервна копія — <b>backup</b> (бекап).</p>
+<h3>Спробуй: що вціліє?</h3>
+<p>На ноутбуці є папка «Уроки». Учора з неї зробили три копії:</p>
+<ul><li>копія 1 — в іншій папці на <b>тому самому</b> ноутбуці;</li>
+<li>копія 2 — на флешці. Флешка лежить удома в шухляді, у своїй кімнаті;</li>
+<li>копія 3 — у хмарі. <b>Хмара</b> — це місце для файлів на комп'ютерах великої фірми, наприклад Google Диск. Відкривають її через інтернет.</li></ul>
+<p>Натисни на подію і подивись, які копії вціліли.</p>
+<div class="panel"><div class="btns" id="ev"><button data-i="0" aria-pressed="false">1. Ти випадково видалив папку «Уроки»</button><button data-i="1" aria-pressed="false">2. Зламався диск ноутбука</button><button data-i="2" aria-pressed="false">3. Ноутбук украли на вулиці</button><button data-i="3" aria-pressed="false">4. Вірус зіпсував усі файли на ноутбуці</button><button data-i="4" aria-pressed="false">5. Удома сталася пожежа: згоріло все, що було в кімнаті</button></div>
+<div class="keep" id="kp" aria-live="polite">
+<div class="card"><svg viewBox="0 0 120 84" width="120" height="84" aria-hidden="true"><rect x="20" y="6" width="80" height="54" rx="5" fill="#334155"/><rect x="25" y="11" width="70" height="44" fill="#e0f2fe"/><path d="M45 22h12l4 4h16v22H45z" fill="#f5b400"/><path d="M8 62h104l-6 12H14z" fill="#94a3b8"/><rect x="50" y="64" width="20" height="4" rx="2" fill="#64748b"/></svg><b>Копія 1: той самий ноутбук</b><span class="st"></span></div>
+<div class="card"><svg viewBox="0 0 120 84" width="120" height="84" aria-hidden="true"><rect x="14" y="28" width="62" height="28" rx="6" fill="#0f766e"/><rect x="76" y="32" width="28" height="20" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/><rect x="84" y="37" width="6" height="4" fill="#64748b"/><rect x="84" y="44" width="6" height="4" fill="#64748b"/><circle cx="24" cy="42" r="4" fill="#fff"/></svg><b>Копія 2: флешка</b><span class="st"></span></div>
+<div class="card"><svg viewBox="0 0 120 84" width="120" height="84" aria-hidden="true"><path d="M34 66a20 20 0 0 1-2-40 26 26 0 0 1 49-4 22 22 0 0 1 5 44z" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/><path d="M60 58V38m-9 9 9-10 9 10" fill="none" stroke="#2563eb" stroke-width="4"/></svg><b>Копія 3: хмара</b><span class="st"></span></div></div></div>
+<div class="quiz"><div class="q" data-k="0"></div><div class="q" data-k="1"></div><div class="q" data-k="2"></div><div class="q" data-k="3"></div><div class="q" data-k="4"></div><div class="q" data-k="5"></div></div>
+<p class="rule"><b>Головне правило:</b> копія на тому самому комп'ютері майже не допомагає. Тримай копію в іншому місці.</p>
+  </section>
+
+  <section><h2><span class="no">2</span> Відновлення: що повернеться</h2>
+<p><b>Відновлення</b> — це коли файли повертають з резервної копії на комп'ютер.</p>
+<p>Повернуться лише ті файли, які <b>вже були</b>, коли робили копію. Подивись, що сталося за один тиждень. У клітинці дня — файл, який створили вдень.</p>
+<svg viewBox="0 0 760 190" style="width:100%;max-width:760px;height:auto" role="img" aria-label="Файли по днях: понеділок план.docx, вівторок фото.jpg, середа твір.docx і ввечері резервна копія, четвер відео.mp4, п'ятниця вранці зламався диск" font-family="Segoe UI, Arial, sans-serif"><rect x="6" y="6" width="144" height="178" rx="8" fill="#fff" stroke="#9aa4ae" stroke-width="2"/><text x="78" y="32" text-anchor="middle" font-size="18" font-weight="700">Понеділок</text><path d="M58 46h28l12 12v34h-40z" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/><text x="78" y="114" text-anchor="middle" font-size="17">план.docx</text><rect x="156" y="6" width="144" height="178" rx="8" fill="#fff" stroke="#9aa4ae" stroke-width="2"/><text x="228" y="32" text-anchor="middle" font-size="18" font-weight="700">Вівторок</text><path d="M208 46h28l12 12v34h-40z" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/><text x="228" y="114" text-anchor="middle" font-size="17">фото.jpg</text><rect x="306" y="6" width="144" height="178" rx="8" fill="#fff" stroke="#9aa4ae" stroke-width="2"/><text x="378" y="32" text-anchor="middle" font-size="18" font-weight="700">Середа</text><path d="M358 46h28l12 12v34h-40z" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/><text x="378" y="114" text-anchor="middle" font-size="17">твір.docx</text><rect x="314" y="128" width="128" height="46" rx="6" fill="#ecfdf5" stroke="#0f766e" stroke-width="2"/><text x="378" y="147" text-anchor="middle" font-size="15" font-weight="700" fill="#0f766e">увечері —</text><text x="378" y="166" text-anchor="middle" font-size="15" font-weight="700" fill="#0f766e">резервна копія</text><rect x="456" y="6" width="144" height="178" rx="8" fill="#fff" stroke="#9aa4ae" stroke-width="2"/><text x="528" y="32" text-anchor="middle" font-size="18" font-weight="700">Четвер</text><path d="M508 46h28l12 12v34h-40z" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/><text x="528" y="114" text-anchor="middle" font-size="17">відео.mp4</text><rect x="606" y="6" width="144" height="178" rx="8" fill="#fdf3f2" stroke="#b42318" stroke-width="2"/><text x="678" y="32" text-anchor="middle" font-size="18" font-weight="700">П'ятниця</text><path d="M686 44l-26 34h18l-10 30 30-38h-18z" fill="#b42318"/><text x="678" y="147" text-anchor="middle" font-size="15" font-weight="700" fill="#b42318">уранці</text><text x="678" y="166" text-anchor="middle" font-size="15" font-weight="700" fill="#b42318">зламався диск</text></svg>
+<div class="quiz"><div class="q" data-k="6"></div><div class="q" data-k="7"></div><div class="q" data-k="8"></div><div class="q" data-k="9"></div><div class="q" data-k="10"></div><div class="q" data-k="11"></div></div>
+  </section>
+
+  <section><h2><span class="no">3</span> Стиснення: як файл стає меншим</h2>
+<p><b>Стиснення даних</b> — це спосіб зробити файл меншим. Комп'ютер шукає в ньому <b>повтори</b> і записує їх коротше.</p>
+<p>Наприклад, слово «дзвоник» у тексті повторюється. Замінимо його цифрою 1. А щоб не забути, що означає 1, додамо словник.</p>
+<div class="wrap"><table><tr><th></th><th>Текст</th><th>Символів</th></tr>
+<tr><td><b>Було</b></td><td>дзвоник на урок, дзвоник з уроку, дзвоник додому</td><td>48</td></tr>
+<tr><td><b>Стало</b></td><td>1 на урок, 1 з уроку, 1 додому</td><td>30</td></tr>
+<tr><td><b>Словник</b></td><td>1=дзвоник</td><td>9</td></tr></table></div>
+<p>Текст разом зі словником — 39 символів. Це менше, ніж 48, і нічого не загубилося.</p>
+<h3>Машина стиснення</h3>
+<p>Це справжнє стиснення: так само працює ZIP. Вибери текст кнопкою або введи свій. Розмір файлу рахують у <b>байтах</b>: англійська літера — 1 байт, українська — 2 байти.</p>
+<div class="panel"><div class="btns" id="zb"><button data-z="0">Сто котів</button><button data-z="1">Звичайний текст</button><button data-z="2">Випадкові символи</button></div>
+<textarea id="zt" spellcheck="false" aria-label="Текст для стиснення"></textarea>
+<p>Було: <b id="z0">0</b> байтів</p><div class="bar2" id="zb0"></div>
+<p>Стало: <b id="z1">0</b> байтів — це <b id="zp">0</b>% від початкового розміру</p><div class="bar2 z" id="zb1"></div>
+<p style="margin-top:10px"><button id="zz">Стиснути ще раз</button> <span id="z2" class="gm" aria-live="polite"></span></p></div>
+<div class="quiz"><div class="q" data-k="12"></div><div class="q" data-k="13"></div><div class="q" data-k="14"></div><div class="q" data-k="15"></div><div class="q" data-k="16"></div><div class="q" data-k="17"></div><div class="q" data-k="18"></div></div>
+  </section>
+
+  <section><h2><span class="no">4</span> Стиснення без втрат і зі втратами</h2>
+<div class="two"><div class="card"><h3>Без втрат</h3><p>Після розпакування файл точно такий, як був.<br>Приклади: архів ZIP, картинка PNG.<br>Так стискають тексти, таблиці, програми.</p></div>
+<div class="card"><h3>Зі втратами</h3><p>Комп'ютер назавжди викидає дрібні деталі. Файл стає набагато меншим.<br>Приклади: фото JPEG, музика MP3, відео MP4.</p></div></div>
+<h3>Спробуй: стисни картинку</h3>
+<p>Пересувай повзунок. Що менша якість, то більше деталей викидає JPEG. Розмір рахують у <b>кілобайтах</b> (КБ): 1 КБ — це приблизно тисяча байтів.</p>
+<div class="panel"><p><label for="jq"><b>Якість JPEG: <span id="jqv">90</span></b></label></p><input type="range" id="jq" min="1" max="95" value="90">
+<div class="pics"><div><p>Без втрат (PNG): <b id="jp">…</b> КБ</p><canvas id="jc0" width="300" height="200" role="img" aria-label="Малюнок: будинок, дерево і сонце"></canvas></div>
+<div><p>Зі втратами (JPEG): <b id="js">…</b> КБ</p><canvas id="jc1" width="300" height="200" role="img" aria-label="Той самий малюнок після стиснення"></canvas></div></div></div>
+<div class="quiz"><div class="q" data-k="19"></div><div class="q" data-k="20"></div><div class="q" data-k="21"></div><div class="q" data-k="22"></div><div class="q" data-k="23"></div></div>
+  </section>
+
+  <section><h2><span class="no">5</span> Архів</h2>
+<p><b>Архів</b> — це один файл, у який складено кілька файлів. Здебільшого вони там ще й стиснені. Стиснення в архіві — <b>без втрат</b>.</p>
+<svg viewBox="0 0 700 170" style="width:100%;max-width:700px;height:auto" role="img" aria-label="Три файли архіватор складає в один файл архів uroky.zip" font-family="Segoe UI, Arial, sans-serif"><path d="M10 20h44l18 18v62h-62z" fill="#fff" stroke="#1d4ed8" stroke-width="3"/><path d="M54 20v18h18" fill="none" stroke="#1d4ed8" stroke-width="3"/><text x="41" y="76" text-anchor="middle" font-size="16" font-weight="700" fill="#1d4ed8">DOCX</text><path d="M92 20h44l18 18v62h-62z" fill="#fff" stroke="#475569" stroke-width="3"/><path d="M136 20v18h18" fill="none" stroke="#475569" stroke-width="3"/><text x="123" y="76" text-anchor="middle" font-size="16" font-weight="700" fill="#475569">TXT</text><path d="M174 20h44l18 18v62h-62z" fill="#fff" stroke="#b45309" stroke-width="3"/><path d="M218 20v18h18" fill="none" stroke="#b45309" stroke-width="3"/><text x="205" y="76" text-anchor="middle" font-size="16" font-weight="700" fill="#b45309">BMP</text><text x="123" y="130" text-anchor="middle" font-size="18">три файли</text><path d="M262 62h170" stroke="#0f766e" stroke-width="5"/><path d="M430 50l20 12-20 12z" fill="#0f766e"/><text x="350" y="46" text-anchor="middle" font-size="18" font-weight="700" fill="#0f766e">архіватор</text><rect x="480" y="14" width="110" height="96" rx="8" fill="#f5b400" stroke="#92600a" stroke-width="3"/><path d="M535 14v96" stroke="#92600a" stroke-width="6" stroke-dasharray="6 5"/><rect x="524" y="52" width="22" height="26" rx="4" fill="#fff" stroke="#92600a" stroke-width="3"/><text x="535" y="136" text-anchor="middle" font-size="18" font-weight="700">uroky.zip</text><text x="535" y="158" text-anchor="middle" font-size="18">один файл — архів</text></svg>
+<p><b>Архіватор</b> — це програма, яка створює архіви. Дістати файли з архіву — означає <b>розпакувати</b> його.</p>
+<div class="wrap"><table><tr><th>Формат</th><th>Як виглядає назва</th><th>Що про нього знати</th></tr>
+<tr><td><b>ZIP</b></td><td>uroky.zip</td><td>найпоширеніший; Windows відкриває його без інших програм</td></tr>
+<tr><td><b>RAR</b></td><td>uroky.rar</td><td>створює програма WinRAR</td></tr>
+<tr><td><b>7z</b></td><td>uroky.7z</td><td>створює безкоштовна програма 7-Zip; часто стискає сильніше за ZIP</td></tr></table></div>
+<p>Фото JPEG в архіві майже не зменшуються: вони <b>вже стиснені</b>. Але 20 фото в одному архіві легше переслати.</p>
+<div class="quiz"><div class="q" data-k="24"></div><div class="q" data-k="25"></div><div class="q" data-k="26"></div><div class="q" data-k="27"></div><div class="q" data-k="28"></div><div class="q" data-k="29"></div><div class="q" data-k="30"></div><div class="q" data-k="31"></div></div>
+  </section>
+
+  <section><h2><span class="no">6</span> Що тут допоможе?</h2>
+<p>Прочитай ситуацію і вибери одну відповідь.</p>
+<div class="quiz"><div class="q" data-k="32"></div><div class="q" data-k="33"></div><div class="q" data-k="34"></div><div class="q" data-k="35"></div></div>
+  </section>
+
+  <section><h2>Домашнє завдання</h2>
+<p>Вивчити, що таке резервна копія і стиснення даних. Назвати 2 формати архівів.</p>
+  </section>
+
+  <div class="score" id="score" aria-live="polite">Правильно: 0 з 36</div>
+</div>
+<script>
+const QUIZ = [{"q": "Резервна копія — це…", "ok": ["JUQxJTg5JUQwJUI1JUQwJUJFJUQwJUI0JUQwJUI4JUQwJUJEJUQwJUJGJUQxJTgwJUQwJUI4JUQwJUJDJUQxJTk2JUQxJTgwJUQwJUJEJUQwJUI4JUQwJUJBJUQxJTg0JUQwJUIwJUQwJUI5JUQwJUJCJUQxJTk2JUQwJUIyJUQwJUIyJUQxJTk2JUQwJUJEJUQxJTg4JUQwJUJFJUQwJUJDJUQxJTgzJUQwJUJDJUQxJTk2JUQxJTgxJUQxJTg2JUQxJTk2"], "show": "JUQxJTg5JUQwJUI1JTIwJUQwJUJFJUQwJUI0JUQwJUI4JUQwJUJEJTIwJUQwJUJGJUQxJTgwJUQwJUI4JUQwJUJDJUQxJTk2JUQxJTgwJUQwJUJEJUQwJUI4JUQwJUJBJTIwJUQxJTg0JUQwJUIwJUQwJUI5JUQwJUJCJUQxJTk2JUQwJUIyJTIwJUQwJUIyJTIwJUQxJTk2JUQwJUJEJUQxJTg4JUQwJUJFJUQwJUJDJUQxJTgzJTIwJUQwJUJDJUQxJTk2JUQxJTgxJUQxJTg2JUQxJTk2", "o": ["найважливіший файл на комп'ютері", "ще один примірник файлів в іншому місці", "програма для малювання"], "code": ""}, {"q": "Подія 2: зламався диск ноутбука. Яка копія зникла?", "ok": ["JUQwJUJBJUQwJUJFJUQwJUJGJUQxJTk2JUQxJThGMQ=="], "show": "JUQwJUJBJUQwJUJFJUQwJUJGJUQxJTk2JUQxJThGJTIwMQ==", "o": ["копія 1", "копія 2", "копія 3"], "code": ""}, {"q": "Скільки подій з п'яти пережила копія 1? Введи число.", "ok": ["MQ=="], "show": "MQ==", "o": null, "code": ""}, {"q": "Скільки подій з п'яти пережила копія 2? Введи число.", "ok": ["NA=="], "show": "NA==", "o": null, "code": ""}, {"q": "Яка копія вціліла після кожної події?", "ok": ["JUQwJUJBJUQwJUJFJUQwJUJGJUQxJTk2JUQxJThGMw=="], "show": "JUQwJUJBJUQwJUJFJUQwJUJGJUQxJTk2JUQxJThGJTIwMw==", "o": ["копія 1", "копія 2", "копія 3"], "code": ""}, {"q": "Єдина копія фото лежала на тому самому ноутбуці, що й самі фото. Ноутбук украли. Чи можна взяти фото з копії?", "ok": ["JUQwJUJEJUQxJTk2"], "show": "JUQwJUJEJUQxJTk2", "o": ["так", "ні"], "code": ""}, {"q": "Скільки файлів повернеться з копії? Введи число.", "ok": ["Mw=="], "show": "Mw==", "o": null, "code": ""}, {"q": "Який файл втрачено?", "ok": ["JUQwJUIyJUQxJTk2JUQwJUI0JUQwJUI1JUQwJUJFLm1wNA=="], "show": "JUQwJUIyJUQxJTk2JUQwJUI0JUQwJUI1JUQwJUJFLm1wNA==", "o": ["план.docx", "фото.jpg", "твір.docx", "відео.mp4"], "code": ""}, {"q": "А якби копію зробили не в середу, а у вівторок увечері? Скільки файлів було б втрачено? Введи число.", "ok": ["Mg=="], "show": "Mg==", "o": null, "code": ""}, {"q": "Копію роблять кожної неділі ввечері. У вівторок Оля створила малюнок. У четвер диск зламався. Чи повернеться малюнок з копії?", "ok": ["JUQwJUJEJUQxJTk2"], "show": "JUQwJUJEJUQxJTk2", "o": ["так", "ні"], "code": ""}, {"q": "Ігор хоче втратити не більше одного дня роботи. Як часто йому робити копію?", "ok": ["JUQxJTg5JUQwJUJFJUQwJUI0JUQwJUJEJUQxJThG"], "show": "JUQxJTg5JUQwJUJFJUQwJUI0JUQwJUJEJUQxJThG", "o": ["щодня", "щотижня", "щомісяця"], "code": ""}, {"q": "Як називається повернення файлів з копії на комп'ютер?", "ok": ["JUQwJUIyJUQxJTk2JUQwJUI0JUQwJUJEJUQwJUJFJUQwJUIyJUQwJUJCJUQwJUI1JUQwJUJEJUQwJUJEJUQxJThG"], "show": "JUQwJUIyJUQxJTk2JUQwJUI0JUQwJUJEJUQwJUJFJUQwJUIyJUQwJUJCJUQwJUI1JUQwJUJEJUQwJUJEJUQxJThG", "o": ["видалення", "відновлення", "встановлення"], "code": ""}, {"q": "Словник: 1 = мама, 2 = мила. Розпакуй текст: <b>1 2 раму</b>", "ok": ["JUQwJUJDJUQwJUIwJUQwJUJDJUQwJUIwJUQwJUJDJUQwJUI4JUQwJUJCJUQwJUIwJUQxJTgwJUQwJUIwJUQwJUJDJUQxJTgz"], "show": "JUQwJUJDJUQwJUIwJUQwJUJDJUQwJUIwJTIwJUQwJUJDJUQwJUI4JUQwJUJCJUQwJUIwJTIwJUQxJTgwJUQwJUIwJUQwJUJDJUQxJTgz", "o": null, "code": ""}, {"q": "Словник: 1 = пінгвін. Скільки разів слово «пінгвін» є в тексті <b>1 за 1, і ще 1</b>? Введи число.", "ok": ["Mw=="], "show": "Mw==", "o": null, "code": ""}, {"q": "Який текст машина стиснула найсильніше?", "ok": ["JUQxJTgxJUQxJTgyJUQwJUJFJUQwJUJBJUQwJUJFJUQxJTgyJUQxJTk2JUQwJUIy"], "show": "JUQwJUExJUQxJTgyJUQwJUJFJTIwJUQwJUJBJUQwJUJFJUQxJTgyJUQxJTk2JUQwJUIy", "o": ["Сто котів", "Звичайний текст", "Випадкові символи"], "code": ""}, {"q": "Який текст машина стиснула найгірше?", "ok": ["JUQwJUIyJUQwJUI4JUQwJUJGJUQwJUIwJUQwJUI0JUQwJUJBJUQwJUJFJUQwJUIyJUQxJTk2JUQxJTgxJUQwJUI4JUQwJUJDJUQwJUIyJUQwJUJFJUQwJUJCJUQwJUI4"], "show": "JUQwJTkyJUQwJUI4JUQwJUJGJUQwJUIwJUQwJUI0JUQwJUJBJUQwJUJFJUQwJUIyJUQxJTk2JTIwJUQxJTgxJUQwJUI4JUQwJUJDJUQwJUIyJUQwJUJFJUQwJUJCJUQwJUI4", "o": ["Сто котів", "Звичайний текст", "Випадкові символи"], "code": ""}, {"q": "Що допомагає сильно стиснути файл?", "ok": ["JUQwJUIxJUQwJUIwJUQwJUIzJUQwJUIwJUQxJTgyJUQwJUJFJUQwJUJGJUQwJUJFJUQwJUIyJUQxJTgyJUQwJUJFJUQxJTgwJUQxJTk2JUQwJUIy"], "show": "JUQwJUIxJUQwJUIwJUQwJUIzJUQwJUIwJUQxJTgyJUQwJUJFJTIwJUQwJUJGJUQwJUJFJUQwJUIyJUQxJTgyJUQwJUJFJUQxJTgwJUQxJTk2JUQwJUIy", "o": ["довга назва файлу", "багато повторів", "швидкий інтернет"], "code": ""}, {"q": "Натисни «Звичайний текст», а потім «Стиснути ще раз». Чи став файл ще меншим?", "ok": ["JUQwJUJEJUQxJTk2"], "show": "JUQwJUJEJUQxJTk2", "o": ["так", "ні"], "code": ""}, {"q": "У файлі А слово «так» написано 1000 разів. У файлі Б — 1000 різних слів. Який файл стиснеться сильніше?", "ok": ["JUQwJUIw"], "show": "JUQwJTkw", "o": ["А", "Б"], "code": ""}, {"q": "Постав якість 3. Що сталося з розміром файлу JPEG?", "ok": ["JUQxJTgxJUQxJTgyJUQwJUIwJUQwJUIyJUQwJUJDJUQwJUI1JUQwJUJEJUQxJTg4JUQwJUI4JUQwJUJD"], "show": "JUQxJTgxJUQxJTgyJUQwJUIwJUQwJUIyJTIwJUQwJUJDJUQwJUI1JUQwJUJEJUQxJTg4JUQwJUI4JUQwJUJD", "o": ["став більшим", "став меншим", "не змінився"], "code": ""}, {"q": "Якість 3. Що з'явилося на картинці праворуч?", "ok": ["JUQwJUJBJUQwJUIyJUQwJUIwJUQwJUI0JUQxJTgwJUQwJUIwJUQxJTgyJUQwJUI4JUQwJUJBJUQwJUI4"], "show": "JUQwJUJBJUQwJUIyJUQwJUIwJUQwJUI0JUQxJTgwJUQwJUIwJUQxJTgyJUQwJUI4JUQwJUJBJUQwJUI4", "o": ["нові дерева", "квадратики", "рамка"], "code": ""}, {"q": "Яке стиснення назавжди викидає деталі?", "ok": ["JUQwJUI3JUQxJTk2JUQwJUIyJUQxJTgyJUQxJTgwJUQwJUIwJUQxJTgyJUQwJUIwJUQwJUJDJUQwJUI4"], "show": "JUQwJUI3JUQxJTk2JTIwJUQwJUIyJUQxJTgyJUQxJTgwJUQwJUIwJUQxJTgyJUQwJUIwJUQwJUJDJUQwJUI4", "o": ["без втрат", "зі втратами"], "code": ""}, {"q": "Треба стиснути текст контрольної, щоб не зникла жодна літера. Яке стиснення вибрати?", "ok": ["JUQwJUIxJUQwJUI1JUQwJUI3JUQwJUIyJUQxJTgyJUQxJTgwJUQwJUIwJUQxJTgy"], "show": "JUQwJUIxJUQwJUI1JUQwJUI3JTIwJUQwJUIyJUQxJTgyJUQxJTgwJUQwJUIwJUQxJTgy", "o": ["без втрат", "зі втратами"], "code": ""}, {"q": "Музика MP3 — це стиснення…", "ok": ["JUQwJUI3JUQxJTk2JUQwJUIyJUQxJTgyJUQxJTgwJUQwJUIwJUQxJTgyJUQwJUIwJUQwJUJDJUQwJUI4"], "show": "JUQwJUI3JUQxJTk2JTIwJUQwJUIyJUQxJTgyJUQxJTgwJUQwJUIwJUQxJTgyJUQwJUIwJUQwJUJDJUQwJUI4", "o": ["без втрат", "зі втратами"], "code": ""}, {"q": "Архів — це…", "ok": ["JUQwJUJFJUQwJUI0JUQwJUI4JUQwJUJEJUQxJTg0JUQwJUIwJUQwJUI5JUQwJUJCLiVEMSU4MyVEMSU4RiVEMCVCQSVEMCVCOCVEMCVCOSVEMSU4MSVEMCVCQSVEMCVCQiVEMCVCMCVEMCVCNCVEMCVCNSVEMCVCRCVEMCVCRSVEMCVCQSVEMSU5NiVEMCVCQiVEMSU4QyVEMCVCQSVEMCVCMCVEMSU4NCVEMCVCMCVEMCVCOSVEMCVCQiVEMSU5NiVEMCVCMg=="], "show": "JUQwJUJFJUQwJUI0JUQwJUI4JUQwJUJEJTIwJUQxJTg0JUQwJUIwJUQwJUI5JUQwJUJCJTJDJTIwJUQxJTgzJTIwJUQxJThGJUQwJUJBJUQwJUI4JUQwJUI5JTIwJUQxJTgxJUQwJUJBJUQwJUJCJUQwJUIwJUQwJUI0JUQwJUI1JUQwJUJEJUQwJUJFJTIwJUQwJUJBJUQxJTk2JUQwJUJCJUQxJThDJUQwJUJBJUQwJUIwJTIwJUQxJTg0JUQwJUIwJUQwJUI5JUQwJUJCJUQxJTk2JUQwJUIy", "o": ["папка з музикою", "один файл, у який складено кілька файлів", "старий комп'ютер"], "code": ""}, {"q": "Як називається програма, що створює архіви?", "ok": ["JUQwJUIwJUQxJTgwJUQxJTg1JUQxJTk2JUQwJUIyJUQwJUIwJUQxJTgyJUQwJUJFJUQxJTgw"], "show": "JUQwJUIwJUQxJTgwJUQxJTg1JUQxJTk2JUQwJUIyJUQwJUIwJUQxJTgyJUQwJUJFJUQxJTgw", "o": ["браузер", "архіватор", "драйвер"], "code": ""}, {"q": "Дістати файли з архіву — це…", "ok": ["JUQxJTgwJUQwJUJFJUQwJUI3JUQwJUJGJUQwJUIwJUQwJUJBJUQxJTgzJUQwJUIyJUQwJUIwJUQxJTgyJUQwJUI4"], "show": "JUQxJTgwJUQwJUJFJUQwJUI3JUQwJUJGJUQwJUIwJUQwJUJBJUQxJTgzJUQwJUIyJUQwJUIwJUQxJTgyJUQwJUI4", "o": ["розпакувати", "надрукувати", "завантажити"], "code": ""}, {"q": "Який із цих файлів — архів?", "ok": ["Zm90by5yYXI="], "show": "Zm90by5yYXI=", "o": ["pisnia.mp3", "foto.rar", "kit.jpg"], "code": ""}, {"q": "Ти склав 20 фото в один архів і надіслав архів другові. Скільки файлів отримає друг? Введи число.", "ok": ["MQ=="], "show": "MQ==", "o": null, "code": ""}, {"q": "Папка займає 60 МБ, архів з неї — 15 МБ. У скільки разів архів менший за папку? Введи число.", "ok": ["NA=="], "show": "NA==", "o": null, "code": ""}, {"q": "На флешці вільно 50 МБ. Папка займає 60 МБ, а архів з неї — 15 МБ. Скільки МБ залишиться вільними, якщо скопіювати на флешку архів? Введи число.", "ok": ["MzU="], "show": "MzU=", "o": null, "code": ""}, {"q": "Текстовий файл і фото JPEG мають однаковий розмір. Їх обидва додали в ZIP. Що стиснеться сильніше?", "ok": ["JUQxJTgyJUQwJUI1JUQwJUJBJUQxJTgxJUQxJTgyJUQwJUJFJUQwJUIyJUQwJUI4JUQwJUI5JUQxJTg0JUQwJUIwJUQwJUI5JUQwJUJC"], "show": "JUQxJTgyJUQwJUI1JUQwJUJBJUQxJTgxJUQxJTgyJUQwJUJFJUQwJUIyJUQwJUI4JUQwJUI5JTIwJUQxJTg0JUQwJUIwJUQwJUI5JUQwJUJC", "o": ["фото JPEG", "текстовий файл"], "code": ""}, {"q": "Треба надіслати 30 документів <b>одним файлом</b>.", "ok": ["JUQwJUIwJUQxJTgwJUQxJTg1JUQxJTk2JUQwJUIy"], "show": "JUQwJUIwJUQxJTgwJUQxJTg1JUQxJTk2JUQwJUIy", "o": ["резервна копія", "архів", "стиснення зі втратами", "відновлення з копії"], "code": ""}, {"q": "Диск ще працює, але може зламатися. Треба <b>заздалегідь</b> захистити файли.", "ok": ["JUQxJTgwJUQwJUI1JUQwJUI3JUQwJUI1JUQxJTgwJUQwJUIyJUQwJUJEJUQwJUIwJUQwJUJBJUQwJUJFJUQwJUJGJUQxJTk2JUQxJThG"], "show": "JUQxJTgwJUQwJUI1JUQwJUI3JUQwJUI1JUQxJTgwJUQwJUIyJUQwJUJEJUQwJUIwJTIwJUQwJUJBJUQwJUJFJUQwJUJGJUQxJTk2JUQxJThG", "o": ["резервна копія", "архів", "стиснення зі втратами", "відновлення з копії"], "code": ""}, {"q": "Диск уже зламався. Учора всі файли скопіювали на флешку.", "ok": ["JUQwJUIyJUQxJTk2JUQwJUI0JUQwJUJEJUQwJUJFJUQwJUIyJUQwJUJCJUQwJUI1JUQwJUJEJUQwJUJEJUQxJThGJUQwJUI3JUQwJUJBJUQwJUJFJUQwJUJGJUQxJTk2JUQxJTk3"], "show": "JUQwJUIyJUQxJTk2JUQwJUI0JUQwJUJEJUQwJUJFJUQwJUIyJUQwJUJCJUQwJUI1JUQwJUJEJUQwJUJEJUQxJThGJTIwJUQwJUI3JTIwJUQwJUJBJUQwJUJFJUQwJUJGJUQxJTk2JUQxJTk3", "o": ["резервна копія", "архів", "стиснення зі втратами", "відновлення з копії"], "code": ""}, {"q": "Фото завелике для сайту. Дрібні деталі <b>не важливі</b>, потрібен маленький файл.", "ok": ["JUQxJTgxJUQxJTgyJUQwJUI4JUQxJTgxJUQwJUJEJUQwJUI1JUQwJUJEJUQwJUJEJUQxJThGJUQwJUI3JUQxJTk2JUQwJUIyJUQxJTgyJUQxJTgwJUQwJUIwJUQxJTgyJUQwJUIwJUQwJUJDJUQwJUI4"], "show": "JUQxJTgxJUQxJTgyJUQwJUI4JUQxJTgxJUQwJUJEJUQwJUI1JUQwJUJEJUQwJUJEJUQxJThGJTIwJUQwJUI3JUQxJTk2JTIwJUQwJUIyJUQxJTgyJUQxJTgwJUQwJUIwJUQxJTgyJUQwJUIwJUQwJUJDJUQwJUI4", "o": ["резервна копія", "архів", "стиснення зі втратами", "відновлення з копії"], "code": ""}];
+const $ = id => document.getElementById(id);
+const KW = /^(for|in|if|elif|else|while|and|or|import|print|input|int)$/;
+function drawCode(cv) {
+  const lines = JSON.parse(cv.dataset.code).split("\n");
+  const fs = 18, lh = 27, pad = 12, dpr = window.devicePixelRatio || 1;
+  const ctx = cv.getContext("2d");
+  const font = `${fs}px Menlo, Consolas, "DejaVu Sans Mono", monospace`;
+  ctx.font = font;
+  const cw = ctx.measureText("M").width;
+  const W = Math.ceil(pad * 2 + cw * (Math.max(...lines.map(l => l.length)) + 4));
+  const H = pad * 2 + lh * lines.length - 6;
+  cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + "px";
+  ctx.scale(dpr, dpr); ctx.font = font; ctx.textBaseline = "top";
+  lines.forEach((ln, i) => {
+    const y = pad + i * lh;
+    ctx.fillStyle = "#9ca3af"; ctx.fillText(String(i + 1).padStart(2), pad, y);
+    let x = pad + cw * 4;
+    for (const t of ln.match(/"[^"]*"|\w+|\s+|./g) || []) {
+      ctx.fillStyle = t[0] === '"' ? "#15803d" : KW.test(t) ? "#7e22ce" : /^\d+$/.test(t) ? "#c2410c" : "#111";
+      ctx.fillText(t, x, y); x += cw * t.length;
+    }
+  });
+}
+document.querySelectorAll("canvas.code").forEach(drawCode);
+const norm = v => v.toLowerCase().replace(/[\s"'«»]/g, "").replace(/,/g, ".").replace(/−/g, "-");
+const enc = v => btoa(encodeURIComponent(v));
+const dec = v => decodeURIComponent(atob(v));
+const esc = v => v.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+let right = 0;
+document.querySelectorAll(".q[data-k]").forEach(el => {
+  const k = +el.dataset.k, t = QUIZ[k];
+  const field = t.o ? `<select id="a${k}" aria-label="Відповідь ${k + 1}"><option value="">вибери</option>${t.o.map(o => `<option>${esc(o)}</option>`).join("")}</select>`
+    : `<input id="a${k}" autocomplete="off" spellcheck="false" aria-label="Відповідь ${k + 1}">`;
+  el.id = "q" + k;
+  el.innerHTML = `<p><b>${k + 1}.</b> ${t.q}</p>${t.code ? `<pre>${esc(t.code)}</pre>` : ""}<div class="ans">${field}<button data-q="${k}">Перевірити</button><span class="mark" id="m${k}"></span></div>`;
+});
+function check(k) {
+  const box = $("q" + k), f = $("a" + k), t = QUIZ[k];
+  if (box.classList.contains("yes") || box.classList.contains("no")) return;
+  if (!f.value.trim()) { f.focus(); return; }
+  const good = t.ok.includes(enc(norm(f.value)));
+  box.classList.add(good ? "yes" : "no");
+  f.disabled = true;
+  box.querySelector("button").disabled = true;
+  $("m" + k).textContent = good ? "✓ Правильно" : `✗ Правильно: ${dec(t.show)}`;
+  if (good) right++;
+  $("score").textContent = `Правильно: ${right} з ${QUIZ.length}`;
+}
+document.addEventListener("click", e => { const b = e.target.closest("button[data-q]"); if (b) check(+b.dataset.q); });
+document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id && /^a\d+$/.test(e.target.id)) check(+e.target.id.slice(1)); });
+
+{
+  const BAD = [[1, 1, 1], [0, 1, 1], [0, 1, 1], [0, 1, 1], [0, 0, 1]], cards = [...$("kp").children];
+  $("ev").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    [...$("ev").children].forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    BAD[+b.dataset.i].forEach((ok, i) => { cards[i].className = "card " + (ok ? "live" : "dead"); cards[i].querySelector(".st").textContent = ok ? "✓ вціліла" : "✗ зникла"; });
+  });
+
+  const TXT = ["кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт кіт ", "Уранці випав перший сніг. Діти вибігли у двір і почали ліпити сніговика. Марко приніс моркву, Оля знайшла старе відро, а Тарас зробив руки з гілок. Сніговик вийшов вищий за всіх. Увечері подув теплий вітер, і сніг почав танути. Наступного ранку від сніговика лишилося тільки відро, морква і дві гілки.", "/e29/bA7!J{ue(!PjFUf1r?TW1K~H6wM|Ur6E4@Wf:aEryM*UEO},538i{:P$uC0Eee#M?|j*ktX.V=tom4vyS315FJs[(wpI6Mv|{ww9SP3Ca+fQOFkH5Z:uX#~E)I(9?#iv!~7Zr1+:S*X!v-4m1ea4*igSltn?6!r63$5RH62Q{((tEP[ez_;/]9doL3FLlf=,nKu}9sU=ZySxk;y2AmN7(25}-AI=Uo]]aA2@0W{zi2lhSGU62y]K7L$#$HZ4^RSJ959;9k+UZv?1.i=Nc;P{PjY@VK?xEvNm-gC.j1y./4;cYzR/y(.Pg|:ge.UYP=^vup?Svd*%SlY4/Shs48@54?wT2R-%6Xym3_tfx^^y.2U-Wg?gvNCg:wm^.UxMfY=2jSy!uvZ7Qew"];
+  let packed = null, run = 0;
+  const squeeze = async bytes => new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new CompressionStream("deflate-raw"))).arrayBuffer());
+  const zip = async () => {
+    const my = ++run, src = new TextEncoder().encode($("zt").value);
+    $("z2").textContent = "";
+    if (!window.CompressionStream) { $("z2").textContent = "Цей браузер застарий для машини. Відкрий сторінку в Chrome або Edge."; return; }
+    const z = src.length ? await squeeze(src) : new Uint8Array();
+    if (my !== run) return;
+    packed = z;
+    const pc = src.length ? Math.round(z.length / src.length * 100) : 0;
+    $("z0").textContent = src.length; $("z1").textContent = z.length; $("zp").textContent = pc;
+    const top = Math.max(src.length, z.length, 1);
+    $("zb0").style.width = src.length / top * 100 + "%"; $("zb1").style.width = z.length / top * 100 + "%";
+  };
+  const setText = i => { $("zt").value = TXT[i]; [...$("zb").children].forEach((b, k) => b.setAttribute("aria-pressed", String(k === i))); return zip(); };
+  $("zb").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setText(+b.dataset.z); });
+  $("zt").addEventListener("input", () => { [...$("zb").children].forEach(b => b.setAttribute("aria-pressed", "false")); zip(); });
+  $("zz").addEventListener("click", async () => {
+    if (!packed || !packed.length) return;
+    const z = await squeeze(packed);
+    $("z2").textContent = `Стиснений файл: ${packed.length} байтів. Після другого стиснення: ${z.length} байтів.`;
+  });
+  setText(1);
+
+  const c0 = $("jc0"), c1 = $("jc1"), g = c0.getContext("2d", { willReadFrequently: true });
+  let gr = g.createLinearGradient(0, 0, 0, 130); gr.addColorStop(0, "#3b82f6"); gr.addColorStop(1, "#dbeafe");
+  g.fillStyle = gr; g.fillRect(0, 0, 300, 200);
+  gr = g.createRadialGradient(245, 42, 4, 245, 42, 34); gr.addColorStop(0, "#fff7c2"); gr.addColorStop(.6, "#fde047"); gr.addColorStop(1, "rgba(253,224,71,0)");
+  g.fillStyle = gr; g.fillRect(200, 0, 100, 90);
+  gr = g.createLinearGradient(0, 130, 0, 200); gr.addColorStop(0, "#65a30d"); gr.addColorStop(1, "#365314");
+  g.fillStyle = gr; g.beginPath(); g.moveTo(0, 140); g.quadraticCurveTo(80, 112, 170, 136); g.quadraticCurveTo(240, 152, 300, 130); g.lineTo(300, 200); g.lineTo(0, 200); g.fill();
+  g.fillStyle = "#fef3c7"; g.fillRect(92, 92, 82, 62);
+  g.fillStyle = "#b91c1c"; g.beginPath(); g.moveTo(82, 94); g.lineTo(133, 54); g.lineTo(184, 94); g.fill();
+  g.fillStyle = "#1e3a8a"; g.fillRect(102, 104, 22, 20); g.fillStyle = "#78350f"; g.fillRect(140, 112, 22, 42);
+  g.strokeStyle = "#fff"; g.lineWidth = 2; g.strokeRect(102, 104, 22, 20); g.beginPath(); g.moveTo(113, 104); g.lineTo(113, 124); g.moveTo(102, 114); g.lineTo(124, 114); g.stroke();
+  g.fillStyle = "#713f12"; g.fillRect(222, 106, 10, 46);
+  for (const [x, y, r, c] of [[227, 92, 26, "#166534"], [212, 104, 18, "#15803d"], [243, 102, 19, "#22863a"], [226, 78, 16, "#4d9f3f"]]) { g.fillStyle = c; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }
+  const im = g.getImageData(0, 0, 300, 200); let seed = 7;
+  for (let i = 0; i < im.data.length; i += 4) { seed = (seed * 16807) % 2147483647; const n = seed / 2147483647 * 18 - 9; for (let k = 0; k < 3; k++) im.data[i + k] += n; }
+  g.putImageData(im, 0, 0);
+  const kb = n => (n / 1024).toFixed(1).replace(".", ",");
+  c0.toBlob(b => { $("jp").textContent = kb(b.size); }, "image/png");
+  let jrun = 0;
+  const jpg = () => {
+    const my = ++jrun; $("jqv").textContent = $("jq").value;
+    c0.toBlob(b => {
+      if (my !== jrun) return;
+      const u = URL.createObjectURL(b), img = new Image();
+      img.onload = () => { c1.getContext("2d").drawImage(img, 0, 0); URL.revokeObjectURL(u); };
+      img.src = u; $("js").textContent = kb(b.size);
+    }, "image/jpeg", $("jq").value / 100);
+  };
+  $("jq").addEventListener("input", jpg); jpg();
+}
+
+</script>
+</body>
+</html>
