@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Хто засвітить ялинку? · 5 клас</title>
+<style>
+  * { box-sizing: border-box; }
+  :root { --a: #0f766e; --a2: #ecfdf5; }
+  body { margin: 0; background: #e9ecef; color: #111; font: 19px/1.4 "Segoe UI", Roboto, Arial, sans-serif; }
+  .sheet { max-width: 1120px; margin: 12px auto; background: #fff; border: 1px solid #c9ced3; padding: 14px 24px 18px; }
+  section { margin-top: 20px; }
+  h1 { font-size: 30px; margin: 0 0 8px; text-wrap: balance; }
+  h1 span { font-weight: 400; color: #555; font-size: 19px; }
+  h2 { font-size: 23px; margin: 0 0 8px; color: var(--a); border-bottom: 3px solid var(--a); padding-bottom: 2px; text-wrap: balance; }
+  h2 .no { display: inline-block; background: var(--a); color: #fff; border-radius: 50%; width: 1.6em; line-height: 1.6em; text-align: center; font-size: 19px; margin-right: 4px; }
+  h3 { margin: 0 0 4px; font-size: 20px; color: var(--a); }
+  p { margin: 0 0 8px; }
+  ol, ul { margin: 0 0 8px; padding-left: 1.4em; } li { margin-bottom: 3px; }
+  code { font-family: Consolas, "Courier New", monospace; font-weight: 700; background: #f1f3f5; padding: 0 3px; border-radius: 3px; }
+  pre { font-family: Consolas, Menlo, "Courier New", monospace; font-weight: 700; font-size: 17px; line-height: 1.4; background: #f4f6f9; border-left: 6px solid var(--a); border-radius: 4px; padding: 10px 12px; margin: 4px 0 10px; overflow-x: auto; }
+  pre.out { background: #f3faf4; border-left-color: #1a7f37; color: #14532d; }
+  .q pre { font-size: 16px; padding: 4px 8px; margin: 0 0 6px; }
+  .big { background: #fff6dd; border-left: 5px solid #c79100; padding: 8px 12px; }
+  .star { background: #eef8ee; border-left: 5px solid #1a7f37; padding: 6px 12px; margin-top: 8px; }
+  .rule { background: var(--a2); border-left: 5px solid var(--a); padding: 8px 12px; }
+  .ok { color: #1a7f37; } .bad { color: #b42318; }
+  .three { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+  .card { border: 2px solid #d5dae0; border-radius: 10px; padding: 8px 12px; } .card p { margin: 0; font-size: 18px; }
+  .wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; margin: 0 0 10px; font-size: 18px; }
+  td, th { border: 1px solid #c9ced3; padding: 4px 9px; text-align: left; vertical-align: top; }
+  th { background: #eef2f6; }
+  .num td { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  canvas.code { display: block; max-width: 100%; background: #f4f6f9; border-left: 6px solid var(--a); border-radius: 4px; margin: 4px 0 10px; }
+  .shot { display: block; max-width: 760px; width: 100%; height: auto; border: 1px solid #d5dae0; border-radius: 6px; margin: 4px 0 10px; }
+  button { font: inherit; font-size: 17px; padding: 4px 12px; border: 2px solid var(--a); border-radius: 5px; background: var(--a); color: #fff; font-weight: 700; cursor: pointer; }
+  .q button, button.ghost { background: #fff; color: var(--a); }
+  button:disabled { opacity: .55; cursor: default; }
+  button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #f5b400; outline-offset: 1px; }
+  .quiz { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 8px; margin-bottom: 4px; }
+  .q { border: 1px solid #d5dae0; border-radius: 6px; padding: 8px 12px; min-width: 0; }
+  .q p { margin-bottom: 6px; }
+  .ans { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  input { font: 700 19px Consolas, "Courier New", monospace; width: 9em; max-width: 100%; padding: 4px 8px; border: 2px solid #9aa4ae; border-radius: 5px; }
+  select { font: 700 17px "Segoe UI", Arial, sans-serif; padding: 5px 6px; border: 2px solid #9aa4ae; border-radius: 6px; background: #fff; color: #111; max-width: 100%; cursor: pointer; }
+  .q.yes { border-color: #1a7f37; background: #f3faf4; }
+  .q.no { border-color: #b42318; background: #fdf3f2; }
+  .mark { font-weight: 700; }
+  .q.yes .mark { color: #1a7f37; } .q.no .mark { color: #b42318; }
+  .game { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: end; margin-bottom: 10px; }
+  .game label { display: flex; flex-direction: column; font-size: 17px; font-weight: 700; }
+  .bugs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+  .bug { border: 2px dashed #9aa4ae; border-radius: 8px; padding: 4px 12px; font-weight: 700; color: #666; }
+  .bug.on { border-style: solid; border-color: #1a7f37; background: #f3faf4; color: #1a7f37; }
+  .gm { font-weight: 700; min-height: 1.4em; }
+  .score { position: sticky; bottom: 0; background: #fff; border-top: 3px solid var(--a); padding: 6px 0; font-weight: 700; font-size: 21px; margin-top: 14px; }
+  @media (max-width: 600px) { .sheet { padding: 10px 14px; margin: 0; } h1 { font-size: 25px; } }
+
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 10px; margin-bottom: 10px; }
+  .layers { display: grid; gap: 6px; max-width: 760px; margin: 6px 0 12px; }
+  .layers div { border: 2px solid #9aa4ae; border-radius: 10px; padding: 8px 14px; text-align: center; font-weight: 700; }
+  .layers small { display: block; font-weight: 400; font-size: 16px; }
+  .layers .os { border-color: var(--a); background: var(--a2); border-width: 3px; }
+  .layers .arr { border: 0; padding: 0; color: #666; font-size: 18px; line-height: 1; }
+  .rep { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 8px; }
+  .rep label { display: block; font-weight: 700; font-size: 17px; }
+  .rep input { width: 100%; font-family: "Segoe UI", Arial, sans-serif; font-size: 18px; }
+  #rsum { border: 3px solid #1a7f37; background: #f3faf4; border-radius: 10px; padding: 10px 14px; font-weight: 700; margin-top: 8px; }
+  kbd { font: 700 16px Consolas, monospace; border: 2px solid #9aa4ae; border-bottom-width: 3px; border-radius: 5px; padding: 0 5px; background: #fff; }
+  .steps { counter-reset: s; list-style: none; padding-left: 0; }
+  .steps > li { counter-increment: s; position: relative; padding-left: 2.2em; margin-bottom: 8px; }
+  .steps > li::before { content: counter(s); position: absolute; left: 0; top: 0; background: var(--a); color: #fff; border-radius: 50%; width: 1.6em; line-height: 1.6em; text-align: center; font-weight: 700; font-size: 16px; }
+  .gseq { font: 700 17px Consolas, monospace; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <h1>Хто засвітить ялинку? <span>· 5-А, 5-Б · 11.12</span></h1>
+
+<style>
+  body { font-size: 20px; line-height: 1.5; }
+  .scene { display: block; width: 100%; max-width: 720px; height: auto; margin: 6px 0 10px; }
+  .lamp { fill: #475569; } .topstar { fill: #475569; } .win { fill: #56607c; }
+  .k1 .l1, .k2 .l2, .k3 .l3, .k4 .l4, .k5 .l5 { fill: #fde047; } .k3 .l3, .k5 .l5 { fill: #fb923c; } .k2 .l2 { fill: #f87171; } .k4 .l4 { fill: #60a5fa; }
+  .won .topstar { fill: #fde047; stroke: #fff; stroke-width: 2; } .won .win { fill: #fde68a; }
+  @media (prefers-reduced-motion: no-preference) {
+    .won .sn { animation: sn 6s linear infinite; } @keyframes sn { from { transform: translateY(-60px); } to { transform: translateY(60px); } }
+    .won .lamp { animation: bl 1.6s ease-in-out infinite; } .won .l2, .won .l4 { animation-delay: -.8s; } @keyframes bl { 50% { opacity: .45; } }
+  }
+  .heroes { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; } .heroes div { border: 2px solid #d5dae0; border-radius: 10px; padding: 4px 14px; text-align: center; line-height: 1.25; } .heroes span { display: block; font-size: 38px; }
+  .story { background: #fffdf5; border: 2px solid #e8dfc4; border-radius: 10px; padding: 12px 18px; margin-bottom: 10px; max-width: 46em; } .story p:last-child { margin: 0; }
+  .panel { border: 2px solid var(--a); border-radius: 10px; padding: 12px 14px; margin: 10px 0; }
+  .idea { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 10px; }
+  .idea button, .post button { background: #fff; color: #111; text-align: left; font-weight: 400; font-size: 19px; border-color: #9aa4ae; } .idea button span { font-size: 30px; }
+  .idea .no, .post .no { border-color: #b42318; background: #fdf3f2; } .idea .yes, .post .yes { border-color: #1a7f37; background: #f3faf4; }
+  .cards { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; } .cards button { background: #fff; color: #111; border-color: #9aa4ae; }
+  .slots { list-style: none; padding: 0; } .slots li { border: 2px dashed #9aa4ae; border-radius: 8px; padding: 4px 12px; margin-bottom: 5px; min-height: 2.2em; max-width: 30em; } .slots li.in { border-style: solid; border-color: var(--a); background: var(--a2); font-weight: 700; }
+  .post { display: grid; gap: 6px; max-width: 32em; background: #7c2d12; border-radius: 12px; padding: 14px; }
+  .pick { display: grid; align-content: start; grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); gap: 10px; } .pick label { font-weight: 700; display: block; } .pick select { width: 100%; }
+  .key { font-weight: 700; border: 2px dashed #9aa4ae; border-radius: 10px; padding: 6px 14px; color: #555; } .key.on { border: 3px solid #c79100; background: #fff6dd; color: #111; font-size: 23px; }
+  .keys { display: flex; gap: 8px; margin-bottom: 10px; } .keys span { width: 2em; height: 2em; line-height: 1.8em; text-align: center; font-size: 26px; font-weight: 700; border: 3px solid #c79100; border-radius: 10px; background: #fff6dd; }
+  .mine { border: 4px double #c79100; border-radius: 12px; background: #fff6dd; padding: 12px 18px; text-align: center; font-size: 24px; font-weight: 700; margin-top: 10px; overflow-wrap: anywhere; }
+</style>
+<svg class="scene" viewBox="0 0 720 340" role="img" aria-label="Нічне містечко з великою ялинкою" font-family="Segoe UI, Arial, sans-serif"><rect width="720" height="340" rx="10" fill="#14213d"/><circle class="sn" cx="5" cy="8" r="1.5" fill="#e2e8f0" style="animation-delay:-0s"/><circle class="sn" cx="178" cy="105" r="2.5" fill="#e2e8f0" style="animation-delay:-1s"/><circle class="sn" cx="351" cy="202" r="3.5" fill="#e2e8f0" style="animation-delay:-2s"/><circle class="sn" cx="524" cy="299" r="1.5" fill="#e2e8f0" style="animation-delay:-3s"/><circle class="sn" cx="697" cy="96" r="2.5" fill="#e2e8f0" style="animation-delay:-4s"/><circle class="sn" cx="160" cy="193" r="3.5" fill="#e2e8f0" style="animation-delay:-5s"/><circle class="sn" cx="333" cy="290" r="1.5" fill="#e2e8f0" style="animation-delay:-6s"/><circle class="sn" cx="506" cy="87" r="2.5" fill="#e2e8f0" style="animation-delay:-7s"/><circle class="sn" cx="679" cy="184" r="3.5" fill="#e2e8f0" style="animation-delay:-8s"/><circle class="sn" cx="142" cy="281" r="1.5" fill="#e2e8f0" style="animation-delay:-0s"/><circle class="sn" cx="315" cy="78" r="2.5" fill="#e2e8f0" style="animation-delay:-1s"/><circle class="sn" cx="488" cy="175" r="3.5" fill="#e2e8f0" style="animation-delay:-2s"/><circle class="sn" cx="661" cy="272" r="1.5" fill="#e2e8f0" style="animation-delay:-3s"/><circle class="sn" cx="124" cy="69" r="2.5" fill="#e2e8f0" style="animation-delay:-4s"/><circle class="sn" cx="297" cy="166" r="3.5" fill="#e2e8f0" style="animation-delay:-5s"/><circle class="sn" cx="470" cy="263" r="1.5" fill="#e2e8f0" style="animation-delay:-6s"/><circle class="sn" cx="643" cy="60" r="2.5" fill="#e2e8f0" style="animation-delay:-7s"/><circle class="sn" cx="106" cy="157" r="3.5" fill="#e2e8f0" style="animation-delay:-8s"/><circle class="sn" cx="279" cy="254" r="1.5" fill="#e2e8f0" style="animation-delay:-0s"/><circle class="sn" cx="452" cy="51" r="2.5" fill="#e2e8f0" style="animation-delay:-1s"/><circle class="sn" cx="625" cy="148" r="3.5" fill="#e2e8f0" style="animation-delay:-2s"/><circle class="sn" cx="88" cy="245" r="1.5" fill="#e2e8f0" style="animation-delay:-3s"/><circle class="sn" cx="261" cy="42" r="2.5" fill="#e2e8f0" style="animation-delay:-4s"/><circle class="sn" cx="434" cy="139" r="3.5" fill="#e2e8f0" style="animation-delay:-5s"/><circle class="sn" cx="607" cy="236" r="1.5" fill="#e2e8f0" style="animation-delay:-6s"/><circle class="sn" cx="70" cy="33" r="2.5" fill="#e2e8f0" style="animation-delay:-7s"/><circle class="sn" cx="243" cy="130" r="3.5" fill="#e2e8f0" style="animation-delay:-8s"/><circle class="sn" cx="416" cy="227" r="1.5" fill="#e2e8f0" style="animation-delay:-0s"/><circle class="sn" cx="589" cy="24" r="2.5" fill="#e2e8f0" style="animation-delay:-1s"/><circle class="sn" cx="52" cy="121" r="3.5" fill="#e2e8f0" style="animation-delay:-2s"/><circle class="sn" cx="225" cy="218" r="1.5" fill="#e2e8f0" style="animation-delay:-3s"/><circle class="sn" cx="398" cy="15" r="2.5" fill="#e2e8f0" style="animation-delay:-4s"/><circle class="sn" cx="571" cy="112" r="3.5" fill="#e2e8f0" style="animation-delay:-5s"/><circle class="sn" cx="34" cy="209" r="1.5" fill="#e2e8f0" style="animation-delay:-6s"/><circle class="sn" cx="207" cy="306" r="2.5" fill="#e2e8f0" style="animation-delay:-7s"/><circle class="sn" cx="380" cy="103" r="3.5" fill="#e2e8f0" style="animation-delay:-8s"/><circle class="sn" cx="553" cy="200" r="1.5" fill="#e2e8f0" style="animation-delay:-0s"/><circle class="sn" cx="16" cy="297" r="2.5" fill="#e2e8f0" style="animation-delay:-1s"/><circle class="sn" cx="189" cy="94" r="3.5" fill="#e2e8f0" style="animation-delay:-2s"/><circle class="sn" cx="362" cy="191" r="1.5" fill="#e2e8f0" style="animation-delay:-3s"/><rect x="20" y="230" width="90" height="80" fill="#37415c"/><path d="M12 230 L65.0 190 L118 230 Z" fill="#e2e8f0"/><rect class="win" x="34" y="244" width="20" height="22"/><rect class="win" x="76" y="244" width="20" height="22"/><rect x="120" y="205" width="80" height="105" fill="#37415c"/><path d="M112 205 L160.0 165 L208 205 Z" fill="#e2e8f0"/><rect class="win" x="134" y="219" width="20" height="22"/><rect class="win" x="166" y="219" width="20" height="22"/><rect x="520" y="215" width="90" height="95" fill="#37415c"/><path d="M512 215 L565.0 175 L618 215 Z" fill="#e2e8f0"/><rect class="win" x="534" y="229" width="20" height="22"/><rect class="win" x="576" y="229" width="20" height="22"/><rect x="620" y="235" width="80" height="75" fill="#37415c"/><path d="M612 235 L660.0 195 L708 235 Z" fill="#e2e8f0"/><rect class="win" x="634" y="249" width="20" height="22"/><rect class="win" x="666" y="249" width="20" height="22"/><rect y="308" width="720" height="32" fill="#e2e8f0"/><rect x="346" y="296" width="28" height="24" fill="#6b4423"/><path d="M360 60 L290 170 L430 170 Z" fill="#14532d" stroke="#0f3f22" stroke-width="2"/><path d="M360 115 L255 235 L465 235 Z" fill="#14532d" stroke="#0f3f22" stroke-width="2"/><path d="M360 180 L220 302 L500 302 Z" fill="#14532d" stroke="#0f3f22" stroke-width="2"/><circle class="lamp l1" cx="360" cy="120" r="8"/><circle class="lamp l2" cx="330" cy="158" r="8"/><circle class="lamp l3" cx="392" cy="162" r="8"/><circle class="lamp l4" cx="350" cy="196" r="8"/><circle class="lamp l5" cx="300" cy="206" r="8"/><circle class="lamp l1" cx="420" cy="208" r="8"/><circle class="lamp l2" cx="382" cy="236" r="8"/><circle class="lamp l3" cx="325" cy="250" r="8"/><circle class="lamp l4" cx="270" cy="268" r="8"/><circle class="lamp l5" cx="450" cy="266" r="8"/><circle class="lamp l1" cx="345" cy="285" r="8"/><circle class="lamp l2" cx="412" cy="290" r="8"/><path class="topstar" d="M360 22 L368 46 L393 46 L373 61 L380 85 L360 70 L340 85 L347 61 L327 46 L352 46 Z"/></svg>
+<div class="story"><p>У містечку Сніжинка сталася біда. Уночі налетіла буря й погасила Велику ялинку. А в суботу тут <b>Свято вогнів</b>! Без ялинки свята не буде.</p>
+<p>За справу взялися четверо друзів. Допоможи їм. У кожному розділі тебе чекає завдання. Розв'яжеш — отримаєш ключ із буквою. Збери <b>5 ключів</b> — і ялинка засяє!</p></div>
+<div class="heroes"><div><span>🐱</span><b>Байт</b><br>кіт</div><div><span>🦊</span><b>Рута</b><br>лисичка</div><div><span>🦔</span><b>Пшик</b><br>їжак</div><div><span>🦉</span><b>Соня</b><br>сова</div></div>
+<p class="big"><b>Порада детектива.</b> Відповіді заховані в тексті. Спершу прочитай усе до кінця. Не знаєш — перечитай.</p>
+
+  <section><h2><span class="no">1</span> Ідея і мета</h2>
+<p class="rule"><b>Проєкт</b> — це справа, яку роблять один раз, щоб отримати щось нове. У проєкту є <b>мета</b> — відповідь на питання «навіщо ми це робимо?».</p>
+<div class="story"><p>У неділю ввечері друзі зібралися в бібліотеці. Надворі вила хуртовина.</p>
+<p>— Треба, щоб ялинка засвітилася до суботи! — сказав Байт. — У нас у скарбничці <b>200 монет</b>.</p>
+<p>— А навіщо нам ялинка? — спитала мудра Соня.</p>
+<p>— Щоб усі в містечку мали свято, — відповіла Рута. — Це і є наша мета!</p>
+<p>Кожен запропонував свою ідею.</p></div>
+<div class="panel"><p><b>Завдання.</b> Вибери ідею, яка підходить за всіма трьома правилами: <b>1)</b> вистачить монет; <b>2)</b> встигнуть до суботи; <b>3)</b> ялинка світитиметься. Натисни на неї.</p>
+<div class="idea" id="ideas"><button data-i="0"><span>🐱</span> <b>Байт:</b> «Купимо гірлянду! Вона коштує 900 монет. Привезуть завтра.»</button><button data-i="1"><span>🦊</span> <b>Рута:</b> «Зробимо паперові ліхтарики з лампочками! Усе коштує 120 монет. Зробимо за 5 днів, від понеділка до п'ятниці.»</button><button data-i="2"><span>🦔</span> <b>Пшик:</b> «Покличемо майстра! Він візьме 150 монет. Приїде через 8 днів.»</button><button data-i="3"><span>🦉</span> <b>Соня:</b> «Зліпимо ялинку зі снігу! Монет не треба. Зробимо за один день. Але світитися вона не буде.»</button></div>
+<p class="gm" id="im" aria-live="polite"></p><p class="key" id="key1">🔒 Ключ 1 ще зачинено</p></div>
+<div class="quiz"><div class="q" data-k="0"></div><div class="q" data-k="1"></div><div class="q" data-k="2"></div><div class="q" data-k="3"></div></div>
+  </section>
+
+  <section><h2><span class="no">2</span> План</h2>
+<p class="rule"><b>План</b> — це список: <b>що</b> зробити, <b>хто</b> це зробить і <b>коли</b>.</p>
+<div class="story"><p>— Робитимемо щодня одну справу, — запропонувала Соня. — Почнемо в понеділок, а закінчимо в п'ятницю.</p>
+<p>— Я гарно малюю, — сказала Рута. — Тож розмалюю ліхтарики. Але спершу їх треба вирізати.</p>
+<p>— Виріжу я! — вигукнув Пшик. — Тільки ж паперу в нас немає. Його треба купити.</p>
+<p>— Я збігаю до крамниці, — пообіцяв Байт.</p>
+<p>— А я вкладу лампочки, — мовила Соня. — Але тільки в розмальовані ліхтарики. Порожні ліхтарики на ялинку не вішаємо.</p>
+<p>— А потім повісимо їх на ялинку всі разом! — зрадів Байт.</p></div>
+<div class="panel"><p><b>Завдання.</b> Склади план. Натискай на справи в правильному порядку: від першої до останньої.</p>
+<div class="cards" id="oc1"></div><ol class="slots" id="os1"></ol><button class="ghost" id="ob1">Почати спочатку</button><p class="gm" id="om1" aria-live="polite"></p><p class="key" id="key2">🔒 Ключ 2 ще зачинено</p></div>
+<div class="quiz"><div class="q" data-k="4"></div><div class="q" data-k="5"></div><div class="q" data-k="6"></div><div class="q" data-k="7"></div></div>
+  </section>
+
+  <section><h2><span class="no">3</span> Виконання</h2>
+<p class="rule"><b>Виконання</b> — це коли роблять усе за планом. Якщо щось пішло не так, думають, як бути далі.</p>
+<div class="story"><p>У понеділок Байт купив <b>40 аркушів</b> паперу. Та дорогою додому дмухнув вітер — і <b>10 аркушів</b> полетіли за річку!</p>
+<p>— Усе пропало! — зажурився Байт.</p>
+<p>— Не спіши сумувати, — сказала Соня. — На один ліхтарик треба <b>2 аркуші</b>. А ліхтариків нам треба <b>12</b>. Порахуймо, чи вистачить паперу.</p>
+<p>Друзі порахували й усміхнулися. Паперу вистачало!</p></div>
+<div class="panel"><p><b>Завдання.</b> Склади ліхтарик. Соня лишила загадкову записку:</p>
+<ul><li><b>Колір</b> не такий, як у стиглого помідора. І не такий, як у ясного неба вдень. А жовтого паперу в крамниці не було.</li>
+<li><b>Кутів</b> удвічі більше, ніж у трикутника.</li><li><b>Лампочок</b> на одну менше, ніж друзів у команді.</li><li><b>Мотузка</b> довша за 30 см, але коротша за 50 см.</li></ul>
+<div class="two"><div class="pick"><label>Колір <select id="lc"><option value="">вибери</option><option>червоний</option><option>блакитний</option><option>жовтий</option><option>зелений</option></select></label><label>Скільки кутів <select id="ln"><option value="">вибери</option><option>4</option><option>5</option><option>6</option><option>8</option></select></label><label>Скільки лампочок <select id="lb"><option value="">вибери</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Мотузка, см <select id="lr"><option value="">вибери</option><option>20</option><option>40</option><option>60</option></select></label></div>
+<svg id="lan" viewBox="0 0 300 290" style="width:100%;max-width:300px;height:auto;background:#14213d;border-radius:10px" role="img" aria-label="Твій ліхтарик"></svg></div>
+<p><button id="lt">Перевірити ліхтарик</button></p><p class="gm" id="lm" aria-live="polite"></p><p class="key" id="key3">🔒 Ключ 3 ще зачинено</p></div>
+<div class="quiz"><div class="q" data-k="8"></div><div class="q" data-k="9"></div><div class="q" data-k="10"></div></div>
+  </section>
+
+  <section><h2><span class="no">4</span> Перевірка</h2>
+<p class="rule"><b>Перевірка</b> — це коли порівнюють, як задумали і як вийшло. Знайшли помилку — виправляють.</p>
+<div class="story"><p>У п'ятницю друзі повісили ліхтарики. Лишилося зробити оголошення. Соня пояснила:</p>
+<p>— Свято буде <b>в суботу</b>. Починаємо <b>о п'ятій вечора</b>. Збираємося на площі <b>біля фонтана</b>. Нехай кожен візьме <b>теплий шарф і друга</b>. <b>Монет брати не треба</b> — усе безплатно!</p>
+<p>Байт дуже поспішав. Тому в його оголошенні є <b>3 помилки</b>.</p></div>
+<div class="panel"><p><b>Завдання.</b> Знайди 3 рядки з помилками й натисни на них.</p>
+<div class="post" id="post"></div><p class="gm" id="pm2" aria-live="polite"></p><p class="key" id="key4">🔒 Ключ 4 ще зачинено</p></div>
+<div class="quiz"><div class="q" data-k="11"></div><div class="q" data-k="12"></div><div class="q" data-k="13"></div></div>
+  </section>
+
+  <section><h2><span class="no">5</span> Презентація</h2>
+<p class="rule"><b>Презентація</b> — це коли показують результат іншим і розповідають, як його зробили.</p>
+<div class="story"><p>У суботу на площу прийшли всі. Друзі вирішили розповісти, як рятували свято. Та хто за ким виступає?</p>
+<p>— Я буду <b>останньою</b>, — сказала Соня.</p><p>— А я <b>не хочу бути першим</b>, — злякався Байт.</p><p>— Я виступлю <b>одразу після Пшика</b>, — додала Рута.</p></div>
+<div class="panel"><p><b>Завдання.</b> Натискай на друзів у тому порядку, у якому вони виступатимуть.</p>
+<div class="cards" id="oc2"></div><ol class="slots" id="os2"></ol><button class="ghost" id="ob2">Почати спочатку</button><p class="gm" id="om2" aria-live="polite"></p><p class="key" id="key5">🔒 Ключ 5 ще зачинено</p></div>
+  </section>
+
+  <section><h2><span class="no">★</span> Засвіти ялинку!</h2>
+<p>Ось букви з твоїх ключів. Вони переплуталися. Склади з усіх п'яти букв слово. <b>Підказка:</b> вона сяє на самій верхівці ялинки.</p>
+<div class="keys" id="keys"><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span></div>
+<div class="game"><label>Чарівне слово <input id="mw" autocomplete="off" spellcheck="false"></label><button id="mb">Засвітити</button></div>
+<p class="gm" id="mm" aria-live="polite"></p>
+<svg class="scene" viewBox="0 0 720 340" role="img" aria-label="Нічне містечко з великою ялинкою" font-family="Segoe UI, Arial, sans-serif"><rect width="720" height="340" rx="10" fill="#14213d"/><circle class="sn" cx="5" cy="8" r="1.5" fill="#e2e8f0" style="animation-delay:-0s"/><circle class="sn" cx="178" cy="105" r="2.5" fill="#e2e8f0" style="animation-delay:-1s"/><circle class="sn" cx="351" cy="202" r="3.5" fill="#e2e8f0" style="animation-delay:-2s"/><circle class="sn" cx="524" cy="299" r="1.5" fill="#e2e8f0" style="animation-delay:-3s"/><circle class="sn" cx="697" cy="96" r="2.5" fill="#e2e8f0" style="animation-delay:-4s"/><circle class="sn" cx="160" cy="193" r="3.5" fill="#e2e8f0" style="animation-delay:-5s"/><circle class="sn" cx="333" cy="290" r="1.5" fill="#e2e8f0" style="animation-delay:-6s"/><circle class="sn" cx="506" cy="87" r="2.5" fill="#e2e8f0" style="animation-delay:-7s"/><circle class="sn" cx="679" cy="184" r="3.5" fill="#e2e8f0" style="animation-delay:-8s"/><circle class="sn" cx="142" cy="281" r="1.5" fill="#e2e8f0" style="animation-delay:-0s"/><circle class="sn" cx="315" cy="78" r="2.5" fill="#e2e8f0" style="animation-delay:-1s"/><circle class="sn" cx="488" cy="175" r="3.5" fill="#e2e8f0" style="animation-delay:-2s"/><circle class="sn" cx="661" cy="272" r="1.5" fill="#e2e8f0" style="animation-delay:-3s"/><circle class="sn" cx="124" cy="69" r="2.5" fill="#e2e8f0" style="animation-delay:-4s"/><circle class="sn" cx="297" cy="166" r="3.5" fill="#e2e8f0" style="animation-delay:-5s"/><circle class="sn" cx="470" cy="263" r="1.5" fill="#e2e8f0" style="animation-delay:-6s"/><circle class="sn" cx="643" cy="60" r="2.5" fill="#e2e8f0" style="animation-delay:-7s"/><circle class="sn" cx="106" cy="157" r="3.5" fill="#e2e8f0" style="animation-delay:-8s"/><circle class="sn" cx="279" cy="254" r="1.5" fill="#e2e8f0" style="animation-delay:-0s"/><circle class="sn" cx="452" cy="51" r="2.5" fill="#e2e8f0" style="animation-delay:-1s"/><circle class="sn" cx="625" cy="148" r="3.5" fill="#e2e8f0" style="animation-delay:-2s"/><circle class="sn" cx="88" cy="245" r="1.5" fill="#e2e8f0" style="animation-delay:-3s"/><circle class="sn" cx="261" cy="42" r="2.5" fill="#e2e8f0" style="animation-delay:-4s"/><circle class="sn" cx="434" cy="139" r="3.5" fill="#e2e8f0" style="animation-delay:-5s"/><circle class="sn" cx="607" cy="236" r="1.5" fill="#e2e8f0" style="animation-delay:-6s"/><circle class="sn" cx="70" cy="33" r="2.5" fill="#e2e8f0" style="animation-delay:-7s"/><circle class="sn" cx="243" cy="130" r="3.5" fill="#e2e8f0" style="animation-delay:-8s"/><circle class="sn" cx="416" cy="227" r="1.5" fill="#e2e8f0" style="animation-delay:-0s"/><circle class="sn" cx="589" cy="24" r="2.5" fill="#e2e8f0" style="animation-delay:-1s"/><circle class="sn" cx="52" cy="121" r="3.5" fill="#e2e8f0" style="animation-delay:-2s"/><circle class="sn" cx="225" cy="218" r="1.5" fill="#e2e8f0" style="animation-delay:-3s"/><circle class="sn" cx="398" cy="15" r="2.5" fill="#e2e8f0" style="animation-delay:-4s"/><circle class="sn" cx="571" cy="112" r="3.5" fill="#e2e8f0" style="animation-delay:-5s"/><circle class="sn" cx="34" cy="209" r="1.5" fill="#e2e8f0" style="animation-delay:-6s"/><circle class="sn" cx="207" cy="306" r="2.5" fill="#e2e8f0" style="animation-delay:-7s"/><circle class="sn" cx="380" cy="103" r="3.5" fill="#e2e8f0" style="animation-delay:-8s"/><circle class="sn" cx="553" cy="200" r="1.5" fill="#e2e8f0" style="animation-delay:-0s"/><circle class="sn" cx="16" cy="297" r="2.5" fill="#e2e8f0" style="animation-delay:-1s"/><circle class="sn" cx="189" cy="94" r="3.5" fill="#e2e8f0" style="animation-delay:-2s"/><circle class="sn" cx="362" cy="191" r="1.5" fill="#e2e8f0" style="animation-delay:-3s"/><rect x="20" y="230" width="90" height="80" fill="#37415c"/><path d="M12 230 L65.0 190 L118 230 Z" fill="#e2e8f0"/><rect class="win" x="34" y="244" width="20" height="22"/><rect class="win" x="76" y="244" width="20" height="22"/><rect x="120" y="205" width="80" height="105" fill="#37415c"/><path d="M112 205 L160.0 165 L208 205 Z" fill="#e2e8f0"/><rect class="win" x="134" y="219" width="20" height="22"/><rect class="win" x="166" y="219" width="20" height="22"/><rect x="520" y="215" width="90" height="95" fill="#37415c"/><path d="M512 215 L565.0 175 L618 215 Z" fill="#e2e8f0"/><rect class="win" x="534" y="229" width="20" height="22"/><rect class="win" x="576" y="229" width="20" height="22"/><rect x="620" y="235" width="80" height="75" fill="#37415c"/><path d="M612 235 L660.0 195 L708 235 Z" fill="#e2e8f0"/><rect class="win" x="634" y="249" width="20" height="22"/><rect class="win" x="666" y="249" width="20" height="22"/><rect y="308" width="720" height="32" fill="#e2e8f0"/><rect x="346" y="296" width="28" height="24" fill="#6b4423"/><path d="M360 60 L290 170 L430 170 Z" fill="#14532d" stroke="#0f3f22" stroke-width="2"/><path d="M360 115 L255 235 L465 235 Z" fill="#14532d" stroke="#0f3f22" stroke-width="2"/><path d="M360 180 L220 302 L500 302 Z" fill="#14532d" stroke="#0f3f22" stroke-width="2"/><circle class="lamp l1" cx="360" cy="120" r="8"/><circle class="lamp l2" cx="330" cy="158" r="8"/><circle class="lamp l3" cx="392" cy="162" r="8"/><circle class="lamp l4" cx="350" cy="196" r="8"/><circle class="lamp l5" cx="300" cy="206" r="8"/><circle class="lamp l1" cx="420" cy="208" r="8"/><circle class="lamp l2" cx="382" cy="236" r="8"/><circle class="lamp l3" cx="325" cy="250" r="8"/><circle class="lamp l4" cx="270" cy="268" r="8"/><circle class="lamp l5" cx="450" cy="266" r="8"/><circle class="lamp l1" cx="345" cy="285" r="8"/><circle class="lamp l2" cx="412" cy="290" r="8"/><path class="topstar" d="M360 22 L368 46 L393 46 L373 61 L380 85 L360 70 L340 85 L347 61 L327 46 L352 46 Z"/></svg>
+  </section>
+
+  <section><h2>Перевір себе: 5 етапів проєкту</h2>
+<p><b>Етап</b> — це частина роботи. Друзі пройшли їх усі по порядку:</p>
+<div class="wrap"><table><tr><th>№</th><th>Етап</th><th>Що роблять</th></tr>
+<tr><td>1</td><td><b>Ідея і мета</b></td><td>вирішують, що зроблять і навіщо</td></tr><tr><td>2</td><td><b>План</b></td><td>ділять роботу: що, хто і коли</td></tr><tr><td>3</td><td><b>Виконання</b></td><td>роблять усе за планом</td></tr><tr><td>4</td><td><b>Перевірка</b></td><td>шукають і виправляють помилки</td></tr><tr><td>5</td><td><b>Презентація</b></td><td>показують результат іншим</td></tr></table></div>
+<p>А тепер зайченята роблять годівничку для пташок. Який це етап?</p>
+<div class="quiz"><div class="q" data-k="14"></div><div class="q" data-k="15"></div><div class="q" data-k="16"></div><div class="q" data-k="17"></div><div class="q" data-k="18"></div><div class="q" data-k="19"></div><div class="q" data-k="20"></div><div class="q" data-k="21"></div></div>
+  </section>
+
+  <section><h2>Загадки старого ліхтарника</h2>
+<p>Для тих, хто любить думати.</p>
+<div class="quiz"><div class="q" data-k="22"></div><div class="q" data-k="23"></div><div class="q" data-k="24"></div><div class="q" data-k="25"></div><div class="q" data-k="26"></div></div>
+  </section>
+
+  <section><h2>Придумай свій проєкт</h2>
+<p>Натисни кнопку й отримаєш ідею. Подобається? Придумай для неї назву, коротку й цікаву.</p>
+<p><button id="gi">🎲 Дай ідею</button></p><p class="gm" id="gt" aria-live="polite"></p>
+<div class="game"><label>Назва проєкту <input id="gn" maxlength="40" autocomplete="off" style="width:16em"></label></div>
+<div class="mine" id="gc" hidden></div>
+  </section>
+
+  <section><h2>Домашнє завдання</h2>
+<p>Вивчити етапи виконання проєкту. Придумати назву свого проєкту.</p>
+  </section>
+
+  <div class="score" id="score" aria-live="polite">Правильно: 0 з 27</div>
+</div>
+<script>
+const QUIZ = [{"q": "Яка мета в друзів?", "ok": ["JUQxJTg5JUQwJUJFJUQwJUIxJUQxJTgzJUQxJTgxJUQxJTk2JUQwJUJDJUQwJUIwJUQwJUJCJUQwJUI4JUQxJTgxJUQwJUIyJUQxJThGJUQxJTgyJUQwJUJF"], "show": "JUQxJTg5JUQwJUJFJUQwJUIxJTIwJUQxJTgzJUQxJTgxJUQxJTk2JTIwJUQwJUJDJUQwJUIwJUQwJUJCJUQwJUI4JTIwJUQxJTgxJUQwJUIyJUQxJThGJUQxJTgyJUQwJUJF", "o": ["щоб витратити монети", "щоб усі мали свято", "щоб зліпити сніговика"], "code": ""}, {"q": "Чия ідея задорога?", "ok": ["JUQwJUIxJUQwJUIwJUQwJUI5JUQxJTgyJUQwJUIw"], "show": "JUQwJTkxJUQwJUIwJUQwJUI5JUQxJTgyJUQwJUIw", "o": ["Байта", "Рути", "Пшика", "Соні"], "code": ""}, {"q": "Чому друзям не підійшла ідея Пшика?", "ok": ["JUQwJUJDJUQwJUIwJUQwJUI5JUQxJTgxJUQxJTgyJUQwJUI1JUQxJTgwJUQwJUJGJUQxJTgwJUQwJUI4JUQxJTk3JUQwJUI0JUQwJUI1JUQwJUI3JUQwJUIwJUQwJUJGJUQxJTk2JUQwJUI3JUQwJUJEJUQwJUJF"], "show": "JUQwJUJDJUQwJUIwJUQwJUI5JUQxJTgxJUQxJTgyJUQwJUI1JUQxJTgwJTIwJUQwJUJGJUQxJTgwJUQwJUI4JUQxJTk3JUQwJUI0JUQwJUI1JTIwJUQwJUI3JUQwJUIwJUQwJUJGJUQxJTk2JUQwJUI3JUQwJUJEJUQwJUJF", "o": ["майстер візьме забагато монет", "майстер приїде запізно", "майстер не вміє робити світло"], "code": ""}, {"q": "Скільки монет лишиться у скарбничці, якщо заплатити за ідею Рути? Введи число.", "ok": ["ODA="], "show": "ODA=", "o": null, "code": ""}, {"q": "Хто вирізає ліхтарики?", "ok": ["JUQwJUJGJUQxJTg4JUQwJUI4JUQwJUJB"], "show": "JUQwJTlGJUQxJTg4JUQwJUI4JUQwJUJB", "o": ["Байт", "Рута", "Пшик", "Соня"], "code": ""}, {"q": "У який день Рута розмальовує ліхтарики?", "ok": ["JUQxJTgxJUQwJUI1JUQxJTgwJUQwJUI1JUQwJUI0JUQwJUIw"], "show": "JUQxJTgxJUQwJUI1JUQxJTgwJUQwJUI1JUQwJUI0JUQwJUIw", "o": ["понеділок", "вівторок", "середа", "четвер", "п'ятниця"], "code": ""}, {"q": "У який день лампочки опиняться в ліхтариках?", "ok": ["JUQxJTg3JUQwJUI1JUQxJTgyJUQwJUIyJUQwJUI1JUQxJTgw"], "show": "JUQxJTg3JUQwJUI1JUQxJTgyJUQwJUIyJUQwJUI1JUQxJTgw", "o": ["понеділок", "вівторок", "середа", "четвер", "п'ятниця"], "code": ""}, {"q": "Байт не приніс папір. Чия робота зупиниться першою?", "ok": ["JUQwJUJGJUQxJTg4JUQwJUI4JUQwJUJBJUQwJUIw"], "show": "JUQwJTlGJUQxJTg4JUQwJUI4JUQwJUJBJUQwJUIw", "o": ["Рути", "Пшика", "Соні"], "code": ""}, {"q": "Скільки аркушів лишилося після вітру? Введи число.", "ok": ["MzA="], "show": "MzA=", "o": null, "code": ""}, {"q": "На скільки ліхтариків вистачить цих аркушів? Введи число.", "ok": ["MTU="], "show": "MTU=", "o": null, "code": ""}, {"q": "Друзі зробили 12 ліхтариків. Скільки аркушів лишилося? Введи число.", "ok": ["Ng=="], "show": "Ng==", "o": null, "code": ""}, {"q": "Пшик порахував ліхтарики на ялинці: 5 угорі, 4 посередині, 2 внизу. А мало бути 12. Скількох не вистачає? Введи число.", "ok": ["MQ=="], "show": "MQ==", "o": null, "code": ""}, {"q": "Що роблять, коли знайшли помилку?", "ok": ["JUQwJUIyJUQwJUI4JUQwJUJGJUQxJTgwJUQwJUIwJUQwJUIyJUQwJUJCJUQxJThGJUQxJThFJUQxJTgyJUQxJThDJUQxJTk3JUQxJTk3"], "show": "JUQwJUIyJUQwJUI4JUQwJUJGJUQxJTgwJUQwJUIwJUQwJUIyJUQwJUJCJUQxJThGJUQxJThFJUQxJTgyJUQxJThDJTIwJUQxJTk3JUQxJTk3", "o": ["ховають її", "виправляють її", "кидають проєкт"], "code": ""}, {"q": "Друзі перевірили все в п'ятницю, а не в неділю. Чому це добре?", "ok": ["JUQwJUIyJUQxJTgxJUQxJTgyJUQwJUI4JUQwJUIzJUQwJUJEJUQxJTgzJUQxJTgyJUQxJThDJUQwJUIyJUQwJUI4JUQwJUJGJUQxJTgwJUQwJUIwJUQwJUIyJUQwJUI4JUQxJTgyJUQwJUI4JUQwJUI0JUQwJUJFJUQxJTgxJUQwJUIyJUQxJThGJUQxJTgyJUQwJUIw"], "show": "JUQwJUIyJUQxJTgxJUQxJTgyJUQwJUI4JUQwJUIzJUQwJUJEJUQxJTgzJUQxJTgyJUQxJThDJTIwJUQwJUIyJUQwJUI4JUQwJUJGJUQxJTgwJUQwJUIwJUQwJUIyJUQwJUI4JUQxJTgyJUQwJUI4JTIwJUQwJUI0JUQwJUJFJTIwJUQxJTgxJUQwJUIyJUQxJThGJUQxJTgyJUQwJUIw", "o": ["у п'ятницю тепліше", "встигнуть виправити до свята", "у неділю немає паперу"], "code": ""}, {"q": "Зайченята збивають дощечки цвяхами.", "ok": ["JUQwJUIyJUQwJUI4JUQwJUJBJUQwJUJFJUQwJUJEJUQwJUIwJUQwJUJEJUQwJUJEJUQxJThG"], "show": "JUQwJUIyJUQwJUI4JUQwJUJBJUQwJUJFJUQwJUJEJUQwJUIwJUQwJUJEJUQwJUJEJUQxJThG", "o": ["ідея і мета", "план", "виконання", "перевірка", "презентація"], "code": ""}, {"q": "«Зробімо годівничку, щоб пташки не голодували!»", "ok": ["JUQxJTk2JUQwJUI0JUQwJUI1JUQxJThGJUQxJTk2JUQwJUJDJUQwJUI1JUQxJTgyJUQwJUIw"], "show": "JUQxJTk2JUQwJUI0JUQwJUI1JUQxJThGJTIwJUQxJTk2JTIwJUQwJUJDJUQwJUI1JUQxJTgyJUQwJUIw", "o": ["ідея і мета", "план", "виконання", "перевірка", "презентація"], "code": ""}, {"q": "Зайченята помітили, що одна стінка хитається, і полагодили її.", "ok": ["JUQwJUJGJUQwJUI1JUQxJTgwJUQwJUI1JUQwJUIyJUQxJTk2JUQxJTgwJUQwJUJBJUQwJUIw"], "show": "JUQwJUJGJUQwJUI1JUQxJTgwJUQwJUI1JUQwJUIyJUQxJTk2JUQxJTgwJUQwJUJBJUQwJUIw", "o": ["ідея і мета", "план", "виконання", "перевірка", "презентація"], "code": ""}, {"q": "«Вухастик принесе дошки у вівторок, а Стрибунець зіб'є їх у середу».", "ok": ["JUQwJUJGJUQwJUJCJUQwJUIwJUQwJUJE"], "show": "JUQwJUJGJUQwJUJCJUQwJUIwJUQwJUJE", "o": ["ідея і мета", "план", "виконання", "перевірка", "презентація"], "code": ""}, {"q": "Зайченята показують годівничку сусідам і розповідають, як її робили.", "ok": ["JUQwJUJGJUQxJTgwJUQwJUI1JUQwJUI3JUQwJUI1JUQwJUJEJUQxJTgyJUQwJUIwJUQxJTg2JUQxJTk2JUQxJThG"], "show": "JUQwJUJGJUQxJTgwJUQwJUI1JUQwJUI3JUQwJUI1JUQwJUJEJUQxJTgyJUQwJUIwJUQxJTg2JUQxJTk2JUQxJThG", "o": ["ідея і мета", "план", "виконання", "перевірка", "презентація"], "code": ""}, {"q": "Який етап іде одразу після плану?", "ok": ["JUQwJUIyJUQwJUI4JUQwJUJBJUQwJUJFJUQwJUJEJUQwJUIwJUQwJUJEJUQwJUJEJUQxJThG"], "show": "JUQwJUIyJUQwJUI4JUQwJUJBJUQwJUJFJUQwJUJEJUQwJUIwJUQwJUJEJUQwJUJEJUQxJThG", "o": ["ідея і мета", "план", "виконання", "перевірка", "презентація"], "code": ""}, {"q": "«Збудувати шпаківню до 1 березня». Це проєкт?", "ok": ["JUQxJTgyJUQwJUIwJUQwJUJB"], "show": "JUQxJTgyJUQwJUIwJUQwJUJB", "o": ["так", "ні"], "code": ""}, {"q": "«Щоранку чистити зуби». Це проєкт?", "ok": ["JUQwJUJEJUQxJTk2"], "show": "JUQwJUJEJUQxJTk2", "o": ["так", "ні"], "code": ""}, {"q": "Три ліхтарики висять у ряд: червоний, синій, зелений. Зелений висить посередині. Червоний — лівіше від синього. Який ліхтарик висить крайній праворуч?", "ok": ["JUQxJTgxJUQwJUI4JUQwJUJEJUQxJTk2JUQwJUI5"], "show": "JUQxJTgxJUQwJUI4JUQwJUJEJUQxJTk2JUQwJUI5", "o": ["червоний", "синій", "зелений"], "code": ""}, {"q": "Пшику 6 років. Байт на 3 роки старший за Пшика. Рута на 2 роки старша за Байта. Скільки років Руті? Введи число.", "ok": ["MTE="], "show": "MTE=", "o": null, "code": ""}, {"q": "У темній коробці 5 червоних і 5 синіх кульок. Ти береш їх не дивлячись. Скільки найменше треба взяти, щоб точно мати дві однакового кольору? Введи число.", "ok": ["Mw=="], "show": "Mw==", "o": null, "code": ""}, {"q": "Один ліхтар блимає кожні 4 секунди, другий — кожні 6 секунд. Щойно вони блимнули разом. Через скільки секунд вони вперше знову блимнуть разом? Введи число.", "ok": ["MTI="], "show": "MTI=", "o": null, "code": ""}, {"q": "Хтось один з'їв пиріг. Кіт каже: «Це їжак». Їжак каже: «Це не я». Лисичка каже: «Це не я». Правду сказав лише один із них. Хто з'їв пиріг?", "ok": ["JUQwJUJCJUQwJUI4JUQxJTgxJUQwJUI4JUQxJTg3JUQwJUJBJUQwJUIw"], "show": "JUQwJUJCJUQwJUI4JUQxJTgxJUQwJUI4JUQxJTg3JUQwJUJBJUQwJUIw", "o": ["кіт", "їжак", "лисичка"], "code": ""}];
+const $ = id => document.getElementById(id);
+const KW = /^(for|in|if|elif|else|while|and|or|import|print|input|int)$/;
+function drawCode(cv) {
+  const lines = JSON.parse(cv.dataset.code).split("\n");
+  const fs = 18, lh = 27, pad = 12, dpr = window.devicePixelRatio || 1;
+  const ctx = cv.getContext("2d");
+  const font = `${fs}px Menlo, Consolas, "DejaVu Sans Mono", monospace`;
+  ctx.font = font;
+  const cw = ctx.measureText("M").width;
+  const W = Math.ceil(pad * 2 + cw * (Math.max(...lines.map(l => l.length)) + 4));
+  const H = pad * 2 + lh * lines.length - 6;
+  cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + "px";
+  ctx.scale(dpr, dpr); ctx.font = font; ctx.textBaseline = "top";
+  lines.forEach((ln, i) => {
+    const y = pad + i * lh;
+    ctx.fillStyle = "#9ca3af"; ctx.fillText(String(i + 1).padStart(2), pad, y);
+    let x = pad + cw * 4;
+    for (const t of ln.match(/"[^"]*"|\w+|\s+|./g) || []) {
+      ctx.fillStyle = t[0] === '"' ? "#15803d" : KW.test(t) ? "#7e22ce" : /^\d+$/.test(t) ? "#c2410c" : "#111";
+      ctx.fillText(t, x, y); x += cw * t.length;
+    }
+  });
+}
+document.querySelectorAll("canvas.code").forEach(drawCode);
+const norm = v => v.toLowerCase().replace(/[\s"'«»]/g, "").replace(/,/g, ".").replace(/−/g, "-");
+const enc = v => btoa(encodeURIComponent(v));
+const dec = v => decodeURIComponent(atob(v));
+const esc = v => v.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+let right = 0;
+document.querySelectorAll(".q[data-k]").forEach(el => {
+  const k = +el.dataset.k, t = QUIZ[k];
+  const field = t.o ? `<select id="a${k}" aria-label="Відповідь ${k + 1}"><option value="">вибери</option>${t.o.map(o => `<option>${esc(o)}</option>`).join("")}</select>`
+    : `<input id="a${k}" autocomplete="off" spellcheck="false" aria-label="Відповідь ${k + 1}">`;
+  el.id = "q" + k;
+  el.innerHTML = `<p><b>${k + 1}.</b> ${t.q}</p>${t.code ? `<pre>${esc(t.code)}</pre>` : ""}<div class="ans">${field}<button data-q="${k}">Перевірити</button><span class="mark" id="m${k}"></span></div>`;
+});
+function check(k) {
+  const box = $("q" + k), f = $("a" + k), t = QUIZ[k];
+  if (box.classList.contains("yes") || box.classList.contains("no")) return;
+  if (!f.value.trim()) { f.focus(); return; }
+  const good = t.ok.includes(enc(norm(f.value)));
+  box.classList.add(good ? "yes" : "no");
+  f.disabled = true;
+  box.querySelector("button").disabled = true;
+  $("m" + k).textContent = good ? "✓ Правильно" : `✗ Правильно: ${dec(t.show)}`;
+  if (good) right++;
+  $("score").textContent = `Правильно: ${right} з ${QUIZ.length}`;
+}
+document.addEventListener("click", e => { const b = e.target.closest("button[data-q]"); if (b) check(+b.dataset.q); });
+document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id && /^a\d+$/.test(e.target.id)) check(+e.target.id.slice(1)); });
+
+{
+  const LET = ["", "К", "А", "З", "І", "Р"];
+  const got = k => {
+    const e = $("key" + k); if (e.classList.contains("on")) return;
+    e.classList.add("on"); e.textContent = `🔑 Ключ ${k}: буква ${LET[k]}`;
+    $("keys").children[k - 1].textContent = LET[k];
+    document.body.classList.add("k" + k);
+  };
+
+  const WHY = ["Не підходить. Гірлянда коштує 900 монет, а в друзів лише 200.", "✓ Так! 120 монет вистачає, у п'ятницю все готово, і ліхтарики світяться.", "Не підходить. Через 8 днів свято вже мине.", "Не підходить. Снігова ялинка не світитиметься."];
+  $("ideas").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return; const i = +b.dataset.i;
+    b.className = i === 1 ? "yes" : "no"; $("im").textContent = WHY[i]; if (i === 1) got(1);
+  });
+
+  const order = (n, right, mixed, hint, done) => {
+    const C = $("oc" + n), S = $("os" + n), M = $("om" + n); let pick = [];
+    const draw = () => {
+      C.innerHTML = mixed.map(x => `<button data-x="${x}" ${pick.includes(x) ? "disabled" : ""}>${x}</button>`).join("");
+      S.innerHTML = right.map((_, i) => `<li class="${pick[i] ? "in" : ""}">${i + 1}. ${pick[i] || ""}</li>`).join("");
+      if (pick.length < right.length) { M.textContent = ""; return; }
+      const good = right.every((x, i) => x === pick[i]);
+      M.textContent = good ? "✓ Правильно!" : hint; if (good) done();
+    };
+    C.addEventListener("click", e => { const b = e.target.closest("button"); if (b && !b.disabled) { pick.push(b.dataset.x); draw(); } });
+    $("ob" + n).addEventListener("click", () => { pick = []; draw(); });
+    draw();
+  };
+  order(1, ["купити папір", "вирізати ліхтарики", "розмалювати", "вкласти лампочки", "повісити на ялинку"], ["розмалювати", "повісити на ялинку", "купити папір", "вкласти лампочки", "вирізати ліхтарики"], "Ще не так. Перечитай: без чого не можна почати кожну справу? Натисни «Почати спочатку».", () => got(2));
+  order(2, ["Пшик", "Рута", "Байт", "Соня"], ["Байт", "Рута", "Соня", "Пшик"], "Ще не так. Перечитай, що сказав кожен. Натисни «Почати спочатку».", () => got(5));
+
+  const COL = { "червоний": "#ef4444", "блакитний": "#7dd3fc", "жовтий": "#fde047", "зелений": "#22c55e" };
+  const lan = () => {
+    const n = +$("ln").value || 4, r = +$("lr").value || 20, cy = 30 + r * 1.5 + 80, c = COL[$("lc").value] || "#64748b", b = +$("lb").value || 0;
+    const a0 = -Math.PI / 2, pts = Array.from({ length: n }, (_, i) => `${150 + 80 * Math.cos(a0 + i * 2 * Math.PI / n)},${cy + 80 * Math.sin(a0 + i * 2 * Math.PI / n)}`).join(" ");
+    let s = `<rect x="90" y="18" width="120" height="12" rx="6" fill="#6b4423"/><line x1="150" y1="30" x2="150" y2="${cy - 80}" stroke="#e2e8f0" stroke-width="4"/><polygon points="${pts}" fill="${c}" stroke="#fff" stroke-width="4"/>`;
+    for (let i = 0; i < b; i++) s += `<circle cx="${150 + (i - (b - 1) / 2) * 22}" cy="${cy}" r="8" fill="#fffbe0" stroke="#b45309" stroke-width="2"/>`;
+    $("lan").innerHTML = s;
+  };
+  ["lc", "ln", "lb", "lr"].forEach(i => $(i).addEventListener("change", lan)); lan();
+  $("lt").addEventListener("click", () => {
+    const g = [["lc", "зелений"], ["ln", "6"], ["lb", "3"], ["lr", "40"]].filter(([i, v]) => $(i).value === v).length;
+    $("lm").textContent = g === 4 ? "✓ Ліхтарик саме такий, як у записці!" : `Правильно ${g} з 4. Перечитай записку Соні.`; if (g === 4) got(3);
+  });
+
+  const POST = [["🎄 СВЯТО ВОГНІВ 🎄"], ["Коли: у неділю", "Коли: у суботу"], ["Початок: о 17:00"], ["Де: на площі біля мосту", "Де: на площі біля фонтана"], ["Візьми: теплий шарф і друга"], ["Вхід: 10 монет", "Вхід: безплатний"]];
+  $("post").innerHTML = POST.map((x, i) => `<button data-i="${i}">${x[0]}</button>`).join("");
+  let found = 0;
+  $("post").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b || b.disabled) return; const x = POST[+b.dataset.i];
+    if (!x[1]) { $("pm2").textContent = +b.dataset.i === 2 ? "Тут усе правильно: п'ята вечора — це 17:00." : "Тут усе правильно. Шукай далі."; return; }
+    b.className = "yes"; b.disabled = true; b.style.opacity = 1; b.textContent = "✓ " + x[1]; found++;
+    $("pm2").textContent = found === 3 ? "✓ Усі 3 помилки виправлено!" : `Знайдено ${found} з 3.`; if (found === 3) got(4);
+  });
+
+  const magic = () => {
+    const ok = enc(norm($("mw").value)) === "JUQwJUI3JUQxJTk2JUQxJTgwJUQwJUJBJUQwJUIw";
+    $("mm").textContent = ok ? "🎉 Ялинка сяє! Свято врятовано. Усі етапи проєкту пройдено!" : "Ялинка не засвітилася. Переставляй букви далі.";
+    if (ok) { for (let k = 1; k < 6; k++) document.body.classList.add("k" + k); document.body.classList.add("won"); }
+  };
+  $("mb").addEventListener("click", magic); $("mw").addEventListener("keydown", e => { if (e.key === "Enter") magic(); });
+
+  const IDEA = ["Гра у Scratch про космос — щоб друзям було весело.", "Годівничка для синичок — щоб пташки не голодували взимку.", "Мультик про кота-мандрівника — щоб розсмішити родину.", "Листівка для бабусі — щоб її порадувати.", "Книжка рецептів класу — щоб навчитися готувати.", "Карта скарбів школи — щоб п'ятикласники не губилися.", "Комікс про супергероя — щоб навчити берегти природу.", "Вікторина про тварин — щоб дізнатися більше про них.", "Газета класу — щоб усі знали шкільні новини.", "Робот із коробок — щоб прикрасити клас."];
+  let last = -1;
+  $("gi").addEventListener("click", () => { let i; do i = Math.floor(Math.random() * IDEA.length); while (i === last); last = i; $("gt").textContent = IDEA[i]; });
+  $("gn").addEventListener("input", () => { const v = $("gn").value.trim(); $("gc").hidden = !v; $("gc").textContent = `🌟 Проєкт «${v}» 🌟`; });
+}
+
+</script>
+</body>
+</html>
