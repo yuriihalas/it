@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Задачі з життя: додатково · 10-А</title>
+<style>
+  * { box-sizing: border-box; }
+  :root { --a: #0f766e; --a2: #ecfdf5; }
+  body { margin: 0; background: #e9ecef; color: #111; font: 19px/1.4 "Segoe UI", Roboto, Arial, sans-serif; }
+  .sheet { max-width: 1120px; margin: 12px auto; background: #fff; border: 1px solid #c9ced3; padding: 14px 24px 18px; }
+  section { margin-top: 20px; }
+  h1 { font-size: 30px; margin: 0 0 8px; text-wrap: balance; }
+  h1 span { font-weight: 400; color: #555; font-size: 19px; }
+  h2 { font-size: 23px; margin: 0 0 8px; color: var(--a); border-bottom: 3px solid var(--a); padding-bottom: 2px; text-wrap: balance; }
+  h2 .no { display: inline-block; background: var(--a); color: #fff; border-radius: 50%; width: 1.6em; line-height: 1.6em; text-align: center; font-size: 19px; margin-right: 4px; }
+  h3 { margin: 0 0 4px; font-size: 20px; color: var(--a); }
+  p { margin: 0 0 8px; }
+  ol, ul { margin: 0 0 8px; padding-left: 1.4em; } li { margin-bottom: 3px; }
+  code { font-family: Consolas, "Courier New", monospace; font-weight: 700; background: #f1f3f5; padding: 0 3px; border-radius: 3px; }
+  pre { font-family: Consolas, Menlo, "Courier New", monospace; font-weight: 700; font-size: 17px; line-height: 1.4; background: #f4f6f9; border-left: 6px solid var(--a); border-radius: 4px; padding: 10px 12px; margin: 4px 0 10px; overflow-x: auto; }
+  pre.out { background: #f3faf4; border-left-color: #1a7f37; color: #14532d; }
+  .q pre { font-size: 16px; padding: 4px 8px; margin: 0 0 6px; }
+  .big { background: #fff6dd; border-left: 5px solid #c79100; padding: 8px 12px; }
+  .star { background: #eef8ee; border-left: 5px solid #1a7f37; padding: 6px 12px; margin-top: 8px; }
+  .rule { background: var(--a2); border-left: 5px solid var(--a); padding: 8px 12px; }
+  .ok { color: #1a7f37; } .bad { color: #b42318; }
+  .three { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+  .card { border: 2px solid #d5dae0; border-radius: 10px; padding: 8px 12px; } .card p { margin: 0; font-size: 18px; }
+  .wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; margin: 0 0 10px; font-size: 18px; }
+  td, th { border: 1px solid #c9ced3; padding: 4px 9px; text-align: left; vertical-align: top; }
+  th { background: #eef2f6; }
+  .num td { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  canvas.code { display: block; max-width: 100%; background: #f4f6f9; border-left: 6px solid var(--a); border-radius: 4px; margin: 4px 0 10px; }
+  .shot { display: block; max-width: 760px; width: 100%; height: auto; border: 1px solid #d5dae0; border-radius: 6px; margin: 4px 0 10px; }
+  button { font: inherit; font-size: 17px; padding: 4px 12px; border: 2px solid var(--a); border-radius: 5px; background: var(--a); color: #fff; font-weight: 700; cursor: pointer; }
+  .q button, button.ghost { background: #fff; color: var(--a); }
+  button:disabled { opacity: .55; cursor: default; }
+  button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #f5b400; outline-offset: 1px; }
+  .quiz { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 8px; margin-bottom: 4px; }
+  .q { border: 1px solid #d5dae0; border-radius: 6px; padding: 8px 12px; min-width: 0; }
+  .q p { margin-bottom: 6px; }
+  .ans { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  input { font: 700 19px Consolas, "Courier New", monospace; width: 9em; max-width: 100%; padding: 4px 8px; border: 2px solid #9aa4ae; border-radius: 5px; }
+  select { font: 700 17px "Segoe UI", Arial, sans-serif; padding: 5px 6px; border: 2px solid #9aa4ae; border-radius: 6px; background: #fff; color: #111; max-width: 100%; cursor: pointer; }
+  .q.yes { border-color: #1a7f37; background: #f3faf4; }
+  .q.no { border-color: #b42318; background: #fdf3f2; }
+  .mark { font-weight: 700; }
+  .q.yes .mark { color: #1a7f37; } .q.no .mark { color: #b42318; }
+  .game { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: end; margin-bottom: 10px; }
+  .game label { display: flex; flex-direction: column; font-size: 17px; font-weight: 700; }
+  .bugs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+  .bug { border: 2px dashed #9aa4ae; border-radius: 8px; padding: 4px 12px; font-weight: 700; color: #666; }
+  .bug.on { border-style: solid; border-color: #1a7f37; background: #f3faf4; color: #1a7f37; }
+  .gm { font-weight: 700; min-height: 1.4em; }
+  .score { position: sticky; bottom: 0; background: #fff; border-top: 3px solid var(--a); padding: 6px 0; font-weight: 700; font-size: 21px; margin-top: 14px; }
+  @media (max-width: 600px) { .sheet { padding: 10px 14px; margin: 0; } h1 { font-size: 25px; } }
+
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 10px; margin-bottom: 10px; }
+  .layers { display: grid; gap: 6px; max-width: 760px; margin: 6px 0 12px; }
+  .layers div { border: 2px solid #9aa4ae; border-radius: 10px; padding: 8px 14px; text-align: center; font-weight: 700; }
+  .layers small { display: block; font-weight: 400; font-size: 16px; }
+  .layers .os { border-color: var(--a); background: var(--a2); border-width: 3px; }
+  .layers .arr { border: 0; padding: 0; color: #666; font-size: 18px; line-height: 1; }
+  .rep { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 8px; }
+  .rep label { display: block; font-weight: 700; font-size: 17px; }
+  .rep input { width: 100%; font-family: "Segoe UI", Arial, sans-serif; font-size: 18px; }
+  #rsum { border: 3px solid #1a7f37; background: #f3faf4; border-radius: 10px; padding: 10px 14px; font-weight: 700; margin-top: 8px; }
+  kbd { font: 700 16px Consolas, monospace; border: 2px solid #9aa4ae; border-bottom-width: 3px; border-radius: 5px; padding: 0 5px; background: #fff; }
+  .steps { counter-reset: s; list-style: none; padding-left: 0; }
+  .steps > li { counter-increment: s; position: relative; padding-left: 2.2em; margin-bottom: 8px; }
+  .steps > li::before { content: counter(s); position: absolute; left: 0; top: 0; background: var(--a); color: #fff; border-radius: 50%; width: 1.6em; line-height: 1.6em; text-align: center; font-weight: 700; font-size: 16px; }
+  .gseq { font: 700 17px Consolas, monospace; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <h1>Задачі з життя <span>· 10-А · додатково</span></h1>
+<style>
+.fig { width: 100%; height: auto; display: block; max-width: 760px; margin: 8px 0 12px; background: #fff; border: 2px solid #d5dae0; border-radius: 8px; }
+table.xl { width: auto; font: 700 17px Consolas, "Courier New", monospace; }
+table.xl th { background: #e7eaee; color: #555; text-align: center; min-width: 2em; }
+table.xl td { min-width: 3em; background: #fff; }
+table.xl td.n { text-align: right; }
+.wrap td code { overflow-wrap: anywhere; }
+</style>
+<p class="big">Електронні таблиці рахують задачі з різних предметів: фізики, хімії, біології, географії, економіки, спорту. Тут — короткі задачі з життя. У кожному розділі є таблиця з потрібними фактами. Калькулятором користуватися можна. Відповідь — число або слово. Як округлювати, сказано в питанні. Дробову частину можна вводити через кому або крапку.</p>
+
+  <section><h2><span class="no">1</span> Фізика: швидкість і час</h2>
+<div class="wrap"><table><tr><th>Що</th><th>Факт</th></tr>
+<tr><td><b>швидкість</b></td><td>відстань, поділена на час. Одиниці: км/год або м/с</td></tr>
+<tr><td>кілометр</td><td>1 км = 1000 м</td></tr>
+<tr><td>година</td><td>1 год = 60 хв = 3600 с</td></tr>
+<tr><td>швидкість звуку в повітрі</td><td>приблизно 340 м/с</td></tr>
+<tr><td>швидкість світла</td><td>300 000 км/с — спалах блискавки бачимо майже миттєво</td></tr></table></div>
+<div class="quiz"><div class="q" data-k="0"></div><div class="q" data-k="1"></div><div class="q" data-k="2"></div><div class="q" data-k="3"></div><div class="q" data-k="4"></div></div>
+  </section>
+
+  <section><h2><span class="no">2</span> Хімія і біологія: розчини і ріст</h2>
+<svg class="fig" style="max-width:560px" viewBox="0 0 500 215" role="img" aria-label="Склянка з розчином. Розчин — це речовина плюс вода. Маса розчину дорівнює масі речовини плюс маса води."><path d="M60 30 v150 q0 20 20 20 h120 q20 0 20 -20 v-150" fill="none" stroke="#55606b" stroke-width="4"/><path d="M62 90 h156 v90 q0 18 -18 18 h-120 q-18 0 -18 -18 z" fill="#cfe5f7"/><circle cx="90" cy="170" r="3" fill="#fff" stroke="#9aa4ae"/><circle cx="120" cy="186" r="3" fill="#fff" stroke="#9aa4ae"/><circle cx="150" cy="160" r="3" fill="#fff" stroke="#9aa4ae"/><circle cx="180" cy="182" r="3" fill="#fff" stroke="#9aa4ae"/><circle cx="200" cy="168" r="3" fill="#fff" stroke="#9aa4ae"/><circle cx="110" cy="140" r="3" fill="#fff" stroke="#9aa4ae"/><text x="140" y="124" font-size="15" text-anchor="middle" fill="#1d4f9a">розчин</text><text x="250" y="70" font-size="16" font-weight="700" fill="#222">речовина (сіль, цукор)</text><text x="250" y="96" font-size="16" fill="#222">+ вода</text><text x="250" y="140" font-size="16" font-weight="700" fill="#222">маса розчину =</text><text x="250" y="164" font-size="16" fill="#222">маса речовини + маса води</text></svg>
+<div class="wrap"><table><tr><th>Що</th><th>Факт</th></tr>
+<tr><td><b>розчин</b></td><td>речовина, розчинена у воді</td></tr>
+<tr><td>маса розчину</td><td>маса речовини + маса води</td></tr>
+<tr><td><b>концентрація</b>, %</td><td>яку частку маси розчину становить речовина, у відсотках: маса речовини : маса розчину · 100</td></tr>
+<tr><td>«щороку на 10 % більше»</td><td>кожного року стає на 10 % більше, ніж було рік тому, а не ніж на початку</td></tr>
+<tr><td>«подвоюються»</td><td>кількість стає вдвічі більшою</td></tr></table></div>
+<div class="quiz"><div class="q" data-k="5"></div><div class="q" data-k="6"></div><div class="q" data-k="7"></div><div class="q" data-k="8"></div><div class="q" data-k="9"></div><div class="q" data-k="10"></div></div>
+  </section>
+
+  <section><h2><span class="no">3</span> Географія: масштаб і густота населення</h2>
+<div class="wrap"><table><tr><th>Що</th><th>Факт</th></tr>
+<tr><td><b>масштаб</b> 1 : 50 000</td><td>1 см на карті — це 50 000 см на місцевості</td></tr>
+<tr><td>сантиметри і кілометри</td><td>1 м = 100 см; 1 км = 1000 м = 100 000 см</td></tr>
+<tr><td><b>густота населення</b></td><td>скільки людей живе в середньому на 1 км². Кількість жителів, поділена на площу. Одиниця: люд./км²</td></tr></table></div>
+<svg class="fig" style="max-width:620px" viewBox="0 0 520 220" role="img" aria-label="Карта з двома селами, Березівка і Липове. Між ними на карті 6 сантиметрів. Масштаб 1 до 25 000."><rect x="0" y="0" width="520" height="220" fill="#e6f2e0"/><path d="M0 150 q120 -40 260 -10 t260 -30" fill="none" stroke="#8fc1e8" stroke-width="12"/><path d="M40 40 q40 30 100 20 q50 -10 80 20" fill="none" stroke="#c9b48a" stroke-width="5"/><line x1="70" y1="90" x2="430" y2="90" stroke="#b42318" stroke-width="3" stroke-dasharray="8 6"/><line x1="70.0" y1="82" x2="70.0" y2="98" stroke="#b42318" stroke-width="2"/><text x="70.0" y="116" font-size="13" text-anchor="middle" fill="#b42318">0</text><line x1="130.0" y1="82" x2="130.0" y2="98" stroke="#b42318" stroke-width="2"/><text x="130.0" y="116" font-size="13" text-anchor="middle" fill="#b42318">1</text><line x1="190.0" y1="82" x2="190.0" y2="98" stroke="#b42318" stroke-width="2"/><text x="190.0" y="116" font-size="13" text-anchor="middle" fill="#b42318">2</text><line x1="250.0" y1="82" x2="250.0" y2="98" stroke="#b42318" stroke-width="2"/><text x="250.0" y="116" font-size="13" text-anchor="middle" fill="#b42318">3</text><line x1="310.0" y1="82" x2="310.0" y2="98" stroke="#b42318" stroke-width="2"/><text x="310.0" y="116" font-size="13" text-anchor="middle" fill="#b42318">4</text><line x1="370.0" y1="82" x2="370.0" y2="98" stroke="#b42318" stroke-width="2"/><text x="370.0" y="116" font-size="13" text-anchor="middle" fill="#b42318">5</text><line x1="430.0" y1="82" x2="430.0" y2="98" stroke="#b42318" stroke-width="2"/><text x="430.0" y="116" font-size="13" text-anchor="middle" fill="#b42318">6</text><text x="442" y="116" font-size="13" fill="#b42318">см</text><circle cx="70" cy="90" r="9" fill="#2b2f36"/><text x="70" y="74" font-size="15" font-weight="700" text-anchor="middle">Березівка</text><circle cx="430" cy="90" r="9" fill="#2b2f36"/><text x="430" y="74" font-size="15" font-weight="700" text-anchor="middle">Липове</text><rect x="300" y="176" width="210" height="34" rx="4" fill="#fff" stroke="#55606b"/><text x="405" y="199" font-size="16" font-weight="700" text-anchor="middle">Масштаб 1 : 25 000</text></svg>
+<div class="quiz"><div class="q" data-k="11"></div><div class="q" data-k="12"></div><div class="q" data-k="13"></div><div class="q" data-k="14"></div><div class="q" data-k="15"></div></div>
+  </section>
+
+  <section><h2><span class="no">4</span> Економіка: ціни і бюджет</h2>
+<div class="wrap"><table><tr><th>Що</th><th>Факт</th></tr>
+<tr><td><b>ПДВ</b> (податок на додану вартість)</td><td>20 % від ціни без ПДВ. Його додають до ціни без ПДВ</td></tr>
+<tr><td>знижка 25 %</td><td>ціна стає на 25 % меншою</td></tr>
+<tr><td>знижка за знижкою</td><td>друга знижка рахується від уже зменшеної ціни, а не від першої</td></tr>
+<tr><td><b>бюджет</b></td><td>план грошей на місяць: <b>доходи</b> (що приходить) і <b>витрати</b> (що йде)</td></tr></table></div>
+<p>Бюджет учня на місяць, грн:</p>
+<div class="two"><div class="wrap"><table class="num"><tr><th>Доходи</th><th>грн</th></tr><tr><td>кишенькові від батьків</td><td>1200</td></tr><tr><td>вигул собаки сусідів</td><td>600</td></tr></table></div><div class="wrap"><table class="num"><tr><th>Витрати</th><th>грн</th></tr><tr><td>проїзд</td><td>360</td></tr><tr><td>обіди</td><td>700</td></tr><tr><td>мобільний зв'язок</td><td>150</td></tr><tr><td>кіно</td><td>200</td></tr></table></div></div>
+<div class="quiz"><div class="q" data-k="16"></div><div class="q" data-k="17"></div><div class="q" data-k="18"></div><div class="q" data-k="19"></div><div class="q" data-k="20"></div></div>
+  </section>
+
+  <section><h2><span class="no">5</span> Спорт: середнє і найкращий результат</h2>
+<div class="wrap"><table><tr><th>Що</th><th>Факт</th></tr>
+<tr><td><b>середнє</b></td><td>сума всіх значень, поділена на їхню кількість</td></tr>
+<tr><td>найкращий результат у бігу</td><td>найменший час</td></tr>
+<tr><td>найкращий результат у стрибках і метанні</td><td>найбільша відстань</td></tr>
+<tr><td><b>заступ</b></td><td>спортсмен переступив лінію. Спробу не зараховують і не рахують у середньому</td></tr>
+<tr><td><b>темп</b> бігу</td><td>скільки хвилин іде на 1 км</td></tr></table></div>
+<div class="quiz"><div class="q" data-k="21"></div><div class="q" data-k="22"></div><div class="q" data-k="23"></div><div class="q" data-k="24"></div><div class="q" data-k="25"></div></div>
+  </section>
+
+  <section><h2><span class="no">6</span> Енергія: рахунок за світло</h2>
+<div class="wrap"><table><tr><th>Що</th><th>Факт</th></tr>
+<tr><td><b>потужність</b></td><td>скільки енергії прилад бере за одиницю часу: чим більша, тим швидше він «їсть» енергію. Одиниці: Вт (ват) і кВт; 1 кВт = 1000 Вт</td></tr>
+<tr><td><b>кВт·год</b> (кіловат-година)</td><td>енергія: прилад потужністю 1 кВт працює 1 годину</td></tr>
+<tr><td><b>тариф</b></td><td>ціна 1 кВт·год. У задачах цієї сторінки — 4,32 грн</td></tr>
+<tr><td><b>лічильник</b></td><td>показує, скільки кВт·год використано від його встановлення. За місяць — різниця показів у кінці й на початку</td></tr></table></div>
+<svg class="fig" style="max-width:620px" viewBox="0 0 620 180" role="img" aria-label="Два знімки лічильника електроенергії: 1 листопада 12 345 кВт·год, 1 грудня 12 525 кВт·год."><rect x="20" y="20" width="270" height="140" rx="12" fill="#f4f6f9" stroke="#55606b" stroke-width="3"/><text x="155" y="48" font-size="15" text-anchor="middle" fill="#444">Лічильник, кВт·год</text><rect x="50" y="62" width="210" height="52" rx="4" fill="#1f2a1f"/><text x="155" y="100" font-size="32" font-weight="700" text-anchor="middle" fill="#7CFC7C" font-family="Consolas, monospace">12 345</text><text x="155" y="146" font-size="16" font-weight="700" text-anchor="middle" fill="#222">1 листопада</text><rect x="330" y="20" width="270" height="140" rx="12" fill="#f4f6f9" stroke="#55606b" stroke-width="3"/><text x="465" y="48" font-size="15" text-anchor="middle" fill="#444">Лічильник, кВт·год</text><rect x="360" y="62" width="210" height="52" rx="4" fill="#1f2a1f"/><text x="465" y="100" font-size="32" font-weight="700" text-anchor="middle" fill="#7CFC7C" font-family="Consolas, monospace">12 525</text><text x="465" y="146" font-size="16" font-weight="700" text-anchor="middle" fill="#222">1 грудня</text></svg>
+<div class="quiz"><div class="q" data-k="26"></div><div class="q" data-k="27"></div><div class="q" data-k="28"></div><div class="q" data-k="29"></div><div class="q" data-k="30"></div></div>
+  </section>
+
+  <section><h2><span class="no">7</span> Яку формулу таблиці взяти</h2>
+<p>Задачі з життя зручно рахувати в електронній таблиці. Формула починається зі знака <b>=</b>. <code>B2:B6</code> — усі клітинки від B2 до B6. Частини всередині дужок розділяє <code>;</code> (у деяких програмах — кома).</p>
+<div class="wrap"><table><tr><th>Функція</th><th>Що повертає</th></tr>
+<tr><td><b>SUM</b></td><td>суму чисел: <code>SUM(B2:B6)</code></td></tr>
+<tr><td><b>AVERAGE</b></td><td>середнє — суму, поділену на кількість чисел: <code>AVERAGE(B2:B6)</code></td></tr>
+<tr><td><b>MAX</b>, <b>MIN</b></td><td>найбільше, найменше число: <code>MAX(B2:B6)</code></td></tr>
+<tr><td><b>COUNTIF</b></td><td>скільки клітинок відповідають умові в лапках: <code>COUNTIF(B2:B6;"&gt;200")</code></td></tr>
+<tr><td><b>IF</b></td><td><code>IF(умова;А;Б)</code> дає А, якщо умова справджується, інакше Б</td></tr>
+<tr><td><b>ROUND</b></td><td><code>ROUND(число;n)</code> — число, округлене до n цифр після коми. <code>ROUND(7,26;1)</code> дає 7,3; <code>ROUND(7,26;0)</code> дає 7</td></tr></table></div>
+<p>Таблиця родини: скільки кВт·год використали за 5 місяців. У клітинці B8 — тариф. Усі формули нижче рахують по ній.</p>
+<div class="wrap"><table class="xl"><tr><th></th><th>A</th><th>B</th></tr><tr><th>1</th><td>Місяць</td><td>кВт·год</td></tr><tr><th>2</th><td>жовтень</td><td class="n">150</td></tr><tr><th>3</th><td>листопад</td><td class="n">210</td></tr><tr><th>4</th><td>грудень</td><td class="n">260</td></tr><tr><th>5</th><td>січень</td><td class="n">280</td></tr><tr><th>6</th><td>лютий</td><td class="n">230</td></tr><tr><th>7</th><td></td><td></td></tr><tr><th>8</th><td>тариф, грн</td><td class="n">4,32</td></tr></table></div>
+<div class="quiz"><div class="q" data-k="31"></div><div class="q" data-k="32"></div><div class="q" data-k="33"></div><div class="q" data-k="34"></div><div class="q" data-k="35"></div><div class="q" data-k="36"></div><div class="q" data-k="37"></div><div class="q" data-k="38"></div><div class="q" data-k="39"></div><div class="q" data-k="40"></div></div>
+  </section>
+
+  <section><h2>Домашнє завдання</h2>
+<p>Повторити вивчене за розділ.</p>
+  </section>
+
+  <div class="score" id="score" aria-live="polite">Правильно: 0 з 41</div>
+</div>
+<script>
+const QUIZ = [{"q": "Велосипедист проїхав 12 км за 40 хв. Яка його швидкість у км/год? Введи число.", "ok": ["MTg="], "show": "MTg=", "o": null, "code": ""}, {"q": "Автомобіль їде зі швидкістю 90 км/год. Скільки це метрів за секунду? Введи число.", "ok": ["MjU="], "show": "MjU=", "o": null, "code": ""}, {"q": "Потяг їде 2,5 год зі швидкістю 72 км/год. Скільки кілометрів він проїде? Введи число.", "ok": ["MTgw"], "show": "MTgw", "o": null, "code": ""}, {"q": "Спалах блискавки видно відразу, а грім чути через 6 с. Скільки метрів до грози? Введи число.", "ok": ["MjA0MA=="], "show": "MjA0MA==", "o": null, "code": ""}, {"q": "До школи 1,2 км. Учень іде зі швидкістю 5 км/год. Скільки хвилин іти? Округли до цілого.", "ok": ["MTQ="], "show": "MTQ=", "o": null, "code": ""}, {"q": "У 180 г води розчинили 20 г солі. Яка концентрація розчину? Введи число без знака %.", "ok": ["MTA="], "show": "MTA=", "o": null, "code": ""}, {"q": "Розчин має масу 500 г і концентрацію 3 %. Скільки в ньому грамів речовини? Введи число.", "ok": ["MTU="], "show": "MTU=", "o": null, "code": ""}, {"q": "Розчин має масу 500 г і концентрацію 3 %. Скільки в ньому грамів води? Введи число.", "ok": ["NDg1"], "show": "NDg1", "o": null, "code": ""}, {"q": "В 1000 г морської води є 35 г солі. Яка концентрація солі? Введи число з десятковою частиною без знака %.", "ok": ["My41"], "show": "MyUyQzU=", "o": null, "code": ""}, {"q": "Бактерії подвоюються кожні 20 хвилин. Спершу було 100 бактерій. Скільки їх буде через 2 години? Введи число.", "ok": ["NjQwMA=="], "show": "NjQwMA==", "o": null, "code": ""}, {"q": "У ставку 2000 риб. Щороку риб стає на 10 % більше, ніж рік тому. Скільки риб буде через 2 роки? Введи число.", "ok": ["MjQyMA=="], "show": "MjQyMA==", "o": null, "code": ""}, {"q": "Масштаб карти 1 : 50 000. Відстань на карті — 4 см. Скільки це кілометрів на місцевості? Введи число.", "ok": ["Mg=="], "show": "Mg==", "o": null, "code": ""}, {"q": "Карта на малюнку: масштаб 1 : 25 000, між селами 6 см. Скільки кілометрів між селами? Введи число з десятковою частиною.", "ok": ["MS41"], "show": "MSUyQzU=", "o": null, "code": ""}, {"q": "Масштаб карти 1 : 2 000 000. Між містами на карті 3,5 см. Скільки кілометрів між містами? Введи число.", "ok": ["NzA="], "show": "NzA=", "o": null, "code": ""}, {"q": "У громаді 12 600 жителів, її площа — 84 км². Яка густота населення, люд./км²? Введи число.", "ok": ["MTUw"], "show": "MTUw", "o": null, "code": ""}, {"q": "Село А: 1800 жителів на площі 24 км². Село Б: 2400 жителів на площі 40 км². У якому селі густота населення більша?", "ok": ["JUQwJUIw"], "show": "JUQwJTkw", "o": ["А", "Б", "однакова"], "code": ""}, {"q": "Ціна без ПДВ — 250 грн. ПДВ — 20 %. Яка ціна з ПДВ, грн? Введи число.", "ok": ["MzAw"], "show": "MzAw", "o": null, "code": ""}, {"q": "Куртка коштувала 1200 грн. Спершу знижка 25 %, потім ще знижка 10 % від нової ціни. Скільки гривень коштує куртка тепер? Введи число.", "ok": ["ODEw"], "show": "ODEw", "o": null, "code": ""}, {"q": "Куртка коштувала 1200 грн, а після двох знижок — 810 грн. На скільки відсотків загалом подешевшала куртка? Введи число з десятковою частиною без знака %.", "ok": ["MzIuNQ=="], "show": "MzIlMkM1", "o": null, "code": ""}, {"q": "Бюджет учня вище. Скільки гривень залишається в кінці місяця? Введи число.", "ok": ["Mzkw"], "show": "Mzkw", "o": null, "code": ""}, {"q": "Учень щомісяця відкладає 390 грн. Навушники коштують 1560 грн. За скільки місяців він назбирає на них? Введи число.", "ok": ["NA=="], "show": "NA==", "o": null, "code": ""}, {"q": "Стрибки в довжину, 4 спроби: 4,12 м; заступ; 4,35 м; 4,28 м. Який найкращий результат у метрах? Введи число.", "ok": ["NC4zNQ=="], "show": "NCUyQzM1", "o": null, "code": ""}, {"q": "Стрибки в довжину, 4 спроби: 4,12 м; заступ; 4,35 м; 4,28 м. Яке середнє зарахованих спроб у метрах? Округли до сотих.", "ok": ["NC4yNQ=="], "show": "NCUyQzI1", "o": null, "code": ""}, {"q": "Біг на 100 м. Час трьох учнів: 13,8 с; 13,2 с; 14,1 с. Який найкращий час у секундах? Введи число.", "ok": ["MTMuMg=="], "show": "MTMlMkMy", "o": null, "code": ""}, {"q": "Команда забила в 5 матчах 2, 0, 3, 1 і 4 голи. Скільки голів у середньому за матч? Введи число.", "ok": ["Mg=="], "show": "Mg==", "o": null, "code": ""}, {"q": "Бігун пробіг 5 км за 27 хв 30 с. Який темп — скільки хвилин на 1 км? Введи число з десятковою частиною.", "ok": ["NS41"], "show": "NSUyQzU=", "o": null, "code": ""}, {"q": "Лампа 10 Вт світить 5 годин на день протягом 30 днів. Скільки кВт·год вона використає? Введи число з десятковою частиною.", "ok": ["MS41"], "show": "MSUyQzU=", "o": null, "code": ""}, {"q": "Лампа 10 Вт світить 5 годин на день протягом 30 днів. Тариф 4,32 грн. Скільки гривень коштує її світло? Округли до сотих.", "ok": ["Ni40OA=="], "show": "NiUyQzQ4", "o": null, "code": ""}, {"q": "Чайник 2000 Вт працює 15 хвилин на день. Скільки кВт·год він використає за 30 днів? Введи число.", "ok": ["MTU="], "show": "MTU=", "o": null, "code": ""}, {"q": "Лічильник на малюнку: 1 листопада — 12 345, 1 грудня — 12 525. Тариф 4,32 грн. Скільки гривень коштує світло за листопад? Округли до сотих.", "ok": ["Nzc3LjY=", "Nzc3LjYw"], "show": "Nzc3JTJDNg==", "o": null, "code": ""}, {"q": "Стара лампа — 100 Вт, нова — 10 Вт. Обидві світять 4 години на день протягом 30 днів. На скільки кВт·год менше використає нова? Введи число з десятковою частиною.", "ok": ["MTAuOA=="], "show": "MTAlMkM4", "o": null, "code": ""}, {"q": "Що поверне <code>=SUM(B2:B6)</code>? Введи число.", "ok": ["MTEzMA=="], "show": "MTEzMA==", "o": null, "code": ""}, {"q": "Що поверне <code>=AVERAGE(B2:B6)</code>? Введи число.", "ok": ["MjI2"], "show": "MjI2", "o": null, "code": ""}, {"q": "Що поверне <code>=MAX(B2:B6)</code>? Введи число.", "ok": ["Mjgw"], "show": "Mjgw", "o": null, "code": ""}, {"q": "Що поверне <code>=COUNTIF(B2:B6;\"&gt;200\")</code>? Введи число.", "ok": ["NA=="], "show": "NA==", "o": null, "code": ""}, {"q": "Що поверне <code>=IF(B2&gt;200;\"багато\";\"мало\")</code>? Введи слово.", "ok": ["JUQwJUJDJUQwJUIwJUQwJUJCJUQwJUJF"], "show": "JUQwJUJDJUQwJUIwJUQwJUJCJUQwJUJF", "o": null, "code": ""}, {"q": "Що поверне <code>=ROUND(B3*B8;0)</code>? Введи число.", "ok": ["OTA3"], "show": "OTA3", "o": null, "code": ""}, {"q": "Що поверне <code>=ROUND(AVERAGE(B2:B6)/30;1)</code>? Введи число.", "ok": ["Ny41"], "show": "NyUyQzU=", "o": null, "code": ""}, {"q": "Яка функція знайде найменше споживання за 5 місяців?", "ok": ["bWlu"], "show": "TUlO", "o": ["SUM", "AVERAGE", "MAX", "MIN", "COUNTIF", "IF", "ROUND"], "code": ""}, {"q": "Яка функція порахує, скільки місяців мали понад 250 кВт·год?", "ok": ["Y291bnRpZg=="], "show": "Q09VTlRJRg==", "o": ["SUM", "AVERAGE", "MAX", "MIN", "COUNTIF", "IF", "ROUND"], "code": ""}, {"q": "Яка функція округлить рахунок до цілих гривень?", "ok": ["cm91bmQ="], "show": "Uk9VTkQ=", "o": ["SUM", "AVERAGE", "MAX", "MIN", "COUNTIF", "IF", "ROUND"], "code": ""}];
+const $ = id => document.getElementById(id);
+const KW = /^(for|in|if|elif|else|while|and|or|import|print|input|int)$/;
+function drawCode(cv) {
+  const lines = JSON.parse(cv.dataset.code).split("\n");
+  const fs = 18, lh = 27, pad = 12, dpr = window.devicePixelRatio || 1;
+  const ctx = cv.getContext("2d");
+  const font = `${fs}px Menlo, Consolas, "DejaVu Sans Mono", monospace`;
+  ctx.font = font;
+  const cw = ctx.measureText("M").width;
+  const W = Math.ceil(pad * 2 + cw * (Math.max(...lines.map(l => l.length)) + 4));
+  const H = pad * 2 + lh * lines.length - 6;
+  cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + "px";
+  ctx.scale(dpr, dpr); ctx.font = font; ctx.textBaseline = "top";
+  lines.forEach((ln, i) => {
+    const y = pad + i * lh;
+    ctx.fillStyle = "#9ca3af"; ctx.fillText(String(i + 1).padStart(2), pad, y);
+    let x = pad + cw * 4;
+    for (const t of ln.match(/"[^"]*"|\w+|\s+|./g) || []) {
+      ctx.fillStyle = t[0] === '"' ? "#15803d" : KW.test(t) ? "#7e22ce" : /^\d+$/.test(t) ? "#c2410c" : "#111";
+      ctx.fillText(t, x, y); x += cw * t.length;
+    }
+  });
+}
+document.querySelectorAll("canvas.code").forEach(drawCode);
+const norm = v => v.toLowerCase().replace(/[\s"'«»]/g, "").replace(/,/g, ".").replace(/−/g, "-");
+const enc = v => btoa(encodeURIComponent(v));
+const dec = v => decodeURIComponent(atob(v));
+const esc = v => v.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+let right = 0;
+document.querySelectorAll(".q[data-k]").forEach(el => {
+  const k = +el.dataset.k, t = QUIZ[k];
+  const field = t.o ? `<select id="a${k}" aria-label="Відповідь ${k + 1}"><option value="">вибери</option>${t.o.map(o => `<option>${esc(o)}</option>`).join("")}</select>`
+    : `<input id="a${k}" autocomplete="off" spellcheck="false" aria-label="Відповідь ${k + 1}">`;
+  el.id = "q" + k;
+  el.innerHTML = `<p><b>${k + 1}.</b> ${t.q}</p>${t.code ? `<pre>${esc(t.code)}</pre>` : ""}<div class="ans">${field}<button data-q="${k}">Перевірити</button><span class="mark" id="m${k}"></span></div>`;
+});
+function check(k) {
+  const box = $("q" + k), f = $("a" + k), t = QUIZ[k];
+  if (box.classList.contains("yes") || box.classList.contains("no")) return;
+  if (!f.value.trim()) { f.focus(); return; }
+  const good = t.ok.includes(enc(norm(f.value)));
+  box.classList.add(good ? "yes" : "no");
+  f.disabled = true;
+  box.querySelector("button").disabled = true;
+  $("m" + k).textContent = good ? "✓ Правильно" : `✗ Правильно: ${dec(t.show)}`;
+  if (good) right++;
+  $("score").textContent = `Правильно: ${right} з ${QUIZ.length}`;
+}
+document.addEventListener("click", e => { const b = e.target.closest("button[data-q]"); if (b) check(+b.dataset.q); });
+document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id && /^a\d+$/.test(e.target.id)) check(+e.target.id.slice(1)); });
+
+</script>
+</body>
+</html>

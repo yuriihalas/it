@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Інфографіка · 10-Б</title>
+<style>
+  :root { --a: #7e22ce; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9ecef; color: #111; font: 19px/1.45 "Segoe UI", Roboto, Arial, sans-serif; }
+  .sheet { max-width: 1080px; margin: 12px auto; background: #fff; border: 1px solid #c9ced3; padding: 14px 24px 20px; }
+  h1 { font-size: 30px; margin: 0 0 8px; } h1 span { font-weight: 400; color: #555; font-size: 19px; }
+  h2 { font-size: 23px; margin: 22px 0 10px; color: var(--a); border-bottom: 3px solid var(--a); padding-bottom: 2px; }
+  h3 { margin: 0 0 6px; font-size: 19px; }
+  p { margin: 0 0 8px; } ul, ol { margin: 0 0 8px; padding-left: 1.4em; } li { margin-bottom: 4px; }
+  .big { background: #fff6dd; border-left: 6px solid #c79100; padding: 8px 12px; border-radius: 4px; }
+  .todo { background: #eef4ff; border-left: 6px solid #0b5cad; padding: 7px 12px; border-radius: 4px; }
+  table { border-collapse: collapse; width: 100%; margin: 0 0 10px; } td, th { border: 1px solid #c9ced3; padding: 5px 9px; text-align: left; vertical-align: top; } th { background: #eef2f6; }
+  .wrap { overflow-x: auto; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(330px, 100%), 1fr)); gap: 12px; align-items: start; }
+  .card { border: 2px solid #d5dae0; border-radius: 10px; padding: 10px 14px; min-width: 0; }
+  .q { border: 1px solid #d5dae0; border-radius: 8px; padding: 8px 12px; min-width: 0; }
+  .q.yes { border-color: #1a7f37; background: #f3faf4; } .q.no { border-color: #b42318; background: #fdf3f2; }
+  select, input[type=text] { font: inherit; font-size: 17px; padding: 5px 8px; border: 2px solid #9aa4ae; border-radius: 7px; max-width: 100%; background: #fff; color: #111; }
+  button { font: inherit; font-size: 18px; font-weight: 700; padding: 6px 16px; border: 2px solid var(--a); border-radius: 7px; background: var(--a); color: #fff; cursor: pointer; }
+  button.ghost { background: #fff; color: var(--a); }
+  button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid #f5b400; outline-offset: 1px; }
+  #res { font-weight: 700; font-size: 22px; min-height: 1.4em; margin-top: 8px; }
+  details summary { cursor: pointer; font-weight: 700; color: var(--a); }
+  @media (max-width: 600px) { .sheet { padding: 10px 12px; margin: 0; } h1 { font-size: 25px; } }
+
+  .mini { display: flex; gap: 10px; align-items: flex-end; justify-content: center; margin: 6px 0 10px; min-height: 195px; }
+  .mini div { display: flex; flex-direction: column; align-items: center; font-size: 14px; min-width: 0; }
+  .mini i { display: block; width: 34px; }
+  .pie { width: 170px; height: 170px; border-radius: 50%; margin: 6px auto; }
+  .axis { font-size: 15px; text-align: center; border-top: 2px solid #555; padding-top: 4px; margin: -6px 0 10px; }
+  .fair .mini { min-height: 0; }
+  .lg { font-size: 15px; color: #444; text-align: center; }
+  .bad.yes { border-color: #1a7f37; background: #f3faf4; } .bad.no { border-color: #b42318; background: #fdf3f2; }
+  .why { font-size: 16px; margin-top: 8px; border-left: 4px solid var(--a); padding-left: 8px; }
+  .lab { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 16px; align-items: start; }
+  .lab label { display: block; font-weight: 700; font-size: 16px; margin-bottom: 8px; }
+  .lab label select, .lab label input[type=text] { display: block; width: 100%; font-weight: 400; }
+  .lab label.chk { font-weight: 400; }
+  #view { border: 2px solid #d5dae0; border-radius: 10px; width: 100%; height: auto; background: #fff; }
+  #list { list-style: none; padding: 0; } #list li.ok { color: #1a7f37; font-weight: 700; } #list li.bad { color: #b42318; }
+  @media (max-width: 760px) { .lab { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <h1>Інфографіка: щоб зрозуміли за 5 секунд <span>· 10-Б · 11.12 · практична робота № 2</span></h1>
+  <p class="big">Людина дивиться на картинку кілька секунд. За цей час вона або <b>зрозуміє головне</b>, або піде далі. Інфографіка — це саме мистецтво показати дані так, щоб зрозуміли відразу.</p>
+
+  <h2>1. Що це таке</h2>
+  <p><b>Інфографіка</b> — подання інформації й даних за допомогою <b>графіки та короткого тексту</b>: діаграм, значків, схем, карт, великих чисел. Її бачать у новинах, застосунках про здоров'я, рекламі, на плакатах і в презентаціях.</p>
+  <p>Хороша інфографіка складається з: <b>заголовка</b> (головна думка), <b>візуалізації</b> (діаграма чи схема), <b>підписів</b> з одиницями вимірювання, інколи <b>великого головного числа</b>, і <b>джерела даних</b>.</p>
+  <p>Де роблять: <b>Canva</b>, Google Таблиці та Excel (діаграми), Google Презентації, Piktochart, а програмісти — кодом.</p>
+
+  <h2>2. Який вид вибрати</h2>
+  <div class="wrap"><table>
+    <tr><th>Що хочемо показати</th><th>Що вибрати</th><th>Приклад</th></tr>
+    <tr><td>порівняти кілька категорій</td><td><b>стовпчикова</b> діаграма</td><td>учні в гуртках</td></tr>
+    <tr><td>зміну в часі</td><td><b>лінійний</b> графік</td><td>температура за тиждень</td></tr>
+    <tr><td>частки одного цілого (небагато)</td><td><b>кругова</b> діаграма</td><td>на що йде кишенькова сума</td></tr>
+    <tr><td>події за датами</td><td><b>хронологія</b> (лінія часу)</td><td>історія винаходів</td></tr>
+    <tr><td>послідовність дій</td><td><b>схема процесу</b></td><td>як подати заяву</td></tr>
+    <tr><td>дані за місцями</td><td><b>карта</b></td><td>опади в областях</td></tr>
+  </table></div>
+
+  <h2>3. Три правила гарної інфографіки</h2>
+  <ol>
+    <li><b>Одна головна думка.</b> Заголовок каже її словами: не «Діаграма 1», а «Учні сплять менше, ніж треба».</li>
+    <li><b>Чесна діаграма.</b> Правильний вид, а стовпчики починаються <b>з нуля</b>. Інакше маленька різниця виглядає величезною: було 96, стало 100, а на малюнку ніби в 5 разів більше.</li>
+    <li><b>Нічого зайвого, але все підписано.</b> 2–3 кольори (один — щоб виділити головне), стовпчики впорядковані за спаданням, є числа, одиниці й джерело.</li>
+  </ol>
+
+  <h2>4. Знайди помилку</h2>
+  <p class="todo"><b>Що робити:</b> під кожною картинкою вибери, що з нею не так. Пояснення з'явиться одразу. Дані умовні.</p>
+  <div class="grid"><div class="card bad"><h3>А. Бібліотека: «Читачів стало набагато більше!»</h3><p class="lg"><b>Скільки читачів:</b></p><div class="mini"><div><span>96</span><i style="height:30px;background:#4c78c9"></i><b>2024</b></div><div><span>98</span><i style="height:90px;background:#4c78c9"></i><b>2025</b></div><div><span>100</span><i style="height:150px;background:#4c78c9"></i><b>2026</b></div></div><p class="axis">▲ низ стовпчиків — це не 0, а <b>95</b> читачів</p><p><b>Що тут не так?</b></p><select data-b="0" aria-label="Помилка А"><option value="-1">— вибери —</option><option value="0">стовпчики починаються не з нуля</option><option value="1">забагато кольорів</option><option value="2">роки стоять не по порядку</option><option value="3">немає жодної помилки</option></select><p class="why" hidden></p><div class="fair" hidden><div class="mini"><div><span>96</span><i style="height:144px;background:#4c78c9"></i><b>2024</b></div><div><span>98</span><i style="height:147px;background:#4c78c9"></i><b>2025</b></div><div><span>100</span><i style="height:150px;background:#4c78c9"></i><b>2026</b></div></div></div></div><div class="card bad"><h3>Б. Улюблений спорт (частки, %)</h3><div class="pie" style="background:conic-gradient(#e6194b 0 14%,#f58231 14% 27%,#ffe119 27% 39%,#3cb44b 39% 51%,#4363d8 51% 63%,#911eb4 63% 75%,#f032e6 75% 87%,#808000 87% 100%)"></div><p class="lg">футбол 14, волейбол 13, баскетбол 12, теніс 12, плавання 12, біг 12, шахи 12, бокс 13</p><p><b>Що тут не так?</b></p><select data-b="1" aria-label="Помилка Б"><option value="-1">— вибери —</option><option value="0">вісь починається не з нуля</option><option value="1">забагато майже однакових шматків, порівняти неможливо</option><option value="2">дані показано в часі</option><option value="3">немає жодної помилки</option></select><p class="why" hidden></p></div><div class="card bad"><h3>В. Температура за тиждень, °C</h3><div class="pie" style="background:conic-gradient(#4c78c9 0 12%,#6c93d6 12% 27%,#8dade2 27% 41%,#a8c2ea 41% 57%,#f2b266 57% 72%,#ee9a3a 72% 86%,#e07b12 86% 100%)"></div><p class="lg">пн 8, вт 10, ср 9, чт 11, пт 10, сб 10, нд 9</p><p><b>Що тут не так?</b></p><select data-b="2" aria-label="Помилка В"><option value="-1">— вибери —</option><option value="0">треба більше кольорів</option><option value="1">круг не показує, як температура змінювалась день за днем</option><option value="2">замало секторів</option><option value="3">немає жодної помилки</option></select><p class="why" hidden></p></div><div class="card bad"><h3>Г. Скільки учнів у гуртках</h3><div class="mini"><div><span>25</span><i style="height:121px;background:#e6194b"></i><b>хор</b></div><div><span>18</span><i style="height:87px;background:#f58231"></i><b>шахи</b></div><div><span>31</span><i style="height:150px;background:#ffe119"></i><b>футбол</b></div><div><span>12</span><i style="height:58px;background:#3cb44b"></i><b>театр</b></div><div><span>22</span><i style="height:106px;background:#4363d8"></i><b>танці</b></div><div><span>9</span><i style="height:44px;background:#911eb4"></i><b>фото</b></div></div><p><b>Що тут не так?</b></p><select data-b="3" aria-label="Помилка Г"><option value="-1">— вибери —</option><option value="0">забагато яскравих кольорів, а стовпчики стоять безладно</option><option value="1">вісь не з нуля</option><option value="2">потрібна кругова діаграма</option><option value="3">немає жодної помилки</option></select><p class="why" hidden></p></div></div>
+  <p id="bres" style="font-weight:700"></p>
+
+  <h2>5. Практична робота № 2: створи інфографіку</h2>
+  <div class="todo"><b>Що робити:</b>
+    <ol><li>Вибери набір даних.</li><li>Вибери вид діаграми, який йому підходить.</li><li>Напиши заголовок — головну думку своїми словами (щонайменше 4 слова).</li><li>Увімкни те, що робить інфографіку чесною й зрозумілою. Праворуч побачиш результат, нижче — перевірку.</li><li>Виправляй, доки всі пункти перевірки не стануть зеленими. Потім зроби так само для другого набору.</li></ol></div>
+  <div class="lab">
+    <div>
+      <label>Набір даних (умовні)<select id="data"></select></label>
+      <label>Вид<select id="type"><option value="">— вибери —</option><option value="bar">стовпчикова</option><option value="line">лінійний графік</option><option value="pie">кругова</option></select></label>
+      <label>Заголовок<input type="text" id="title" maxlength="60" placeholder="головна думка" autocomplete="off"></label>
+      <label>Колір<select id="color"><option value="one">один колір + виділити найбільше</option><option value="many">кожному свій колір</option></select></label>
+      <label class="chk"><input type="checkbox" id="zero"> почати з нуля</label>
+      <label class="chk"><input type="checkbox" id="nums"> показати числа й одиниці</label>
+      <label class="chk"><input type="checkbox" id="sort"> впорядкувати за спаданням</label>
+      <label class="chk"><input type="checkbox" id="src"> вказати джерело</label>
+    </div>
+    <div><svg id="view" viewBox="0 0 600 420" role="img" aria-label="Твоя інфографіка"></svg><ul id="list"></ul></div>
+  </div>
+
+  <h2>6. Тест: перевір себе</h2>
+  <p>Вибери відповідь у кожному питанні й натисни «Перевірити». Неправильні можна змінити й перевірити ще раз.</p>
+  <div class="grid" id="quiz"></div>
+  <p style="margin-top:10px"><button id="check">Перевірити</button> <button class="ghost" id="again">Почати знову</button></p>
+  <p id="res" aria-live="polite"></p>
+
+  <h2>7. Домашнє завдання</h2>
+  <p>Вивчити 3 правила гарної інфографіки.</p>
+</div>
+<script>
+const BAD = [[0, "Читачів було 96, стало 100: лише на 4 людини більше. А стовпчик 2026 року вп'ятеро вищий, бо внизу замість 0 стоїть 95. Ось ці самі числа чесно, від нуля — стовпчики майже однакові:"], [1, "Кругова діаграма добра, коли частин мало (до 5–6) і вони помітно різні. Тут краще стовпчики, впорядковані за величиною."], [1, "Кругова діаграма потрібна, коли одне ціле ділять на частини, наприклад кишенькові гроші: на що скільки пішло. Додавати температуру понеділка й вівторка немає сенсу. Щоб побачити, як вона змінювалась, потрібен лінійний графік."], [0, "Очі розбігаються, і незрозуміло, на що дивитися. Краще всі стовпчики одним кольором, найбільший виділити, а розставити від більшого до меншого."]];
+const got = {};
+document.querySelectorAll("select[data-b]").forEach(s => s.addEventListener("change", () => {
+  const i = +s.dataset.b, v = +s.value, card = s.closest(".card"), why = card.querySelector(".why"), fair = card.querySelector(".fair");
+  card.classList.remove("yes", "no"); why.hidden = true; if (fair) fair.hidden = true;
+  if (v === -1) return;
+  const ok = v === BAD[i][0]; got[i] = ok; card.classList.add(ok ? "yes" : "no");
+  why.hidden = false; why.textContent = ok ? BAD[i][1] : "Ще подумай і вибери інше."; if (fair) fair.hidden = !ok;
+  document.getElementById("bres").textContent = `Знайдено помилок: ${Object.values(got).filter(Boolean).length} з ${BAD.length}`;
+}));
+
+const DS = [
+  { name: "Скільки годин сплять у класі", unit: "учнів", cat: "порівняння категорій", types: ["bar"], time: false, d: [["5 год", 3], ["6 год", 8], ["7 год", 11], ["8 год", 6], ["9 год", 2]], ordered: true },
+  { name: "Заряд телефона протягом дня", unit: "%", cat: "зміна в часі", types: ["line"], time: true, d: [["8:00", 100], ["10:00", 86], ["12:00", 64], ["14:00", 45], ["16:00", 30], ["18:00", 12]] },
+  { name: "На що йде доба школяра", unit: "год", cat: "частки цілого (24 год)", types: ["pie", "bar"], time: false, d: [["сон", 8], ["школа", 7], ["телефон", 5], ["уроки вдома", 2], ["інше", 2]] },
+  { name: "Учні в гуртках", unit: "учнів", cat: "порівняння категорій", types: ["bar"], time: false, d: [["хор", 25], ["шахи", 18], ["футбол", 31], ["театр", 12], ["танці", 22]] },
+];
+const $ = id => document.getElementById(id);
+const COLORS = ["#e6194b", "#f58231", "#3cb44b", "#4363d8", "#911eb4", "#808000"];
+$("data").innerHTML = DS.map((d, i) => `<option value="${i}">${d.name}</option>`).join("");
+const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+function draw() {
+  const ds = DS[+$("data").value], type = $("type").value, zero = $("zero").checked, nums = $("nums").checked, sort = $("sort").checked, one = $("color").value === "one";
+  const fixed = ds.time || ds.ordered;
+  $("sort").disabled = fixed;
+  let d = ds.d.slice(); if (sort && !fixed) d.sort((a, b) => b[1] - a[1]);
+  const max = Math.max(...d.map(x => x[1])), min = Math.min(...d.map(x => x[1]));
+  const col = (x, i) => one ? (x[1] === max ? "#7e22ce" : "#b9b2c6") : COLORS[i % COLORS.length];
+  const title = $("title").value.trim();
+  let s = `<text x="300" y="34" text-anchor="middle" font-size="${title.length > 44 ? 17 : 22}" font-weight="700">${esc(title || "Тут буде твій заголовок")}</text>`;
+  if (nums) s += `<text x="300" y="58" text-anchor="middle" font-size="15" fill="#555">${ds.name}, ${ds.unit}</text>`;
+  const base = zero ? 0 : Math.max(0, min - (max - min) * 0.1), y = v => 350 - (v - base) / (max - base || 1) * 250, W = 520 / d.length;
+  if (type === "bar") d.forEach((x, i) => { s += `<rect x="${40 + i * W + W * .18}" y="${y(x[1])}" width="${W * .64}" height="${Math.max(2, 350 - y(x[1]))}" fill="${col(x, i)}"/>`; if (nums) s += `<text x="${40 + i * W + W / 2}" y="${y(x[1]) - 8}" text-anchor="middle" font-size="17" font-weight="700">${x[1]}</text>`; s += `<text x="${40 + i * W + W / 2}" y="374" text-anchor="middle" font-size="15">${x[0]}</text>`; });
+  if (type === "line") { s += `<polyline fill="none" stroke="#7e22ce" stroke-width="4" points="${d.map((x, i) => `${40 + i * W + W / 2},${y(x[1])}`).join(" ")}"/>`; d.forEach((x, i) => { const px = 40 + i * W + W / 2; s += `<circle cx="${px}" cy="${y(x[1])}" r="6" fill="${col(x, i)}"/>`; if (nums) s += `<text x="${px}" y="${y(x[1]) - 12}" text-anchor="middle" font-size="16" font-weight="700">${x[1]}</text>`; s += `<text x="${px}" y="374" text-anchor="middle" font-size="15">${x[0]}</text>`; }); }
+  if (type === "line" || type === "bar") s += `<line x1="40" y1="350" x2="560" y2="350" stroke="#555"/>` + (zero ? `<text x="34" y="355" text-anchor="end" font-size="13">0</text>` : `<text x="34" y="355" text-anchor="end" font-size="13">${Math.round(base)}</text>`);
+  if (type === "pie") {
+    const sum = d.reduce((a, x) => a + x[1], 0), cols = one ? ["#7e22ce", "#9a8fb0", "#b9b2c6", "#d3cede", "#e8e5ee"] : COLORS; let a = -Math.PI / 2;
+    d.forEach((x, i) => { const b = a + x[1] / sum * 2 * Math.PI, P = t => `${200 + 130 * Math.cos(t)},${215 + 130 * Math.sin(t)}`; s += `<path d="M200,215 L${P(a)} A130,130 0 ${b - a > Math.PI ? 1 : 0} 1 ${P(b)} Z" fill="${cols[i % cols.length]}" stroke="#fff" stroke-width="2"/><rect x="370" y="${120 + i * 32}" width="18" height="18" fill="${cols[i % cols.length]}"/><text x="396" y="${135 + i * 32}" font-size="17">${x[0]}${nums ? " — " + x[1] : ""}</text>`; a = b; });
+  }
+  if (!type) s += `<text x="300" y="220" text-anchor="middle" font-size="18" fill="#888">вибери вид діаграми</text>`;
+  if ($("src").checked) s += `<text x="580" y="408" text-anchor="end" font-size="13" fill="#555">Джерело: умовні дані для уроку, 10-А, 2026</text>`;
+  $("view").innerHTML = s;
+  const checks = [
+    [`вид підходить до даних (${ds.cat})`, ds.types.includes(type)],
+    ["заголовок — головна думка (щонайменше 4 слова)", title.split(/\s+/).filter(w => w.length > 1).length >= 4],
+    ["стовпчики чи лінія починаються з нуля (для кругової не потрібно)", type === "pie" || (!!type && zero)],
+    ["числа й одиниці підписані", nums],
+    ["кольори не відволікають, головне виділене", one],
+    [fixed ? "порядок збережено (час або години йдуть по черзі)" : "значення впорядковані за спаданням", fixed || sort],
+    ["вказано джерело", $("src").checked],
+  ];
+  const n = checks.filter(c => c[1]).length;
+  $("list").innerHTML = checks.map(c => `<li class="${c[1] ? "ok" : "bad"}">${c[1] ? "✓" : "✗"} ${c[0]}</li>`).join("") + `<li class="${n === checks.length ? "ok" : ""}"><b>Перевірка: ${n} з ${checks.length}${n === checks.length ? " — чудова інфографіка! Спробуй інший набір." : ""}</b></li>`;
+}
+["data", "type", "title", "color", "zero", "nums", "sort", "src"].forEach(id => $(id).addEventListener("input", draw));
+draw();
+
+const Q = [["Що таке інфографіка?", ["будь-яка фотографія", "подання інформації й даних за допомогою графіки та короткого тексту", "таблиця з формулами", "текст великим шрифтом"], 1], ["Яка діаграма найкраще показує зміну в часі?", ["кругова", "лінійна", "пелюсткова", "жодна"], 1], ["Треба порівняти кількість учнів у 6 гуртках. Що вибрати?", ["стовпчикову діаграму", "лінійний графік", "хронологію", "карту"], 0], ["Коли доречна кругова діаграма?", ["для 12 місяців", "коли є кілька частин одного цілого", "для температури за днями", "для порівняння двох років"], 1], ["Події з історії школи за роками найзручніше подати як…", ["кругову діаграму", "хронологію (лінію часу)", "таблицю відсотків", "хмару слів"], 1], ["Як приготувати чай, крок за кроком, покаже…", ["схема процесу", "кругова діаграма", "лінійний графік", "карта"], 0], ["Кількість опадів у різних областях найнаочніше покаже…", ["карта з кольорами", "схема процесу", "хронологія", "один великий текст"], 0], ["Чому стовпчики в діаграмі мають починатися з нуля?", ["так красивіше", "інакше різниця виглядає більшою, ніж є", "щоб було більше місця", "це не має значення"], 1], ["Скільки головних думок має доносити одна інфографіка?", ["одну", "щонайменше п'ять", "скільки вміститься", "жодної"], 0], ["Який заголовок кращий?", ["Діаграма 1", "Дані", "Учні 10 класу сплять менше, ніж треба", "Цікаве"], 2], ["Навіщо вказувати джерело даних?", ["щоб заповнити місце", "щоб читач міг перевірити, звідки числа", "це вимога кольору", "щоб було довше"], 1], ["Скільки кольорів зазвичай достатньо?", ["2–3, один з них для виділення головного", "10 і більше", "кожному числу свій", "лише чорний"], 0], ["Головне число інфографіки краще…", ["сховати внизу дрібним шрифтом", "показати великим і з коротким поясненням", "не показувати", "написати білим по білому"], 1], ["Як упорядкувати стовпчики, що порівнюють категорії без порядку в часі?", ["за спаданням значень", "випадково", "за довжиною назви", "за кольором"], 0], ["Яка програма чи сервіс підходить для створення інфографіки?", ["Canva", "калькулятор", "архіватор", "антивірус"], 0], ["Що НЕ є частиною гарної інфографіки?", ["підписи й одиниці вимірювання", "зрозумілий заголовок", "зайві прикраси, що заважають читати", "джерело даних"], 2]];
+const qbox = document.getElementById("quiz");
+function build() {
+  qbox.innerHTML = Q.map((q, i) => `<div class="q" id="q${i}"><p><b>${i + 1}.</b> ${q[0]}</p><select id="s${i}" aria-label="Відповідь ${i + 1}"><option value="-1">— вибери —</option>${q[1].map((o, k) => `<option value="${k}">${o}</option>`).join("")}</select></div>`).join("");
+  document.getElementById("res").textContent = "";
+}
+document.getElementById("check").addEventListener("click", () => {
+  let ok = 0, empty = 0;
+  Q.forEach((q, i) => {
+    const v = +document.getElementById("s" + i).value, d = document.getElementById("q" + i);
+    d.classList.remove("yes", "no");
+    if (v === -1) { empty++; return; }
+    if (v === q[2]) { ok++; d.classList.add("yes"); } else d.classList.add("no");
+  });
+  document.getElementById("res").textContent = `Правильно: ${ok} з ${Q.length}` + (empty ? ` (без відповіді: ${empty})` : "");
+});
+document.getElementById("again").addEventListener("click", build);
+build();
+</script>
+</body>
+</html>
