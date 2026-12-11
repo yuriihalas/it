@@ -1,0 +1,219 @@
+<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Java 1.7 — Константи, var, назви, видимість</title><style>
+:root{--acc:#c2410c;--ink:#1d2430;--mut:#5b6472;--line:#d9dde3;--bg:#f3f1ee;--card:#fff;--paper:#fff;--paper2:#f1f3f6;
+--tint1:#fde7d7;--tint2:#dcefe0;--tint3:#e3e8fb;--good:#1a7f37;--bad:#b42318;--codebg:#1f232b;}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 "Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.page{max-width:980px;margin:0 auto;padding:20px 16px 60px}
+header .eye{color:var(--acc);font-weight:800;letter-spacing:.08em;font-size:14px;text-transform:uppercase}
+h1{font-size:36px;line-height:1.15;margin:4px 0 10px;text-wrap:balance}
+h2{font-size:26px;margin:0 0 12px;line-height:1.2;text-wrap:balance} h2 .num{color:var(--acc);margin-right:8px}
+h3{font-size:20px;margin:0 0 10px}
+section.s{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:18px 0}
+p{margin:0 0 12px;max-width:72ch} ul{margin:0 0 12px;padding-left:1.3em} li{margin:0 0 6px}
+code{font:15.5px/1.4 ui-monospace,Menlo,Consolas,monospace;background:#eef0f3;padding:1px 5px;border-radius:5px}
+pre{margin:0;overflow-x:auto} pre code{background:none;padding:0}
+pre.code{background:var(--codebg);color:#e8e6e3;border-radius:10px;padding:12px 16px;font:15.5px/1.5 ui-monospace,Menlo,Consolas,monospace}
+pre.code.mini{padding:6px 10px;font-size:14px;border-radius:7px}
+.code .k{color:#ff9e64}.code .t{color:#e0c27a}.code .s{color:#a5d6a7}.code .n{color:#8fd3ff}.code .c{color:#8b95a5;font-style:italic}
+pre.out,pre.err,pre.opt{font:15.5px/1.45 ui-monospace,Menlo,Consolas,monospace;border-radius:10px;padding:10px 14px;white-space:pre-wrap;word-break:break-word}
+pre.out{background:#eef1f4;border:1px solid var(--line)} pre.err{background:#fdeceb;border:1px solid #f1b7b1;color:#7a1810}
+pre.opt{background:transparent;padding:2px 0;border:0;display:inline-block;vertical-align:top}
+.lab{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:12px 0 5px}.lab.bad{color:var(--bad)}
+section.s h3{margin:22px 0 10px;font-size:21px}
+table.trace td{vertical-align:middle}table.trace pre.code{margin:0;padding:6px 10px;font-size:14.5px}
+pre.scr{min-height:2.2em;margin:0;background:#fff}.cur{color:var(--acc)}
+.tr{margin:4px 0 0;font-size:15px;color:#7a1810}
+.sumgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:14px}
+.sum{border-radius:12px;padding:12px 16px}.sum h3{margin:0 0 8px}.sum ul{margin:0}
+.sum.must{background:#eaf6ee;border:2px solid #7cc596}.sum.must h3{color:var(--good)}
+.sum.read{background:#f3f1ee;border:1px solid var(--line)}.sum.read h3{color:var(--mut)}
+.qhint{color:var(--mut);font-size:16px;margin:-4px 0 10px}b.let{flex:none;min-width:1.6em;margin-top:2px;color:var(--acc)}
+fieldset.q.miss{border:2px solid var(--bad);background:#fdf4f3}
+.msg{border-radius:10px;padding:10px 14px;margin-top:10px;font-size:17px}.msg.bad{background:#fdeceb;color:#7a1810}.msg.warn{background:#fff4e5;color:#7a3c00}.msg.good{background:#eaf6ee;color:#14532d}.msg a{color:inherit;font-weight:700}
+textarea{width:100%;font:inherit;font-size:17px;padding:8px 10px;border:2px solid #9aa4ae;border-radius:9px;margin:6px 0 4px;color:var(--ink);background:#fff}
+ol.plist li.cur{font-weight:800;color:var(--acc)} #cmsg{font-weight:700;color:var(--good)}
+.ex{margin:14px 0 18px}.ex .note{margin-top:8px;color:var(--mut);font-size:16px}
+.box{border-radius:12px;padding:12px 16px;margin:14px 0}.box .bt{font-weight:800;font-size:14px;letter-spacing:.05em;text-transform:uppercase;margin-bottom:6px}
+.box p:last-child,.box ul:last-child{margin-bottom:0}
+.box.trap{background:#fff4e5;border:1px solid #f3c98b}.box.trap .bt{color:#a24b00}
+.box.int{background:#eef0ff;border:1px solid #c3c9f5}.box.int .bt{color:#3341a8}
+.box.rule{background:#eaf6ee;border:1px solid #b5dcc1}.box.rule .bt{color:var(--good)}
+.box.why{background:#f3f1ee;border:1px solid var(--line)}.box.why .bt{color:var(--mut)}
+.wrap{overflow-x:auto;margin:0 0 14px} table{border-collapse:collapse;width:100%;font-size:16.5px}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top} th{background:#f4f5f7}
+.errgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:12px;margin:0 0 16px}
+.errcard{border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.errcard p{margin:0;font-size:16px}.errcard pre.err{padding:6px 10px;font-size:14.5px}
+figure.pic{margin:14px 0;overflow-x:auto} figure.pic svg{width:100%;height:auto;max-width:760px;display:block}
+nav.toc{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px 18px;margin:12px 0 0;padding:0;list-style:none}
+nav.toc a{color:var(--ink);text-decoration:none;display:block;padding:4px 0;border-bottom:1px dashed var(--line)} nav.toc a:hover{color:var(--acc)}
+nav.toc b{color:var(--acc);display:inline-block;min-width:1.8em}
+.howto{background:#fff;border:2px solid var(--acc);border-radius:14px;padding:14px 18px;margin:14px 0}
+.howto ol{margin:0;padding-left:1.3em}
+section.quiz{margin:20px 0 4px;padding:14px 16px;background:#fbf7f3;border:1px solid #ecd9c8;border-radius:12px}
+section.quiz h3 .cnt{color:var(--mut);font-weight:400;font-size:16px}
+fieldset.q{min-width:0;border:1px solid var(--line);border-radius:10px;background:#fff;margin:0 0 10px;padding:10px 14px}
+fieldset.q legend{padding:0 4px;color:var(--acc)} .qt{margin-bottom:6px}.qt .code{margin:8px 0}
+fieldset.q.yes{border-color:var(--good);background:#f3faf4} fieldset.q.no{border-color:var(--bad);background:#fdf4f3}
+label.o{min-width:0;display:flex;gap:10px;align-items:flex-start;padding:4px 6px;border-radius:7px;cursor:pointer} label.o:hover{background:#f4f5f7}
+label.o>span{min-width:0;overflow-x:auto}label.o input{margin-top:6px;flex:none;width:18px;height:18px;accent-color:var(--acc)}
+.ex2{margin-top:8px;padding:8px 12px;border-radius:8px;background:#f4f5f7;font-size:16px}.ex2 p{margin:0}
+.ex2::before{content:attr(data-v);font-weight:800;display:block;margin-bottom:2px}
+.qbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:6px}
+button{font:inherit;font-size:17px;font-weight:700;padding:8px 18px;border:2px solid var(--acc);border-radius:9px;background:var(--acc);color:#fff;cursor:pointer}
+button.ghost{background:#fff;color:var(--acc)} .qres{font-weight:800;font-size:19px}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #f5b400;outline-offset:2px}
+details.iq{border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:0 0 8px;background:#fff}
+details.iq summary{cursor:pointer;font-weight:700} details.iq p{margin:8px 0 0}
+footer{color:var(--mut);font-size:15px;margin-top:24px}
+@media (max-width:600px){body{font-size:17px}h1{font-size:28px}section.s{padding:14px 14px}pre.code{font-size:14px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body><div class="page">
+<header><div class="eye">Java · Тема 1 «Типи даних і змінні» · частина 7 з 8</div><h1>Константи, var, назви, видимість</h1>
+<div class="howto"><h3>Як працювати</h3><ol>
+<li>Читай розділ і <b>набирай приклади в IDE сам</b>. Перед запуском подумай, що виведе.</li>
+<li>Після розділу — «Перевір себе»: вибери відповіді (40 питань у цій частині).</li>
+<li>Наприкінці натисни «Надіслати на перевірку» і перешли скопійоване вчителю.</li>
+</ol></div>
+<details class="iq"><summary>Усі частини теми 1</summary><ol class="plist"><li>Частина 1. Як запускається програма</li><li>Частина 2. Змінні</li><li>Частина 3. Цілі числа</li><li>Частина 4. Дробові числа, символи, true і false</li><li>Частина 5. Текст: String</li><li>Частина 6. Перетворення типів</li><li class=cur>Частина 7. Константи, var, назви, видимість ← зараз</li><li>Частина 8. Пам'ять, помилки, підсумковий тест</li></ol></details>
+<nav class="toc" aria-label="Зміст"><a href="#s12"><b>12</b>Константи: final</a><a href="#s13"><b>13</b>var — коли тип визначає компілятор</a><a href="#s14"><b>14</b>Як називати змінні</a><a href="#s15"><b>15</b>Область видимості</a><a href="#summary"><b>✔</b>Підсумок частини</a></nav></header>
+<section class="s" id="s12"><h2><span class="num">12.</span>Константи: final</h2><p>Слово <code>final</code> перед змінною означає: <b>значення можна покласти лише один раз</b>. Далі його не змінити — компілятор не дасть. Таку змінну називають <b>константою</b>.</p>
+<p>Назви констант пишуть <b>ВЕЛИКИМИ_ЛІТЕРАМИ_ЧЕРЕЗ_ПІДКРЕСЛЕННЯ</b>: <code>MAX_LIVES</code>, <code>TICKET_PRICE</code>. Так у коді одразу видно, що це не звичайна змінна.</p>
+<div class="ex"><pre class="code"><code><span class="k">final</span> <span class="t">int</span> MAX_LIVES = <span class="n">3</span>;
+<span class="k">final</span> <span class="t">double</span> TAX = <span class="n">0.2</span>;     <span class="c">// 0.2 — це 20 %</span>
+<span class="t">int</span> price = <span class="n">500</span>;
+<span class="t">System</span>.out.println(<span class="s">&quot;Життів: &quot;</span> + MAX_LIVES);
+<span class="t">System</span>.out.println(<span class="s">&quot;Податок: &quot;</span> + price * TAX);</code></pre><div class="lab">Що виведе</div><pre class="out">Життів: 3
+Податок: 100.0</pre></div>
+<div class="ex"><pre class="code"><code><span class="k">final</span> <span class="t">int</span> MAX_LIVES = <span class="n">3</span>;
+MAX_LIVES = <span class="n">5</span>;</code></pre><div class="lab bad">Помилка компіляції — програма не запуститься</div><pre class="err">error: cannot assign a value to final variable MAX_LIVES
+MAX_LIVES = 5;
+^</pre><p class="tr">Переклад: не можна змінити final-змінну MAX_LIVES</p></div>
+<p>Значення можна покласти і пізніше — але тільки <b>один раз</b>:</p>
+<div class="ex"><pre class="code"><code><span class="k">final</span> <span class="t">int</span> LEVEL;
+LEVEL = <span class="n">2</span>;          <span class="c">// перше і єдине присвоєння — можна</span>
+<span class="t">System</span>.out.println(LEVEL);</code></pre><div class="lab">Що виведе</div><pre class="out">2</pre></div>
+<div class="box why"><div class="bt">Чому так</div><p><b>Навіщо константи?</b> Уяви, що в коді 20 разів написано <code>0.2</code> — податок. Податок змінився — шукай усі 20 місць і не помились. Такі числа без назви називають <b>«магічними числами»</b> — незрозуміло, що вони означають. З константою <code>TAX</code> змінюєш одне місце, а код читається як текст: <code>price * TAX</code>.</p></div>
+<section class="quiz" id="k12"><h3>Перевір себе <span class="cnt">(10 питань)</span></h3>
+<p class="qhint">Вибери відповідь у кожному питанні. Правильно чи ні — скаже вчитель, тож думай сам, не вгадуй.</p>
+<div class="qs"></div></section></section><section class="s" id="s13"><h2><span class="num">13.</span>var — коли тип визначає компілятор</h2><p>З Java 10 замість типу локальної змінної можна написати <code>var</code>. Компілятор подивиться на значення праворуч і <b>сам</b> підставить тип. Важливо: тип визначається <b>один раз</b> і далі не змінюється — Java від цього не стає «як Python».</p>
+<div class="ex"><pre class="code"><code><span class="k">var</span> count = <span class="n">10</span>;        <span class="c">// int</span>
+<span class="k">var</span> price = <span class="n">9.5</span>;       <span class="c">// double</span>
+<span class="k">var</span> letter = <span class="s">&#x27;z&#x27;</span>;      <span class="c">// char</span>
+<span class="k">var</span> big = <span class="n">10L</span>;         <span class="c">// long</span>
+<span class="k">var</span> name = <span class="s">&quot;Оля&quot;</span>;      <span class="c">// String</span>
+count = count + <span class="n">5</span>;
+<span class="t">System</span>.out.println(count + <span class="s">&quot; &quot;</span> + price + <span class="s">&quot; &quot;</span> + letter + <span class="s">&quot; &quot;</span> + big + <span class="s">&quot; &quot;</span> + name);</code></pre><div class="lab">Що виведе</div><pre class="out">15 9.5 z 10 Оля</pre></div>
+<div class="ex"><pre class="code"><code><span class="k">var</span> n = <span class="n">5</span>;
+n = <span class="s">&quot;п&#x27;ять&quot;</span>;</code></pre><div class="lab bad">Помилка компіляції — програма не запуститься</div><pre class="err">error: incompatible types: String cannot be converted to int
+n = &quot;п&#x27;ять&quot;;
+    ^</pre><p class="tr">Переклад: несумісні типи: String не можна перетворити в int</p><p class="note">n має тип int назавжди.</p></div>
+<p>Коли <code>var</code> <b>не працює</b>:</p>
+<div class="ex"><pre class="code"><code><span class="k">var</span> x;</code></pre><div class="lab bad">Помилка компіляції — програма не запуститься</div><pre class="err">error: cannot infer type for local variable x
+var x;
+    ^</pre><p class="tr">Переклад: не можу визначити тип змінної x</p></div>
+<div class="ex"><pre class="code"><code><span class="k">var</span> y = <span class="k">null</span>;</code></pre><div class="lab bad">Помилка компіляції — програма не запуститься</div><pre class="err">error: cannot infer type for local variable y
+var y = null;
+    ^</pre><p class="tr">Переклад: не можу визначити тип змінної y</p></div>
+<div class="box rule"><div class="bt">Головне</div><ul><li><code>var</code> — лише для <b>локальних</b> змінних (всередині методу) і тільки з одразу заданим значенням.</li><li>Пиши <code>var</code>, коли тип і так видно з правої частини. Коли не видно — краще написати тип явно, щоб код було легко читати.</li></ul></div>
+<div class="box int"><div class="bt">Для співбесіди</div><p><code>var</code> — не ключове слово, а «зарезервована назва типу». Тому старий код, де змінна називалася <code>var</code>, досі компілюється: <code>int var = 5;</code> — працює (але так не пиши).</p></div>
+<section class="quiz" id="k13"><h3>Перевір себе <span class="cnt">(10 питань)</span></h3>
+<p class="qhint">Вибери відповідь у кожному питанні. Правильно чи ні — скаже вчитель, тож думай сам, не вгадуй.</p>
+<div class="qs"></div></section></section><section class="s" id="s14"><h2><span class="num">14.</span>Як називати змінні</h2><p>Є <b>правила</b> — їх перевіряє компілятор. І є <b>домовленості</b> — їх перевіряють люди в команді. Порушиш правило — не скомпілюється. Порушиш домовленість — скомпілюється, але на code review попросять переписати.</p>
+<p><b>Правила:</b></p>
+<ul><li>можна: літери, цифри, <code>_</code> і <code>$</code>;</li><li><b>не можна починати з цифри</b>: <code>2players</code> ✗, <code>players2</code> ✓;</li><li>без пробілів і дефісів: <code>my name</code> ✗, <code>my-name</code> ✗;</li><li>не можна брати <b>ключові слова</b> Java: <code>int</code>, <code>class</code>, <code>new</code>, <code>public</code>, <code>true</code>, <code>null</code>…;</li><li><b>регістр має значення</b>: <code>age</code>, <code>Age</code> і <code>AGE</code> — три різні змінні.</li></ul>
+<p><b>Домовленості:</b></p>
+<div class="wrap"><table><thead><tr><th>Що</th><th>Стиль</th><th>Приклад</th></tr></thead><tbody><tr><td>змінні й методи</td><td><b>camelCase</b> — перше слово з малої, кожне наступне з великої</td><td><code>firstName</code>, <code>maxScore</code>, <code>isReady</code></td></tr><tr><td>класи</td><td><b>PascalCase</b> — кожне слово з великої</td><td><code>Main</code>, <code>BankAccount</code></td></tr><tr><td>константи</td><td><b>UPPER_SNAKE_CASE</b></td><td><code>MAX_SPEED</code></td></tr></tbody></table></div>
+<ul><li>англійською (кирилиця формально дозволена, але так не роблять);</li><li><b>за змістом</b>: <code>secondsLeft</code>, а не <code>s</code> чи <code>x1</code>. Короткі імена (<code>i</code>, <code>n</code>) — тільки для лічильників у коротких циклах (лічильник — змінна, що рахує повторення).</li></ul>
+<div class="wrap"><table><thead><tr><th>Назва</th><th>Чи можна</th><th>Чому</th></tr></thead><tbody><tr><td><code>score</code></td><td>✓</td><td></td></tr><tr><td><code>_temp</code>, <code>$price</code></td><td>✓</td><td>так можна, але так зазвичай не пишуть</td></tr><tr><td><code>player2</code></td><td>✓</td><td>цифра не на початку</td></tr><tr><td><code>2player</code></td><td>✗</td><td>починається з цифри</td></tr><tr><td><code>full name</code></td><td>✗</td><td>пробіл</td></tr><tr><td><code>my-age</code></td><td>✗</td><td>дефіс — це мінус</td></tr><tr><td><code>class</code></td><td>✗</td><td>ключове слово</td></tr><tr><td><code>Class</code></td><td>✓</td><td>інший регістр — уже не ключове слово (але не пиши так)</td></tr></tbody></table></div>
+<div class="ex"><pre class="code"><code><span class="t">int</span> 2players = <span class="n">4</span>;</code></pre><div class="lab bad">Помилка компіляції — програма не запуститься</div><pre class="err">error: not a statement
+int 2players = 4;
+^</pre><p class="tr">Переклад: це не команда</p></div>
+<div class="ex"><pre class="code"><code><span class="t">int</span> my-age = <span class="n">14</span>;</code></pre><div class="lab bad">Помилка компіляції — програма не запуститься</div><pre class="err">error: &#x27;;&#x27; expected
+int my-age = 14;
+      ^</pre><p class="tr">Переклад: очікувалась ;</p></div>
+<section class="quiz" id="k14"><h3>Перевір себе <span class="cnt">(10 питань)</span></h3>
+<p class="qhint">Вибери відповідь у кожному питанні. Правильно чи ні — скаже вчитель, тож думай сам, не вгадуй.</p>
+<div class="qs"></div></section></section><section class="s" id="s15"><h2><span class="num">15.</span>Область видимості</h2><p><b>Область видимості</b> (scope) — частина коду, де змінну «видно». Правило просте: змінна живе <b>від рядка, де її оголосили, до закриваючої <code>}</code> свого блоку</b>.</p>
+<ul><li>внутрішній блок бачить змінні зовнішнього;</li><li>зовнішній <b>не</b> бачить змінних внутрішнього — після <code>}</code> вони зникають;</li><li>використати змінну <b>вище</b> рядка оголошення не можна.</li></ul>
+<figure class="pic"><svg viewBox="0 0 580 220" role="img" aria-label="Область видимості: зовнішній блок з a і внутрішній блок з b" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="10" width="560" height="200" rx="12" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/><text x="26" y="36" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="15" fill="var(--ink)">main {   int a = 1;   ← a видно всюди всередині main</text><rect x="40" y="56" width="500" height="110" rx="10" fill="var(--tint2)" stroke="var(--ink)" stroke-width="2"/><text x="58" y="84" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="15" fill="var(--ink)">{   int b = 2;   ← b живе тільки тут</text><text x="58" y="112" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="15" fill="var(--good)">    a + b  ✓  (a видно з середини)</text><text x="58" y="146" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="15" fill="var(--ink)">}   ← тут b зникає</text><text x="26" y="192" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="15" fill="var(--bad)">    b  ✗  cannot find symbol</text></svg></figure>
+<div class="ex"><pre class="code"><code><span class="t">int</span> a = <span class="n">1</span>;
+{
+    <span class="t">int</span> b = <span class="n">2</span>;
+    <span class="t">System</span>.out.println(a + b);   <span class="c">// a видно зсередини</span>
+}
+{
+    <span class="t">int</span> b = <span class="n">10</span>;                  <span class="c">// це вже інша b: попередня зникла</span>
+    <span class="t">System</span>.out.println(a + b);
+}</code></pre><div class="lab">Що виведе</div><pre class="out">3
+11</pre></div>
+<div class="ex"><pre class="code"><code>{
+    <span class="t">int</span> b = <span class="n">2</span>;
+}
+<span class="t">System</span>.out.println(b);</code></pre><div class="lab bad">Помилка компіляції — програма не запуститься</div><pre class="err">error: cannot find symbol
+System.out.println(b);
+                   ^</pre><p class="tr">Переклад: не можу знайти таку назву</p></div>
+<p>У Java (на відміну від деяких інших мов) не можна у внутрішньому блоці створити змінну з тим самим ім'ям, що й у зовнішньому — поки зовнішня ще жива:</p>
+<div class="ex"><pre class="code"><code><span class="t">int</span> a = <span class="n">1</span>;
+{
+    <span class="t">int</span> a = <span class="n">2</span>;
+}</code></pre><div class="lab bad">Помилка компіляції — програма не запуститься</div><pre class="err">error: variable a is already defined in method main(String[])
+    int a = 2;
+        ^</pre><p class="tr">Переклад: змінна a вже оголошена</p></div>
+<div class="ex"><pre class="code"><code><span class="t">System</span>.out.println(x);
+<span class="t">int</span> x = <span class="n">5</span>;</code></pre><div class="lab bad">Помилка компіляції — програма не запуститься</div><pre class="err">error: cannot find symbol
+System.out.println(x);
+                   ^</pre><p class="tr">Переклад: не можу знайти таку назву</p></div>
+<div class="box why"><div class="bt">Чому так</div><p>Блоки <code>{ }</code> найчастіше з'являються в <code>if</code>, <code>for</code>, <code>while</code> і методах. Змінна, створена всередині циклу, після циклу вже недоступна. Це не баг, а захист: змінна живе рівно стільки, скільки потрібна.</p></div>
+<section class="quiz" id="k15"><h3>Перевір себе <span class="cnt">(10 питань)</span></h3>
+<p class="qhint">Вибери відповідь у кожному питанні. Правильно чи ні — скаже вчитель, тож думай сам, не вгадуй.</p>
+<div class="qs"></div></section></section><section class="s" id="summary"><h2><span class="num">✔</span>Підсумок частини 7</h2><div class="sumgrid"><div class="sum must"><h3>Знати напам'ять</h3><ul><li><code>final</code> — значення можна дати лише один раз; константи пишуть <code>UPPER_SNAKE_CASE</code></li><li><code>var</code> — тип визначає компілятор один раз і назавжди; без значення і з <code>null</code> не можна</li><li>назва змінної: не з цифри, без пробілів і дефісів, не ключове слово; великі й малі літери різні</li><li><code>camelCase</code> — змінні, <code>PascalCase</code> — класи, <code>UPPER_SNAKE_CASE</code> — константи</li><li>змінна живе від рядка оголошення до своєї <code>}</code>; поза блоком її не видно</li></ul></div><div class="sum read"><h3>Досить прочитати і розуміти</h3><ul><li>«магічні числа» і навіщо константи</li><li>чому <code>var</code> — не ключове слово</li><li><code>_</code> і <code>$</code> у назвах</li><li>чому не можна оголосити ту саму назву у вкладеному блоці</li></ul></div></div></section>
+<section class="s" id="report"><div class="qbar"><button id="copy">Надіслати на перевірку</button></div><div id="cmsg" aria-live="polite"></div></section>
+<footer>Наступна частина — 8. «Пам'ять, помилки, підсумковий тест». Її дасть учитель після перерви. Сторінка працює і без інтернету.</footer>
+</div><script>const QZ={"k12": [["Чи скомпілюється цей код?<pre class=\"code\"><code><span class=\"k\">final</span> <span class=\"t\">double</span> PI = <span class=\"n\">3.14</span>;\nPI = <span class=\"n\">3.14159</span>;</code></pre>", ["Так, скомпілюється і запуститься", "Ні, буде помилка компіляції"]], ["Чи скомпілюється цей код?<pre class=\"code\"><code><span class=\"k\">final</span> <span class=\"t\">int</span> SIZE;\nSIZE = <span class=\"n\">10</span>;\n<span class=\"t\">System</span>.out.println(SIZE);</code></pre>", ["Так, скомпілюється і запуститься", "Ні, буде помилка компіляції"]], ["Як за домовленістю назвати константу «максимальна швидкість»?", ["<code>MaxSpeed</code>", "<code>MAX_SPEED</code>", "<code>max-speed</code>", "<code>maxSpeed</code>"]], ["Що таке «магічне число»?", ["Число в шістнадцятковій системі", "Число в коді без назви, з якого незрозуміло, що воно означає", "Число, яке змінюється саме", "Найбільше число типу"]], ["Що виведе програма? Вибери точний вивід.<pre class=\"code\"><code><span class=\"k\">final</span> <span class=\"t\">int</span> A = <span class=\"n\">5</span>;\n<span class=\"t\">int</span> b = A + <span class=\"n\">1</span>;\n<span class=\"t\">System</span>.out.println(b);</code></pre>", ["<pre class=\"opt\">6</pre>", "<pre class=\"opt\">5</pre>", "<pre class=\"opt\">Помилка компіляції</pre>", "<pre class=\"opt\">A1</pre>"]], ["Чи скомпілюється цей код?<pre class=\"code\"><code><span class=\"k\">final</span> <span class=\"t\">int</span> X = <span class=\"n\">1</span>;\n<span class=\"t\">int</span> y = X;\ny = <span class=\"n\">2</span>;</code></pre>", ["Так, скомпілюється і запуститься", "Ні, буде помилка компіляції"]], ["Чи скомпілюється цей код?<pre class=\"code\"><code><span class=\"k\">final</span> <span class=\"t\">int</span> X;\nX = <span class=\"n\">1</span>;\nX = <span class=\"n\">2</span>;</code></pre>", ["Так, скомпілюється і запуститься", "Ні, буде помилка компіляції"]], ["Чи скомпілюється цей код?<pre class=\"code\"><code><span class=\"k\">final</span> <span class=\"t\">double</span> RATE = <span class=\"n\">0.1</span>;\nRATE += <span class=\"n\">0.1</span>;</code></pre>", ["Так, скомпілюється і запуститься", "Ні, буде помилка компіляції"]], ["Навіщо константи пишуть великими літерами?", ["Щоб у коді одразу було видно, що це константа", "Без цього не скомпілюється", "Бо так швидше працює", "Щоб вони займали менше пам'яті"]], ["Що виведе програма? Вибери точний вивід.<pre class=\"code\"><code><span class=\"k\">final</span> <span class=\"t\">int</span> MAX_LIVES = <span class=\"n\">3</span>;\n<span class=\"t\">int</span> lives = MAX_LIVES;\nlives--;\n<span class=\"t\">System</span>.out.println(lives + <span class=\"s\">&quot; з &quot;</span> + MAX_LIVES);</code></pre>", ["<pre class=\"opt\">3 з 3</pre>", "<pre class=\"opt\">2 з 3</pre>", "<pre class=\"opt\">2 з 2</pre>", "<pre class=\"opt\">Помилка компіляції</pre>"]]], "k13": [["Чи скомпілюється цей код?<pre class=\"code\"><code><span class=\"k\">var</span> total = <span class=\"n\">0</span>;\ntotal = total + <span class=\"n\">2.5</span>;</code></pre>", ["Так, скомпілюється і запуститься", "Ні, буде помилка компіляції"]], ["Чи скомпілюється цей код?<pre class=\"code\"><code><span class=\"k\">var</span> total = <span class=\"n\">0.0</span>;\ntotal = total + <span class=\"n\">2.5</span>;</code></pre>", ["Так, скомпілюється і запуститься", "Ні, буде помилка компіляції"]], ["Де можна використовувати <code>var</code>?", ["Для змінної без значення", "Будь-де замість будь-якого типу", "Для локальної змінної з одразу заданим значенням", "Тільки для рядків"]], ["Що виведе програма? Вибери точний вивід.<pre class=\"code\"><code><span class=\"k\">var</span> a = <span class=\"n\">7</span>;\n<span class=\"k\">var</span> b = <span class=\"n\">2</span>;\n<span class=\"t\">System</span>.out.println(a / b);</code></pre>", ["<pre class=\"opt\">4</pre>", "<pre class=\"opt\">3.5</pre>", "<pre class=\"opt\">3</pre>", "<pre class=\"opt\">Помилка компіляції</pre>"]], ["Чи скомпілюється цей код?<pre class=\"code\"><code><span class=\"k\">var</span> name = <span class=\"s\">&quot;Оля&quot;</span>;\nname = <span class=\"s\">&quot;Ігор&quot;</span>;</code></pre>", ["Так, скомпілюється і запуститься", "Ні, буде помилка компіляції"]], ["Чи скомпілюється цей код?<pre class=\"code\"><code><span class=\"k\">var</span> n = <span class=\"n\">5</span>;\nn = <span class=\"n\">5.5</span>;</code></pre>", ["Так, скомпілюється і запуститься", "Ні, буде помилка компіляції"]], ["Чи скомпілюється цей код?<pre class=\"code\"><code><span class=\"k\">var</span> c = <span class=\"s\">&#x27;x&#x27;</span>;\nc++;</code></pre>", ["Так, скомпілюється і запуститься", "Ні, буде помилка компіляції"]], ["Що виведе програма? Вибери точний вивід.<pre class=\"code\"><code><span class=\"k\">var</span> a = <span class=\"n\">5</span>;\n<span class=\"k\">var</span> b = <span class=\"n\">2.0</span>;\n<span class=\"t\">System</span>.out.println(a / b);</code></pre>", ["<pre class=\"opt\">2.0</pre>", "<pre class=\"opt\">Помилка компіляції</pre>", "<pre class=\"opt\">2.5</pre>", "<pre class=\"opt\">2</pre>"]], ["Що виведе програма? Вибери точний вивід.<pre class=\"code\"><code><span class=\"k\">var</span> s = <span class=\"s\">&quot;7&quot;</span>;\n<span class=\"t\">System</span>.out.println(s + <span class=\"n\">1</span>);</code></pre>", ["<pre class=\"opt\">8</pre>", "<pre class=\"opt\">7 1</pre>", "<pre class=\"opt\">Помилка компіляції</pre>", "<pre class=\"opt\">71</pre>"]], ["Який тип отримає <code>var big = 10L;</code>?", ["<code>long</code>", "<code>int</code>", "<code>double</code>", "<code>var</code>"]]], "k14": [["Чи скомпілюється цей код?<pre class=\"code\"><code><span class=\"t\">int</span> _count = <span class=\"n\">1</span>;\n<span class=\"t\">int</span> $sum = <span class=\"n\">2</span>;\n<span class=\"t\">System</span>.out.println(_count + $sum);</code></pre>", ["Так, скомпілюється і запуститься", "Ні, буде помилка компіляції"]], ["Чи скомпілюється цей код?<pre class=\"code\"><code><span class=\"t\">int</span> <span class=\"k\">new</span> = <span class=\"n\">5</span>;</code></pre>", ["Так, скомпілюється і запуститься", "Ні, буде помилка компіляції"]], ["Чи скомпілюється цей код?<pre class=\"code\"><code><span class=\"t\">int</span> age = <span class=\"n\">14</span>;\n<span class=\"t\">System</span>.out.println(Age);</code></pre>", ["Так, скомпілюється і запуститься", "Ні, буде помилка компіляції"]], ["Яка назва змінної відповідає домовленостям Java?", ["<code>student_count</code>", "<code>STUDENTCOUNT</code>", "<code>StudentCount</code>", "<code>studentCount</code>"]], ["Яка назва <b>не</b> скомпілюється?", ["<code>d3</code>", "<code>$d3</code>", "<code>3d</code>", "<code>_3d</code>"]], ["Чи скомпілюється цей код?<pre class=\"code\"><code><span class=\"t\">int</span> player2 = <span class=\"n\">5</span>;</code></pre>", ["Так, скомпілюється і запуститься", "Ні, буде помилка компіляції"]], ["Чи скомпілюється цей код?<pre class=\"code\"><code><span class=\"t\">int</span> first name = <span class=\"n\">1</span>;</code></pre>", ["Так, скомпілюється і запуститься", "Ні, буде помилка компіляції"]], ["Чи скомпілюється цей код?<pre class=\"code\"><code><span class=\"t\">int</span> Class = <span class=\"n\">1</span>;</code></pre>", ["Так, скомпілюється і запуститься", "Ні, буде помилка компіляції"]], ["Чи скомпілюється цей код?<pre class=\"code\"><code><span class=\"t\">int</span> <span class=\"k\">true</span> = <span class=\"n\">1</span>;</code></pre>", ["Так, скомпілюється і запуститься", "Ні, буде помилка компіляції"]], ["Яка назва змінної найкраще пояснює, що в ній?", ["<code>x1</code>", "<code>secondsLeft</code>", "<code>s</code>", "<code>a</code>"]]], "k15": [["Чи скомпілюється цей код?<pre class=\"code\"><code><span class=\"t\">int</span> x = <span class=\"n\">3</span>;\n{\n    <span class=\"t\">int</span> y = x * <span class=\"n\">2</span>;\n}\n<span class=\"t\">System</span>.out.println(y);</code></pre>", ["Так, скомпілюється і запуститься", "Ні, буде помилка компіляції"]], ["Чи скомпілюється цей код?<pre class=\"code\"><code><span class=\"t\">int</span> x = <span class=\"n\">3</span>;\n{\n    <span class=\"t\">int</span> y = x * <span class=\"n\">2</span>;\n    <span class=\"t\">System</span>.out.println(y);\n}</code></pre>", ["Так, скомпілюється і запуститься", "Ні, буде помилка компіляції"]], ["Чи скомпілюється цей код?<pre class=\"code\"><code>{\n    <span class=\"t\">int</span> k = <span class=\"n\">1</span>;\n}\n{\n    <span class=\"t\">int</span> k = <span class=\"n\">2</span>;\n}</code></pre>", ["Так, скомпілюється і запуститься", "Ні, буде помилка компіляції"]], ["Змінну оголошено всередині <code>{ }</code>. Де її можна використати?", ["У всій програмі", "Тільки після <code>}</code>", "Тільки в рядку оголошення", "Від рядка оголошення до закриваючої <code>}</code> цього блоку"]], ["Чи скомпілюється цей код?<pre class=\"code\"><code><span class=\"t\">int</span> a = <span class=\"n\">1</span>;\n{\n    a = <span class=\"n\">2</span>;\n}\n<span class=\"t\">System</span>.out.println(a);</code></pre>", ["Так, скомпілюється і запуститься", "Ні, буде помилка компіляції"]], ["Що виведе програма? Вибери точний вивід.<pre class=\"code\"><code><span class=\"t\">int</span> a = <span class=\"n\">1</span>;\n{\n    a = a + <span class=\"n\">10</span>;\n}\n<span class=\"t\">System</span>.out.println(a);</code></pre>", ["<pre class=\"opt\">10</pre>", "<pre class=\"opt\">11</pre>", "<pre class=\"opt\">Помилка компіляції</pre>", "<pre class=\"opt\">1</pre>"]], ["Чи скомпілюється цей код?<pre class=\"code\"><code>{\n    <span class=\"t\">int</span> t = <span class=\"n\">5</span>;\n}\nt = <span class=\"n\">6</span>;</code></pre>", ["Так, скомпілюється і запуститься", "Ні, буде помилка компіляції"]], ["Чи скомпілюється цей код?<pre class=\"code\"><code><span class=\"t\">int</span> x = <span class=\"n\">1</span>;\n{\n    <span class=\"t\">int</span> x = <span class=\"n\">2</span>;\n}</code></pre>", ["Так, скомпілюється і запуститься", "Ні, буде помилка компіляції"]], ["Чи скомпілюється цей код?<pre class=\"code\"><code>{\n    <span class=\"t\">int</span> a = <span class=\"n\">1</span>;\n    {\n        <span class=\"t\">int</span> b = a + <span class=\"n\">1</span>;\n    }\n}</code></pre>", ["Так, скомпілюється і запуститься", "Ні, буде помилка компіляції"]], ["Чи можна використати змінну в рядку <b>вище</b> за її оголошення?", ["Так, якщо це int", "Так, якщо вона в тому ж блоці", "Так, Java сама переставить рядки", "Ні — вона існує лише від рядка оголошення"]]]};const PART=7;const PTITLE="Константи, var, назви, видимість";
+const SNAMES={"s12": "розділ 12 «Константи: final»", "s13": "розділ 13 «var — коли тип визначає компілятор»", "s14": "розділ 14 «Як називати змінні»", "s15": "розділ 15 «Область видимості»"};const QORDER=[["k12", "Розділ 12"], ["k13", "Розділ 13"], ["k14", "Розділ 14"], ["k15", "Розділ 15"]];
+const LET = "АБВГДЕ";
+const AKEY = "java1v2-part" + PART;
+let R; try { R = JSON.parse(localStorage.getItem(AKEY)) || {}; } catch (e) { R = {}; }
+R.ans = R.ans || {}; R.unclear = R.unclear || []; R.q = R.q || "";
+const saveR = () => { try { localStorage.setItem(AKEY, JSON.stringify(R)); } catch (e) {} };
+document.querySelectorAll("section.quiz").forEach(sec => {
+  const items = QZ[sec.id], box = sec.querySelector(".qs"), A = R.ans[sec.id] = R.ans[sec.id] || {};
+  box.innerHTML = items.map((q, i) => `<fieldset class="q"><legend><b>${i + 1}.</b></legend><div class="qt">${q[0]}</div>` +
+    q[1].map((o, k) => `<label class="o"><input type="radio" name="${sec.id}_${i}" value="${k}"${A[i] === k ? " checked" : ""}><b class="let">${LET[k]})</b><span>${o}</span></label>`).join("") +
+    `</fieldset>`).join("");
+  box.addEventListener("change", e => { A[+e.target.name.split("_")[1]] = +e.target.value; saveR(); });
+});
+
+document.querySelectorAll("section.quiz").forEach(sec => sec.addEventListener("change", e => e.target.closest("fieldset").classList.remove("miss")));
+function reportText() {
+  const L = [`Java · Тема 1 · Частина ${PART} «${PTITLE}»`, ""], miss = [];
+  QORDER.forEach(([id, name]) => {
+    const a = R.ans[id] || {}, s = [], m = [];
+    for (let i = 0; i < QZ[id].length; i++) { if (a[i] === undefined) m.push(i); s.push(`${i + 1}-${a[i] === undefined ? "?" : LET[a[i]]}`); }
+    L.push(`${name}: ${s.join(" ")}`);
+    if (m.length) miss.push([id, name, m]);
+  });
+  return [L.join("\n"), miss];
+}
+document.getElementById("copy").addEventListener("click", async () => {
+  const [t, miss] = reportText(), m = document.getElementById("cmsg");
+  let ok = false;
+  try { await navigator.clipboard.writeText(t); ok = true; } catch (e) {
+    const ta = document.createElement("textarea"); ta.value = t; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select();
+    try { ok = document.execCommand("copy"); } catch (e2) {} ta.remove();
+  }
+  document.querySelectorAll("fieldset.miss").forEach(f => f.classList.remove("miss"));
+  miss.forEach(([id, , idx]) => idx.forEach(i => document.querySelectorAll(`#${id} fieldset.q`)[i].classList.add("miss")));
+  let h = "";
+  if (!ok) h += `<div class="msg bad">✗ <b>Не скопіювалося.</b> Зроби скриншоти своїх відповідей.</div>`;
+  if (miss.length) {
+    const links = miss.map(([id, name, idx]) => `${name}: ` + idx.map(i => `<a href="#" data-q="${id}" data-i="${i}">№${i + 1}</a>`).join(", ")).join("; ");
+    h += `<div class="msg warn">⚠ <b>Не всі відповіді дано</b> — ${miss.reduce((s, x) => s + x[2].length, 0)} шт.: ${links}. Вони позначені червоним. Дай відповіді і натисни ще раз.</div>`;
+  }
+  if (ok) h += `<div class="msg good">${miss.length ? "Скопійовано, але з пропусками." : "✓ <b>Скопійовано.</b>"}</div>`;
+  m.innerHTML = h;
+  m.querySelectorAll("a[data-q]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); document.querySelectorAll(`#${a.dataset.q} fieldset.q`)[+a.dataset.i].scrollIntoView({behavior: "smooth", block: "center"}); }));
+});
+</script></body></html>

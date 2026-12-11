@@ -1,0 +1,226 @@
+<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Java 1.6 — Перетворення типів</title><style>
+:root{--acc:#c2410c;--ink:#1d2430;--mut:#5b6472;--line:#d9dde3;--bg:#f3f1ee;--card:#fff;--paper:#fff;--paper2:#f1f3f6;
+--tint1:#fde7d7;--tint2:#dcefe0;--tint3:#e3e8fb;--good:#1a7f37;--bad:#b42318;--codebg:#1f232b;}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 "Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.page{max-width:980px;margin:0 auto;padding:20px 16px 60px}
+header .eye{color:var(--acc);font-weight:800;letter-spacing:.08em;font-size:14px;text-transform:uppercase}
+h1{font-size:36px;line-height:1.15;margin:4px 0 10px;text-wrap:balance}
+h2{font-size:26px;margin:0 0 12px;line-height:1.2;text-wrap:balance} h2 .num{color:var(--acc);margin-right:8px}
+h3{font-size:20px;margin:0 0 10px}
+section.s{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:18px 0}
+p{margin:0 0 12px;max-width:72ch} ul{margin:0 0 12px;padding-left:1.3em} li{margin:0 0 6px}
+code{font:15.5px/1.4 ui-monospace,Menlo,Consolas,monospace;background:#eef0f3;padding:1px 5px;border-radius:5px}
+pre{margin:0;overflow-x:auto} pre code{background:none;padding:0}
+pre.code{background:var(--codebg);color:#e8e6e3;border-radius:10px;padding:12px 16px;font:15.5px/1.5 ui-monospace,Menlo,Consolas,monospace}
+pre.code.mini{padding:6px 10px;font-size:14px;border-radius:7px}
+.code .k{color:#ff9e64}.code .t{color:#e0c27a}.code .s{color:#a5d6a7}.code .n{color:#8fd3ff}.code .c{color:#8b95a5;font-style:italic}
+pre.out,pre.err,pre.opt{font:15.5px/1.45 ui-monospace,Menlo,Consolas,monospace;border-radius:10px;padding:10px 14px;white-space:pre-wrap;word-break:break-word}
+pre.out{background:#eef1f4;border:1px solid var(--line)} pre.err{background:#fdeceb;border:1px solid #f1b7b1;color:#7a1810}
+pre.opt{background:transparent;padding:2px 0;border:0;display:inline-block;vertical-align:top}
+.lab{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:12px 0 5px}.lab.bad{color:var(--bad)}
+section.s h3{margin:22px 0 10px;font-size:21px}
+table.trace td{vertical-align:middle}table.trace pre.code{margin:0;padding:6px 10px;font-size:14.5px}
+pre.scr{min-height:2.2em;margin:0;background:#fff}.cur{color:var(--acc)}
+.tr{margin:4px 0 0;font-size:15px;color:#7a1810}
+.sumgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:14px}
+.sum{border-radius:12px;padding:12px 16px}.sum h3{margin:0 0 8px}.sum ul{margin:0}
+.sum.must{background:#eaf6ee;border:2px solid #7cc596}.sum.must h3{color:var(--good)}
+.sum.read{background:#f3f1ee;border:1px solid var(--line)}.sum.read h3{color:var(--mut)}
+.qhint{color:var(--mut);font-size:16px;margin:-4px 0 10px}b.let{flex:none;min-width:1.6em;margin-top:2px;color:var(--acc)}
+fieldset.q.miss{border:2px solid var(--bad);background:#fdf4f3}
+.msg{border-radius:10px;padding:10px 14px;margin-top:10px;font-size:17px}.msg.bad{background:#fdeceb;color:#7a1810}.msg.warn{background:#fff4e5;color:#7a3c00}.msg.good{background:#eaf6ee;color:#14532d}.msg a{color:inherit;font-weight:700}
+textarea{width:100%;font:inherit;font-size:17px;padding:8px 10px;border:2px solid #9aa4ae;border-radius:9px;margin:6px 0 4px;color:var(--ink);background:#fff}
+ol.plist li.cur{font-weight:800;color:var(--acc)} #cmsg{font-weight:700;color:var(--good)}
+.ex{margin:14px 0 18px}.ex .note{margin-top:8px;color:var(--mut);font-size:16px}
+.box{border-radius:12px;padding:12px 16px;margin:14px 0}.box .bt{font-weight:800;font-size:14px;letter-spacing:.05em;text-transform:uppercase;margin-bottom:6px}
+.box p:last-child,.box ul:last-child{margin-bottom:0}
+.box.trap{background:#fff4e5;border:1px solid #f3c98b}.box.trap .bt{color:#a24b00}
+.box.int{background:#eef0ff;border:1px solid #c3c9f5}.box.int .bt{color:#3341a8}
+.box.rule{background:#eaf6ee;border:1px solid #b5dcc1}.box.rule .bt{color:var(--good)}
+.box.why{background:#f3f1ee;border:1px solid var(--line)}.box.why .bt{color:var(--mut)}
+.wrap{overflow-x:auto;margin:0 0 14px} table{border-collapse:collapse;width:100%;font-size:16.5px}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top} th{background:#f4f5f7}
+.errgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:12px;margin:0 0 16px}
+.errcard{border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.errcard p{margin:0;font-size:16px}.errcard pre.err{padding:6px 10px;font-size:14.5px}
+figure.pic{margin:14px 0;overflow-x:auto} figure.pic svg{width:100%;height:auto;max-width:760px;display:block}
+nav.toc{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px 18px;margin:12px 0 0;padding:0;list-style:none}
+nav.toc a{color:var(--ink);text-decoration:none;display:block;padding:4px 0;border-bottom:1px dashed var(--line)} nav.toc a:hover{color:var(--acc)}
+nav.toc b{color:var(--acc);display:inline-block;min-width:1.8em}
+.howto{background:#fff;border:2px solid var(--acc);border-radius:14px;padding:14px 18px;margin:14px 0}
+.howto ol{margin:0;padding-left:1.3em}
+section.quiz{margin:20px 0 4px;padding:14px 16px;background:#fbf7f3;border:1px solid #ecd9c8;border-radius:12px}
+section.quiz h3 .cnt{color:var(--mut);font-weight:400;font-size:16px}
+fieldset.q{min-width:0;border:1px solid var(--line);border-radius:10px;background:#fff;margin:0 0 10px;padding:10px 14px}
+fieldset.q legend{padding:0 4px;color:var(--acc)} .qt{margin-bottom:6px}.qt .code{margin:8px 0}
+fieldset.q.yes{border-color:var(--good);background:#f3faf4} fieldset.q.no{border-color:var(--bad);background:#fdf4f3}
+label.o{min-width:0;display:flex;gap:10px;align-items:flex-start;padding:4px 6px;border-radius:7px;cursor:pointer} label.o:hover{background:#f4f5f7}
+label.o>span{min-width:0;overflow-x:auto}label.o input{margin-top:6px;flex:none;width:18px;height:18px;accent-color:var(--acc)}
+.ex2{margin-top:8px;padding:8px 12px;border-radius:8px;background:#f4f5f7;font-size:16px}.ex2 p{margin:0}
+.ex2::before{content:attr(data-v);font-weight:800;display:block;margin-bottom:2px}
+.qbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:6px}
+button{font:inherit;font-size:17px;font-weight:700;padding:8px 18px;border:2px solid var(--acc);border-radius:9px;background:var(--acc);color:#fff;cursor:pointer}
+button.ghost{background:#fff;color:var(--acc)} .qres{font-weight:800;font-size:19px}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #f5b400;outline-offset:2px}
+details.iq{border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:0 0 8px;background:#fff}
+details.iq summary{cursor:pointer;font-weight:700} details.iq p{margin:8px 0 0}
+footer{color:var(--mut);font-size:15px;margin-top:24px}
+@media (max-width:600px){body{font-size:17px}h1{font-size:28px}section.s{padding:14px 14px}pre.code{font-size:14px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body><div class="page">
+<header><div class="eye">Java · Тема 1 «Типи даних і змінні» · частина 6 з 8</div><h1>Перетворення типів</h1>
+<div class="howto"><h3>Як працювати</h3><ol>
+<li>Читай розділ і <b>набирай приклади в IDE сам</b>. Перед запуском подумай, що виведе.</li>
+<li>Після розділу — «Перевір себе»: вибери відповіді (21 питань у цій частині).</li>
+<li>Наприкінці натисни «Надіслати на перевірку» і перешли скопійоване вчителю.</li>
+</ol></div>
+<details class="iq"><summary>Усі частини теми 1</summary><ol class="plist"><li>Частина 1. Як запускається програма</li><li>Частина 2. Змінні</li><li>Частина 3. Цілі числа</li><li>Частина 4. Дробові числа, символи, true і false</li><li>Частина 5. Текст: String</li><li class=cur>Частина 6. Перетворення типів ← зараз</li><li>Частина 7. Константи, var, назви, видимість</li><li>Частина 8. Пам'ять, помилки, підсумковий тест</li></ol></details>
+<nav class="toc" aria-label="Зміст"><a href="#s10"><b>10</b>Перетворення типів (приведення)</a><a href="#s11"><b>11</b>Рядок у число і число в рядок</a><a href="#summary"><b>✔</b>Підсумок частини</a></nav></header>
+<section class="s" id="s10"><h2><span class="num">10.</span>Перетворення типів (приведення)</h2><p>Інколи значення одного типу треба покласти в змінну іншого типу. Є два напрямки:</p>
+<figure class="pic"><svg viewBox="0 0 610 160" role="img" aria-label="Ланцюжок автоматичного перетворення byte short int long float double, char в int" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="40" width="76" height="40" rx="8" fill="var(--tint1)" stroke="var(--ink)" stroke-width="2"/><text x="48" y="66" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="700" fill="var(--ink)">byte</text><line x1="88" y1="60" x2="106" y2="60" stroke="var(--good)" stroke-width="3"/><path d="M102 54 L110 60 L102 66z" fill="var(--good)"/><rect x="110" y="40" width="76" height="40" rx="8" fill="var(--tint1)" stroke="var(--ink)" stroke-width="2"/><text x="148" y="66" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="700" fill="var(--ink)">short</text><line x1="188" y1="60" x2="206" y2="60" stroke="var(--good)" stroke-width="3"/><path d="M202 54 L210 60 L202 66z" fill="var(--good)"/><rect x="210" y="40" width="76" height="40" rx="8" fill="var(--tint1)" stroke="var(--ink)" stroke-width="2"/><text x="248" y="66" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="700" fill="var(--ink)">int</text><line x1="288" y1="60" x2="306" y2="60" stroke="var(--good)" stroke-width="3"/><path d="M302 54 L310 60 L302 66z" fill="var(--good)"/><rect x="310" y="40" width="76" height="40" rx="8" fill="var(--tint1)" stroke="var(--ink)" stroke-width="2"/><text x="348" y="66" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="700" fill="var(--ink)">long</text><line x1="388" y1="60" x2="406" y2="60" stroke="var(--good)" stroke-width="3"/><path d="M402 54 L410 60 L402 66z" fill="var(--good)"/><rect x="410" y="40" width="76" height="40" rx="8" fill="var(--tint1)" stroke="var(--ink)" stroke-width="2"/><text x="448" y="66" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="700" fill="var(--ink)">float</text><line x1="488" y1="60" x2="506" y2="60" stroke="var(--good)" stroke-width="3"/><path d="M502 54 L510 60 L502 66z" fill="var(--good)"/><rect x="510" y="40" width="76" height="40" rx="8" fill="var(--tint1)" stroke="var(--ink)" stroke-width="2"/><text x="548" y="66" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="700" fill="var(--ink)">double</text><rect x="210" y="110" width="76" height="40" rx="8" fill="var(--tint3)" stroke="var(--ink)" stroke-width="2"/><text x="248" y="136" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="15" font-weight="700" fill="var(--ink)">char</text><line x1="248" y1="108" x2="248" y2="86" stroke="var(--good)" stroke-width="3"/><path d="M242 90 L248 82 L254 90z" fill="var(--good)"/><text x="10" y="24" font-family="Segoe UI,Roboto,Arial,sans-serif" font-size="14" font-weight="700" fill="var(--good)">→ сам (автоматично): з меншого в більший</text><text x="310" y="128" font-family="Segoe UI,Roboto,Arial,sans-serif" font-size="14" fill="var(--bad)">← назад — тільки вручну: (int) 3.7</text><text x="310" y="148" font-family="Segoe UI,Roboto,Arial,sans-serif" font-size="13" fill="var(--mut)">і частина значення може загубитися</text></svg></figure>
+<p><b>Розширення</b> (widening) — з «меншого» типу в «більший». Java робить це <b>сама</b>, бо значення точно влізе. Наприклад, <code>int</code> → <code>double</code>: було 5, стало 5.0.</p>
+<p><b>Звуження</b> (narrowing) — з «більшого» в «менший». Java сама <b>не</b> робить, бо частина значення може загубитися. Ти мусиш явно написати тип у дужках: <code>(int) 3.7</code>. Таке перетворення ще називають <b>кастом</b> (від англ. cast). Цим ти кажеш компілятору: «я знаю, що роблю».</p>
+<div class="ex"><pre class="code"><code><span class="t">int</span> i = <span class="s">&#x27;A&#x27;</span>;           <span class="c">// char → int: 65 (автоматично)</span>
+<span class="t">long</span> l = i;            <span class="c">// int → long (автоматично)</span>
+<span class="t">double</span> d = l;          <span class="c">// long → double (автоматично)</span>
+<span class="t">System</span>.out.println(i + <span class="s">&quot; &quot;</span> + l + <span class="s">&quot; &quot;</span> + d);
+
+<span class="t">double</span> price = <span class="n">19.99</span>;
+<span class="t">int</span> whole = (<span class="t">int</span>) price;      <span class="c">// double → int: дробова частина ВІДКИДАЄТЬСЯ</span>
+<span class="t">System</span>.out.println(whole);
+<span class="t">System</span>.out.println((<span class="t">int</span>) -<span class="n">19.99</span>);
+<span class="t">System</span>.out.println((<span class="t">char</span>) <span class="n">66</span>);</code></pre><div class="lab">Що виведе</div><pre class="out">65 65 65.0
+19
+-19
+B</pre><p class="note"><code>(int)</code> не округлює, а <b>відрізає</b> все після коми — і для додатних, і для від'ємних чисел. -19.99 стає -19, а не -20.</p></div>
+<div class="ex"><pre class="code"><code><span class="t">double</span> avg = <span class="n">4.5</span>;
+<span class="t">int</span> mark = avg;</code></pre><div class="lab bad">Помилка компіляції — програма не запуститься</div><pre class="err">error: incompatible types: possible lossy conversion from double to int
+int mark = avg;
+           ^</pre><p class="tr">Переклад: несумісні типи: перетворення з double у int може загубити частину значення</p></div>
+<p><b>Що буває при звуженні цілих чисел.</b> Зайва частина числа просто відрізається. Для <code>byte</code> це виглядає так: від числа віднімають 256, доки воно не потрапить у −128 … 127. Для <code>short</code> так само, тільки віднімають 65 536 (= 256 · 256), доки число не потрапить у −32 768 … 32 767.</p>
+<div class="ex"><pre class="code"><code><span class="t">System</span>.out.println((<span class="t">byte</span>) <span class="n">200</span>);    <span class="c">// 200 − 256</span>
+<span class="t">System</span>.out.println((<span class="t">byte</span>) <span class="n">256</span>);    <span class="c">// 256 − 256</span>
+<span class="t">System</span>.out.println((<span class="t">byte</span>) <span class="n">127</span>);    <span class="c">// влазить — без змін</span>
+<span class="t">System</span>.out.println((<span class="t">short</span>) <span class="n">70000</span>); <span class="c">// 70000 − 65536</span></code></pre><div class="lab">Що виведе</div><pre class="out">-56
+0
+127
+4464</pre></div>
+<p><b>Округлення по-справжньому</b> — <code>Math.round()</code>. Він округлює до найближчого цілого (половинку — вгору, тобто в бік більшого числа):</p>
+<div class="ex"><pre class="code"><code><span class="t">System</span>.out.println((<span class="t">int</span>) <span class="n">3.7</span>);
+<span class="t">System</span>.out.println(<span class="t">Math</span>.round(<span class="n">3.7</span>));
+<span class="t">System</span>.out.println(<span class="t">Math</span>.round(<span class="n">3.2</span>));
+<span class="t">System</span>.out.println(<span class="t">Math</span>.round(<span class="n">2.5</span>));
+<span class="t">System</span>.out.println(<span class="t">Math</span>.round(-<span class="n">2.5</span>));</code></pre><div class="lab">Що виведе</div><pre class="out">3
+4
+3
+3
+-2</pre></div>
+<p><b>Тип результату у виразі.</b> Коли в одній дії зустрічаються різні типи, менший тип спершу підтягується до більшого. Правила:</p>
+<ul><li>якщо є <code>double</code> — результат <code>double</code>;</li><li>інакше, якщо є <code>float</code> — <code>float</code>;</li><li>інакше, якщо є <code>long</code> — <code>long</code>;</li><li>інакше — <b><code>int</code></b>. Навіть <code>byte + byte</code>, <code>short + short</code> і <code>char + char</code> дають <code>int</code>!</li></ul>
+<div class="ex"><pre class="code"><code><span class="t">System</span>.out.println(<span class="n">7</span> / <span class="n">2</span>);             <span class="c">// int / int = int: 3 (остача губиться)</span>
+<span class="t">System</span>.out.println(<span class="n">7</span> / <span class="n">2.0</span>);           <span class="c">// int / double = double</span>
+<span class="t">System</span>.out.println((<span class="t">double</span>) <span class="n">7</span> / <span class="n">2</span>);    <span class="c">// спершу 7 → 7.0, потім ділимо</span>
+<span class="t">System</span>.out.println((<span class="t">double</span>) (<span class="n">7</span> / <span class="n">2</span>));  <span class="c">// спершу 7/2 = 3 (int), потім 3 → 3.0</span>
+<span class="t">System</span>.out.println(<span class="n">7</span> / <span class="n">2</span> * <span class="n">2.0</span>);       <span class="c">// 7/2 = 3, потім 3 * 2.0</span></code></pre><div class="lab">Що виведе</div><pre class="out">3
+3.5
+3.5
+3.0
+6.0</pre></div>
+<div class="box trap"><div class="bt">⚠ Пастка</div><p><code>byte + byte</code> дає <code>int</code>. Тому так не можна:</p></div>
+<div class="ex"><pre class="code"><code><span class="t">byte</span> a = <span class="n">10</span>;
+<span class="t">byte</span> b = <span class="n">20</span>;
+<span class="t">byte</span> c = a + b;</code></pre><div class="lab bad">Помилка компіляції — програма не запуститься</div><pre class="err">error: incompatible types: possible lossy conversion from int to byte
+byte c = a + b;
+           ^</pre><p class="tr">Переклад: несумісні типи: перетворення з int у byte може загубити частину значення</p></div>
+<p>А от <b>складене присвоєння</b> <code>+=</code>, <code>-=</code>, <code>*=</code> і <code>++</code> мають прихований каст. Тобто <code>b += 5</code> означає <code>b = (byte) (b + 5)</code> — компілюється:</p>
+<div class="ex"><pre class="code"><code><span class="t">byte</span> b = <span class="n">10</span>;
+b += <span class="n">5</span>;        <span class="c">// те саме, що b = (byte) (b + 5)</span>
+b++;
+<span class="t">System</span>.out.println(b);
+<span class="t">byte</span> ok = <span class="n">100</span>;  <span class="c">// число-літерал, яке влазить у byte, — можна</span>
+<span class="t">System</span>.out.println(ok);</code></pre><div class="lab">Що виведе</div><pre class="out">16
+100</pre></div>
+<div class="box int"><div class="bt">Для співбесіди</div><p>Глибші питання на співбесіді:</p>
+<ul><li><b><code>long</code> → <code>float</code></b> відбувається автоматично, хоча <code>float</code> має 4 байти, а <code>long</code> — 8. Діапазон у <code>float</code> більший, але точність менша — цифри можуть загубитися. Бо <code>float</code> зберігає число як «кілька цифр × 10 у степені»: дістає дуже далеко, але цифр пам'ятає мало.</li><li><b><code>double</code> → <code>int</code></b>, якщо число завелике, не «перескакує», а <b>притискається</b> до <code>Integer.MAX_VALUE</code>. А <code>NaN</code> стає <code>0</code>.</li></ul></div>
+<div class="ex"><pre class="code"><code><span class="t">long</span> big = <span class="n">123456789123L</span>;
+<span class="t">float</span> f = big;                    <span class="c">// автоматично, але точність втрачено</span>
+<span class="t">System</span>.out.println(f);
+<span class="t">System</span>.out.println((<span class="t">int</span>) <span class="n">3.0e10</span>); <span class="c">// завелике → MAX_VALUE</span>
+<span class="t">System</span>.out.println((<span class="t">int</span>) (<span class="n">0.0</span> / <span class="n">0</span>)); <span class="c">// NaN → 0</span></code></pre><div class="lab">Що виведе</div><pre class="out">1.23456791E11
+2147483647
+0</pre></div>
+<section class="quiz" id="k10"><h3>Перевір себе <span class="cnt">(11 питань)</span></h3>
+<p class="qhint">Вибери відповідь у кожному питанні. Правильно чи ні — скаже вчитель, тож думай сам, не вгадуй.</p>
+<div class="qs"></div></section></section><section class="s" id="s11"><h2><span class="num">11.</span>Рядок у число і число в рядок</h2><p>Усе, що вводить користувач (тема 3, <code>Scanner.nextLine()</code>), або читається з файлу, приходить <b>текстом</b>. <code>&quot;42&quot;</code> — це не число 42, а два символи. Додати до нього 1 як до числа не вийде — вийде склеювання. Тому текст перетворюють:</p>
+<div class="wrap"><table><thead><tr><th>Що треба</th><th>Як</th></tr></thead><tbody><tr><td>рядок → <code>int</code></td><td><code>Integer.parseInt(&quot;42&quot;)</code></td></tr><tr><td>рядок → <code>long</code></td><td><code>Long.parseLong(&quot;9000000000&quot;)</code></td></tr><tr><td>рядок → <code>double</code></td><td><code>Double.parseDouble(&quot;3.5&quot;)</code></td></tr><tr><td>рядок → <code>boolean</code></td><td><code>Boolean.parseBoolean(&quot;true&quot;)</code></td></tr><tr><td>будь-що → рядок</td><td><code>String.valueOf(x)</code> або <code>&quot;&quot; + x</code></td></tr><tr><td>символ-цифра → число</td><td><code>&#x27;7&#x27; - &#x27;0&#x27;</code></td></tr></tbody></table></div>
+<div class="ex"><pre class="code"><code><span class="t">String</span> s = <span class="s">&quot;42&quot;</span>;
+<span class="t">System</span>.out.println(s + <span class="n">1</span>);                     <span class="c">// склеювання</span>
+<span class="t">System</span>.out.println(<span class="t">Integer</span>.parseInt(s) + <span class="n">1</span>);   <span class="c">// число + 1</span>
+<span class="t">double</span> d = <span class="t">Double</span>.parseDouble(<span class="s">&quot;2.5&quot;</span>);
+<span class="t">System</span>.out.println(d * <span class="n">2</span>);
+<span class="t">String</span> t = <span class="t">String</span>.valueOf(<span class="n">25</span>);
+<span class="t">System</span>.out.println(t + <span class="n">5</span>);
+<span class="t">System</span>.out.println(<span class="t">Boolean</span>.parseBoolean(<span class="s">&quot;TRUE&quot;</span>));
+<span class="t">System</span>.out.println(<span class="t">Boolean</span>.parseBoolean(<span class="s">&quot;так&quot;</span>));</code></pre><div class="lab">Що виведе</div><pre class="out">421
+43
+5.0
+255
+true
+false</pre><p class="note"><code>parseBoolean</code> повертає true тільки для слова true (великі чи малі літери — неважливо). Будь-який інший текст — false.</p></div>
+<p>Якщо текст не схожий на число, програма <b>скомпілюється</b>, але зупиниться під час роботи з <code>NumberFormatException</code>. Навіть пробіл чи крапка в «цілому» числі — вже помилка:</p>
+<div class="ex"><pre class="code"><code><span class="t">System</span>.out.println(<span class="t">Integer</span>.parseInt(<span class="s">&quot;12&quot;</span>));
+<span class="t">System</span>.out.println(<span class="t">Integer</span>.parseInt(<span class="s">&quot;3.5&quot;</span>));</code></pre><div class="lab">Що виведе</div><pre class="out">12</pre><div class="lab bad">Помилка під час роботи — програма зупинилась</div><pre class="err">Exception in thread &quot;main&quot; java.lang.NumberFormatException: For input string: &quot;3.5&quot;</pre><p class="tr">Переклад: текст не схожий на число</p></div>
+<div class="ex"><pre class="code"><code><span class="t">System</span>.out.println(<span class="t">Integer</span>.parseInt(<span class="s">&quot; 7&quot;</span>));</code></pre><div class="lab bad">Помилка під час роботи — програма зупинилась</div><pre class="err">Exception in thread &quot;main&quot; java.lang.NumberFormatException: For input string: &quot; 7&quot;</pre><p class="tr">Переклад: текст не схожий на число</p></div>
+<section class="quiz" id="k11"><h3>Перевір себе <span class="cnt">(10 питань)</span></h3>
+<p class="qhint">Вибери відповідь у кожному питанні. Правильно чи ні — скаже вчитель, тож думай сам, не вгадуй.</p>
+<div class="qs"></div></section></section><section class="s" id="summary"><h2><span class="num">✔</span>Підсумок частини 6</h2><div class="sumgrid"><div class="sum must"><h3>Знати напам'ять</h3><ul><li>розширення (в більший тип) Java робить сама; звуження — тільки явно: <code>(int) x</code></li><li><code>(int) 3.99</code> = 3, <code>(int) -3.99</code> = −3: дробова частина <b>відкидається</b>, а не округлюється; округлює <code>Math.round</code></li><li>тип результату: є <code>double</code> — буде double; інакше — <code>int</code> (навіть <code>byte + byte</code> дає int)</li><li><code>7 / 2</code> = 3, <code>7 / 2.0</code> = 3.5, <code>(double) 7 / 2</code> = 3.5, <code>(double) (7 / 2)</code> = 3.0</li><li>для byte <code>b += 1</code> працює, а <code>b = b + 1</code> — помилка</li><li><code>Integer.parseInt(&quot;42&quot;)</code>, <code>Double.parseDouble(&quot;2.5&quot;)</code>; число в текст — <code>String.valueOf(x)</code> або <code>&quot;&quot; + x</code></li><li><code>Integer.parseInt(&quot;abc&quot;)</code> — помилка під час роботи <code>NumberFormatException</code></li></ul></div><div class="sum read"><h3>Досить прочитати і розуміти</h3><ul><li>як рахувати <code>(byte) 200</code> = −56</li><li>чому <code>long</code> → <code>float</code> може загубити цифри; що робить <code>(int)</code> із завеликим double</li><li><code>Boolean.parseBoolean</code></li></ul></div></div></section>
+<section class="s" id="report"><div class="qbar"><button id="copy">Надіслати на перевірку</button></div><div id="cmsg" aria-live="polite"></div></section>
+<footer>Наступна частина — 7. «Константи, var, назви, видимість». Її дасть учитель після перерви. Сторінка працює і без інтернету.</footer>
+</div><script>const QZ={"k10": [["Що виведе програма? Вибери точний вивід.<pre class=\"code\"><code><span class=\"t\">System</span>.out.println((<span class=\"t\">int</span>) <span class=\"n\">9.99</span>);</code></pre>", ["<pre class=\"opt\">9.0</pre>", "<pre class=\"opt\">9.99</pre>", "<pre class=\"opt\">9</pre>", "<pre class=\"opt\">10</pre>"]], ["Що виведе програма? Вибери точний вивід.<pre class=\"code\"><code><span class=\"t\">System</span>.out.println((<span class=\"t\">int</span>) -<span class=\"n\">4.8</span>);</code></pre>", ["<pre class=\"opt\">-4</pre>", "<pre class=\"opt\">-4.8</pre>", "<pre class=\"opt\">4</pre>", "<pre class=\"opt\">-5</pre>"]], ["Що виведе програма? Вибери точний вивід.<pre class=\"code\"><code><span class=\"t\">int</span> a = <span class=\"n\">9</span>, b = <span class=\"n\">2</span>;\n<span class=\"t\">double</span> r = a / b;\n<span class=\"t\">System</span>.out.println(r);</code></pre>", ["<pre class=\"opt\">4</pre>", "<pre class=\"opt\">4.0</pre>", "<pre class=\"opt\">4.5</pre>", "<pre class=\"opt\">Помилка компіляції</pre>"]], ["Що виведе програма? Вибери точний вивід.<pre class=\"code\"><code><span class=\"t\">int</span> a = <span class=\"n\">9</span>, b = <span class=\"n\">2</span>;\n<span class=\"t\">double</span> r = (<span class=\"t\">double</span>) a / b;\n<span class=\"t\">System</span>.out.println(r);</code></pre>", ["<pre class=\"opt\">4.0</pre>", "<pre class=\"opt\">4</pre>", "<pre class=\"opt\">4.5</pre>", "<pre class=\"opt\">5.0</pre>"]], ["Чи скомпілюється цей код?<pre class=\"code\"><code><span class=\"t\">short</span> s = <span class=\"n\">5</span>;\ns = s + <span class=\"n\">1</span>;</code></pre>", ["Так, скомпілюється і запуститься", "Ні, буде помилка компіляції"]], ["Чи скомпілюється цей код?<pre class=\"code\"><code><span class=\"t\">short</span> s = <span class=\"n\">5</span>;\ns += <span class=\"n\">1</span>;</code></pre>", ["Так, скомпілюється і запуститься", "Ні, буде помилка компіляції"]], ["Що виведе програма? Вибери точний вивід.<pre class=\"code\"><code><span class=\"t\">System</span>.out.println((<span class=\"t\">byte</span>) <span class=\"n\">130</span>);</code></pre>", ["<pre class=\"opt\">130</pre>", "<pre class=\"opt\">2</pre>", "<pre class=\"opt\">-126</pre>", "<pre class=\"opt\">127</pre>"]], ["Що виведе програма? Вибери точний вивід.<pre class=\"code\"><code><span class=\"t\">System</span>.out.println(<span class=\"t\">Math</span>.round(<span class=\"n\">4.5</span>) + (<span class=\"t\">int</span>) <span class=\"n\">4.5</span>);</code></pre>", ["<pre class=\"opt\">45</pre>", "<pre class=\"opt\">8</pre>", "<pre class=\"opt\">9</pre>", "<pre class=\"opt\">9.0</pre>"]], ["Яке перетворення Java зробить <b>сама</b>, без дужок?", ["<code>int</code> → <code>char</code>", "<code>long</code> → <code>int</code>", "<code>int</code> → <code>double</code>", "<code>double</code> → <code>int</code>"]], ["Що виведе програма? Вибери точний вивід.<pre class=\"code\"><code><span class=\"t\">System</span>.out.println((<span class=\"t\">double</span>) <span class=\"n\">1</span> / <span class=\"n\">4</span>);</code></pre>", ["<pre class=\"opt\">0.0</pre>", "<pre class=\"opt\">0</pre>", "<pre class=\"opt\">0.25</pre>", "<pre class=\"opt\">0.2</pre>"]], ["Що виведе програма? Вибери точний вивід.<pre class=\"code\"><code><span class=\"t\">System</span>.out.println((<span class=\"t\">char</span>) (<span class=\"s\">&#x27;a&#x27;</span> + <span class=\"n\">2</span>));</code></pre>", ["<pre class=\"opt\">a2</pre>", "<pre class=\"opt\">99</pre>", "<pre class=\"opt\">c</pre>", "<pre class=\"opt\">Помилка компіляції</pre>"]]], "k11": [["Що виведе програма? Вибери точний вивід.<pre class=\"code\"><code><span class=\"t\">String</span> a = <span class=\"s\">&quot;10&quot;</span>;\n<span class=\"t\">String</span> b = <span class=\"s\">&quot;5&quot;</span>;\n<span class=\"t\">System</span>.out.println(a + b);</code></pre>", ["<pre class=\"opt\">Помилка компіляції</pre>", "<pre class=\"opt\">15</pre>", "<pre class=\"opt\">5</pre>", "<pre class=\"opt\">105</pre>"]], ["Що виведе програма? Вибери точний вивід.<pre class=\"code\"><code><span class=\"t\">String</span> a = <span class=\"s\">&quot;10&quot;</span>;\n<span class=\"t\">String</span> b = <span class=\"s\">&quot;5&quot;</span>;\n<span class=\"t\">System</span>.out.println(<span class=\"t\">Integer</span>.parseInt(a) + <span class=\"t\">Integer</span>.parseInt(b));</code></pre>", ["<pre class=\"opt\">&quot;15&quot;</pre>", "<pre class=\"opt\">Помилка компіляції</pre>", "<pre class=\"opt\">15</pre>", "<pre class=\"opt\">105</pre>"]], ["Що станеться з <code>Integer.parseInt(&quot;сім&quot;)</code>?", ["Скомпілюється, але під час роботи — <code>NumberFormatException</code>", "Поверне 7", "Помилка компіляції", "Поверне 0"]], ["Що виведе програма? Вибери точний вивід.<pre class=\"code\"><code><span class=\"t\">int</span> n = <span class=\"n\">7</span>;\n<span class=\"t\">String</span> s = n + <span class=\"s\">&quot;&quot;</span>;\n<span class=\"t\">System</span>.out.println(s.length() + n);</code></pre>", ["<pre class=\"opt\">17</pre>", "<pre class=\"opt\">Помилка компіляції</pre>", "<pre class=\"opt\">8</pre>", "<pre class=\"opt\">71</pre>"]], ["Що виведе програма? Вибери точний вивід.<pre class=\"code\"><code><span class=\"t\">char</span> c = <span class=\"s\">&#x27;5&#x27;</span>;\n<span class=\"t\">int</span> x = c - <span class=\"s\">&#x27;0&#x27;</span>;\n<span class=\"t\">System</span>.out.println(x * <span class=\"n\">2</span>);</code></pre>", ["<pre class=\"opt\">Помилка компіляції</pre>", "<pre class=\"opt\">10</pre>", "<pre class=\"opt\">106</pre>", "<pre class=\"opt\">55</pre>"]], ["Що виведе програма? Вибери точний вивід.<pre class=\"code\"><code><span class=\"t\">System</span>.out.println(<span class=\"t\">Integer</span>.parseInt(<span class=\"s\">&quot;7&quot;</span>) * <span class=\"n\">3</span>);</code></pre>", ["<pre class=\"opt\">Помилка компіляції</pre>", "<pre class=\"opt\">21</pre>", "<pre class=\"opt\">777</pre>", "<pre class=\"opt\">73</pre>"]], ["Що виведе програма? Вибери точний вивід.<pre class=\"code\"><code><span class=\"t\">System</span>.out.println(<span class=\"t\">String</span>.valueOf(<span class=\"n\">4</span>) + <span class=\"n\">4</span>);</code></pre>", ["<pre class=\"opt\">4 4</pre>", "<pre class=\"opt\">44</pre>", "<pre class=\"opt\">Помилка компіляції</pre>", "<pre class=\"opt\">8</pre>"]], ["Що виведе програма? Вибери точний вивід.<pre class=\"code\"><code><span class=\"t\">System</span>.out.println(<span class=\"t\">Double</span>.parseDouble(<span class=\"s\">&quot;0.5&quot;</span>) * <span class=\"n\">4</span>);</code></pre>", ["<pre class=\"opt\">Помилка компіляції</pre>", "<pre class=\"opt\">2</pre>", "<pre class=\"opt\">0.54</pre>", "<pre class=\"opt\">2.0</pre>"]], ["Що виведе програма? Вибери точний вивід.<pre class=\"code\"><code><span class=\"t\">System</span>.out.println(<span class=\"t\">Integer</span>.parseInt(<span class=\"s\">&quot;10&quot;</span>) + <span class=\"t\">Integer</span>.parseInt(<span class=\"s\">&quot;-3&quot;</span>));</code></pre>", ["<pre class=\"opt\">Помилка компіляції</pre>", "<pre class=\"opt\">13</pre>", "<pre class=\"opt\">7</pre>", "<pre class=\"opt\">10-3</pre>"]], ["Що станеться з <code>Integer.parseInt(&quot;12 &quot;)</code> (пробіл у кінці)?", ["Поверне 0", "Поверне 12", "Під час роботи — NumberFormatException", "Помилка компіляції"]]]};const PART=6;const PTITLE="Перетворення типів";
+const SNAMES={"s10": "розділ 10 «Перетворення типів (приведення)»", "s11": "розділ 11 «Рядок у число і число в рядок»"};const QORDER=[["k10", "Розділ 10"], ["k11", "Розділ 11"]];
+const LET = "АБВГДЕ";
+const AKEY = "java1v2-part" + PART;
+let R; try { R = JSON.parse(localStorage.getItem(AKEY)) || {}; } catch (e) { R = {}; }
+R.ans = R.ans || {}; R.unclear = R.unclear || []; R.q = R.q || "";
+const saveR = () => { try { localStorage.setItem(AKEY, JSON.stringify(R)); } catch (e) {} };
+document.querySelectorAll("section.quiz").forEach(sec => {
+  const items = QZ[sec.id], box = sec.querySelector(".qs"), A = R.ans[sec.id] = R.ans[sec.id] || {};
+  box.innerHTML = items.map((q, i) => `<fieldset class="q"><legend><b>${i + 1}.</b></legend><div class="qt">${q[0]}</div>` +
+    q[1].map((o, k) => `<label class="o"><input type="radio" name="${sec.id}_${i}" value="${k}"${A[i] === k ? " checked" : ""}><b class="let">${LET[k]})</b><span>${o}</span></label>`).join("") +
+    `</fieldset>`).join("");
+  box.addEventListener("change", e => { A[+e.target.name.split("_")[1]] = +e.target.value; saveR(); });
+});
+
+document.querySelectorAll("section.quiz").forEach(sec => sec.addEventListener("change", e => e.target.closest("fieldset").classList.remove("miss")));
+function reportText() {
+  const L = [`Java · Тема 1 · Частина ${PART} «${PTITLE}»`, ""], miss = [];
+  QORDER.forEach(([id, name]) => {
+    const a = R.ans[id] || {}, s = [], m = [];
+    for (let i = 0; i < QZ[id].length; i++) { if (a[i] === undefined) m.push(i); s.push(`${i + 1}-${a[i] === undefined ? "?" : LET[a[i]]}`); }
+    L.push(`${name}: ${s.join(" ")}`);
+    if (m.length) miss.push([id, name, m]);
+  });
+  return [L.join("\n"), miss];
+}
+document.getElementById("copy").addEventListener("click", async () => {
+  const [t, miss] = reportText(), m = document.getElementById("cmsg");
+  let ok = false;
+  try { await navigator.clipboard.writeText(t); ok = true; } catch (e) {
+    const ta = document.createElement("textarea"); ta.value = t; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select();
+    try { ok = document.execCommand("copy"); } catch (e2) {} ta.remove();
+  }
+  document.querySelectorAll("fieldset.miss").forEach(f => f.classList.remove("miss"));
+  miss.forEach(([id, , idx]) => idx.forEach(i => document.querySelectorAll(`#${id} fieldset.q`)[i].classList.add("miss")));
+  let h = "";
+  if (!ok) h += `<div class="msg bad">✗ <b>Не скопіювалося.</b> Зроби скриншоти своїх відповідей.</div>`;
+  if (miss.length) {
+    const links = miss.map(([id, name, idx]) => `${name}: ` + idx.map(i => `<a href="#" data-q="${id}" data-i="${i}">№${i + 1}</a>`).join(", ")).join("; ");
+    h += `<div class="msg warn">⚠ <b>Не всі відповіді дано</b> — ${miss.reduce((s, x) => s + x[2].length, 0)} шт.: ${links}. Вони позначені червоним. Дай відповіді і натисни ще раз.</div>`;
+  }
+  if (ok) h += `<div class="msg good">${miss.length ? "Скопійовано, але з пропусками." : "✓ <b>Скопійовано.</b>"}</div>`;
+  m.innerHTML = h;
+  m.querySelectorAll("a[data-q]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); document.querySelectorAll(`#${a.dataset.q} fieldset.q`)[+a.dataset.i].scrollIntoView({behavior: "smooth", block: "center"}); }));
+});
+</script></body></html>
