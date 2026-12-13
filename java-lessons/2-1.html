@@ -1,0 +1,247 @@
+<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Java 2.1 — Оператори, ділення і остача</title><style>
+:root{--acc:#c2410c;--ink:#1d2430;--mut:#5b6472;--line:#d9dde3;--bg:#f3f1ee;--card:#fff;--paper:#fff;--paper2:#f1f3f6;
+--tint1:#fde7d7;--tint2:#dcefe0;--tint3:#e3e8fb;--good:#1a7f37;--bad:#b42318;--codebg:#1f232b;}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 "Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.page{max-width:980px;margin:0 auto;padding:20px 16px 60px}
+header .eye{color:var(--acc);font-weight:800;letter-spacing:.08em;font-size:14px;text-transform:uppercase}
+h1{font-size:36px;line-height:1.15;margin:4px 0 10px;text-wrap:balance}
+h2{font-size:26px;margin:0 0 12px;line-height:1.2;text-wrap:balance} h2 .num{color:var(--acc);margin-right:8px}
+h3{font-size:20px;margin:0 0 10px}
+section.s{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:18px 0}
+p{margin:0 0 12px;max-width:72ch} ul{margin:0 0 12px;padding-left:1.3em} li{margin:0 0 6px}
+code{font:15.5px/1.4 ui-monospace,Menlo,Consolas,monospace;background:#eef0f3;padding:1px 5px;border-radius:5px}
+pre{margin:0;overflow-x:auto} pre code{background:none;padding:0}
+pre.code{background:var(--codebg);color:#e8e6e3;border-radius:10px;padding:12px 16px;font:15.5px/1.5 ui-monospace,Menlo,Consolas,monospace}
+pre.code.mini{padding:6px 10px;font-size:14px;border-radius:7px}
+.code .k{color:#ff9e64}.code .t{color:#e0c27a}.code .s{color:#a5d6a7}.code .n{color:#8fd3ff}.code .c{color:#8b95a5;font-style:italic}
+pre.out,pre.err,pre.opt{font:15.5px/1.45 ui-monospace,Menlo,Consolas,monospace;border-radius:10px;padding:10px 14px;white-space:pre-wrap;word-break:break-word}
+pre.out{background:#eef1f4;border:1px solid var(--line)} pre.err{background:#fdeceb;border:1px solid #f1b7b1;color:#7a1810}
+pre.opt{background:transparent;padding:2px 0;border:0;display:inline-block;vertical-align:top}
+.lab{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:12px 0 5px}.lab.bad{color:var(--bad)}
+section.s h3{margin:22px 0 10px;font-size:21px}
+table.trace td{vertical-align:middle}table.trace pre.code{margin:0;padding:6px 10px;font-size:14.5px}
+pre.scr{min-height:2.2em;margin:0;background:#fff}.cur{color:var(--acc)}
+.tr{margin:4px 0 0;font-size:15px;color:#7a1810}
+.sumgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:14px}
+.sum{border-radius:12px;padding:12px 16px}.sum h3{margin:0 0 8px}.sum ul{margin:0}
+.sum.must{background:#eaf6ee;border:2px solid #7cc596}.sum.must h3{color:var(--good)}
+.sum.read{background:#f3f1ee;border:1px solid var(--line)}.sum.read h3{color:var(--mut)}
+.qhint{color:var(--mut);font-size:16px;margin:-4px 0 10px}b.let{flex:none;min-width:1.6em;margin-top:2px;color:var(--acc)}
+fieldset.q.miss{border:2px solid var(--bad);background:#fdf4f3}
+.msg{border-radius:10px;padding:10px 14px;margin-top:10px;font-size:17px}.msg.bad{background:#fdeceb;color:#7a1810}.msg.warn{background:#fff4e5;color:#7a3c00}.msg.good{background:#eaf6ee;color:#14532d}.msg a{color:inherit;font-weight:700}
+textarea{width:100%;font:inherit;font-size:17px;padding:8px 10px;border:2px solid #9aa4ae;border-radius:9px;margin:6px 0 4px;color:var(--ink);background:#fff}
+ol.plist li.cur{font-weight:800;color:var(--acc)} #cmsg{font-weight:700;color:var(--good)}
+.ex{margin:14px 0 18px}.ex .note{margin-top:8px;color:var(--mut);font-size:16px}
+.box{border-radius:12px;padding:12px 16px;margin:14px 0}.box .bt{font-weight:800;font-size:14px;letter-spacing:.05em;text-transform:uppercase;margin-bottom:6px}
+.box p:last-child,.box ul:last-child{margin-bottom:0}
+.box.trap{background:#fff4e5;border:1px solid #f3c98b}.box.trap .bt{color:#a24b00}
+.box.int{background:#eef0ff;border:1px solid #c3c9f5}.box.int .bt{color:#3341a8}
+.box.rule{background:#eaf6ee;border:1px solid #b5dcc1}.box.rule .bt{color:var(--good)}
+.box.why{background:#f3f1ee;border:1px solid var(--line)}.box.why .bt{color:var(--mut)}
+.wrap{overflow-x:auto;margin:0 0 14px} table{border-collapse:collapse;width:100%;font-size:16.5px}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top} th{background:#f4f5f7}
+.errgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:12px;margin:0 0 16px}
+.errcard{border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.errcard p{margin:0;font-size:16px}.errcard pre.err{padding:6px 10px;font-size:14.5px}
+figure.pic{margin:14px 0;overflow-x:auto} figure.pic svg{width:100%;height:auto;max-width:760px;display:block}
+nav.toc{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px 18px;margin:12px 0 0;padding:0;list-style:none}
+nav.toc a{color:var(--ink);text-decoration:none;display:block;padding:4px 0;border-bottom:1px dashed var(--line)} nav.toc a:hover{color:var(--acc)}
+nav.toc b{color:var(--acc);display:inline-block;min-width:1.8em}
+.howto{background:#fff;border:2px solid var(--acc);border-radius:14px;padding:14px 18px;margin:14px 0}
+.howto ol{margin:0;padding-left:1.3em}
+section.quiz{margin:20px 0 4px;padding:14px 16px;background:#fbf7f3;border:1px solid #ecd9c8;border-radius:12px}
+section.quiz h3 .cnt{color:var(--mut);font-weight:400;font-size:16px}
+fieldset.q{min-width:0;border:1px solid var(--line);border-radius:10px;background:#fff;margin:0 0 10px;padding:10px 14px}
+fieldset.q legend{padding:0 4px;color:var(--acc)} .qt{margin-bottom:6px}.qt .code{margin:8px 0}
+fieldset.q.yes{border-color:var(--good);background:#f3faf4} fieldset.q.no{border-color:var(--bad);background:#fdf4f3}
+label.o{min-width:0;display:flex;gap:10px;align-items:flex-start;padding:4px 6px;border-radius:7px;cursor:pointer} label.o:hover{background:#f4f5f7}
+label.o>span{min-width:0;overflow-x:auto}label.o input{margin-top:6px;flex:none;width:18px;height:18px;accent-color:var(--acc)}
+.ex2{margin-top:8px;padding:8px 12px;border-radius:8px;background:#f4f5f7;font-size:16px}.ex2 p{margin:0}
+.ex2::before{content:attr(data-v);font-weight:800;display:block;margin-bottom:2px}
+.qbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:6px}
+button{font:inherit;font-size:17px;font-weight:700;padding:8px 18px;border:2px solid var(--acc);border-radius:9px;background:var(--acc);color:#fff;cursor:pointer}
+button.ghost{background:#fff;color:var(--acc)} .qres{font-weight:800;font-size:19px}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #f5b400;outline-offset:2px}
+details.iq{border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:0 0 8px;background:#fff}
+details.iq summary{cursor:pointer;font-weight:700} details.iq p{margin:8px 0 0}
+footer{color:var(--mut);font-size:15px;margin-top:24px}
+@media (max-width:600px){body{font-size:17px}h1{font-size:28px}section.s{padding:14px 14px}pre.code{font-size:14px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body><div class="page">
+<header><div class="eye">Java · Тема 2 «Арифметика» · частина 1 з 4</div><h1>Оператори, ділення і остача</h1>
+<div class="howto"><h3>Як працювати</h3><ol>
+<li>Читай розділ і <b>набирай приклади в IDE сам</b>. Перед запуском подумай, що виведе.</li>
+<li>Після розділу — «Перевір себе»: вибери відповіді (33 питання у цій частині).</li>
+<li>Наприкінці натисни «Надіслати на перевірку» і перешли скопійоване вчителю.</li>
+</ol></div>
+<details class="iq"><summary>Усі частини теми 2</summary><ol class="plist"><li class=cur>Частина 1. Оператори, ділення і остача ← зараз</li><li>Частина 2. ++, += і типи в арифметиці</li><li>Частина 3. Клас Math, округлення, випадкові числа</li><li>Частина 4. Переповнення, точність, задачі і підсумковий тест</li></ol></details>
+<nav class="toc" aria-label="Зміст"><a href="#a1"><b>1</b>Арифметичні оператори і порядок дій</a><a href="#a2"><b>2</b>Ділення цілих чисел</a><a href="#a3"><b>3</b>Остача від ділення: %</a><a href="#summary"><b>✔</b>Підсумок частини</a></nav></header>
+<section class="s" id="a1"><h2><span class="num">1.</span>Арифметичні оператори і порядок дій</h2><p><b>Оператор</b> — знак дії: <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>%</code>. <b>Операнди</b> — те, з чим ця дія робиться. У записі <code>7 + 2</code> оператор <code>+</code>, а операнди — <code>7</code> і <code>2</code>. <b>Вираз</b> — усе, що має значення: <code>7 + 2</code>, <code>a * b - 1</code>, просто <code>5</code>.</p>
+<div class="wrap"><table><thead><tr><th>Оператор</th><th>Що робить</th><th>Приклад</th><th>Результат</th></tr></thead><tbody><tr><td><code>+</code></td><td>додає (а з текстом — склеює)</td><td><code>7 + 2</code></td><td><code>9</code></td></tr><tr><td><code>-</code></td><td>віднімає</td><td><code>7 - 2</code></td><td><code>5</code></td></tr><tr><td><code>*</code></td><td>множить</td><td><code>7 * 2</code></td><td><code>14</code></td></tr><tr><td><code>/</code></td><td>ділить</td><td><code>7 / 2</code></td><td><code>3</code> (цілі числа!)</td></tr><tr><td><code>%</code></td><td>остача від ділення</td><td><code>7 % 2</code></td><td><code>1</code></td></tr><tr><td><code>-x</code></td><td>мінус перед числом: змінює знак</td><td><code>-(3 - 5)</code></td><td><code>2</code></td></tr></tbody></table></div>
+<h3>Порядок дій (пріоритет)</h3>
+<p><b>Пріоритет</b> — хто рахується першим. У Java він такий самий, як у математиці, тільки <code>%</code> стоїть поряд з <code>*</code> і <code>/</code>:</p>
+<div class="wrap"><table><thead><tr><th>Черга</th><th>Оператори</th></tr></thead><tbody><tr><td>1</td><td>дужки <code>( )</code></td></tr><tr><td>2</td><td><code>x++</code>, <code>x--</code>, <code>++x</code>, <code>--x</code>, мінус перед числом <code>-x</code></td></tr><tr><td>3</td><td><code>*</code>  <code>/</code>  <code>%</code></td></tr><tr><td>4</td><td><code>+</code>  <code>-</code></td></tr><tr><td>5</td><td>порівняння <code>&lt;</code> <code>&gt;</code> <code>&lt;=</code> <code>&gt;=</code></td></tr><tr><td>6</td><td><code>==</code> <code>!=</code></td></tr><tr><td>7</td><td><code>&amp;&amp;</code> (і), потім <code>&#124;&#124;</code> (або)</td></tr><tr><td>8 (останнім)</td><td>присвоєння <code>=</code> <code>+=</code> <code>-=</code> …</td></tr></tbody></table></div>
+<p><b>Якщо пріоритет однаковий — зліва направо.</b> Це головне правило, яке забувають.</p>
+<div class="ex"><pre class="code"><code><span class="t">System</span>.out.println(<span class="n">2</span> + <span class="n">3</span> * <span class="n">4</span>);
+<span class="t">System</span>.out.println(<span class="n">100</span> / <span class="n">10</span> * <span class="n">2</span>);
+<span class="t">System</span>.out.println(<span class="n">100</span> / (<span class="n">10</span> * <span class="n">2</span>));
+<span class="t">System</span>.out.println(<span class="n">10</span> - <span class="n">4</span> - <span class="n">3</span>);
+<span class="t">System</span>.out.println(<span class="n">2</span> + <span class="n">10</span> % <span class="n">4</span> * <span class="n">3</span>);
+<span class="t">System</span>.out.println(-<span class="n">2</span> * -<span class="n">3</span>);</code></pre><div class="lab">Що виведе</div><pre class="out">14
+20
+5
+3
+8
+6</pre><p class="note"><code>100 / 10 * 2</code>: <code>/</code> і <code>*</code> рівні, тож зліва направо: 100 / 10 = 10, потім 10 · 2 = 20. А <code>2 + 10 % 4 * 3</code> = 2 + (2 · 3) = 8.</p></div>
+<h3>Знову <code>+</code> і текст — найчастіша пастка</h3>
+<p><code>+</code> теж іде <b>зліва направо</b>. Поки зліва числа — він додає. Щойно зліва з'явився текст — далі все склеюється в текст.</p>
+<div class="ex"><pre class="code"><code><span class="t">System</span>.out.println(<span class="n">2</span> + <span class="n">3</span> + <span class="s">&quot; шт.&quot;</span>);
+<span class="t">System</span>.out.println(<span class="s">&quot;шт.: &quot;</span> + <span class="n">2</span> + <span class="n">3</span>);
+<span class="t">System</span>.out.println(<span class="s">&quot;шт.: &quot;</span> + (<span class="n">2</span> + <span class="n">3</span>));
+<span class="t">System</span>.out.println(<span class="s">&quot;шт.: &quot;</span> + <span class="n">2</span> * <span class="n">3</span>);
+<span class="t">System</span>.out.println(<span class="n">1</span> + <span class="n">2</span> + <span class="s">&quot;3&quot;</span> + <span class="n">4</span> + <span class="n">5</span>);</code></pre><div class="lab">Що виведе</div><pre class="out">5 шт.
+шт.: 23
+шт.: 5
+шт.: 6
+3345</pre><p class="note">Рядок 2: спершу "шт.: " + 2 = "шт.: 2", потім + 3 = "шт.: 23". Рядок 4: <code>*</code> старший за <code>+</code>, тож спершу 2 · 3 = 6. Останній: 1 + 2 = 3, далі "3" + "3" = "33", + 4 = "334", + 5 = "3345".</p></div>
+<div class="box trap"><div class="bt">⚠ Пастка</div><p>Склеювання й додавання виглядають однаково (<code>+</code>). Щоб не гадати — <b>завжди бери обчислення в дужки</b>, коли поряд текст: <code>&quot;Разом: &quot; + (a + b)</code>.</p></div>
+<h3>Символ <code>char</code> — теж число</h3>
+<p>У <code>char</code> всередині лежить номер символу (код). <code>&#x27;A&#x27;</code> — це 65, <code>&#x27;a&#x27;</code> — 97, <code>&#x27;0&#x27;</code> — 48. Коли з <code>char</code> робиш арифметику, Java бере саме номер.</p>
+<div class="ex"><pre class="code"><code><span class="t">System</span>.out.println(<span class="s">&#x27;A&#x27;</span> + <span class="n">1</span>);
+<span class="t">System</span>.out.println((<span class="t">char</span>) (<span class="s">&#x27;A&#x27;</span> + <span class="n">1</span>));
+<span class="t">System</span>.out.println(<span class="s">&#x27;a&#x27;</span> + <span class="s">&#x27;b&#x27;</span>);
+<span class="t">System</span>.out.println(<span class="s">&quot;&quot;</span> + <span class="s">&#x27;a&#x27;</span> + <span class="s">&#x27;b&#x27;</span>);
+<span class="t">System</span>.out.println(<span class="s">&#x27;7&#x27;</span> - <span class="s">&#x27;0&#x27;</span>);</code></pre><div class="lab">Що виведе</div><pre class="out">66
+B
+195
+ab
+7</pre><p class="note"><code>&#x27;a&#x27; + &#x27;b&#x27;</code> = 97 + 98 = 195 — числа, не текст. <code>&#x27;7&#x27; - &#x27;0&#x27;</code> = 55 − 48 = 7: так з символу-цифри отримують число.</p></div>
+<section class="quiz" id="q1"><h3>Перевір себе <span class="cnt">(11 питань)</span></h3>
+<p class="qhint">Вибери відповідь у кожному питанні. Правильно чи ні — скаже вчитель, тож думай сам, не вгадуй.</p>
+<div class="qs"></div></section></section><section class="s" id="a2"><h2><span class="num">2.</span>Ділення цілих чисел</h2><p>Тип результату визначають <b>операнди</b>, а не змінна, куди кладеш результат.</p>
+<ul><li><code>int / int</code> → <b>int</b>. Дробова частина просто <b>відкидається</b> (це не округлення!): <code>7 / 2</code> = 3, <code>99 / 100</code> = 0, <code>-7 / 2</code> = -3.</li><li>Якщо хоч один операнд <code>double</code> → результат <code>double</code>: <code>7 / 2.0</code> = 3.5, <code>7.0 / 2</code> = 3.5.</li></ul>
+<p>«Відкидається» означає: ділення йде <b>в бік нуля</b>. Для додатних це як округлити вниз, для від'ємних — вгору (−3.5 → −3).</p>
+<div class="ex"><pre class="code"><code><span class="t">System</span>.out.println(<span class="n">7</span> / <span class="n">2</span>);
+<span class="t">System</span>.out.println(-<span class="n">7</span> / <span class="n">2</span>);
+<span class="t">System</span>.out.println(<span class="n">99</span> / <span class="n">100</span>);
+<span class="t">System</span>.out.println(<span class="n">7</span> / <span class="n">2.0</span>);
+<span class="t">System</span>.out.println(<span class="n">7.0</span> / <span class="n">2</span>);
+<span class="t">double</span> d = <span class="n">7</span> / <span class="n">2</span>;
+<span class="t">System</span>.out.println(d);</code></pre><div class="lab">Що виведе</div><pre class="out">3
+-3
+0
+3.5
+3.5
+3.0</pre><p class="note">Останнє: спершу рахується <code>7 / 2</code> = 3 (обидва int), і лише потім 3 кладеться в double як 3.0. Змінна double нічого не рятує.</p></div>
+<h3>Як отримати дробовий результат з двох int</h3>
+<p>Перетвори <b>один з операндів</b> до ділення: <code>(double) a / b</code>. Приведення <code>(double)</code> старше за <code>/</code>, тож спершу <code>a</code> стає дробовим, а потім ділиться.</p>
+<div class="ex"><pre class="code"><code><span class="t">int</span> a = <span class="n">7</span>, b = <span class="n">2</span>;
+<span class="t">System</span>.out.println((<span class="t">double</span>) a / b);
+<span class="t">System</span>.out.println(a / (<span class="t">double</span>) b);
+<span class="t">System</span>.out.println((<span class="t">double</span>) (a / b));
+<span class="t">System</span>.out.println(<span class="n">1.0</span> * a / b);</code></pre><div class="lab">Що виведе</div><pre class="out">3.5
+3.5
+3.0
+3.5</pre><p class="note"><code>(double) (a / b)</code> — пізно: дужки першими, 7 / 2 = 3, і тільки потім 3 → 3.0.</p></div>
+<h3>Порядок має значення</h3>
+<p>Зліва направо: якщо першим трапилося ціле ділення, дробова частина вже загублена.</p>
+<div class="ex"><pre class="code"><code><span class="t">System</span>.out.println(<span class="n">1</span> / <span class="n">2</span> * <span class="n">4.0</span>);
+<span class="t">System</span>.out.println(<span class="n">4.0</span> * <span class="n">1</span> / <span class="n">2</span>);
+<span class="t">int</span> done = <span class="n">7</span>, all = <span class="n">20</span>;
+<span class="t">System</span>.out.println(done / all * <span class="n">100</span>);
+<span class="t">System</span>.out.println(done * <span class="n">100</span> / all);
+<span class="t">System</span>.out.println(done * <span class="n">100.0</span> / all);</code></pre><div class="lab">Що виведе</div><pre class="out">0.0
+2.0
+0
+35
+35.0</pre><p class="note">Відсоток виконаного: <code>done / all * 100</code> дає 0, бо 7 / 20 = 0. Спершу множ, потім діли — або візьми 100.0.</p></div>
+<div class="box trap"><div class="bt">⚠ Пастка</div><p><b>Середнє з двох int:</b> <code>double avg = (a + b) / 2;</code> — неправильно для непарної суми. Для a = 3, b = 4 вийде 3.0, а не 3.5. Пиши <code>(a + b) / 2.0</code>.</p></div>
+<h3>Ділення на нуль</h3>
+<p>Для цілих чисел ділення на нуль <b>зупиняє програму</b> з помилкою <code>ArithmeticException</code>. Для дробових — ні: виходить <code>Infinity</code> або <code>NaN</code> (це було в темі 1).</p>
+<div class="ex"><pre class="code"><code><span class="t">int</span> people = <span class="n">0</span>;
+<span class="t">System</span>.out.println(<span class="n">10.0</span> / people);
+<span class="t">System</span>.out.println(<span class="n">10</span> / people);</code></pre><div class="lab">Що виведе</div><pre class="out">Infinity</pre><div class="lab bad">Помилка під час роботи — програма зупинилась</div><pre class="err">Exception in thread &quot;main&quot; java.lang.ArithmeticException: / by zero</pre><p class="tr">Переклад: ділення на нуль</p></div>
+<div class="box int"><div class="bt">Для співбесіди</div><p><b>Питання:</b> чому <code>5 / 0</code> — помилка, а <code>5.0 / 0</code> — ні? <b>Відповідь:</b> для цілих чисел немає значення «нескінченність», тож Java кидає <code>ArithmeticException</code>. Дробові числа (стандарт IEEE 754) мають спеціальні значення <code>Infinity</code> і <code>NaN</code>.</p></div>
+<section class="quiz" id="q2"><h3>Перевір себе <span class="cnt">(11 питань)</span></h3>
+<p class="qhint">Вибери відповідь у кожному питанні. Правильно чи ні — скаже вчитель, тож думай сам, не вгадуй.</p>
+<div class="qs"></div></section></section><section class="s" id="a3"><h2><span class="num">3.</span>Остача від ділення: %</h2><p><code>a % b</code> — <b>остача</b>: що лишається, коли з <code>a</code> забрали стільки цілих <code>b</code>, скільки влізло. Читається «a за модулем b» або просто «остача від a на b».</p>
+<figure class="pic"><svg viewBox="0 0 760 190" role="img" aria-label="17 яблук розкладено в коробки по 5: три повні коробки і 2 яблука лишилось"><style>.t{font:600 17px system-ui,sans-serif;fill:#1d2430}.m{font:15px system-ui,sans-serif;fill:#5b6472}</style><path d="M20 40 h170 v90 h-170 z" fill="#f4e3cf" stroke="#8a5a2b" stroke-width="3"/><path d="M20 40 l20 -18 h130 l20 18" fill="#e9cfae" stroke="#8a5a2b" stroke-width="3"/><circle cx="42" cy="95" r="13" fill="#d63a2f"/><path d="M42 82 q3 -8 8 -9" stroke="#3b7a2a" stroke-width="3" fill="none"/><circle cx="74" cy="95" r="13" fill="#d63a2f"/><path d="M74 82 q3 -8 8 -9" stroke="#3b7a2a" stroke-width="3" fill="none"/><circle cx="106" cy="95" r="13" fill="#d63a2f"/><path d="M106 82 q3 -8 8 -9" stroke="#3b7a2a" stroke-width="3" fill="none"/><circle cx="138" cy="95" r="13" fill="#d63a2f"/><path d="M138 82 q3 -8 8 -9" stroke="#3b7a2a" stroke-width="3" fill="none"/><circle cx="170" cy="95" r="13" fill="#d63a2f"/><path d="M170 82 q3 -8 8 -9" stroke="#3b7a2a" stroke-width="3" fill="none"/><text class="m" x="105" y="155" text-anchor="middle">коробка 1</text><path d="M210 40 h170 v90 h-170 z" fill="#f4e3cf" stroke="#8a5a2b" stroke-width="3"/><path d="M210 40 l20 -18 h130 l20 18" fill="#e9cfae" stroke="#8a5a2b" stroke-width="3"/><circle cx="232" cy="95" r="13" fill="#d63a2f"/><path d="M232 82 q3 -8 8 -9" stroke="#3b7a2a" stroke-width="3" fill="none"/><circle cx="264" cy="95" r="13" fill="#d63a2f"/><path d="M264 82 q3 -8 8 -9" stroke="#3b7a2a" stroke-width="3" fill="none"/><circle cx="296" cy="95" r="13" fill="#d63a2f"/><path d="M296 82 q3 -8 8 -9" stroke="#3b7a2a" stroke-width="3" fill="none"/><circle cx="328" cy="95" r="13" fill="#d63a2f"/><path d="M328 82 q3 -8 8 -9" stroke="#3b7a2a" stroke-width="3" fill="none"/><circle cx="360" cy="95" r="13" fill="#d63a2f"/><path d="M360 82 q3 -8 8 -9" stroke="#3b7a2a" stroke-width="3" fill="none"/><text class="m" x="295" y="155" text-anchor="middle">коробка 2</text><path d="M400 40 h170 v90 h-170 z" fill="#f4e3cf" stroke="#8a5a2b" stroke-width="3"/><path d="M400 40 l20 -18 h130 l20 18" fill="#e9cfae" stroke="#8a5a2b" stroke-width="3"/><circle cx="422" cy="95" r="13" fill="#d63a2f"/><path d="M422 82 q3 -8 8 -9" stroke="#3b7a2a" stroke-width="3" fill="none"/><circle cx="454" cy="95" r="13" fill="#d63a2f"/><path d="M454 82 q3 -8 8 -9" stroke="#3b7a2a" stroke-width="3" fill="none"/><circle cx="486" cy="95" r="13" fill="#d63a2f"/><path d="M486 82 q3 -8 8 -9" stroke="#3b7a2a" stroke-width="3" fill="none"/><circle cx="518" cy="95" r="13" fill="#d63a2f"/><path d="M518 82 q3 -8 8 -9" stroke="#3b7a2a" stroke-width="3" fill="none"/><circle cx="550" cy="95" r="13" fill="#d63a2f"/><path d="M550 82 q3 -8 8 -9" stroke="#3b7a2a" stroke-width="3" fill="none"/><text class="m" x="485" y="155" text-anchor="middle">коробка 3</text><circle cx="620" cy="95" r="13" fill="#d63a2f"/><path d="M620 82 q3 -8 8 -9" stroke="#3b7a2a" stroke-width="3" fill="none"/><circle cx="660" cy="95" r="13" fill="#d63a2f"/><path d="M660 82 q3 -8 8 -9" stroke="#3b7a2a" stroke-width="3" fill="none"/><text class="t" x="640" y="150" text-anchor="middle">лишилось 2</text><text class="t" x="20" y="182">17 / 5 = 3 (повні коробки)      17 % 5 = 2 (остача)</text></svg><figcaption style="color:var(--mut);font-size:15px;margin-top:4px">17 яблук, коробки по 5: <code>17 / 5</code> = 3 повні коробки, <code>17 % 5</code> = 2 яблука лишилось.</figcaption></figure>
+<p>Завжди виконується правило: <code>a == (a / b) * b + a % b</code>. Для 17 і 5: 3 · 5 + 2 = 17.</p>
+<h3>Навіщо <code>%</code> на практиці</h3>
+<div class="wrap"><table><thead><tr><th>Задача</th><th>Код</th><th>Приклад</th></tr></thead><tbody><tr><td>Парне чи ні?</td><td><code>n % 2 == 0</code></td><td>14 % 2 = 0 → парне</td></tr><tr><td>Остання цифра</td><td><code>n % 10</code></td><td>3725 % 10 = 5</td></tr><tr><td>Ділиться на 3?</td><td><code>n % 3 == 0</code></td><td>27 % 3 = 0 → так</td></tr><tr><td>Хвилини понад години</td><td><code>m % 60</code></td><td>135 % 60 = 15 (2 год 15 хв)</td></tr><tr><td>По колу (години, дні тижня)</td><td><code>(h + k) % 24</code></td><td>(22 + 5) % 24 = 3</td></tr></tbody></table></div>
+<div class="ex"><pre class="code"><code><span class="t">System</span>.out.println(<span class="n">17</span> % <span class="n">5</span>);
+<span class="t">System</span>.out.println(<span class="n">20</span> % <span class="n">5</span>);
+<span class="t">System</span>.out.println(<span class="n">3</span> % <span class="n">5</span>);
+<span class="t">System</span>.out.println(<span class="n">3725</span> % <span class="n">10</span>);
+<span class="t">System</span>.out.println(<span class="n">135</span> / <span class="n">60</span> + <span class="s">&quot; год &quot;</span> + <span class="n">135</span> % <span class="n">60</span> + <span class="s">&quot; хв&quot;</span>);</code></pre><div class="lab">Що виведе</div><pre class="out">2
+0
+3
+5
+2 год 15 хв</pre><p class="note"><code>3 % 5</code> = 3: п'ятірка в трійку не влазить жодного разу, тож уся трійка — остача.</p></div>
+<figure class="pic"><svg viewBox="0 0 520 260" role="img" aria-label="Годинник: 22 година плюс 5 годин — це 3 година, бо (22 + 5) % 24 = 3"><style>.t{font:600 16px system-ui,sans-serif;fill:#1d2430}.n{font:13px system-ui,sans-serif;fill:#5b6472}</style><circle cx="130" cy="130" r="110" fill="#fff" stroke="#1d2430" stroke-width="4"/><text x="130.0" y="43.0" text-anchor="middle" style="font:400 13px system-ui,sans-serif;fill:#5b6472">0</text><text x="153.8" y="46.1" text-anchor="middle" style="font:400 13px system-ui,sans-serif;fill:#5b6472">1</text><text x="176.0" y="55.3" text-anchor="middle" style="font:400 13px system-ui,sans-serif;fill:#5b6472">2</text><text x="195.1" y="69.9" text-anchor="middle" style="font:800 13px system-ui,sans-serif;fill:#c2410c">3</text><text x="209.7" y="89.0" text-anchor="middle" style="font:400 13px system-ui,sans-serif;fill:#5b6472">4</text><text x="218.9" y="111.2" text-anchor="middle" style="font:400 13px system-ui,sans-serif;fill:#5b6472">5</text><text x="222.0" y="135.0" text-anchor="middle" style="font:400 13px system-ui,sans-serif;fill:#5b6472">6</text><text x="218.9" y="158.8" text-anchor="middle" style="font:400 13px system-ui,sans-serif;fill:#5b6472">7</text><text x="209.7" y="181.0" text-anchor="middle" style="font:400 13px system-ui,sans-serif;fill:#5b6472">8</text><text x="195.1" y="200.1" text-anchor="middle" style="font:400 13px system-ui,sans-serif;fill:#5b6472">9</text><text x="176.0" y="214.7" text-anchor="middle" style="font:400 13px system-ui,sans-serif;fill:#5b6472">10</text><text x="153.8" y="223.9" text-anchor="middle" style="font:400 13px system-ui,sans-serif;fill:#5b6472">11</text><text x="130.0" y="227.0" text-anchor="middle" style="font:400 13px system-ui,sans-serif;fill:#5b6472">12</text><text x="106.2" y="223.9" text-anchor="middle" style="font:400 13px system-ui,sans-serif;fill:#5b6472">13</text><text x="84.0" y="214.7" text-anchor="middle" style="font:400 13px system-ui,sans-serif;fill:#5b6472">14</text><text x="64.9" y="200.1" text-anchor="middle" style="font:400 13px system-ui,sans-serif;fill:#5b6472">15</text><text x="50.3" y="181.0" text-anchor="middle" style="font:400 13px system-ui,sans-serif;fill:#5b6472">16</text><text x="41.1" y="158.8" text-anchor="middle" style="font:400 13px system-ui,sans-serif;fill:#5b6472">17</text><text x="38.0" y="135.0" text-anchor="middle" style="font:400 13px system-ui,sans-serif;fill:#5b6472">18</text><text x="41.1" y="111.2" text-anchor="middle" style="font:400 13px system-ui,sans-serif;fill:#5b6472">19</text><text x="50.3" y="89.0" text-anchor="middle" style="font:400 13px system-ui,sans-serif;fill:#5b6472">20</text><text x="64.9" y="69.9" text-anchor="middle" style="font:400 13px system-ui,sans-serif;fill:#5b6472">21</text><text x="84.0" y="55.3" text-anchor="middle" style="font:800 13px system-ui,sans-serif;fill:#c2410c">22</text><text x="106.2" y="46.1" text-anchor="middle" style="font:400 13px system-ui,sans-serif;fill:#5b6472">23</text><path d="M94.0 67.6 A72 72 0 0 1 180.9 79.1" fill="none" stroke="#c2410c" stroke-width="5"/><circle cx="180.9" cy="79.1" r="6" fill="#c2410c"/><circle cx="130" cy="130" r="5" fill="#1d2430"/><text class="t" x="270" y="90">Зараз 22:00. Через 5 годин?</text><text class="t" x="270" y="125">22 + 5 = 27 — такої години немає.</text><text class="t" x="270" y="160">27 % 24 = 3 → буде 3:00.</text><text class="n" x="270" y="195">Остача «загортає» число по колу.</text></svg></figure>
+<h3>Від'ємні числа</h3>
+<p>Знак остачі в Java <b>такий, як у діленого</b> (лівого числа): <code>-7 % 3</code> = −1, <code>7 % -3</code> = 1. Бо <code>-7 / 3</code> = −2, а −2 · 3 + (−1) = −7.</p>
+<div class="ex"><pre class="code"><code><span class="t">System</span>.out.println(-<span class="n">7</span> % <span class="n">3</span>);
+<span class="t">System</span>.out.println(<span class="n">7</span> % -<span class="n">3</span>);
+<span class="t">System</span>.out.println(-<span class="n">8</span> % <span class="n">2</span>);
+<span class="t">System</span>.out.println(<span class="t">Math</span>.floorMod(-<span class="n">7</span>, <span class="n">3</span>));
+<span class="t">System</span>.out.println(<span class="n">7.5</span> % <span class="n">2</span>);</code></pre><div class="lab">Що виведе</div><pre class="out">-1
+1
+0
+2
+1.5</pre><p class="note"><code>Math.floorMod</code> дає остачу завжди від 0 до b − 1 — зручно для «по колу» з від'ємними. <code>%</code> працює і з double: 7.5 − 3 · 2 = 1.5.</p></div>
+<div class="box trap"><div class="bt">⚠ Пастка</div><p><b>Перевірка на непарне:</b> <code>n % 2 == 1</code> — <b>неправильно</b> для від'ємних (−3 % 2 = −1, а не 1). Пиши <code>n % 2 != 0</code>.</p></div>
+<p><code>a % 0</code> для цілих — так само <code>ArithmeticException</code>, як і ділення на нуль.</p>
+<section class="quiz" id="q3"><h3>Перевір себе <span class="cnt">(11 питань)</span></h3>
+<p class="qhint">Вибери відповідь у кожному питанні. Правильно чи ні — скаже вчитель, тож думай сам, не вгадуй.</p>
+<div class="qs"></div></section></section><section class="s" id="summary"><h2><span class="num">✔</span>Підсумок частини 1</h2><div class="sumgrid"><div class="sum must"><h3>Знати напам'ять</h3><ul><li>Порядок: дужки → <code>*</code> <code>/</code> <code>%</code> → <code>+</code> <code>-</code>; однаковий пріоритет — зліва направо.</li><li><code>+</code> іде зліва направо: щойно зліва текст — далі склеювання. Обчислення бери в дужки.</li><li><code>int / int</code> → int, дріб відкидається в бік нуля: <code>7 / 2</code> = 3, <code>-7 / 2</code> = −3.</li><li>Дробове ділення: один операнд має бути double <b>до</b> ділення: <code>(double) a / b</code>, <code>a / 2.0</code>.</li><li><code>%</code> — остача; знак як у лівого числа. Парність: <code>n % 2 == 0</code>, непарне — <code>n % 2 != 0</code>.</li><li>Ціле ділення (і <code>%</code>) на 0 — <code>ArithmeticException</code>; дробове — Infinity / NaN.</li></ul></div><div class="sum read"><h3>Досить прочитати і розуміти</h3><ul><li>char в арифметиці — число (код): <code>&#x27;A&#x27; + 1</code> = 66.</li><li><code>Math.floorMod</code> — остача завжди від 0 до b − 1.</li><li>Правило: <code>a == (a / b) * b + a % b</code>.</li></ul></div></div></section>
+<section class="s" id="report"><div class="qbar"><button id="copy">Надіслати на перевірку</button></div><div id="cmsg" aria-live="polite"></div></section>
+<footer>Наступна частина — 2.2 «++, += і типи в арифметиці». Сторінка працює і без інтернету.</footer>
+</div><script>const QZ={"q1": [["Що виведе програма? Вибери точний вивід.<pre class=\"code\"><code><span class=\"t\">System</span>.out.println(<span class=\"n\">20</span> - <span class=\"n\">5</span> * <span class=\"n\">2</span> + <span class=\"n\">1</span>);</code></pre>", ["<pre class=\"opt\">9</pre>", "<pre class=\"opt\">11</pre>", "<pre class=\"opt\">29</pre>", "<pre class=\"opt\">31</pre>"]], ["Що виведе програма? Вибери точний вивід.<pre class=\"code\"><code><span class=\"t\">System</span>.out.println(<span class=\"n\">60</span> / <span class=\"n\">6</span> * <span class=\"n\">2</span>);</code></pre>", ["<pre class=\"opt\">5</pre>", "<pre class=\"opt\">62</pre>", "<pre class=\"opt\">20</pre>", "<pre class=\"opt\">60</pre>"]], ["Що виведе програма? Вибери точний вивід.<pre class=\"code\"><code><span class=\"t\">System</span>.out.println(<span class=\"n\">60</span> / (<span class=\"n\">6</span> * <span class=\"n\">2</span>));</code></pre>", ["<pre class=\"opt\">5</pre>", "<pre class=\"opt\">20</pre>", "<pre class=\"opt\">6</pre>", "<pre class=\"opt\">10</pre>"]], ["Що виведе програма? Вибери точний вивід.<pre class=\"code\"><code><span class=\"t\">System</span>.out.println(<span class=\"n\">3</span> + <span class=\"n\">9</span> % <span class=\"n\">4</span> * <span class=\"n\">2</span>);</code></pre>", ["<pre class=\"opt\">5</pre>", "<pre class=\"opt\">8</pre>", "<pre class=\"opt\">24</pre>", "<pre class=\"opt\">1</pre>"]], ["Що виведе програма? Вибери точний вивід.<pre class=\"code\"><code><span class=\"t\">System</span>.out.println(<span class=\"s\">&quot;Сума: &quot;</span> + <span class=\"n\">4</span> + <span class=\"n\">6</span>);</code></pre>", ["<pre class=\"opt\">10</pre>", "<pre class=\"opt\">Сума: 46</pre>", "<pre class=\"opt\">Сума: 10</pre>", "<pre class=\"opt\">Сума: 4 + 6</pre>"]], ["Що виведе програма? Вибери точний вивід.<pre class=\"code\"><code><span class=\"t\">System</span>.out.println(<span class=\"n\">4</span> + <span class=\"n\">6</span> + <span class=\"s\">&quot; — сума&quot;</span>);</code></pre>", ["<pre class=\"opt\">4 + 6 — сума</pre>", "<pre class=\"opt\">Помилка компіляції</pre>", "<pre class=\"opt\">46 — сума</pre>", "<pre class=\"opt\">10 — сума</pre>"]], ["Що виведе програма? Вибери точний вивід.<pre class=\"code\"><code><span class=\"t\">System</span>.out.println(<span class=\"s\">&quot;Добуток: &quot;</span> + <span class=\"n\">4</span> * <span class=\"n\">6</span>);</code></pre>", ["<pre class=\"opt\">Добуток: 46</pre>", "<pre class=\"opt\">Добуток: 24</pre>", "<pre class=\"opt\">Помилка компіляції</pre>", "<pre class=\"opt\">Добуток: 4 * 6</pre>"]], ["Що виведе програма? Вибери точний вивід.<pre class=\"code\"><code><span class=\"t\">System</span>.out.println(<span class=\"s\">&#x27;B&#x27;</span> + <span class=\"n\">2</span>);</code></pre>", ["<pre class=\"opt\">D</pre>", "<pre class=\"opt\">B2</pre>", "<pre class=\"opt\">68</pre>", "<pre class=\"opt\">Помилка компіляції</pre>"]], ["Що виведе програма? Вибери точний вивід.<pre class=\"code\"><code><span class=\"t\">System</span>.out.println((<span class=\"t\">char</span>) (<span class=\"s\">&#x27;B&#x27;</span> + <span class=\"n\">2</span>));</code></pre>", ["<pre class=\"opt\">B</pre>", "<pre class=\"opt\">B2</pre>", "<pre class=\"opt\">D</pre>", "<pre class=\"opt\">68</pre>"]], ["Що виведе програма? Вибери точний вивід.<pre class=\"code\"><code><span class=\"t\">System</span>.out.println(<span class=\"s\">&#x27;9&#x27;</span> - <span class=\"s\">&#x27;0&#x27;</span> + <span class=\"n\">1</span>);</code></pre>", ["<pre class=\"opt\">58</pre>", "<pre class=\"opt\">Помилка компіляції</pre>", "<pre class=\"opt\">91</pre>", "<pre class=\"opt\">10</pre>"]], ["Що таке <b>операнд</b> у виразі <code>a * 3</code>?", ["Змінна, куди кладуть результат", "<code>a</code> і <code>3</code> — те, з чим робиться дія", "Результат множення", "Знак <code>*</code>"]]], "q2": [["Що виведе програма? Вибери точний вивід.<pre class=\"code\"><code><span class=\"t\">System</span>.out.println(<span class=\"n\">17</span> / <span class=\"n\">5</span>);</code></pre>", ["<pre class=\"opt\">2</pre>", "<pre class=\"opt\">4</pre>", "<pre class=\"opt\">3</pre>", "<pre class=\"opt\">3.4</pre>"]], ["Що виведе програма? Вибери точний вивід.<pre class=\"code\"><code><span class=\"t\">System</span>.out.println(-<span class=\"n\">17</span> / <span class=\"n\">5</span>);</code></pre>", ["<pre class=\"opt\">-3.4</pre>", "<pre class=\"opt\">-4</pre>", "<pre class=\"opt\">-3</pre>", "<pre class=\"opt\">3</pre>"]], ["Що виведе програма? Вибери точний вивід.<pre class=\"code\"><code><span class=\"t\">System</span>.out.println(<span class=\"n\">17</span> / <span class=\"n\">5.0</span>);</code></pre>", ["<pre class=\"opt\">4</pre>", "<pre class=\"opt\">3.0</pre>", "<pre class=\"opt\">3.4</pre>", "<pre class=\"opt\">3</pre>"]], ["Що виведе програма? Вибери точний вивід.<pre class=\"code\"><code><span class=\"t\">double</span> r = <span class=\"n\">9</span> / <span class=\"n\">2</span>;\n<span class=\"t\">System</span>.out.println(r);</code></pre>", ["<pre class=\"opt\">4</pre>", "<pre class=\"opt\">5.0</pre>", "<pre class=\"opt\">4.0</pre>", "<pre class=\"opt\">4.5</pre>"]], ["Що виведе програма? Вибери точний вивід.<pre class=\"code\"><code><span class=\"t\">int</span> a = <span class=\"n\">9</span>, b = <span class=\"n\">2</span>;\n<span class=\"t\">System</span>.out.println((<span class=\"t\">double</span>) a / b);</code></pre>", ["<pre class=\"opt\">5.0</pre>", "<pre class=\"opt\">4</pre>", "<pre class=\"opt\">4.5</pre>", "<pre class=\"opt\">4.0</pre>"]], ["Що виведе програма? Вибери точний вивід.<pre class=\"code\"><code><span class=\"t\">int</span> a = <span class=\"n\">9</span>, b = <span class=\"n\">2</span>;\n<span class=\"t\">System</span>.out.println((<span class=\"t\">double</span>) (a / b));</code></pre>", ["<pre class=\"opt\">4</pre>", "<pre class=\"opt\">Помилка компіляції</pre>", "<pre class=\"opt\">4.0</pre>", "<pre class=\"opt\">4.5</pre>"]], ["Що виведе програма? Вибери точний вивід.<pre class=\"code\"><code><span class=\"t\">System</span>.out.println(<span class=\"n\">1</span> / <span class=\"n\">4</span> * <span class=\"n\">8.0</span>);</code></pre>", ["<pre class=\"opt\">0.0</pre>", "<pre class=\"opt\">0</pre>", "<pre class=\"opt\">2.0</pre>", "<pre class=\"opt\">2</pre>"]], ["Що виведе програма? Вибери точний вивід.<pre class=\"code\"><code><span class=\"t\">int</span> ok = <span class=\"n\">3</span>, all = <span class=\"n\">4</span>;\n<span class=\"t\">System</span>.out.println(ok * <span class=\"n\">100</span> / all);</code></pre>", ["<pre class=\"opt\">75.0</pre>", "<pre class=\"opt\">300</pre>", "<pre class=\"opt\">75</pre>", "<pre class=\"opt\">0</pre>"]], ["Що виведе програма? Вибери точний вивід.<pre class=\"code\"><code><span class=\"t\">int</span> ok = <span class=\"n\">3</span>, all = <span class=\"n\">4</span>;\n<span class=\"t\">System</span>.out.println(ok / all * <span class=\"n\">100</span>);</code></pre>", ["<pre class=\"opt\">300</pre>", "<pre class=\"opt\">0</pre>", "<pre class=\"opt\">75.0</pre>", "<pre class=\"opt\">75</pre>"]], ["Що буде з цим кодом?<pre class=\"code\"><code><span class=\"t\">int</span> zero = <span class=\"n\">0</span>;\n<span class=\"t\">System</span>.out.println(<span class=\"n\">8</span> / zero);</code></pre>", ["Помилка компіляції", "Виведе 0", "Виведе <code>Infinity</code>", "Програма зупиниться з <code>ArithmeticException</code>"]], ["Як правильно порахувати середнє двох int <code>a</code> і <code>b</code> з дробовою частиною?", ["<code>(a + b) / 2.0</code>", "<code>double avg = (a + b) / 2;</code>", "<code>(double) ((a + b) / 2)</code>", "<code>(a + b) / 2</code>"]]], "q3": [["Що виведе програма? Вибери точний вивід.<pre class=\"code\"><code><span class=\"t\">System</span>.out.println(<span class=\"n\">23</span> % <span class=\"n\">4</span>);</code></pre>", ["<pre class=\"opt\">4</pre>", "<pre class=\"opt\">3</pre>", "<pre class=\"opt\">5.75</pre>", "<pre class=\"opt\">5</pre>"]], ["Що виведе програма? Вибери точний вивід.<pre class=\"code\"><code><span class=\"t\">System</span>.out.println(<span class=\"n\">8</span> % <span class=\"n\">8</span>);</code></pre>", ["<pre class=\"opt\">8</pre>", "<pre class=\"opt\">0</pre>", "<pre class=\"opt\">Помилка</pre>", "<pre class=\"opt\">1</pre>"]], ["Що виведе програма? Вибери точний вивід.<pre class=\"code\"><code><span class=\"t\">System</span>.out.println(<span class=\"n\">4</span> % <span class=\"n\">9</span>);</code></pre>", ["<pre class=\"opt\">4</pre>", "<pre class=\"opt\">9</pre>", "<pre class=\"opt\">0</pre>", "<pre class=\"opt\">5</pre>"]], ["Що виведе програма? Вибери точний вивід.<pre class=\"code\"><code><span class=\"t\">System</span>.out.println(-<span class=\"n\">23</span> % <span class=\"n\">4</span>);</code></pre>", ["<pre class=\"opt\">-3</pre>", "<pre class=\"opt\">3</pre>", "<pre class=\"opt\">-5</pre>", "<pre class=\"opt\">1</pre>"]], ["Що виведе програма? Вибери точний вивід.<pre class=\"code\"><code><span class=\"t\">System</span>.out.println(<span class=\"n\">23</span> % -<span class=\"n\">4</span>);</code></pre>", ["<pre class=\"opt\">3</pre>", "<pre class=\"opt\">-3</pre>", "<pre class=\"opt\">-5</pre>", "<pre class=\"opt\">1</pre>"]], ["Що виведе програма? Вибери точний вивід.<pre class=\"code\"><code><span class=\"t\">System</span>.out.println(<span class=\"t\">Math</span>.floorMod(-<span class=\"n\">23</span>, <span class=\"n\">4</span>));</code></pre>", ["<pre class=\"opt\">3</pre>", "<pre class=\"opt\">1</pre>", "<pre class=\"opt\">-3</pre>", "<pre class=\"opt\">-1</pre>"]], ["Що виведе програма? Вибери точний вивід.<pre class=\"code\"><code><span class=\"t\">int</span> n = <span class=\"n\">4096</span>;\n<span class=\"t\">System</span>.out.println(n % <span class=\"n\">10</span>);</code></pre>", ["<pre class=\"opt\">409</pre>", "<pre class=\"opt\">4</pre>", "<pre class=\"opt\">0</pre>", "<pre class=\"opt\">6</pre>"]], ["Що виведе програма? Вибери точний вивід.<pre class=\"code\"><code><span class=\"t\">int</span> min = <span class=\"n\">200</span>;\n<span class=\"t\">System</span>.out.println(min / <span class=\"n\">60</span> + <span class=\"s\">&quot;:&quot;</span> + min % <span class=\"n\">60</span>);</code></pre>", ["<pre class=\"opt\">20</pre>", "<pre class=\"opt\">3:33</pre>", "<pre class=\"opt\">3:20</pre>", "<pre class=\"opt\">3.33</pre>"]], ["Що виведе програма? Вибери точний вивід.<pre class=\"code\"><code><span class=\"t\">int</span> h = <span class=\"n\">20</span>;\n<span class=\"t\">System</span>.out.println((h + <span class=\"n\">7</span>) % <span class=\"n\">24</span>);</code></pre>", ["<pre class=\"opt\">27</pre>", "<pre class=\"opt\">3</pre>", "<pre class=\"opt\">4</pre>", "<pre class=\"opt\">7</pre>"]], ["Що виведе програма? Вибери точний вивід.<pre class=\"code\"><code><span class=\"t\">System</span>.out.println(<span class=\"n\">10.5</span> % <span class=\"n\">3</span>);</code></pre>", ["<pre class=\"opt\">0.5</pre>", "<pre class=\"opt\">3.5</pre>", "<pre class=\"opt\">1.5</pre>", "<pre class=\"opt\">1</pre>"]], ["Яка перевірка правильно каже «n непарне» для <b>будь-якого</b> int, і від'ємного теж?", ["<code>n % 1 == 0</code>", "<code>n % 2 == 1</code>", "<code>n / 2 == 1</code>", "<code>n % 2 != 0</code>"]]]};const PART=1;const PTITLE="Оператори, ділення і остача";
+const QORDER=[["q1", "Розділ 1"], ["q2", "Розділ 2"], ["q3", "Розділ 3"]];
+const LET = "АБВГДЕ";
+const AKEY = "java2-part" + PART;
+let R; try { R = JSON.parse(localStorage.getItem(AKEY)) || {}; } catch (e) { R = {}; }
+R.ans = R.ans || {}; R.unclear = R.unclear || []; R.q = R.q || "";
+const saveR = () => { try { localStorage.setItem(AKEY, JSON.stringify(R)); } catch (e) {} };
+document.querySelectorAll("section.quiz").forEach(sec => {
+  const items = QZ[sec.id], box = sec.querySelector(".qs"), A = R.ans[sec.id] = R.ans[sec.id] || {};
+  box.innerHTML = items.map((q, i) => `<fieldset class="q"><legend><b>${i + 1}.</b></legend><div class="qt">${q[0]}</div>` +
+    q[1].map((o, k) => `<label class="o"><input type="radio" name="${sec.id}_${i}" value="${k}"${A[i] === k ? " checked" : ""}><b class="let">${LET[k]})</b><span>${o}</span></label>`).join("") +
+    `</fieldset>`).join("");
+  box.addEventListener("change", e => { A[+e.target.name.split("_")[1]] = +e.target.value; saveR(); });
+});
+
+document.querySelectorAll("section.quiz").forEach(sec => sec.addEventListener("change", e => e.target.closest("fieldset").classList.remove("miss")));
+function reportText() {
+  const L = [`Java · Тема 2 · Частина ${PART} «${PTITLE}»`, ""], miss = [];
+  QORDER.forEach(([id, name]) => {
+    const a = R.ans[id] || {}, s = [], m = [];
+    for (let i = 0; i < QZ[id].length; i++) { if (a[i] === undefined) m.push(i); s.push(`${i + 1}-${a[i] === undefined ? "?" : LET[a[i]]}`); }
+    L.push(`${name}: ${s.join(" ")}`);
+    if (m.length) miss.push([id, name, m]);
+  });
+  return [L.join("\n"), miss];
+}
+document.getElementById("copy").addEventListener("click", async () => {
+  const [t, miss] = reportText(), m = document.getElementById("cmsg");
+  let ok = false;
+  try { await navigator.clipboard.writeText(t); ok = true; } catch (e) {
+    const ta = document.createElement("textarea"); ta.value = t; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select();
+    try { ok = document.execCommand("copy"); } catch (e2) {} ta.remove();
+  }
+  document.querySelectorAll("fieldset.miss").forEach(f => f.classList.remove("miss"));
+  miss.forEach(([id, , idx]) => idx.forEach(i => document.querySelectorAll(`#${id} fieldset.q`)[i].classList.add("miss")));
+  let h = "";
+  if (!ok) h += `<div class="msg bad">✗ <b>Не скопіювалося.</b> Зроби скриншоти своїх відповідей.</div>`;
+  if (miss.length) {
+    const links = miss.map(([id, name, idx]) => `${name}: ` + idx.map(i => `<a href="#" data-q="${id}" data-i="${i}">№${i + 1}</a>`).join(", ")).join("; ");
+    h += `<div class="msg warn">⚠ <b>Не всі відповіді дано</b> — ${miss.reduce((s, x) => s + x[2].length, 0)} шт.: ${links}. Вони позначені червоним. Дай відповіді і натисни ще раз.</div>`;
+  }
+  if (ok) h += `<div class="msg good">${miss.length ? "Скопійовано, але з пропусками." : "✓ <b>Скопійовано.</b>"}</div>`;
+  m.innerHTML = h;
+  m.querySelectorAll("a[data-q]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); document.querySelectorAll(`#${a.dataset.q} fieldset.q`)[+a.dataset.i].scrollIntoView({behavior: "smooth", block: "center"}); }));
+});
+</script></body></html>
