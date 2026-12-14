@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Покажи свою гру · 6 клас</title>
+<style>
+  * { box-sizing: border-box; }
+  :root { --a: #0f766e; --a2: #ecfdf5; }
+  body { margin: 0; background: #e9ecef; color: #111; font: 19px/1.4 "Segoe UI", Roboto, Arial, sans-serif; }
+  .sheet { max-width: 1120px; margin: 12px auto; background: #fff; border: 1px solid #c9ced3; padding: 14px 24px 18px; }
+  section { margin-top: 20px; }
+  h1 { font-size: 30px; margin: 0 0 8px; text-wrap: balance; }
+  h1 span { font-weight: 400; color: #555; font-size: 19px; }
+  h2 { font-size: 23px; margin: 0 0 8px; color: var(--a); border-bottom: 3px solid var(--a); padding-bottom: 2px; text-wrap: balance; }
+  h2 .no { display: inline-block; background: var(--a); color: #fff; border-radius: 50%; width: 1.6em; line-height: 1.6em; text-align: center; font-size: 19px; margin-right: 4px; }
+  h3 { margin: 0 0 4px; font-size: 20px; color: var(--a); }
+  p { margin: 0 0 8px; }
+  ol, ul { margin: 0 0 8px; padding-left: 1.4em; } li { margin-bottom: 3px; }
+  code { font-family: Consolas, "Courier New", monospace; font-weight: 700; background: #f1f3f5; padding: 0 3px; border-radius: 3px; }
+  pre { font-family: Consolas, Menlo, "Courier New", monospace; font-weight: 700; font-size: 17px; line-height: 1.4; background: #f4f6f9; border-left: 6px solid var(--a); border-radius: 4px; padding: 10px 12px; margin: 4px 0 10px; overflow-x: auto; }
+  pre.out { background: #f3faf4; border-left-color: #1a7f37; color: #14532d; }
+  .q pre { font-size: 16px; padding: 4px 8px; margin: 0 0 6px; }
+  .big { background: #fff6dd; border-left: 5px solid #c79100; padding: 8px 12px; }
+  .star { background: #eef8ee; border-left: 5px solid #1a7f37; padding: 6px 12px; margin-top: 8px; }
+  .rule { background: var(--a2); border-left: 5px solid var(--a); padding: 8px 12px; }
+  .ok { color: #1a7f37; } .bad { color: #b42318; }
+  .three { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+  .card { border: 2px solid #d5dae0; border-radius: 10px; padding: 8px 12px; } .card p { margin: 0; font-size: 18px; }
+  .wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; margin: 0 0 10px; font-size: 18px; }
+  td, th { border: 1px solid #c9ced3; padding: 4px 9px; text-align: left; vertical-align: top; }
+  th { background: #eef2f6; }
+  .num td { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  canvas.code { display: block; max-width: 100%; background: #f4f6f9; border-left: 6px solid var(--a); border-radius: 4px; margin: 4px 0 10px; }
+  .shot { display: block; max-width: 760px; width: 100%; height: auto; border: 1px solid #d5dae0; border-radius: 6px; margin: 4px 0 10px; }
+  button { font: inherit; font-size: 17px; padding: 4px 12px; border: 2px solid var(--a); border-radius: 5px; background: var(--a); color: #fff; font-weight: 700; cursor: pointer; }
+  .q button, button.ghost { background: #fff; color: var(--a); }
+  button:disabled { opacity: .55; cursor: default; }
+  button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #f5b400; outline-offset: 1px; }
+  .quiz { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 8px; margin-bottom: 4px; }
+  .q { border: 1px solid #d5dae0; border-radius: 6px; padding: 8px 12px; min-width: 0; }
+  .q p { margin-bottom: 6px; }
+  .ans { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  input { font: 700 19px Consolas, "Courier New", monospace; width: 9em; max-width: 100%; padding: 4px 8px; border: 2px solid #9aa4ae; border-radius: 5px; }
+  select { font: 700 17px "Segoe UI", Arial, sans-serif; padding: 5px 6px; border: 2px solid #9aa4ae; border-radius: 6px; background: #fff; color: #111; max-width: 100%; cursor: pointer; }
+  .q.yes { border-color: #1a7f37; background: #f3faf4; }
+  .q.no { border-color: #b42318; background: #fdf3f2; }
+  .mark { font-weight: 700; }
+  .q.yes .mark { color: #1a7f37; } .q.no .mark { color: #b42318; }
+  .game { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: end; margin-bottom: 10px; }
+  .game label { display: flex; flex-direction: column; font-size: 17px; font-weight: 700; }
+  .bugs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+  .bug { border: 2px dashed #9aa4ae; border-radius: 8px; padding: 4px 12px; font-weight: 700; color: #666; }
+  .bug.on { border-style: solid; border-color: #1a7f37; background: #f3faf4; color: #1a7f37; }
+  .gm { font-weight: 700; min-height: 1.4em; }
+  .score { position: sticky; bottom: 0; background: #fff; border-top: 3px solid var(--a); padding: 6px 0; font-weight: 700; font-size: 21px; margin-top: 14px; }
+  @media (max-width: 600px) { .sheet { padding: 10px 14px; margin: 0; } h1 { font-size: 25px; } }
+
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 10px; margin-bottom: 10px; }
+  .layers { display: grid; gap: 6px; max-width: 760px; margin: 6px 0 12px; }
+  .layers div { border: 2px solid #9aa4ae; border-radius: 10px; padding: 8px 14px; text-align: center; font-weight: 700; }
+  .layers small { display: block; font-weight: 400; font-size: 16px; }
+  .layers .os { border-color: var(--a); background: var(--a2); border-width: 3px; }
+  .layers .arr { border: 0; padding: 0; color: #666; font-size: 18px; line-height: 1; }
+  .rep { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 8px; }
+  .rep label { display: block; font-weight: 700; font-size: 17px; }
+  .rep input { width: 100%; font-family: "Segoe UI", Arial, sans-serif; font-size: 18px; }
+  #rsum { border: 3px solid #1a7f37; background: #f3faf4; border-radius: 10px; padding: 10px 14px; font-weight: 700; margin-top: 8px; }
+  kbd { font: 700 16px Consolas, monospace; border: 2px solid #9aa4ae; border-bottom-width: 3px; border-radius: 5px; padding: 0 5px; background: #fff; }
+  .steps { counter-reset: s; list-style: none; padding-left: 0; }
+  .steps > li { counter-increment: s; position: relative; padding-left: 2.2em; margin-bottom: 8px; }
+  .steps > li::before { content: counter(s); position: absolute; left: 0; top: 0; background: var(--a); color: #fff; border-radius: 50%; width: 1.6em; line-height: 1.6em; text-align: center; font-weight: 700; font-size: 16px; }
+  .gseq { font: 700 17px Consolas, monospace; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <h1>Покажи свою гру: презентація і звіт <span>· 6-А, 6-Б · 14.12</span></h1>
+
+<style>
+  body { font-size: 20px; line-height: 1.5; }
+  .story { background: #fffdf5; border: 2px solid #e8dfc4; border-radius: 10px; padding: 12px 18px; margin-bottom: 10px; max-width: 46em; } .story p:last-child { margin: 0; }
+  .panel { border: 2px solid var(--a); border-radius: 10px; padding: 12px 14px; margin: 10px 0; }
+  .sl { display: block; width: 100%; height: auto; }
+  .slides { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 12px; margin-bottom: 10px; }
+  .viewer { max-width: 560px; margin: 6px 0 12px; } .vbar { display: flex; gap: 12px; align-items: center; justify-content: center; margin-top: 6px; font-weight: 700; }
+  .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 12px; margin-bottom: 10px; } .shot6 { display: block; width: 100%; height: auto; }
+  .ed { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 14px; align-items: start; }
+  .ed label { display: block; font-weight: 700; margin-bottom: 6px; } .ed select { width: 100%; margin-top: 2px; }
+  #ev { font-weight: 700; border-radius: 10px; padding: 8px 12px; margin-top: 8px; } #ev.good { background: #f3faf4; border: 2px solid #1a7f37; } #ev.bad { background: #fdf3f2; border: 2px solid #b42318; }
+  .speech { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 12px; margin-bottom: 10px; }
+  .speech div { border: 2px solid #d5dae0; border-radius: 12px; padding: 10px 14px; } .speech b.who { display: block; font-size: 22px; }
+  .rep6 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 8px 14px; }
+  .rep6 label { display: block; font-weight: 700; font-size: 18px; } .rep6 input { width: 100%; font-family: "Segoe UI", Arial, sans-serif; font-size: 18px; font-weight: 400; }
+  .outbox { border: 3px solid #1a7f37; background: #f3faf4; border-radius: 10px; padding: 10px 14px; margin: 10px 0 6px; white-space: pre-line; overflow-wrap: anywhere; }
+  .sample { border: 2px dashed #9aa4ae; border-radius: 10px; padding: 10px 14px; margin-bottom: 10px; max-width: 46em; }
+</style>
+<div class="story"><p>Твоя гра вже працює: герой бігає, очки рахуються. Але про гру ще ніхто не знає! Сьогодні ти навчишся <b>показувати</b> свою роботу: зробиш план презентації, побачиш, які слайди хороші, а які ні, і складеш короткий звіт.</p>
+<p>Читай уважно: відповіді на всі питання є в тексті на цій сторінці.</p></div>
+
+  <section><h2><span class="no">1</span> Слова, які знадобляться</h2>
+<div class="wrap"><table><tr><th>Слово</th><th>Що означає</th></tr>
+<tr><td><b>Презентація</b></td><td>показ своєї роботи іншим людям: ти розповідаєш, а на екрані — слайди</td></tr>
+<tr><td><b>Слайд</b></td><td>одна сторінка презентації, як одна картка</td></tr>
+<tr><td><b>Заголовок</b></td><td>великий напис угорі слайда; каже, про що цей слайд</td></tr>
+<tr><td><b>Знімок екрана</b> (скриншот)</td><td>картинка того, що зараз видно на екрані</td></tr>
+<tr><td><b>Слухачі</b></td><td>ті, хто дивиться і слухає твій виступ: клас, учитель</td></tr>
+<tr><td><b>Звіт</b></td><td>короткий текст про твою роботу: що зробив, що було важко, що покращиш</td></tr>
+</table></div>
+<p class="rule">Презентацію <b>слухають</b> один раз, поки ти говориш. Звіт <b>читають</b> — його можна відкрити й прочитати будь-коли пізніше.</p>
+<div class="quiz"><div class="q" data-k="0"></div><div class="q" data-k="1"></div><div class="q" data-k="2"></div><div class="q" data-k="3"></div></div>
+  </section>
+
+  <section><h2><span class="no">2</span> План презентації: 5 слайдів</h2>
+<p>Добра презентація гри має <b>5 слайдів</b>. Порядок завжди такий: спочатку — що це за гра, потім — як у неї грати, далі — як вона зроблена, а наприкінці — що було важко.</p>
+<div class="wrap"><table><tr><th>№</th><th>Слайд</th><th>Що на ньому</th></tr><tr><td>1</td><td><b>Назва гри і автор</b></td><td>як називається гра, хто її зробив, у якій програмі</td></tr><tr><td>2</td><td><b>Герой і мета</b></td><td>ким граємо і що треба робити</td></tr><tr><td>3</td><td><b>Правила гри</b></td><td>за що очки, коли перемога, коли програш</td></tr><tr><td>4</td><td><b>Як я зробив гру</b></td><td>які спрайти, змінні і блоки є в грі</td></tr><tr><td>5</td><td><b>Що було важко і що покращу</b></td><td>що не виходило, що хочу додати; «Дякую за увагу!»</td></tr></table></div>
+<h3>Переглянь зразок</h3>
+<p>Ось презентація гри «Лови яблука». Гортай кнопками «Далі» і «Назад».</p>
+<div class="viewer"><div id="vs"><div class="vslide"><svg class="sl" viewBox="0 0 320 180" role="img" aria-label="Слайд 1" font-family="Segoe UI, Arial, sans-serif"><rect x="1" y="1" width="318" height="178" rx="6" fill="#ffffff" stroke="#6b7280" stroke-width="2"/><text x="160" y="34" font-size="28" font-weight="700" fill="#1e3a8a" text-anchor="middle">Лови яблука</text><text x="24" y="74" font-size="16" fill="#111">Гра у Scratch</text><text x="24" y="97" font-size="16" fill="#111">Автор: учень 6 класу</text><g transform="translate(240 120) scale(1.6)"><ellipse cx="0" cy="14" rx="16" ry="13" fill="#f59e0b"/><path d="M-14 -8 L-12 -24 L-3 -13 Z M14 -8 L12 -24 L3 -13 Z" fill="#f59e0b"/><circle cx="0" cy="-4" r="13" fill="#f59e0b"/><circle cx="-5" cy="-6" r="3" fill="#fff"/><circle cx="5" cy="-6" r="3" fill="#fff"/><circle cx="-5" cy="-6" r="1.5" fill="#111"/><circle cx="5" cy="-6" r="1.5" fill="#111"/><path d="M-3 1 Q0 4 3 1" stroke="#111" stroke-width="1.5" fill="none"/></g><g transform="translate(282 70) scale(1.4)"><circle r="9" fill="#dc2626"/><path d="M0 -9 L1 -14" stroke="#713f12" stroke-width="2"/><path d="M1 -12 Q7 -16 9 -11 Q4 -9 1 -12 Z" fill="#16a34a"/></g></svg></div><div class="vslide" hidden><svg class="sl" viewBox="0 0 320 180" role="img" aria-label="Слайд 2" font-family="Segoe UI, Arial, sans-serif"><rect x="1" y="1" width="318" height="178" rx="6" fill="#ffffff" stroke="#6b7280" stroke-width="2"/><text x="160" y="34" font-size="22" font-weight="700" fill="#1e3a8a" text-anchor="middle">Герой і мета</text><text x="18" y="70" font-size="15" fill="#111">Герой — кіт</text><text x="18" y="92" font-size="15" fill="#111">Мета — ловити яблука,</text><text x="18" y="114" font-size="15" fill="#111">які падають згори</text><g transform="translate(260 128) scale(1.4)"><ellipse cx="0" cy="14" rx="16" ry="13" fill="#f59e0b"/><path d="M-14 -8 L-12 -24 L-3 -13 Z M14 -8 L12 -24 L3 -13 Z" fill="#f59e0b"/><circle cx="0" cy="-4" r="13" fill="#f59e0b"/><circle cx="-5" cy="-6" r="3" fill="#fff"/><circle cx="5" cy="-6" r="3" fill="#fff"/><circle cx="-5" cy="-6" r="1.5" fill="#111"/><circle cx="5" cy="-6" r="1.5" fill="#111"/><path d="M-3 1 Q0 4 3 1" stroke="#111" stroke-width="1.5" fill="none"/></g><g transform="translate(258 72) scale(1.3)"><circle r="9" fill="#dc2626"/><path d="M0 -9 L1 -14" stroke="#713f12" stroke-width="2"/><path d="M1 -12 Q7 -16 9 -11 Q4 -9 1 -12 Z" fill="#16a34a"/></g></svg></div><div class="vslide" hidden><svg class="sl" viewBox="0 0 320 180" role="img" aria-label="Слайд 3" font-family="Segoe UI, Arial, sans-serif"><rect x="1" y="1" width="318" height="178" rx="6" fill="#ffffff" stroke="#6b7280" stroke-width="2"/><text x="160" y="34" font-size="22" font-weight="700" fill="#1e3a8a" text-anchor="middle">Правила</text><text x="18" y="70" font-size="15" fill="#111">+1 очко за яблуко</text><text x="18" y="92" font-size="15" fill="#111">10 очок — перемога</text><text x="18" y="114" font-size="15" fill="#111">3 удари м'ячем — програш</text><g transform="translate(275 140) scale(1.5)"><circle r="9" fill="#2563eb"/><path d="M-9 0 Q0 -6 9 0 M-6 6 Q0 1 6 6" stroke="#fff" stroke-width="1.6" fill="none"/></g></svg></div><div class="vslide" hidden><svg class="sl" viewBox="0 0 320 180" role="img" aria-label="Слайд 4" font-family="Segoe UI, Arial, sans-serif"><rect x="1" y="1" width="318" height="178" rx="6" fill="#ffffff" stroke="#6b7280" stroke-width="2"/><text x="160" y="34" font-size="22" font-weight="700" fill="#1e3a8a" text-anchor="middle">Як я зробив гру</text><text x="18" y="70" font-size="15" fill="#111">3 спрайти: кіт, яблуко, м'яч</text><text x="18" y="92" font-size="15" fill="#111">2 змінні: Рахунок і Життя</text><text x="18" y="114" font-size="15" fill="#111">Блоки «завжди» і «якщо»</text><rect x="200" y="132" width="96" height="22" rx="4" fill="#f59e0b"/><text x="208" y="148" font-size="13" fill="#fff" font-weight="700">завжди</text></svg></div><div class="vslide" hidden><svg class="sl" viewBox="0 0 320 180" role="img" aria-label="Слайд 5" font-family="Segoe UI, Arial, sans-serif"><rect x="1" y="1" width="318" height="178" rx="6" fill="#ffffff" stroke="#6b7280" stroke-width="2"/><text x="160" y="34" font-size="22" font-weight="700" fill="#1e3a8a" text-anchor="middle">Що було важко</text><text x="18" y="70" font-size="15" fill="#111">Важко: яблуко падало лише раз</text><text x="18" y="92" font-size="15" fill="#111">Покращу: додам другий рівень</text><text x="18" y="114" font-size="15" fill="#111">Дякую за увагу!</text></svg></div></div><div class="vbar"><button id="vp" class="ghost">◀ Назад</button><span id="vn" aria-live="polite">Слайд 1 з 5</span><button id="vx">Далі ▶</button></div></div>
+<div class="panel"><p><b>Завдання «Розклади речення».</b> Автор гри говорить ці речення під час виступу. На якому слайді має бути кожне речення? Подивись у таблицю вище і вибери номер слайда.</p>
+<div class="quiz"><div class="q" data-k="4"></div><div class="q" data-k="5"></div><div class="q" data-k="6"></div><div class="q" data-k="7"></div><div class="q" data-k="8"></div><div class="q" data-k="9"></div><div class="q" data-k="10"></div><div class="q" data-k="11"></div></div></div>
+  </section>
+
+  <section><h2><span class="no">3</span> Гарний слайд: 4 правила</h2>
+<ol>
+<li><b>Є заголовок.</b> Великий напис угорі каже, про що слайд.</li>
+<li><b>Мало тексту.</b> Не більше 3 коротких рядків. Решту ти скажеш словами.</li>
+<li><b>Текст добре видно.</b> Темний текст на світлому тлі або світлий на темному. Добре видно: чорний на білому, білий або жовтий на темно-синьому, чорний на жовтому. Погано видно: жовтий на білому, світло-сірий на білому, білий на жовтому.</li>
+<li><b>Картинка — про твою гру.</b> Найкраще — герой гри або знімок екрана з гри.</li>
+</ol>
+<p>Подивись на 5 слайдів. У чотирьох порушено одне правило. Один слайд зроблено добре.</p>
+<div class="slides"><svg class="sl" viewBox="0 0 320 214" role="img" aria-label="Слайд А" font-family="Segoe UI, Arial, sans-serif"><rect x="1" y="1" width="318" height="178" rx="6" fill="#ffffff" stroke="#6b7280" stroke-width="2"/><text x="160" y="34" font-size="22" font-weight="700" fill="#1e3a8a" text-anchor="middle">Про мою гру</text><text x="12" y="58" font-size="10" fill="#111">Моя гра дуже цікава, у ній є кіт, який бігає внизу</text><text x="12" y="74" font-size="10" fill="#111">екрана, і яблука, які падають згори, і ще м'яч, який</text><text x="12" y="90" font-size="10" fill="#111">теж падає, і треба ловити яблука, а м'яч оминати, і</text><text x="12" y="106" font-size="10" fill="#111">за кожне яблуко дають очко, а коли м'яч торкнеться</text><text x="12" y="122" font-size="10" fill="#111">кота, то відніметься життя, а коли життів не лишиться,</text><text x="12" y="138" font-size="10" fill="#111">то гра закінчиться, а якщо набрати 10 очок, то</text><text x="12" y="154" font-size="10" fill="#111">буде перемога, і ще я хотів додати музику, але не встиг.</text><text x="10" y="208" font-size="15" font-weight="700" fill="#111">Слайд А</text></svg><svg class="sl" viewBox="0 0 320 214" role="img" aria-label="Слайд Б" font-family="Segoe UI, Arial, sans-serif"><rect x="1" y="1" width="318" height="178" rx="6" fill="#ffffff" stroke="#6b7280" stroke-width="2"/><text x="160" y="34" font-size="22" font-weight="700" fill="#fde047" text-anchor="middle">Правила</text><text x="18" y="74" font-size="17" fill="#fde047">+1 очко за яблуко</text><text x="18" y="98" font-size="17" fill="#fde047">10 очок — перемога</text><text x="10" y="208" font-size="15" font-weight="700" fill="#111">Слайд Б</text></svg><svg class="sl" viewBox="0 0 320 214" role="img" aria-label="Слайд В" font-family="Segoe UI, Arial, sans-serif"><rect x="1" y="1" width="318" height="178" rx="6" fill="#ffffff" stroke="#6b7280" stroke-width="2"/><g transform="translate(110 100) scale(2)"><ellipse cx="0" cy="14" rx="16" ry="13" fill="#f59e0b"/><path d="M-14 -8 L-12 -24 L-3 -13 Z M14 -8 L12 -24 L3 -13 Z" fill="#f59e0b"/><circle cx="0" cy="-4" r="13" fill="#f59e0b"/><circle cx="-5" cy="-6" r="3" fill="#fff"/><circle cx="5" cy="-6" r="3" fill="#fff"/><circle cx="-5" cy="-6" r="1.5" fill="#111"/><circle cx="5" cy="-6" r="1.5" fill="#111"/><path d="M-3 1 Q0 4 3 1" stroke="#111" stroke-width="1.5" fill="none"/></g><g transform="translate(200 70) scale(2)"><circle r="9" fill="#dc2626"/><path d="M0 -9 L1 -14" stroke="#713f12" stroke-width="2"/><path d="M1 -12 Q7 -16 9 -11 Q4 -9 1 -12 Z" fill="#16a34a"/></g><g transform="translate(230 130) scale(1.8)"><circle r="9" fill="#2563eb"/><path d="M-9 0 Q0 -6 9 0 M-6 6 Q0 1 6 6" stroke="#fff" stroke-width="1.6" fill="none"/></g><text x="10" y="208" font-size="15" font-weight="700" fill="#111">Слайд В</text></svg><svg class="sl" viewBox="0 0 320 214" role="img" aria-label="Слайд Г" font-family="Segoe UI, Arial, sans-serif"><rect x="1" y="1" width="318" height="178" rx="6" fill="#ffffff" stroke="#6b7280" stroke-width="2"/><text x="160" y="34" font-size="22" font-weight="700" fill="#1e3a8a" text-anchor="middle">Мій герой — кіт</text><g transform="translate(160 115)"><path d="M-36 6 L-30 -8 L-14 -10 L-4 -22 L18 -22 L28 -10 L38 -8 L40 6 Z" fill="#dc2626"/><path d="M-1 -19 L16 -19 L23 -11 L-8 -11 Z" fill="#bfdbfe"/><circle cx="-20" cy="7" r="8" fill="#111"/><circle cx="24" cy="7" r="8" fill="#111"/><circle cx="-20" cy="7" r="3" fill="#9ca3af"/><circle cx="24" cy="7" r="3" fill="#9ca3af"/></g><text x="10" y="208" font-size="15" font-weight="700" fill="#111">Слайд Г</text></svg><svg class="sl" viewBox="0 0 320 214" role="img" aria-label="Слайд Д" font-family="Segoe UI, Arial, sans-serif"><rect x="1" y="1" width="318" height="178" rx="6" fill="#1e3a8a" stroke="#6b7280" stroke-width="2"/><text x="160" y="34" font-size="22" font-weight="700" fill="#fde047" text-anchor="middle">Мій герой — кіт</text><text x="18" y="72" font-size="17" fill="#ffffff">Він ловить яблука</text><g transform="translate(250 128) scale(1.4)"><ellipse cx="0" cy="14" rx="16" ry="13" fill="#f59e0b"/><path d="M-14 -8 L-12 -24 L-3 -13 Z M14 -8 L12 -24 L3 -13 Z" fill="#f59e0b"/><circle cx="0" cy="-4" r="13" fill="#f59e0b"/><circle cx="-5" cy="-6" r="3" fill="#fff"/><circle cx="5" cy="-6" r="3" fill="#fff"/><circle cx="-5" cy="-6" r="1.5" fill="#111"/><circle cx="5" cy="-6" r="1.5" fill="#111"/><path d="M-3 1 Q0 4 3 1" stroke="#111" stroke-width="1.5" fill="none"/></g><g transform="translate(250 70) scale(1.3)"><circle r="9" fill="#dc2626"/><path d="M0 -9 L1 -14" stroke="#713f12" stroke-width="2"/><path d="M1 -12 Q7 -16 9 -11 Q4 -9 1 -12 Z" fill="#16a34a"/></g><text x="10" y="208" font-size="15" font-weight="700" fill="#111">Слайд Д</text></svg></div>
+<div class="quiz"><div class="q" data-k="12"></div><div class="q" data-k="13"></div><div class="q" data-k="14"></div><div class="q" data-k="15"></div><div class="q" data-k="16"></div></div>
+<div class="panel"><p><b>Майстерня слайда.</b> Зроби свій слайд. Міняй тло, колір тексту, розмір, текст і картинку. Під слайдом програма скаже, чи всі 4 правила виконано.</p>
+<div class="ed"><div>
+<label>Тло <select id="eb"><option value="#ffffff">білий</option><option value="#1e3a8a">темно-синій</option><option value="#fde047">жовтий</option></select></label>
+<label>Колір тексту <select id="ec"><option value="#fde047">жовтий</option><option value="#111111">чорний</option><option value="#ffffff">білий</option><option value="#d1d5db">світло-сірий</option></select></label>
+<label>Розмір тексту <select id="es"><option value="9">дрібний</option><option value="16" selected>середній</option><option value="20">великий</option></select></label>
+<label>Заголовок <select id="et"><option value="Мій герой">«Мій герой»</option><option value="">без заголовка</option></select></label>
+<label>Текст <select id="ex"><option value="0">2 короткі рядки</option><option value="1">7 довгих рядків</option></select></label>
+<label>Картинка <select id="ep"><option value="cat">кіт з гри</option><option value="car">машина</option></select></label>
+</div><div><svg class="sl" id="esl" viewBox="0 0 320 180" role="img" aria-label="Твій слайд" font-family="Segoe UI, Arial, sans-serif"></svg><p id="ev" aria-live="polite"></p></div></div></div>
+<div class="quiz"><div class="q" data-k="17"></div><div class="q" data-k="18"></div><div class="q" data-k="19"></div></div>
+  </section>
+
+  <section><h2><span class="no">4</span> Знімок екрана</h2>
+<p>Найкраща картинка для презентації гри — <b>знімок екрана</b> прямо з гри. У Windows його роблять клавішами <kbd>Win</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd>: потім мишкою виділяєш потрібну частину екрана.</p>
+<p class="rule">Гарний знімок зроблено <b>під час гри</b>. На ньому видно все одразу: героя, предмети і рахунок. Він чіткий і не обрізаний.</p>
+<div class="shots"><svg class="shot6" viewBox="0 0 240 206" role="img" aria-label="Знімок 1" font-family="Segoe UI, Arial, sans-serif"><rect x="1" y="1" width="238" height="178" fill="#fff" stroke="#6b7280" stroke-width="2"/><rect x="2" y="2" width="236" height="176" fill="#bae6fd"/><rect x="2" y="150" width="236" height="28" fill="#86efac"/><g transform="translate(120 140) scale(1)"><ellipse cx="0" cy="14" rx="16" ry="13" fill="#f59e0b"/><path d="M-14 -8 L-12 -24 L-3 -13 Z M14 -8 L12 -24 L3 -13 Z" fill="#f59e0b"/><circle cx="0" cy="-4" r="13" fill="#f59e0b"/><circle cx="-5" cy="-6" r="3" fill="#fff"/><circle cx="5" cy="-6" r="3" fill="#fff"/><circle cx="-5" cy="-6" r="1.5" fill="#111"/><circle cx="5" cy="-6" r="1.5" fill="#111"/><path d="M-3 1 Q0 4 3 1" stroke="#111" stroke-width="1.5" fill="none"/></g><g transform="translate(60 60) scale(1)"><circle r="9" fill="#dc2626"/><path d="M0 -9 L1 -14" stroke="#713f12" stroke-width="2"/><path d="M1 -12 Q7 -16 9 -11 Q4 -9 1 -12 Z" fill="#16a34a"/></g><g transform="translate(180 95) scale(1)"><circle r="9" fill="#dc2626"/><path d="M0 -9 L1 -14" stroke="#713f12" stroke-width="2"/><path d="M1 -12 Q7 -16 9 -11 Q4 -9 1 -12 Z" fill="#16a34a"/></g><g transform="translate(150 40) scale(1)"><circle r="9" fill="#2563eb"/><path d="M-9 0 Q0 -6 9 0 M-6 6 Q0 1 6 6" stroke="#fff" stroke-width="1.6" fill="none"/></g><g transform="translate(6 6)"><rect width="94" height="20" rx="4" fill="#e5e7eb" stroke="#9ca3af"/><text x="6" y="14" font-size="11" fill="#111">Рахунок</text><rect x="68" y="3" width="22" height="14" rx="7" fill="#f97316"/><text x="79" y="14" font-size="11" fill="#fff" text-anchor="middle" font-weight="700">7</text></g><g transform="translate(6 30)"><rect width="78" height="20" rx="4" fill="#e5e7eb" stroke="#9ca3af"/><text x="6" y="14" font-size="11" fill="#111">Життя</text><rect x="52" y="3" width="22" height="14" rx="7" fill="#f97316"/><text x="63" y="14" font-size="11" fill="#fff" text-anchor="middle" font-weight="700">2</text></g><text x="8" y="200" font-size="15" font-weight="700" fill="#111">Знімок 1</text></svg><svg class="shot6" viewBox="0 0 240 206" role="img" aria-label="Знімок 2" font-family="Segoe UI, Arial, sans-serif"><rect x="1" y="1" width="238" height="178" fill="#fff" stroke="#6b7280" stroke-width="2"/><g transform="translate(120 140) scale(1)"><ellipse cx="0" cy="14" rx="16" ry="13" fill="#f59e0b"/><path d="M-14 -8 L-12 -24 L-3 -13 Z M14 -8 L12 -24 L3 -13 Z" fill="#f59e0b"/><circle cx="0" cy="-4" r="13" fill="#f59e0b"/><circle cx="-5" cy="-6" r="3" fill="#fff"/><circle cx="5" cy="-6" r="3" fill="#fff"/><circle cx="-5" cy="-6" r="1.5" fill="#111"/><circle cx="5" cy="-6" r="1.5" fill="#111"/><path d="M-3 1 Q0 4 3 1" stroke="#111" stroke-width="1.5" fill="none"/></g><g transform="translate(6 6)"><rect width="94" height="20" rx="4" fill="#e5e7eb" stroke="#9ca3af"/><text x="6" y="14" font-size="11" fill="#111">Рахунок</text><rect x="68" y="3" width="22" height="14" rx="7" fill="#f97316"/><text x="79" y="14" font-size="11" fill="#fff" text-anchor="middle" font-weight="700">0</text></g><g transform="translate(6 30)"><rect width="78" height="20" rx="4" fill="#e5e7eb" stroke="#9ca3af"/><text x="6" y="14" font-size="11" fill="#111">Життя</text><rect x="52" y="3" width="22" height="14" rx="7" fill="#f97316"/><text x="63" y="14" font-size="11" fill="#fff" text-anchor="middle" font-weight="700">3</text></g><text x="8" y="200" font-size="15" font-weight="700" fill="#111">Знімок 2</text></svg><svg class="shot6" viewBox="0 0 240 206" role="img" aria-label="Знімок 3" font-family="Segoe UI, Arial, sans-serif"><defs><filter id="bl"><feGaussianBlur stdDeviation="2.5"/></filter><clipPath id="cp"><rect x="2" y="2" width="130" height="80"/></clipPath></defs><rect x="1" y="1" width="238" height="178" fill="#fff" stroke="#6b7280" stroke-width="2"/><g filter="url(#bl)" clip-path="url(#cp)"><rect x="2" y="2" width="236" height="176" fill="#bae6fd"/><rect x="2" y="150" width="236" height="28" fill="#86efac"/><g transform="translate(120 140) scale(1)"><ellipse cx="0" cy="14" rx="16" ry="13" fill="#f59e0b"/><path d="M-14 -8 L-12 -24 L-3 -13 Z M14 -8 L12 -24 L3 -13 Z" fill="#f59e0b"/><circle cx="0" cy="-4" r="13" fill="#f59e0b"/><circle cx="-5" cy="-6" r="3" fill="#fff"/><circle cx="5" cy="-6" r="3" fill="#fff"/><circle cx="-5" cy="-6" r="1.5" fill="#111"/><circle cx="5" cy="-6" r="1.5" fill="#111"/><path d="M-3 1 Q0 4 3 1" stroke="#111" stroke-width="1.5" fill="none"/></g><g transform="translate(60 60) scale(1)"><circle r="9" fill="#dc2626"/><path d="M0 -9 L1 -14" stroke="#713f12" stroke-width="2"/><path d="M1 -12 Q7 -16 9 -11 Q4 -9 1 -12 Z" fill="#16a34a"/></g><g transform="translate(180 95) scale(1)"><circle r="9" fill="#dc2626"/><path d="M0 -9 L1 -14" stroke="#713f12" stroke-width="2"/><path d="M1 -12 Q7 -16 9 -11 Q4 -9 1 -12 Z" fill="#16a34a"/></g><g transform="translate(150 40) scale(1)"><circle r="9" fill="#2563eb"/><path d="M-9 0 Q0 -6 9 0 M-6 6 Q0 1 6 6" stroke="#fff" stroke-width="1.6" fill="none"/></g><g transform="translate(6 6)"><rect width="94" height="20" rx="4" fill="#e5e7eb" stroke="#9ca3af"/><text x="6" y="14" font-size="11" fill="#111">Рахунок</text><rect x="68" y="3" width="22" height="14" rx="7" fill="#f97316"/><text x="79" y="14" font-size="11" fill="#fff" text-anchor="middle" font-weight="700">7</text></g><g transform="translate(6 30)"><rect width="78" height="20" rx="4" fill="#e5e7eb" stroke="#9ca3af"/><text x="6" y="14" font-size="11" fill="#111">Життя</text><rect x="52" y="3" width="22" height="14" rx="7" fill="#f97316"/><text x="63" y="14" font-size="11" fill="#fff" text-anchor="middle" font-weight="700">2</text></g></g><rect x="2" y="2" width="236" height="176" fill="#111" opacity=".35" clip-path="url(#cp)"/><text x="8" y="200" font-size="15" font-weight="700" fill="#111">Знімок 3</text></svg></div>
+<div class="quiz"><div class="q" data-k="20"></div><div class="q" data-k="21"></div><div class="q" data-k="22"></div><div class="q" data-k="23"></div></div>
+  </section>
+
+  <section><h2><span class="no">5</span> Як говорити</h2>
+<ul>
+<li>Почни з <b>назви гри</b>.</li>
+<li>Говори <b>голосно</b> і дивись на <b>слухачів</b>, а не в екран.</li>
+<li><b>Не читай</b> слайд слово в слово: на слайді коротко, а ти розповідаєш більше.</li>
+<li>Виступ триває <b>1–2 хвилини</b>. Наприкінці скажи «Дякую за увагу!».</li>
+<li>Найцікавіше — <b>показати гру</b>: запусти її і зіграй трошки перед класом.</li>
+</ul>
+<p>Два роботи розповідають про свої ігри. Прочитай обидва виступи.</p>
+<div class="speech"><div><b class="who">🤖 Робот Біп</b>«Ну… це гра. Там є кіт. Ну, він там бігає. Ну і все.»</div>
+<div><b class="who">🤖 Робот Боп</b>«Моя гра називається «Зоряний пес». Пес у космосі ловить зірки, а метеорити треба оминати. За кожну зірку — одне очко. 15 очок — перемога, 3 удари метеоритом — програш. Найважче було зробити, щоб метеорити падали в різних місцях. Зараз покажу, як грати! Дякую за увагу!»</div></div>
+<div class="quiz"><div class="q" data-k="24"></div><div class="q" data-k="25"></div><div class="q" data-k="26"></div><div class="q" data-k="27"></div><div class="q" data-k="28"></div></div>
+  </section>
+
+  <section><h2><span class="no">6</span> Звіт про проєкт</h2>
+<p>Звіт — це короткий текст. У ньому <b>5 частин</b>:</p>
+<ol>
+<li><b>Назва і мета</b>: як називається гра і що в ній треба робити.</li>
+<li><b>Що зроблено</b>: які спрайти, змінні і блоки є в грі.</li>
+<li><b>Як я перевіряв</b>: скільки разів грав і що виправив.</li>
+<li><b>Що було важко</b>.</li>
+<li><b>Що покращу</b> наступного разу.</li>
+</ol>
+<p>Ось звіт про гру «Лови яблука». Одну частину в ньому пропущено.</p>
+<div class="sample"><p><b>Звіт про гру «Лови яблука»</b></p>
+<p>Моя гра називається «Лови яблука». Кіт ловить яблука і оминає м'яч.</p>
+<p>У грі 3 спрайти: кіт, яблуко і м'яч. Є 2 змінні: Рахунок і Життя.</p>
+<p>Я зіграв 5 разів. Спершу м'яч падав надто швидко, і я змінив число з −12 на −7.</p>
+<p>Наступного разу я додам музику і другий рівень.</p></div>
+<div class="quiz"><div class="q" data-k="29"></div><div class="q" data-k="30"></div><div class="q" data-k="31"></div><div class="q" data-k="32"></div></div>
+  </section>
+
+  <section><h2><span class="no">7</span> Твоя гра: 3 речення і звіт</h2>
+<p>Заповни поля про <b>свою</b> гру. Нижче сам складеться текст для виступу і звіт. Сіре в полях — лише приклад.</p>
+<div class="rep6">
+<label>Назва гри <input id="r0" placeholder="Лови яблука"></label>
+<label>Герой <input id="r1" placeholder="кіт"></label>
+<label>Що треба робити (мета) <input id="r2" placeholder="ловити яблука"></label>
+<label>Що заважає <input id="r3" placeholder="м'яч"></label>
+<label>Як перемогти <input id="r4" placeholder="набрати 10 очок"></label>
+<label>Які спрайти є в грі <input id="r5" placeholder="кіт, яблуко, м'яч"></label>
+<label>Які змінні є в грі <input id="r6" placeholder="Рахунок і Життя"></label>
+<label>Що було важко <input id="r7" placeholder="зробити, щоб яблуко падало знову"></label>
+<label>Що покращу <input id="r8" placeholder="додам другий рівень"></label>
+</div>
+<h3>3 речення для виступу</h3><div class="outbox" id="o1"></div>
+<h3>Звіт</h3><div class="outbox" id="o2"></div>
+<button id="cp">Копіювати звіт</button> <span id="cpm" aria-live="polite"></span>
+  </section>
+
+  <section><h2><span class="no">8</span> Підсумок</h2>
+<div class="quiz"><div class="q" data-k="33"></div><div class="q" data-k="34"></div><div class="q" data-k="35"></div><div class="q" data-k="36"></div><div class="q" data-k="37"></div><div class="q" data-k="38"></div></div>
+<h3>Домашнє завдання</h3>
+<p>Підготувати 3 речення про свою гру для презентації. Допоможе розділ 7 на цій сторінці.</p>
+  </section>
+
+  <div class="score" id="score" aria-live="polite">Правильно: 0 з 39</div>
+</div>
+<script>
+const QUIZ = [{"q": "Як називається одна сторінка презентації?", "ok": ["JUQxJTgxJUQwJUJCJUQwJUIwJUQwJUI5JUQwJUI0"], "show": "JUQxJTgxJUQwJUJCJUQwJUIwJUQwJUI5JUQwJUI0", "o": ["заголовок", "слайд", "звіт"], "code": ""}, {"q": "Як називається картинка того, що зараз видно на екрані?", "ok": ["JUQwJUI3JUQwJUJEJUQxJTk2JUQwJUJDJUQwJUJFJUQwJUJBJUQwJUI1JUQwJUJBJUQxJTgwJUQwJUIwJUQwJUJEJUQwJUIw"], "show": "JUQwJUI3JUQwJUJEJUQxJTk2JUQwJUJDJUQwJUJFJUQwJUJBJTIwJUQwJUI1JUQwJUJBJUQxJTgwJUQwJUIwJUQwJUJEJUQwJUIw", "o": ["слайд", "знімок екрана", "заголовок"], "code": ""}, {"q": "Що можна відкрити й прочитати пізніше: презентацію-виступ чи звіт?", "ok": ["JUQwJUI3JUQwJUIyJUQxJTk2JUQxJTgy"], "show": "JUQwJUI3JUQwJUIyJUQxJTk2JUQxJTgy", "o": ["презентацію-виступ", "звіт"], "code": ""}, {"q": "Де на слайді стоїть заголовок?", "ok": ["JUQxJTgzJUQwJUIzJUQwJUJFJUQxJTgwJUQxJTk2"], "show": "JUQxJTgzJUQwJUIzJUQwJUJFJUQxJTgwJUQxJTk2", "o": ["угорі", "посередині", "унизу"], "code": ""}, {"q": "«Гра «Лови яблука». Її зробив учень 6 класу.»", "ok": ["JUQxJTgxJUQwJUJCJUQwJUIwJUQwJUI5JUQwJUI0MQ=="], "show": "JUQxJTgxJUQwJUJCJUQwJUIwJUQwJUI5JUQwJUI0JTIwMQ==", "o": ["слайд 1", "слайд 2", "слайд 3", "слайд 4", "слайд 5"], "code": ""}, {"q": "«Кіт має ловити яблука, які падають згори.»", "ok": ["JUQxJTgxJUQwJUJCJUQwJUIwJUQwJUI5JUQwJUI0Mg=="], "show": "JUQxJTgxJUQwJUJCJUQwJUIwJUQwJUI5JUQwJUI0JTIwMg==", "o": ["слайд 1", "слайд 2", "слайд 3", "слайд 4", "слайд 5"], "code": ""}, {"q": "«За кожне яблуко — одне очко.»", "ok": ["JUQxJTgxJUQwJUJCJUQwJUIwJUQwJUI5JUQwJUI0Mw=="], "show": "JUQxJTgxJUQwJUJCJUQwJUIwJUQwJUI5JUQwJUI0JTIwMw==", "o": ["слайд 1", "слайд 2", "слайд 3", "слайд 4", "слайд 5"], "code": ""}, {"q": "«Я зробив дві змінні: Рахунок і Життя.»", "ok": ["JUQxJTgxJUQwJUJCJUQwJUIwJUQwJUI5JUQwJUI0NA=="], "show": "JUQxJTgxJUQwJUJCJUQwJUIwJUQwJUI5JUQwJUI0JTIwNA==", "o": ["слайд 1", "слайд 2", "слайд 3", "слайд 4", "слайд 5"], "code": ""}, {"q": "«Наступного разу я додам другий рівень.»", "ok": ["JUQxJTgxJUQwJUJCJUQwJUIwJUQwJUI5JUQwJUI0NQ=="], "show": "JUQxJTgxJUQwJUJCJUQwJUIwJUQwJUI5JUQwJUI0JTIwNQ==", "o": ["слайд 1", "слайд 2", "слайд 3", "слайд 4", "слайд 5"], "code": ""}, {"q": "«Коли м'яч торкнеться кота 3 рази — програш.»", "ok": ["JUQxJTgxJUQwJUJCJUQwJUIwJUQwJUI5JUQwJUI0Mw=="], "show": "JUQxJTgxJUQwJUJCJUQwJUIwJUQwJUI5JUQwJUI0JTIwMw==", "o": ["слайд 1", "слайд 2", "слайд 3", "слайд 4", "слайд 5"], "code": ""}, {"q": "«Я використав блок «завжди».»", "ok": ["JUQxJTgxJUQwJUJCJUQwJUIwJUQwJUI5JUQwJUI0NA=="], "show": "JUQxJTgxJUQwJUJCJUQwJUIwJUQwJUI5JUQwJUI0JTIwNA==", "o": ["слайд 1", "слайд 2", "слайд 3", "слайд 4", "слайд 5"], "code": ""}, {"q": "«Найважче було зробити, щоб яблуко падало знову.»", "ok": ["JUQxJTgxJUQwJUJCJUQwJUIwJUQwJUI5JUQwJUI0NQ=="], "show": "JUQxJTgxJUQwJUJCJUQwJUIwJUQwJUI5JUQwJUI0JTIwNQ==", "o": ["слайд 1", "слайд 2", "слайд 3", "слайд 4", "слайд 5"], "code": ""}, {"q": "Що не так зі слайдом А?", "ok": ["JUQwJUI3JUQwJUIwJUQwJUIxJUQwJUIwJUQwJUIzJUQwJUIwJUQxJTgyJUQwJUJFJUQxJTgyJUQwJUI1JUQwJUJBJUQxJTgxJUQxJTgyJUQxJTgz"], "show": "JUQwJUI3JUQwJUIwJUQwJUIxJUQwJUIwJUQwJUIzJUQwJUIwJUQxJTgyJUQwJUJFJTIwJUQxJTgyJUQwJUI1JUQwJUJBJUQxJTgxJUQxJTgyJUQxJTgz", "o": ["забагато тексту", "текст погано видно", "немає заголовка", "картинка не про гру", "усе добре"], "code": ""}, {"q": "Що не так зі слайдом Б?", "ok": ["JUQxJTgyJUQwJUI1JUQwJUJBJUQxJTgxJUQxJTgyJUQwJUJGJUQwJUJFJUQwJUIzJUQwJUIwJUQwJUJEJUQwJUJFJUQwJUIyJUQwJUI4JUQwJUI0JUQwJUJEJUQwJUJF"], "show": "JUQxJTgyJUQwJUI1JUQwJUJBJUQxJTgxJUQxJTgyJTIwJUQwJUJGJUQwJUJFJUQwJUIzJUQwJUIwJUQwJUJEJUQwJUJFJTIwJUQwJUIyJUQwJUI4JUQwJUI0JUQwJUJEJUQwJUJF", "o": ["забагато тексту", "текст погано видно", "немає заголовка", "картинка не про гру", "усе добре"], "code": ""}, {"q": "Що не так зі слайдом В?", "ok": ["JUQwJUJEJUQwJUI1JUQwJUJDJUQwJUIwJUQxJTk0JUQwJUI3JUQwJUIwJUQwJUIzJUQwJUJFJUQwJUJCJUQwJUJFJUQwJUIyJUQwJUJBJUQwJUIw"], "show": "JUQwJUJEJUQwJUI1JUQwJUJDJUQwJUIwJUQxJTk0JTIwJUQwJUI3JUQwJUIwJUQwJUIzJUQwJUJFJUQwJUJCJUQwJUJFJUQwJUIyJUQwJUJBJUQwJUIw", "o": ["забагато тексту", "текст погано видно", "немає заголовка", "картинка не про гру", "усе добре"], "code": ""}, {"q": "Що не так зі слайдом Г?", "ok": ["JUQwJUJBJUQwJUIwJUQxJTgwJUQxJTgyJUQwJUI4JUQwJUJEJUQwJUJBJUQwJUIwJUQwJUJEJUQwJUI1JUQwJUJGJUQxJTgwJUQwJUJFJUQwJUIzJUQxJTgwJUQxJTgz"], "show": "JUQwJUJBJUQwJUIwJUQxJTgwJUQxJTgyJUQwJUI4JUQwJUJEJUQwJUJBJUQwJUIwJTIwJUQwJUJEJUQwJUI1JTIwJUQwJUJGJUQxJTgwJUQwJUJFJTIwJUQwJUIzJUQxJTgwJUQxJTgz", "o": ["забагато тексту", "текст погано видно", "немає заголовка", "картинка не про гру", "усе добре"], "code": ""}, {"q": "Що не так зі слайдом Д?", "ok": ["JUQxJTgzJUQxJTgxJUQwJUI1JUQwJUI0JUQwJUJFJUQwJUIxJUQxJTgwJUQwJUI1"], "show": "JUQxJTgzJUQxJTgxJUQwJUI1JTIwJUQwJUI0JUQwJUJFJUQwJUIxJUQxJTgwJUQwJUI1", "o": ["забагато тексту", "текст погано видно", "немає заголовка", "картинка не про гру", "усе добре"], "code": ""}, {"q": "Який колір тексту погано видно на білому тлі?", "ok": ["JUQwJUI2JUQwJUJFJUQwJUIyJUQxJTgyJUQwJUI4JUQwJUI5"], "show": "JUQwJUI2JUQwJUJFJUQwJUIyJUQxJTgyJUQwJUI4JUQwJUI5", "o": ["чорний", "темно-синій", "жовтий"], "code": ""}, {"q": "Скільки коротких рядків тексту, найбільше, має бути на слайді? Введи число.", "ok": ["Mw=="], "show": "Mw==", "o": null, "code": ""}, {"q": "На слайді написано: «Кіт ловить яблука і тікає від м'яча». Скільки тут слів? Введи число.", "ok": ["Nw=="], "show": "Nw==", "o": null, "code": ""}, {"q": "Який знімок найкраще покаже гру на слайді? Введи номер знімка.", "ok": ["MQ=="], "show": "MQ==", "o": null, "code": ""}, {"q": "На знімку 1 видно змінну Рахунок. Яке в ній число? Введи число.", "ok": ["Nw=="], "show": "Nw==", "o": null, "code": ""}, {"q": "Що не так зі знімком 2?", "ok": ["JUQwJUI3JUQxJTgwJUQwJUJFJUQwJUIxJUQwJUJCJUQwJUI1JUQwJUJEJUQwJUJFJUQwJUI0JUQwJUJFJUQwJUJGJUQwJUJFJUQxJTg3JUQwJUIwJUQxJTgyJUQwJUJBJUQxJTgzJUQwJUIzJUQxJTgwJUQwJUI4"], "show": "JUQwJUI3JUQxJTgwJUQwJUJFJUQwJUIxJUQwJUJCJUQwJUI1JUQwJUJEJUQwJUJFJTIwJUQwJUI0JUQwJUJFJTIwJUQwJUJGJUQwJUJFJUQxJTg3JUQwJUIwJUQxJTgyJUQwJUJBJUQxJTgzJTIwJUQwJUIzJUQxJTgwJUQwJUI4", "o": ["він обрізаний", "зроблено до початку гри", "на ньому немає кота"], "code": ""}, {"q": "Що не так зі знімком 3?", "ok": ["JUQwJUJFJUQwJUIxJUQxJTgwJUQxJTk2JUQwJUI3JUQwJUIwJUQwJUJEJUQwJUI4JUQwJUI5JUQxJTk2JUQxJTgwJUQwJUJFJUQwJUI3JUQwJUJDJUQwJUI4JUQxJTgyJUQwJUI4JUQwJUI5"], "show": "JUQwJUJFJUQwJUIxJUQxJTgwJUQxJTk2JUQwJUI3JUQwJUIwJUQwJUJEJUQwJUI4JUQwJUI5JTIwJUQxJTk2JTIwJUQxJTgwJUQwJUJFJUQwJUI3JUQwJUJDJUQwJUI4JUQxJTgyJUQwJUI4JUQwJUI5", "o": ["обрізаний і розмитий", "зроблено до початку гри", "на ньому машина"], "code": ""}, {"q": "Хто з роботів назвав свою гру?", "ok": ["JUQwJUIxJUQwJUJFJUQwJUJG"], "show": "JUQwJTkxJUQwJUJFJUQwJUJG", "o": ["Біп", "Боп", "обидва"], "code": ""}, {"q": "Скільки очок треба для перемоги в грі Бопа? Введи число.", "ok": ["MTU="], "show": "MTU=", "o": null, "code": ""}, {"q": "Що було найважче для Бопа?", "ok": ["JUQxJTg5JUQwJUJFJUQwJUIxJUQwJUJDJUQwJUI1JUQxJTgyJUQwJUI1JUQwJUJFJUQxJTgwJUQwJUI4JUQxJTgyJUQwJUI4JUQwJUJGJUQwJUIwJUQwJUI0JUQwJUIwJUQwJUJCJUQwJUI4JUQwJUIyJUQxJTgwJUQxJTk2JUQwJUI3JUQwJUJEJUQwJUI4JUQxJTg1JUQwJUJDJUQxJTk2JUQxJTgxJUQxJTg2JUQxJThGJUQxJTg1"], "show": "JUQxJTg5JUQwJUJFJUQwJUIxJTIwJUQwJUJDJUQwJUI1JUQxJTgyJUQwJUI1JUQwJUJFJUQxJTgwJUQwJUI4JUQxJTgyJUQwJUI4JTIwJUQwJUJGJUQwJUIwJUQwJUI0JUQwJUIwJUQwJUJCJUQwJUI4JTIwJUQwJUIyJTIwJUQxJTgwJUQxJTk2JUQwJUI3JUQwJUJEJUQwJUI4JUQxJTg1JTIwJUQwJUJDJUQxJTk2JUQxJTgxJUQxJTg2JUQxJThGJUQxJTg1", "o": ["намалювати пса", "щоб метеорити падали в різних місцях", "рахувати очки"], "code": ""}, {"q": "Хто з роботів сказав, що оминати у грі?", "ok": ["JUQwJUIxJUQwJUJFJUQwJUJG"], "show": "JUQwJTkxJUQwJUJFJUQwJUJG", "o": ["Біп", "Боп", "ніхто"], "code": ""}, {"q": "Виступ триває 2 хвилини, тобто 120 секунд. Слайдів — 5. Скільки секунд припадає на один слайд, якщо порівну? Введи число.", "ok": ["MjQ="], "show": "MjQ=", "o": null, "code": ""}, {"q": "Якої частини немає у звіті?", "ok": ["JUQxJTg5JUQwJUJFJUQwJUIxJUQxJTgzJUQwJUJCJUQwJUJFJUQwJUIyJUQwJUIwJUQwJUI2JUQwJUJBJUQwJUJF"], "show": "JUQxJTg5JUQwJUJFJTIwJUQwJUIxJUQxJTgzJUQwJUJCJUQwJUJFJTIwJUQwJUIyJUQwJUIwJUQwJUI2JUQwJUJBJUQwJUJF", "o": ["назва і мета", "що зроблено", "як я перевіряв", "що було важко", "що покращу"], "code": ""}, {"q": "Скільки разів автор зіграв, щоб перевірити гру? Введи число.", "ok": ["NQ=="], "show": "NQ==", "o": null, "code": ""}, {"q": "На яке число автор змінив швидкість м'яча? Введи число.", "ok": ["LTc=", "LTc="], "show": "LTc=", "o": null, "code": ""}, {"q": "Скільки змінних у грі «Лови яблука»? Введи число.", "ok": ["Mg=="], "show": "Mg==", "o": null, "code": ""}, {"q": "Скільки слайдів у плані презентації гри? Введи число.", "ok": ["NQ=="], "show": "NQ==", "o": null, "code": ""}, {"q": "Що треба сказати в самому кінці виступу?", "ok": ["JUQwJUI0JUQxJThGJUQwJUJBJUQxJTgzJUQxJThFJUQwJUI3JUQwJUIwJUQxJTgzJUQwJUIyJUQwJUIwJUQwJUIzJUQxJTgzIQ=="], "show": "JUQwJTk0JUQxJThGJUQwJUJBJUQxJTgzJUQxJThFJTIwJUQwJUI3JUQwJUIwJTIwJUQxJTgzJUQwJUIyJUQwJUIwJUQwJUIzJUQxJTgzIQ==", "o": ["Ну і все.", "Дякую за увагу!", "Кінець слайдів."], "code": ""}, {"q": "Куди треба дивитися під час виступу?", "ok": ["JUQwJUJEJUQwJUIwJUQxJTgxJUQwJUJCJUQxJTgzJUQxJTg1JUQwJUIwJUQxJTg3JUQxJTk2JUQwJUIy"], "show": "JUQwJUJEJUQwJUIwJTIwJUQxJTgxJUQwJUJCJUQxJTgzJUQxJTg1JUQwJUIwJUQxJTg3JUQxJTk2JUQwJUIy", "o": ["в екран", "на слухачів", "у підлогу"], "code": ""}, {"q": "Скільки частин у звіті про проєкт? Введи число.", "ok": ["NQ=="], "show": "NQ==", "o": null, "code": ""}, {"q": "Що найкраще поставити на слайд як картинку?", "ok": ["JUQwJUI3JUQwJUJEJUQxJTk2JUQwJUJDJUQwJUJFJUQwJUJBJUQwJUI1JUQwJUJBJUQxJTgwJUQwJUIwJUQwJUJEJUQwJUIwJUQwJUI3JUQwJUIzJUQxJTgwJUQwJUI4"], "show": "JUQwJUI3JUQwJUJEJUQxJTk2JUQwJUJDJUQwJUJFJUQwJUJBJTIwJUQwJUI1JUQwJUJBJUQxJTgwJUQwJUIwJUQwJUJEJUQwJUIwJTIwJUQwJUI3JTIwJUQwJUIzJUQxJTgwJUQwJUI4", "o": ["будь-яку гарну картинку", "знімок екрана з гри", "лише текст"], "code": ""}, {"q": "Скільки хвилин, найбільше, триває виступ? Введи число.", "ok": ["Mg=="], "show": "Mg==", "o": null, "code": ""}];
+const $ = id => document.getElementById(id);
+const KW = /^(for|in|if|elif|else|while|and|or|import|print|input|int)$/;
+function drawCode(cv) {
+  const lines = JSON.parse(cv.dataset.code).split("\n");
+  const fs = 18, lh = 27, pad = 12, dpr = window.devicePixelRatio || 1;
+  const ctx = cv.getContext("2d");
+  const font = `${fs}px Menlo, Consolas, "DejaVu Sans Mono", monospace`;
+  ctx.font = font;
+  const cw = ctx.measureText("M").width;
+  const W = Math.ceil(pad * 2 + cw * (Math.max(...lines.map(l => l.length)) + 4));
+  const H = pad * 2 + lh * lines.length - 6;
+  cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + "px";
+  ctx.scale(dpr, dpr); ctx.font = font; ctx.textBaseline = "top";
+  lines.forEach((ln, i) => {
+    const y = pad + i * lh;
+    ctx.fillStyle = "#9ca3af"; ctx.fillText(String(i + 1).padStart(2), pad, y);
+    let x = pad + cw * 4;
+    for (const t of ln.match(/"[^"]*"|\w+|\s+|./g) || []) {
+      ctx.fillStyle = t[0] === '"' ? "#15803d" : KW.test(t) ? "#7e22ce" : /^\d+$/.test(t) ? "#c2410c" : "#111";
+      ctx.fillText(t, x, y); x += cw * t.length;
+    }
+  });
+}
+document.querySelectorAll("canvas.code").forEach(drawCode);
+const norm = v => v.toLowerCase().replace(/[\s"'«»]/g, "").replace(/,/g, ".").replace(/−/g, "-");
+const enc = v => btoa(encodeURIComponent(v));
+const dec = v => decodeURIComponent(atob(v));
+const esc = v => v.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+let right = 0;
+document.querySelectorAll(".q[data-k]").forEach(el => {
+  const k = +el.dataset.k, t = QUIZ[k];
+  const field = t.o ? `<select id="a${k}" aria-label="Відповідь ${k + 1}"><option value="">вибери</option>${t.o.map(o => `<option>${esc(o)}</option>`).join("")}</select>`
+    : `<input id="a${k}" autocomplete="off" spellcheck="false" aria-label="Відповідь ${k + 1}">`;
+  el.id = "q" + k;
+  el.innerHTML = `<p><b>${k + 1}.</b> ${t.q}</p>${t.code ? `<pre>${esc(t.code)}</pre>` : ""}<div class="ans">${field}<button data-q="${k}">Перевірити</button><span class="mark" id="m${k}"></span></div>`;
+});
+function check(k) {
+  const box = $("q" + k), f = $("a" + k), t = QUIZ[k];
+  if (box.classList.contains("yes") || box.classList.contains("no")) return;
+  if (!f.value.trim()) { f.focus(); return; }
+  const good = t.ok.includes(enc(norm(f.value)));
+  box.classList.add(good ? "yes" : "no");
+  f.disabled = true;
+  box.querySelector("button").disabled = true;
+  $("m" + k).textContent = good ? "✓ Правильно" : `✗ Правильно: ${dec(t.show)}`;
+  if (good) right++;
+  $("score").textContent = `Правильно: ${right} з ${QUIZ.length}`;
+}
+document.addEventListener("click", e => { const b = e.target.closest("button[data-q]"); if (b) check(+b.dataset.q); });
+document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id && /^a\d+$/.test(e.target.id)) check(+e.target.id.slice(1)); });
+
+{
+  const sl = [...document.querySelectorAll(".vslide")]; let cur = 0;
+  const show = d => { cur = Math.max(0, Math.min(sl.length - 1, cur + d)); sl.forEach((s, i) => s.hidden = i !== cur); $("vn").textContent = `Слайд ${cur + 1} з ${sl.length}`; $("vp").disabled = cur === 0; $("vx").disabled = cur === sl.length - 1; };
+  $("vp").addEventListener("click", () => show(-1)); $("vx").addEventListener("click", () => show(1)); show(0);
+
+  const WALL = ["Моя гра дуже цікава, у ній є кіт, який бігає внизу", "екрана, і яблука, які падають згори, і ще м'яч, який", "теж падає, і треба ловити яблука, а м'яч оминати, і", "за кожне яблуко дають очко, а коли м'яч торкнеться", "кота, то відніметься життя, а коли життів не лишиться,", "то гра закінчиться, а якщо набрати 10 очок, то", "буде перемога, і ще я хотів додати музику, але не встиг."];
+  const lum = h => { const c = [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16) / 255).map(v => v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
+  const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+  const CAT = "<g transform=\"translate(250 128) scale(1.4)\"><ellipse cx=\"0\" cy=\"14\" rx=\"16\" ry=\"13\" fill=\"#f59e0b\"/><path d=\"M-14 -8 L-12 -24 L-3 -13 Z M14 -8 L12 -24 L3 -13 Z\" fill=\"#f59e0b\"/><circle cx=\"0\" cy=\"-4\" r=\"13\" fill=\"#f59e0b\"/><circle cx=\"-5\" cy=\"-6\" r=\"3\" fill=\"#fff\"/><circle cx=\"5\" cy=\"-6\" r=\"3\" fill=\"#fff\"/><circle cx=\"-5\" cy=\"-6\" r=\"1.5\" fill=\"#111\"/><circle cx=\"5\" cy=\"-6\" r=\"1.5\" fill=\"#111\"/><path d=\"M-3 1 Q0 4 3 1\" stroke=\"#111\" stroke-width=\"1.5\" fill=\"none\"/></g><g transform=\"translate(250 70) scale(1.3)\"><circle r=\"9\" fill=\"#dc2626\"/><path d=\"M0 -9 L1 -14\" stroke=\"#713f12\" stroke-width=\"2\"/><path d=\"M1 -12 Q7 -16 9 -11 Q4 -9 1 -12 Z\" fill=\"#16a34a\"/></g>", CAR = "<g transform=\"translate(245 120)\"><path d=\"M-36 6 L-30 -8 L-14 -10 L-4 -22 L18 -22 L28 -10 L38 -8 L40 6 Z\" fill=\"#dc2626\"/><path d=\"M-1 -19 L16 -19 L23 -11 L-8 -11 Z\" fill=\"#bfdbfe\"/><circle cx=\"-20\" cy=\"7\" r=\"8\" fill=\"#111\"/><circle cx=\"24\" cy=\"7\" r=\"8\" fill=\"#111\"/><circle cx=\"-20\" cy=\"7\" r=\"3\" fill=\"#9ca3af\"/><circle cx=\"24\" cy=\"7\" r=\"3\" fill=\"#9ca3af\"/></g>";
+  const ed = () => {
+    const bg = $("eb").value, c = $("ec").value, s = +$("es").value, t = $("et").value, many = $("ex").value === "1", pic = $("ep").value;
+    const rows = many ? WALL : ["Кіт ловить яблука", "і тікає від м'яча."];
+    const fs = many ? Math.min(s, 10) : s;
+    let svg = `<rect x="1" y="1" width="318" height="178" rx="6" fill="${bg}" stroke="#6b7280" stroke-width="2"/>`;
+    if (t) svg += `<text x="160" y="34" font-size="22" font-weight="700" fill="${c}" text-anchor="middle">${t}</text>`;
+    rows.forEach((r, i) => svg += `<text x="${many ? 12 : 18}" y="${(t ? 60 : 30) + i * (fs + 6)}" font-size="${fs}" fill="${c}">${r}</text>`);
+    if (!many) svg += pic === "cat" ? CAT : CAR;
+    $("esl").innerHTML = svg;
+    const bad = [];
+    if (!t) bad.push("немає заголовка");
+    if (many) bad.push("забагато тексту");
+    if (ratio(bg, c) < 4.5) bad.push("текст погано видно");
+    if (s < 12 && !many) bad.push("текст задрібний, його погано видно");
+    if (pic === "car") bad.push("картинка не про гру");
+    $("ev").className = bad.length ? "bad" : "good";
+    $("ev").textContent = bad.length ? "Що виправити: " + bad.join("; ") + "." : "✓ Чудовий слайд: усі 4 правила виконано!";
+  };
+  ["eb", "ec", "es", "et", "ex", "ep"].forEach(i => $(i).addEventListener("change", ed)); ed();
+
+  const v = i => $("r" + i).value.trim() || "…";
+  const rep = () => {
+    $("o1").textContent = `1. Моя гра називається «${v(0)}», мій герой — ${v(1)}.\n2. Мета гри — ${v(2)}, а заважає ${v(3)}.\n3. Щоб перемогти, треба ${v(4)}.`;
+    $("o2").textContent = `Звіт про гру «${v(0)}»\n1. Назва і мета: моя гра називається «${v(0)}». Герой — ${v(1)}, треба ${v(2)}.\n2. Що зроблено: спрайти — ${v(5)}; змінні — ${v(6)}.\n3. Як я перевіряв: я грав у свою гру і виправляв те, що працювало не так.\n4. Що було важко: ${v(7)}.\n5. Що покращу: ${v(8)}.`;
+  };
+  for (let i = 0; i < 9; i++) $("r" + i).addEventListener("input", rep); rep();
+  $("cp").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText($("o2").textContent); $("cpm").textContent = "✓ Скопійовано"; }
+    catch (e) { const r = document.createRange(); r.selectNodeContents($("o2")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); $("cpm").textContent = "Текст виділено: натисни Ctrl + C"; }
+  });
+}
+
+</script>
+</body>
+</html>

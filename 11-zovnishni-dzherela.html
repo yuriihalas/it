@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Зовнішні джерела даних · 11</title>
+<style>
+  * { box-sizing: border-box; }
+  :root { --a: #0f766e; --a2: #ecfdf5; }
+  body { margin: 0; background: #e9ecef; color: #111; font: 19px/1.4 "Segoe UI", Roboto, Arial, sans-serif; }
+  .sheet { max-width: 1120px; margin: 12px auto; background: #fff; border: 1px solid #c9ced3; padding: 14px 24px 18px; }
+  section { margin-top: 20px; }
+  h1 { font-size: 30px; margin: 0 0 8px; text-wrap: balance; }
+  h1 span { font-weight: 400; color: #555; font-size: 19px; }
+  h2 { font-size: 23px; margin: 0 0 8px; color: var(--a); border-bottom: 3px solid var(--a); padding-bottom: 2px; text-wrap: balance; }
+  h2 .no { display: inline-block; background: var(--a); color: #fff; border-radius: 50%; width: 1.6em; line-height: 1.6em; text-align: center; font-size: 19px; margin-right: 4px; }
+  h3 { margin: 0 0 4px; font-size: 20px; color: var(--a); }
+  p { margin: 0 0 8px; }
+  ol, ul { margin: 0 0 8px; padding-left: 1.4em; } li { margin-bottom: 3px; }
+  code { font-family: Consolas, "Courier New", monospace; font-weight: 700; background: #f1f3f5; padding: 0 3px; border-radius: 3px; }
+  pre { font-family: Consolas, Menlo, "Courier New", monospace; font-weight: 700; font-size: 17px; line-height: 1.4; background: #f4f6f9; border-left: 6px solid var(--a); border-radius: 4px; padding: 10px 12px; margin: 4px 0 10px; overflow-x: auto; }
+  pre.out { background: #f3faf4; border-left-color: #1a7f37; color: #14532d; }
+  .q pre { font-size: 16px; padding: 4px 8px; margin: 0 0 6px; }
+  .big { background: #fff6dd; border-left: 5px solid #c79100; padding: 8px 12px; }
+  .star { background: #eef8ee; border-left: 5px solid #1a7f37; padding: 6px 12px; margin-top: 8px; }
+  .rule { background: var(--a2); border-left: 5px solid var(--a); padding: 8px 12px; }
+  .ok { color: #1a7f37; } .bad { color: #b42318; }
+  .three { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+  .card { border: 2px solid #d5dae0; border-radius: 10px; padding: 8px 12px; } .card p { margin: 0; font-size: 18px; }
+  .wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; margin: 0 0 10px; font-size: 18px; }
+  td, th { border: 1px solid #c9ced3; padding: 4px 9px; text-align: left; vertical-align: top; }
+  th { background: #eef2f6; }
+  .num td { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  canvas.code { display: block; max-width: 100%; background: #f4f6f9; border-left: 6px solid var(--a); border-radius: 4px; margin: 4px 0 10px; }
+  .shot { display: block; max-width: 760px; width: 100%; height: auto; border: 1px solid #d5dae0; border-radius: 6px; margin: 4px 0 10px; }
+  button { font: inherit; font-size: 17px; padding: 4px 12px; border: 2px solid var(--a); border-radius: 5px; background: var(--a); color: #fff; font-weight: 700; cursor: pointer; }
+  .q button, button.ghost { background: #fff; color: var(--a); }
+  button:disabled { opacity: .55; cursor: default; }
+  button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #f5b400; outline-offset: 1px; }
+  .quiz { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 8px; margin-bottom: 4px; }
+  .q { border: 1px solid #d5dae0; border-radius: 6px; padding: 8px 12px; min-width: 0; }
+  .q p { margin-bottom: 6px; }
+  .ans { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  input { font: 700 19px Consolas, "Courier New", monospace; width: 9em; max-width: 100%; padding: 4px 8px; border: 2px solid #9aa4ae; border-radius: 5px; }
+  select { font: 700 17px "Segoe UI", Arial, sans-serif; padding: 5px 6px; border: 2px solid #9aa4ae; border-radius: 6px; background: #fff; color: #111; max-width: 100%; cursor: pointer; }
+  .q.yes { border-color: #1a7f37; background: #f3faf4; }
+  .q.no { border-color: #b42318; background: #fdf3f2; }
+  .mark { font-weight: 700; }
+  .q.yes .mark { color: #1a7f37; } .q.no .mark { color: #b42318; }
+  .game { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: end; margin-bottom: 10px; }
+  .game label { display: flex; flex-direction: column; font-size: 17px; font-weight: 700; }
+  .bugs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+  .bug { border: 2px dashed #9aa4ae; border-radius: 8px; padding: 4px 12px; font-weight: 700; color: #666; }
+  .bug.on { border-style: solid; border-color: #1a7f37; background: #f3faf4; color: #1a7f37; }
+  .gm { font-weight: 700; min-height: 1.4em; }
+  .score { position: sticky; bottom: 0; background: #fff; border-top: 3px solid var(--a); padding: 6px 0; font-weight: 700; font-size: 21px; margin-top: 14px; }
+  @media (max-width: 600px) { .sheet { padding: 10px 14px; margin: 0; } h1 { font-size: 25px; } }
+
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 10px; margin-bottom: 10px; }
+  .layers { display: grid; gap: 6px; max-width: 760px; margin: 6px 0 12px; }
+  .layers div { border: 2px solid #9aa4ae; border-radius: 10px; padding: 8px 14px; text-align: center; font-weight: 700; }
+  .layers small { display: block; font-weight: 400; font-size: 16px; }
+  .layers .os { border-color: var(--a); background: var(--a2); border-width: 3px; }
+  .layers .arr { border: 0; padding: 0; color: #666; font-size: 18px; line-height: 1; }
+  .rep { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 8px; }
+  .rep label { display: block; font-weight: 700; font-size: 17px; }
+  .rep input { width: 100%; font-family: "Segoe UI", Arial, sans-serif; font-size: 18px; }
+  #rsum { border: 3px solid #1a7f37; background: #f3faf4; border-radius: 10px; padding: 10px 14px; font-weight: 700; margin-top: 8px; }
+  kbd { font: 700 16px Consolas, monospace; border: 2px solid #9aa4ae; border-bottom-width: 3px; border-radius: 5px; padding: 0 5px; background: #fff; }
+  .steps { counter-reset: s; list-style: none; padding-left: 0; }
+  .steps > li { counter-increment: s; position: relative; padding-left: 2.2em; margin-bottom: 8px; }
+  .steps > li::before { content: counter(s); position: absolute; left: 0; top: 0; background: var(--a); color: #fff; border-radius: 50%; width: 1.6em; line-height: 1.6em; text-align: center; font-weight: 700; font-size: 16px; }
+  .gseq { font: 700 17px Consolas, monospace; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <h1>Звідки програма бере дані <span>· 11 · 14.12</span></h1>
+
+<style>
+  .panel { border: 2px solid var(--a); border-radius: 10px; padding: 10px 14px; margin-bottom: 10px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; align-items: center; }
+  .panel label { font-weight: 700; font-size: 17px; }
+  .panel textarea { width: 100%; font: 700 16px Consolas, monospace; min-height: 11em; border: 2px solid #9aa4ae; border-radius: 6px; padding: 6px; }
+  .url { font: 700 16px Consolas, monospace; background: #1f2937; color: #a7f3d0; padding: 6px 10px; border-radius: 6px; margin: 6px 0; overflow-x: auto; white-space: nowrap; }
+  .url b { color: #fde68a; } .url i { color: #93c5fd; font-style: normal; }
+  .msg { font-weight: 700; margin: 6px 0; } .msg.err { color: #b42318; } .msg.good { color: #1a7f37; }
+  .tree, .tree ul { list-style: none; padding-left: 1.3em; margin: 0; font: 700 16px Consolas, monospace; }
+  .tree { padding-left: 0; }
+  .tree li { margin: 2px 0; }
+  .tree button { font: 700 16px Consolas, monospace; padding: 0 6px; background: #fff; color: var(--a); border-width: 1px; }
+  .tree .v { color: #b42318; } .tree .s { color: #1a7f37; }
+  #jpath { font: 700 17px Consolas, monospace; }
+  .fig { display: block; margin: 6px 0 12px; }
+  .det td:first-child { width: 60%; }
+</style>
+
+<p class="big">Відкрий погоду в телефоні: −3 °C, вітер 4 м/с. Але на телефоні немає вуличного градусника! Звідки ці числа? Програма погоди сама нічого не міряє. Вона бере дані <b>ззовні</b> — із сервера метеослужби. Сьогодні розберемося, звідки програми беруть дані, як їх читати і що може піти не так.</p>
+
+  <section><h2><span class="no">1</span> Внутрішні й зовнішні дані</h2>
+<p><b>Внутрішні дані</b> записано прямо в коді програми. Щоб їх змінити, треба змінити код. Наприклад: <code>const daysInWeek = 7;</code></p>
+<p><b>Зовнішнє джерело даних</b> — це будь-яке місце <b>поза кодом</b> програми, звідки вона отримує дані під час роботи: файл, сайт, сервіс в інтернеті, база даних, датчик. Дані там можуть змінюватися щохвилини, а код лишається тим самим.</p>
+<svg class="fig" style="width:100%;max-width:740px;height:auto" viewBox="0 0 740 335" role="img" aria-label="Схема. У центрі програма. До неї стрілками надходять дані з шести зовнішніх джерел: файл, веб-сторінка, API, база даних, датчик, відкриті дані." font-family="Segoe UI, Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#55606b"/></marker></defs><rect x="290" y="120" width="160" height="90" rx="12" fill="#ecfdf5" stroke="#0f766e" stroke-width="4"/><text x="370" y="160" font-size="21" font-weight="700" text-anchor="middle" fill="#0f766e">програма</text><text x="370" y="186" font-size="15" text-anchor="middle">твій код</text><rect x="20" y="20" width="178" height="70" rx="10" fill="#fff" stroke="#9aa4ae" stroke-width="2"/><text x="32" y="62" font-size="26">📄</text><text x="70" y="50" font-size="17" font-weight="700">файл</text><text x="70" y="72" font-size="13" fill="#444">CSV, JSON, XLSX</text><line x1="200" y1="55" x2="286" y2="136.25" stroke="#55606b" stroke-width="3" marker-end="url(#ar)"/><rect x="20" y="135" width="178" height="70" rx="10" fill="#fff" stroke="#9aa4ae" stroke-width="2"/><text x="32" y="177" font-size="26">🌐</text><text x="70" y="165" font-size="17" font-weight="700">веб-сторінка</text><text x="70" y="187" font-size="13" fill="#444">HTML сайту</text><line x1="200" y1="170" x2="286" y2="165.0" stroke="#55606b" stroke-width="3" marker-end="url(#ar)"/><rect x="20" y="250" width="178" height="70" rx="10" fill="#fff" stroke="#9aa4ae" stroke-width="2"/><text x="32" y="292" font-size="26">🔌</text><text x="70" y="280" font-size="17" font-weight="700">API</text><text x="70" y="302" font-size="13" fill="#444">сервіс для програм</text><line x1="200" y1="285" x2="286" y2="193.75" stroke="#55606b" stroke-width="3" marker-end="url(#ar)"/><rect x="545" y="20" width="178" height="70" rx="10" fill="#fff" stroke="#9aa4ae" stroke-width="2"/><text x="557" y="62" font-size="26">🗄️</text><text x="595" y="50" font-size="17" font-weight="700">база даних</text><text x="595" y="72" font-size="13" fill="#444">через СКБД</text><line x1="543" y1="55" x2="454" y2="136.25" stroke="#55606b" stroke-width="3" marker-end="url(#ar)"/><rect x="545" y="135" width="178" height="70" rx="10" fill="#fff" stroke="#9aa4ae" stroke-width="2"/><text x="557" y="177" font-size="26">📡</text><text x="595" y="165" font-size="17" font-weight="700">датчик</text><text x="595" y="187" font-size="13" fill="#444">градусник, GPS</text><line x1="543" y1="170" x2="454" y2="165.0" stroke="#55606b" stroke-width="3" marker-end="url(#ar)"/><rect x="545" y="250" width="178" height="70" rx="10" fill="#fff" stroke="#9aa4ae" stroke-width="2"/><text x="557" y="292" font-size="26">🏛️</text><text x="595" y="280" font-size="17" font-weight="700">відкриті дані</text><text x="595" y="302" font-size="13" fill="#444">data.gov.ua</text><line x1="543" y1="285" x2="454" y2="193.75" stroke="#55606b" stroke-width="3" marker-end="url(#ar)"/></svg>
+<div class="wrap"><table><tr><th>Джерело</th><th>Що це</th><th>Приклад</th></tr>
+<tr><td><b>Файл</b></td><td>дані, збережені на диску у форматі, який розуміє програма: CSV, JSON, XLSX</td><td>таблиця погоди за тиждень, збереження гри</td></tr>
+<tr><td><b>Веб-сторінка</b></td><td>програма завантажує сторінку і вирізає з неї потрібні числа. Це називають <b>парсингом</b></td><td>ціни з сайту магазину</td></tr>
+<tr><td><b>API</b></td><td>«вхід для програм» у сервіс: програма просить — сервіс віддає дані в зручному вигляді</td><td>погода, курс валют, мапи</td></tr>
+<tr><td><b>База даних</b></td><td>дані в таблицях; програма надсилає запит до СКБД</td><td>список товарів інтернет-магазину</td></tr>
+<tr><td><b>Датчик</b></td><td>пристрій, що міряє фізичну величину і передає число</td><td>градусник, GPS, крокомір</td></tr>
+<tr><td><b>Відкриті дані</b></td><td>набори даних, які держава чи організація публікує для всіх, щоб їх можна було вільно використовувати</td><td>портал data.gov.ua</td></tr></table></div>
+<div class="quiz"><div class="q" data-k="0"></div><div class="q" data-k="1"></div><div class="q" data-k="2"></div><div class="q" data-k="3"></div><div class="q" data-k="4"></div></div>
+  </section>
+
+  <section><h2><span class="no">2</span> Файл CSV: таблиця в простому тексті</h2>
+<p><b>CSV</b> (англ. Comma-Separated Values — «значення, розділені комами») — найпростіший формат для таблиць. Кожен рядок файлу — один рядок таблиці. Клітинки розділено комою. Перший рядок зазвичай містить <b>заголовки</b> — назви стовпчиків. CSV відкривають Excel, Google Таблиці, будь-яка мова програмування.</p>
+<p>Ось файл <code>pogoda.csv</code> — погода за тиждень у Львові (числа умовні). Натисни «Розібрати», і текст перетвориться на таблицю. Можеш змінити числа й розібрати знову.</p>
+<div class="panel"><textarea id="csv" spellcheck="false" aria-label="Текст файлу pogoda.csv">день,мін,макс,опади_мм
+пн,-4,1,0
+вт,-6,-1,2
+ср,-3,2,5
+чт,0,4,0
+пт,1,5,3
+сб,-2,3,0
+нд,-5,0,1</textarea>
+<div class="btns"><label>Розділювач <select id="sep"><option value=",">кома ,</option><option value=";">крапка з комою ;</option></select></label><button id="csvgo">Розібрати</button></div>
+<div class="wrap" id="csvout"></div></div>
+<p class="rule">У Україні кома відділяє дробову частину числа: 1,5. Тому український Excel часто зберігає CSV з <b>крапкою з комою</b> <code>;</code> між клітинками. Якщо вибрати не той розділювач, увесь рядок потрапить в одну клітинку. Спробуй!</p>
+<div class="quiz"><div class="q" data-k="5"></div><div class="q" data-k="6"></div><div class="q" data-k="7"></div><div class="q" data-k="8"></div><div class="q" data-k="9"></div><div class="q" data-k="10"></div><div class="q" data-k="11"></div><div class="q" data-k="12"></div></div>
+  </section>
+
+  <section><h2><span class="no">3</span> JSON: дані з вкладеністю</h2>
+<p><b>JSON</b> (JavaScript Object Notation — «запис об'єктів JavaScript») — найпоширеніший формат відповідей сервісів в інтернеті. Він схожий на об'єкти в JavaScript:</p>
+<ul><li><code>{ }</code> — <b>об'єкт</b>: пари «ключ: значення». Ключ завжди в лапках.</li>
+<li><code>[ ]</code> — <b>масив</b>: список значень. Нумерація елементів починається з <b>0</b>.</li>
+<li>Рядки — у подвійних лапках, числа — без лапок.</li>
+<li>Щоб дістати значення, пишуть шлях через крапку: <code>data.current.temp</code>, а елемент масиву — номером у квадратних дужках: <code>data.forecast[0]</code>.</li></ul>
+<p>Ось відповідь сервісу погоди. Натискай на ключі — внизу з'явиться шлях до значення і саме значення.</p>
+<div class="panel"><ul class="tree" id="tree"></ul>
+<p>Шлях: <span id="jpath">натисни на ключ</span></p></div>
+<div class="quiz"><div class="q" data-k="13"></div><div class="q" data-k="14"></div><div class="q" data-k="15"></div><div class="q" data-k="16"></div><div class="q" data-k="17"></div><div class="q" data-k="18"></div><div class="q" data-k="19"></div><div class="q" data-k="20"></div></div>
+  </section>
+
+  <section><h2><span class="no">4</span> API: як програма просить дані</h2>
+<p><b>API</b> (англ. Application Programming Interface — «інтерфейс для програм») — це правила, за якими одна програма може попросити дані в іншої. Людина відкриває сайт і читає очима. Програма звертається до API і отримує чисті дані, найчастіше у JSON.</p>
+<svg class="fig" style="width:100%;max-width:740px;height:auto" viewBox="0 0 740 175" role="img" aria-label="Схема API. Програма надсилає серверу запит: адресу, параметри і ключ. Сервер повертає відповідь: код стану і дані у форматі JSON." font-family="Segoe UI, Arial, sans-serif"><defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#55606b"/></marker></defs><rect x="20" y="40" width="170" height="120" rx="14" fill="#ecfdf5" stroke="#0f766e" stroke-width="3"/><text x="105" y="95" font-size="19" font-weight="700" text-anchor="middle" fill="#0f766e">твоя програма</text><text x="105" y="122" font-size="14" text-anchor="middle">телефон, сайт, гра</text><rect x="550" y="40" width="170" height="120" rx="14" fill="#fff6dd" stroke="#8a6500" stroke-width="3"/><text x="635" y="95" font-size="19" font-weight="700" text-anchor="middle" fill="#8a6500">сервер сервісу</text><text x="635" y="122" font-size="14" text-anchor="middle">метеослужба, банк</text><line x1="195" y1="70" x2="545" y2="70" stroke="#55606b" stroke-width="3" marker-end="url(#ar2)"/><text x="370" y="58" font-size="15" text-anchor="middle">1. запит: адреса + параметри + ключ</text><line x1="545" y1="130" x2="195" y2="130" stroke="#55606b" stroke-width="3" marker-end="url(#ar2)"/><text x="370" y="155" font-size="15" text-anchor="middle">2. відповідь: код стану + дані (JSON)</text></svg>
+<p>Запит — це звичайна адреса (URL). Розберімо її на частини:</p>
+<div class="url"><i>https://api.pohoda.example/v1/forecast</i>?<b>city</b>=Lviv&amp;<b>days</b>=3&amp;<b>key</b>=a1b2c3</div>
+<div class="wrap"><table><tr><th>Частина</th><th>Що означає</th></tr>
+<tr><td><code>https://api.pohoda.example/v1/forecast</code></td><td><b>кінцева точка</b> (endpoint): адреса, яка дає прогноз. <code>v1</code> — версія API</td></tr>
+<tr><td><code>?</code></td><td>далі йдуть <b>параметри</b> запиту</td></tr>
+<tr><td><code>city=Lviv</code></td><td>параметр: ім'я = значення</td></tr>
+<tr><td><code>&amp;</code></td><td>розділяє параметри між собою</td></tr>
+<tr><td><code>key=a1b2c3</code></td><td><b>ключ API</b> — «пароль» програми. За ним сервіс знає, хто питає, і рахує запити. Ключ не можна публікувати в коді на GitHub</td></tr></table></div>
+<p>Сервіс завжди повертає <b>код стану</b> — тризначне число, яке каже, чи все гаразд:</p>
+<div class="wrap"><table class="num"><tr><th>Код</th><th>Значення</th></tr>
+<tr><td><b>200</b></td><td>OK — усе добре, ось дані</td></tr>
+<tr><td><b>400</b></td><td>неправильний запит: помилка в параметрах</td></tr>
+<tr><td><b>401</b></td><td>немає ключа або ключ неправильний</td></tr>
+<tr><td><b>404</b></td><td>не знайдено: такого міста чи адреси немає</td></tr>
+<tr><td><b>429</b></td><td>забагато запитів за короткий час — зачекай</td></tr>
+<tr><td><b>500</b></td><td>помилка на самому сервері — твоєї вини немає</td></tr></table></div>
+<p>Тренажер: збери запит і надішли його. Це навчальний сервіс: він працює просто на цій сторінці й поводиться як справжній. Пам'ятай про обмеження: не більше 5 запитів за хвилину, прогноз — не більше ніж на 5 днів. Отримав код 429 — зачекай хвилину.</p>
+<div class="panel"><div class="btns">
+<label>city <select id="acity"><option>Lviv</option><option>Kyiv</option><option>Odesa</option><option>Atlantyda</option></select></label>
+<label>days <select id="adays"><option>1</option><option selected>3</option><option>5</option><option>10</option></select></label>
+<label>units <select id="aunits"><option>C</option><option>F</option></select></label>
+<label><input type="checkbox" id="akey" checked style="width:auto"> додати ключ</label>
+<button id="ago">Надіслати запит</button></div>
+<div class="url" id="aurl"></div>
+<p class="msg" id="acode" aria-live="polite">Відповіді ще немає.</p>
+<pre class="out" id="aout" hidden></pre></div>
+<div class="quiz"><div class="q" data-k="21"></div><div class="q" data-k="22"></div><div class="q" data-k="23"></div><div class="q" data-k="24"></div><div class="q" data-k="25"></div><div class="q" data-k="26"></div><div class="q" data-k="27"></div><div class="q" data-k="28"></div><div class="q" data-k="29"></div></div>
+  </section>
+
+  <section><h2><span class="no">5</span> Як це виглядає в коді JavaScript</h2>
+<p>Команда <code>fetch(адреса)</code> надсилає запит. Відповідь приходить не одразу: сервер далеко. Програма <b>не чекає</b> і йде далі. Коли відповідь прийде, виконається те, що написано в <code>.then(…)</code>. Якщо зв'язку немає, виконається <code>.catch(…)</code>.</p>
+<pre>fetch("https://api.pohoda.example/v1/forecast?city=Lviv&amp;days=3&amp;key=a1b2c3")
+  .then(response =&gt; response.json())
+  .then(data =&gt; {
+    console.log(data.city);
+    console.log(data.current.temp);
+  })
+  .catch(err =&gt; console.log("Немає зв'язку"));</pre>
+<div class="wrap"><table><tr><th>Рядок</th><th>Що робить</th></tr>
+<tr><td><code>fetch("…")</code></td><td>надсилає запит за адресою</td></tr>
+<tr><td><code>response.json()</code></td><td>перетворює текст відповіді на об'єкт JavaScript</td></tr>
+<tr><td><code>data =&gt; { … }</code></td><td>тут дані вже є: виводимо місто і температуру</td></tr>
+<tr><td><code>.catch(…)</code></td><td>спрацює, якщо запит не вдався: немає інтернету, сервер не відповів</td></tr></table></div>
+<p>Сервер відповів так, як у розділі 3. Програма виведе:</p>
+<pre class="out">Львів
+-3</pre>
+<p>А тепер подумай про порядок. Що з'явиться в консолі раніше?</p>
+<pre>console.log("1");
+fetch(url).then(r =&gt; r.json()).then(d =&gt; console.log("2"));
+console.log("3");</pre>
+<div class="quiz"><div class="q" data-k="30"></div><div class="q" data-k="31"></div><div class="q" data-k="32"></div></div>
+  </section>
+
+  <section><h2><span class="no">6</span> Що може піти не так</h2>
+<p>Зовнішнє джерело — чуже. Ти не керуєш ним: воно може зникнути, змінитися чи збрехати. Найчастіші проблеми:</p>
+<div class="wrap"><table><tr><th>Проблема</th><th>Що відбувається</th><th>Як захиститися</th></tr>
+<tr><td><b>немає інтернету</b></td><td>запит не доходить до сервера</td><td><code>.catch</code>, показати останні збережені дані</td></tr>
+<tr><td><b>змінився формат</b></td><td>сервіс перейменував чи переставив поля, і старий шлях дає <code>undefined</code></td><td>стежити за версією API (<code>v1</code>, <code>v2</code>), перевіряти, що значення є</td></tr>
+<tr><td><b>інші одиниці</b></td><td>градуси Фаренгейта замість Цельсія, копійки замість гривень, милі замість кілометрів</td><td>читати документацію, явно задавати параметр одиниць</td></tr>
+<tr><td><b>застарілі дані</b></td><td>файл чи збережена копія давно не оновлювалися</td><td>показувати час оновлення: «оновлено о 08:00»</td></tr>
+<tr><td><b>неправильне кодування</b></td><td>текст збережено в одному кодуванні, а прочитано в іншому — замість літер «кракозябри»</td><td>завжди вказувати UTF-8</td></tr>
+<tr><td><b>ліміт запитів</b></td><td>забагато запитів — сервіс відповідає 429</td><td>зберігати відповідь і не питати щосекунди</td></tr>
+<tr><td><b>пропущене значення</b></td><td>у даних порожня клітинка чи <code>null</code>, і підрахунок ламається</td><td>перевіряти дані перед підрахунком</td></tr></table></div>
+<p>Формула з Цельсія у Фаренгейт: <code>F = C · 9 / 5 + 32</code>. Наприклад, 0 °C — це 32 °F.</p>
+<div class="quiz"><div class="q" data-k="33"></div><div class="q" data-k="34"></div><div class="q" data-k="35"></div><div class="q" data-k="36"></div><div class="q" data-k="37"></div><div class="q" data-k="38"></div><div class="q" data-k="39"></div><div class="q" data-k="40"></div></div>
+  </section>
+
+  <section><h2><span class="no">7</span> Відкриті дані і довіра до джерела</h2>
+<p><b>Відкриті дані</b> — це дані, які будь-хто може вільно взяти й використати, навіть у своїй програмі. В Україні є державний портал відкритих даних <b>data.gov.ua</b>: там тисячі наборів даних у форматах CSV, JSON, XLSX — від розкладів і адрес установ до показників довкілля.</p>
+<p>Перш ніж довіряти будь-якому джерелу, постав 4 питання:</p>
+<ol><li><b>Хто</b> опублікував дані? Офіційна служба чи невідомий сайт?</li>
+<li><b>Коли</b> їх востаннє оновили?</li>
+<li><b>У яких одиницях</b> числа?</li>
+<li><b>Чи можна</b> їх використовувати? Відкриті дані зазвичай можна, якщо вказати джерело. Ця умова записана в <b>ліцензії</b> — правилах використання.</li></ol>
+<div class="quiz"><div class="q" data-k="41"></div><div class="q" data-k="42"></div><div class="q" data-k="43"></div><div class="q" data-k="44"></div></div>
+  </section>
+
+  <section><h2>Домашнє завдання</h2>
+<p>Вивчити, що таке зовнішнє джерело даних. Навести 2 приклади.</p>
+<div class="star">Для охочих: подумай про застосунок у своєму телефоні (погода, мапи, банк, музика). Які зовнішні джерела він використовує? Що він покаже, якщо вимкнути інтернет?</div>
+  </section>
+
+  <div class="score" id="score" aria-live="polite">Правильно: 0 з 45</div>
+</div>
+<script>
+const QUIZ = [{"q": "<code>const daysInWeek = 7;</code> у коді — це дані…", "ok": ["JUQwJUIyJUQwJUJEJUQxJTgzJUQxJTgyJUQxJTgwJUQxJTk2JUQxJTg4JUQwJUJEJUQxJTk2"], "show": "JUQwJUIyJUQwJUJEJUQxJTgzJUQxJTgyJUQxJTgwJUQxJTk2JUQxJTg4JUQwJUJEJUQxJTk2", "o": ["внутрішні", "зовнішні"], "code": ""}, {"q": "Програма бере курс долара з сервісу банку в інтернеті. Це дані…", "ok": ["JUQwJUI3JUQwJUJFJUQwJUIyJUQwJUJEJUQxJTk2JUQxJTg4JUQwJUJEJUQxJTk2"], "show": "JUQwJUI3JUQwJUJFJUQwJUIyJUQwJUJEJUQxJTk2JUQxJTg4JUQwJUJEJUQxJTk2", "o": ["внутрішні", "зовнішні"], "code": ""}, {"q": "Крокомір у телефоні передає застосунку кількість кроків. Яке це джерело?", "ok": ["JUQwJUI0JUQwJUIwJUQxJTgyJUQxJTg3JUQwJUI4JUQwJUJB"], "show": "JUQwJUI0JUQwJUIwJUQxJTgyJUQxJTg3JUQwJUI4JUQwJUJB", "o": ["файл", "API", "датчик", "відкриті дані"], "code": ""}, {"q": "Програма завантажує сторінку магазину і вирізає з HTML ціну. Як називають такий спосіб?", "ok": ["JUQwJUJGJUQwJUIwJUQxJTgwJUQxJTgxJUQwJUI4JUQwJUJEJUQwJUIz"], "show": "JUQwJUJGJUQwJUIwJUQxJTgwJUQxJTgxJUQwJUI4JUQwJUJEJUQwJUIz", "o": ["парсинг", "API", "кешування"], "code": ""}, {"q": "Головна перевага зовнішнього джерела: дані оновлюються, а код…", "ok": ["JUQwJUJCJUQwJUI4JUQxJTg4JUQwJUIwJUQxJTk0JUQxJTgyJUQxJThDJUQxJTgxJUQxJThGJUQxJTgyJUQwJUI4JUQwJUJDJUQxJTgxJUQwJUIwJUQwJUJDJUQwJUI4JUQwJUJD"], "show": "JUQwJUJCJUQwJUI4JUQxJTg4JUQwJUIwJUQxJTk0JUQxJTgyJUQxJThDJUQxJTgxJUQxJThGJTIwJUQxJTgyJUQwJUI4JUQwJUJDJTIwJUQxJTgxJUQwJUIwJUQwJUJDJUQwJUI4JUQwJUJD", "o": ["лишається тим самим", "теж щоразу переписують", "видаляється"], "code": ""}, {"q": "Скільки днів (рядків даних, без заголовка) у файлі pogoda.csv? Введи число.", "ok": ["Nw=="], "show": "Nw==", "o": null, "code": ""}, {"q": "Яка найвища температура (стовпчик «макс») за тиждень? Введи число.", "ok": ["NQ=="], "show": "NQ==", "o": null, "code": ""}, {"q": "Яка найнижча температура (стовпчик «мін») за тиждень? Введи число зі знаком мінус.", "ok": ["LTY="], "show": "LTY=", "o": null, "code": ""}, {"q": "Якого дня випало найбільше опадів? Введи день так, як у файлі: дві літери.", "ok": ["JUQxJTgxJUQxJTgw"], "show": "JUQxJTgxJUQxJTgw", "o": null, "code": ""}, {"q": "Скільки міліметрів опадів випало за весь тиждень? Введи число.", "ok": ["MTE="], "show": "MTE=", "o": null, "code": ""}, {"q": "Скільки днів мали мінімальну температуру нижче нуля? Введи число.", "ok": ["NQ=="], "show": "NQ==", "o": null, "code": ""}, {"q": "Що містить перший рядок файлу CSV?", "ok": ["JUQwJUJEJUQwJUIwJUQwJUI3JUQwJUIyJUQwJUI4JUQxJTgxJUQxJTgyJUQwJUJFJUQwJUIyJUQwJUJGJUQxJTg3JUQwJUI4JUQwJUJBJUQxJTk2JUQwJUIy"], "show": "JUQwJUJEJUQwJUIwJUQwJUI3JUQwJUIyJUQwJUI4JTIwJUQxJTgxJUQxJTgyJUQwJUJFJUQwJUIyJUQwJUJGJUQxJTg3JUQwJUI4JUQwJUJBJUQxJTk2JUQwJUIy", "o": ["назви стовпчиків", "дані за понеділок", "назву файлу"], "code": ""}, {"q": "Вибери розділювач «крапка з комою» і розбери файл pogoda.csv. Скільки стовпчиків вийшло в таблиці? Введи число.", "ok": ["MQ=="], "show": "MQ==", "o": null, "code": ""}, {"q": "Що дасть <code>data.current.temp</code>? Введи число.", "ok": ["LTM="], "show": "LTM=", "o": null, "code": ""}, {"q": "Що дасть <code>data.current.feels</code>? Введи число.", "ok": ["LTc="], "show": "LTc=", "o": null, "code": ""}, {"q": "Що дасть <code>data.forecast[1].max</code>? Введи число.", "ok": ["LTE="], "show": "LTE=", "o": null, "code": ""}, {"q": "Що дасть <code>data.forecast[0].day</code>? Введи дві літери.", "ok": ["JUQwJUJGJUQwJUJE"], "show": "JUQwJUJGJUQwJUJE", "o": null, "code": ""}, {"q": "Що дасть <code>data.forecast.length</code> — кількість елементів масиву? Введи число.", "ok": ["Mw=="], "show": "Mw==", "o": null, "code": ""}, {"q": "Який шлях дає швидкість вітру?", "ok": ["ZGF0YS5jdXJyZW50LndpbmQ="], "show": "ZGF0YS5jdXJyZW50LndpbmQ=", "o": ["data.wind", "data.current.wind", "data.forecast.wind", "data.current[wind]"], "code": ""}, {"q": "Який шлях дає мінімальну температуру в середу?", "ok": ["ZGF0YS5mb3JlY2FzdCU1QjIlNUQubWlu"], "show": "ZGF0YS5mb3JlY2FzdCU1QjIlNUQubWlu", "o": ["data.forecast[3].min", "data.forecast[2].min", "data.forecast.ср.min", "data.min[2]"], "code": ""}, {"q": "У масиві forecast три елементи. Чи є в ньому елемент <code>data.forecast[3]</code>?", "ok": ["JUQwJUJEJUQxJTk2"], "show": "JUQwJUJEJUQxJTk2", "o": ["так", "ні"], "code": ""}, {"q": "Що в адресі запиту стоїть перед першим параметром?", "ok": ["JTNG"], "show": "JTNG", "o": ["?", "&", "=", "/"], "code": ""}, {"q": "Який знак розділяє параметри між собою?", "ok": ["JTI2"], "show": "JTI2", "o": ["?", "&", "=", "/"], "code": ""}, {"q": "Надішли запит для міста Atlantyda. Який код стану? Введи число.", "ok": ["NDA0"], "show": "NDA0", "o": null, "code": ""}, {"q": "Зніми галочку «додати ключ» і надішли запит. Який код стану? Введи число.", "ok": ["NDAx"], "show": "NDAx", "o": null, "code": ""}, {"q": "Вибери days = 10 і надішли запит. Який код стану? Введи число.", "ok": ["NDAw"], "show": "NDAw", "o": null, "code": ""}, {"q": "Код 500 означає, що…", "ok": ["JUQwJUJGJUQwJUJFJUQwJUJDJUQwJUI4JUQwJUJCJUQwJUJBJUQwJUIwJUQwJUJEJUQwJUIwJUQxJTgxJUQwJUI1JUQxJTgwJUQwJUIyJUQwJUI1JUQxJTgwJUQxJTk2"], "show": "JUQwJUJGJUQwJUJFJUQwJUJDJUQwJUI4JUQwJUJCJUQwJUJBJUQwJUIwJTIwJUQwJUJEJUQwJUIwJTIwJUQxJTgxJUQwJUI1JUQxJTgwJUQwJUIyJUQwJUI1JUQxJTgwJUQxJTk2", "o": ["помилка на сервері", "немає ключа", "усе добре"], "code": ""}, {"q": "Чи можна викласти свій ключ API на GitHub разом із кодом?", "ok": ["JUQwJUJEJUQxJTk2"], "show": "JUQwJUJEJUQxJTk2", "o": ["так", "ні"], "code": ""}, {"q": "Вибери Lviv, units = F і надішли запит. Яка зараз температура? Введи число.", "ok": ["Mjc="], "show": "Mjc=", "o": null, "code": ""}, {"q": "Натисни «Надіслати запит» 6 разів поспіль. Який код прийде на шостий раз? Введи число.", "ok": ["NDI5"], "show": "NDI5", "o": null, "code": ""}, {"q": "Інтернет вимкнули. Що виведе перша програма розділу? Введи текст без лапок.", "ok": ["JUQwJUJEJUQwJUI1JUQwJUJDJUQwJUIwJUQxJTk0JUQwJUI3JUQwJUIyJUQxJThGJUQwJUI3JUQwJUJBJUQxJTgz", "JUQwJUJEJUQwJUI1JUQwJUJDJUQwJUIwJUQxJTk0JUQwJUI3JUQwJUIyJUUyJTgwJTk5JUQxJThGJUQwJUI3JUQwJUJBJUQxJTgz", "JUQwJUJEJUQwJUI1JUQwJUJDJUQwJUIwJUQxJTk0JUQwJUI3JUQwJUIyJUNBJUJDJUQxJThGJUQwJUI3JUQwJUJBJUQxJTgz"], "show": "JUQwJTlEJUQwJUI1JUQwJUJDJUQwJUIwJUQxJTk0JTIwJUQwJUI3JUQwJUIyJyVEMSU4RiVEMCVCNyVEMCVCQSVEMSU4Mw==", "o": null, "code": ""}, {"q": "Яка команда JavaScript надсилає запит до API?", "ok": ["ZmV0Y2g="], "show": "ZmV0Y2g=", "o": ["fetch", "console.log", "catch", "json"], "code": ""}, {"q": "У якому порядку з'являться числа в другій програмі? Введи три цифри без пробілів.", "ok": ["MTMy"], "show": "MTMy", "o": null, "code": ""}, {"q": "Узимку застосунок показує +23 °C, хоча на вулиці −5 °C. Сервіс віддає градуси Фаренгейта. Яка проблема?", "ok": ["JUQxJTk2JUQwJUJEJUQxJTg4JUQxJTk2JUQwJUJFJUQwJUI0JUQwJUI4JUQwJUJEJUQwJUI4JUQxJTg2JUQxJTk2"], "show": "JUQxJTk2JUQwJUJEJUQxJTg4JUQxJTk2JTIwJUQwJUJFJUQwJUI0JUQwJUI4JUQwJUJEJUQwJUI4JUQxJTg2JUQxJTk2", "o": ["немає інтернету", "змінився формат", "інші одиниці", "застарілі дані", "неправильне кодування", "ліміт запитів", "пропущене значення"], "code": ""}, {"q": "Перевір: скільки градусів Фаренгейта буде −5 °C? Введи число.", "ok": ["MjM="], "show": "MjM=", "o": null, "code": ""}, {"q": "Учора <code>data.current.temp</code> працювало, а сьогодні дає undefined: сервіс назвав поле temperature. Яка проблема?", "ok": ["JUQwJUI3JUQwJUJDJUQxJTk2JUQwJUJEJUQwJUI4JUQwJUIyJUQxJTgxJUQxJThGJUQxJTg0JUQwJUJFJUQxJTgwJUQwJUJDJUQwJUIwJUQxJTgy"], "show": "JUQwJUI3JUQwJUJDJUQxJTk2JUQwJUJEJUQwJUI4JUQwJUIyJUQxJTgxJUQxJThGJTIwJUQxJTg0JUQwJUJFJUQxJTgwJUQwJUJDJUQwJUIwJUQxJTgy", "o": ["немає інтернету", "змінився формат", "інші одиниці", "застарілі дані", "неправильне кодування", "ліміт запитів", "пропущене значення"], "code": ""}, {"q": "Замість «Львів» програма показує «Р›СЊРІС–РІ». Яка проблема?", "ok": ["JUQwJUJEJUQwJUI1JUQwJUJGJUQxJTgwJUQwJUIwJUQwJUIyJUQwJUI4JUQwJUJCJUQxJThDJUQwJUJEJUQwJUI1JUQwJUJBJUQwJUJFJUQwJUI0JUQxJTgzJUQwJUIyJUQwJUIwJUQwJUJEJUQwJUJEJUQxJThG"], "show": "JUQwJUJEJUQwJUI1JUQwJUJGJUQxJTgwJUQwJUIwJUQwJUIyJUQwJUI4JUQwJUJCJUQxJThDJUQwJUJEJUQwJUI1JTIwJUQwJUJBJUQwJUJFJUQwJUI0JUQxJTgzJUQwJUIyJUQwJUIwJUQwJUJEJUQwJUJEJUQxJThG", "o": ["немає інтернету", "змінився формат", "інші одиниці", "застарілі дані", "неправильне кодування", "ліміт запитів", "пропущене значення"], "code": ""}, {"q": "Застосунок показує курс долара з файлу, який збережено місяць тому. Яка проблема?", "ok": ["JUQwJUI3JUQwJUIwJUQxJTgxJUQxJTgyJUQwJUIwJUQxJTgwJUQxJTk2JUQwJUJCJUQxJTk2JUQwJUI0JUQwJUIwJUQwJUJEJUQxJTk2"], "show": "JUQwJUI3JUQwJUIwJUQxJTgxJUQxJTgyJUQwJUIwJUQxJTgwJUQxJTk2JUQwJUJCJUQxJTk2JTIwJUQwJUI0JUQwJUIwJUQwJUJEJUQxJTk2", "o": ["немає інтернету", "змінився формат", "інші одиниці", "застарілі дані", "неправильне кодування", "ліміт запитів", "пропущене значення"], "code": ""}, {"q": "Програма питає погоду щосекунди. Через хвилину сервіс відповідає кодом 429. Яка проблема?", "ok": ["JUQwJUJCJUQxJTk2JUQwJUJDJUQxJTk2JUQxJTgyJUQwJUI3JUQwJUIwJUQwJUJGJUQwJUI4JUQxJTgyJUQxJTk2JUQwJUIy"], "show": "JUQwJUJCJUQxJTk2JUQwJUJDJUQxJTk2JUQxJTgyJTIwJUQwJUI3JUQwJUIwJUQwJUJGJUQwJUI4JUQxJTgyJUQxJTk2JUQwJUIy", "o": ["немає інтернету", "змінився формат", "інші одиниці", "застарілі дані", "неправильне кодування", "ліміт запитів", "пропущене значення"], "code": ""}, {"q": "У CSV у рядку «чт» клітинка опадів порожня, і середнє не рахується. Яка проблема?", "ok": ["JUQwJUJGJUQxJTgwJUQwJUJFJUQwJUJGJUQxJTgzJUQxJTg5JUQwJUI1JUQwJUJEJUQwJUI1JUQwJUI3JUQwJUJEJUQwJUIwJUQxJTg3JUQwJUI1JUQwJUJEJUQwJUJEJUQxJThG"], "show": "JUQwJUJGJUQxJTgwJUQwJUJFJUQwJUJGJUQxJTgzJUQxJTg5JUQwJUI1JUQwJUJEJUQwJUI1JTIwJUQwJUI3JUQwJUJEJUQwJUIwJUQxJTg3JUQwJUI1JUQwJUJEJUQwJUJEJUQxJThG", "o": ["немає інтернету", "змінився формат", "інші одиниці", "застарілі дані", "неправильне кодування", "ліміт запитів", "пропущене значення"], "code": ""}, {"q": "У метро зник зв'язок, і спрацював <code>.catch</code>. Яка проблема?", "ok": ["JUQwJUJEJUQwJUI1JUQwJUJDJUQwJUIwJUQxJTk0JUQxJTk2JUQwJUJEJUQxJTgyJUQwJUI1JUQxJTgwJUQwJUJEJUQwJUI1JUQxJTgyJUQxJTgz"], "show": "JUQwJUJEJUQwJUI1JUQwJUJDJUQwJUIwJUQxJTk0JTIwJUQxJTk2JUQwJUJEJUQxJTgyJUQwJUI1JUQxJTgwJUQwJUJEJUQwJUI1JUQxJTgyJUQxJTgz", "o": ["немає інтернету", "змінився формат", "інші одиниці", "застарілі дані", "неправильне кодування", "ліміт запитів", "пропущене значення"], "code": ""}, {"q": "Відкриті дані — це дані, які…", "ok": ["JUQwJUIxJUQxJTgzJUQwJUI0JUQxJThDLSVEMSU4NSVEMSU4MiVEMCVCRSVEMCVCQyVEMCVCRSVEMCVCNiVEMCVCNSVEMCVCMiVEMSU5NiVEMCVCQiVEMSU4QyVEMCVCRCVEMCVCRSVEMCVCMiVEMCVCOCVEMCVCQSVEMCVCRSVEMSU4MCVEMCVCOCVEMSU4MSVEMSU4MiVEMCVCMCVEMSU4MiVEMCVCOA=="], "show": "JUQwJUIxJUQxJTgzJUQwJUI0JUQxJThDLSVEMSU4NSVEMSU4MiVEMCVCRSUyMCVEMCVCQyVEMCVCRSVEMCVCNiVEMCVCNSUyMCVEMCVCMiVEMSU5NiVEMCVCQiVEMSU4QyVEMCVCRCVEMCVCRSUyMCVEMCVCMiVEMCVCOCVEMCVCQSVEMCVCRSVEMSU4MCVEMCVCOCVEMSU4MSVEMSU4MiVEMCVCMCVEMSU4MiVEMCVCOA==", "o": ["будь-хто може вільно використати", "можна лише переглядати", "зберігаються тільки на папері"], "code": ""}, {"q": "Як називається державний портал відкритих даних України? Введи адресу.", "ok": ["ZGF0YS5nb3YudWE="], "show": "ZGF0YS5nb3YudWE=", "o": null, "code": ""}, {"q": "Правила, за якими можна використовувати дані, — це…", "ok": ["JUQwJUJCJUQxJTk2JUQxJTg2JUQwJUI1JUQwJUJEJUQwJUI3JUQxJTk2JUQxJThG"], "show": "JUQwJUJCJUQxJTk2JUQxJTg2JUQwJUI1JUQwJUJEJUQwJUI3JUQxJTk2JUQxJThG", "o": ["ліцензія", "кодування", "ключ API"], "code": ""}, {"q": "Поле <code>\"updated\": \"2026-12-14T08:00\"</code> у відповіді сервісу каже…", "ok": ["JUQwJUJBJUQwJUJFJUQwJUJCJUQwJUI4JUQwJUI0JUQwJUIwJUQwJUJEJUQxJTk2JUQwJUJFJUQwJUJEJUQwJUJFJUQwJUIyJUQwJUI4JUQwJUJCJUQwJUI4"], "show": "JUQwJUJBJUQwJUJFJUQwJUJCJUQwJUI4JTIwJUQwJUI0JUQwJUIwJUQwJUJEJUQxJTk2JTIwJUQwJUJFJUQwJUJEJUQwJUJFJUQwJUIyJUQwJUI4JUQwJUJCJUQwJUI4", "o": ["коли дані оновили", "хто їх опублікував", "у яких вони одиницях"], "code": ""}];
+const $ = id => document.getElementById(id);
+const KW = /^(for|in|if|elif|else|while|and|or|import|print|input|int)$/;
+function drawCode(cv) {
+  const lines = JSON.parse(cv.dataset.code).split("\n");
+  const fs = 18, lh = 27, pad = 12, dpr = window.devicePixelRatio || 1;
+  const ctx = cv.getContext("2d");
+  const font = `${fs}px Menlo, Consolas, "DejaVu Sans Mono", monospace`;
+  ctx.font = font;
+  const cw = ctx.measureText("M").width;
+  const W = Math.ceil(pad * 2 + cw * (Math.max(...lines.map(l => l.length)) + 4));
+  const H = pad * 2 + lh * lines.length - 6;
+  cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + "px";
+  ctx.scale(dpr, dpr); ctx.font = font; ctx.textBaseline = "top";
+  lines.forEach((ln, i) => {
+    const y = pad + i * lh;
+    ctx.fillStyle = "#9ca3af"; ctx.fillText(String(i + 1).padStart(2), pad, y);
+    let x = pad + cw * 4;
+    for (const t of ln.match(/"[^"]*"|\w+|\s+|./g) || []) {
+      ctx.fillStyle = t[0] === '"' ? "#15803d" : KW.test(t) ? "#7e22ce" : /^\d+$/.test(t) ? "#c2410c" : "#111";
+      ctx.fillText(t, x, y); x += cw * t.length;
+    }
+  });
+}
+document.querySelectorAll("canvas.code").forEach(drawCode);
+const norm = v => v.toLowerCase().replace(/[\s"'«»]/g, "").replace(/,/g, ".").replace(/−/g, "-");
+const enc = v => btoa(encodeURIComponent(v));
+const dec = v => decodeURIComponent(atob(v));
+const esc = v => v.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+let right = 0;
+document.querySelectorAll(".q[data-k]").forEach(el => {
+  const k = +el.dataset.k, t = QUIZ[k];
+  const field = t.o ? `<select id="a${k}" aria-label="Відповідь ${k + 1}"><option value="">вибери</option>${t.o.map(o => `<option>${esc(o)}</option>`).join("")}</select>`
+    : `<input id="a${k}" autocomplete="off" spellcheck="false" aria-label="Відповідь ${k + 1}">`;
+  el.id = "q" + k;
+  el.innerHTML = `<p><b>${k + 1}.</b> ${t.q}</p>${t.code ? `<pre>${esc(t.code)}</pre>` : ""}<div class="ans">${field}<button data-q="${k}">Перевірити</button><span class="mark" id="m${k}"></span></div>`;
+});
+function check(k) {
+  const box = $("q" + k), f = $("a" + k), t = QUIZ[k];
+  if (box.classList.contains("yes") || box.classList.contains("no")) return;
+  if (!f.value.trim()) { f.focus(); return; }
+  const good = t.ok.includes(enc(norm(f.value)));
+  box.classList.add(good ? "yes" : "no");
+  f.disabled = true;
+  box.querySelector("button").disabled = true;
+  $("m" + k).textContent = good ? "✓ Правильно" : `✗ Правильно: ${dec(t.show)}`;
+  if (good) right++;
+  $("score").textContent = `Правильно: ${right} з ${QUIZ.length}`;
+}
+document.addEventListener("click", e => { const b = e.target.closest("button[data-q]"); if (b) check(+b.dataset.q); });
+document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id && /^a\d+$/.test(e.target.id)) check(+e.target.id.slice(1)); });
+
+{
+  // CSV
+  const parse = () => {
+    const sep = $("sep").value, lines = $("csv").value.trim().split(/\r?\n/).filter(l => l.trim());
+    if (!lines.length) { $("csvout").textContent = "Файл порожній."; return; }
+    const t = document.createElement("table"); t.className = "num";
+    lines.forEach((l, i) => { const r = t.insertRow(); l.split(sep).forEach(v => { const c = document.createElement(i ? "td" : "th"); c.textContent = v.trim(); r.appendChild(c); }); });
+    $("csvout").replaceChildren(t);
+  };
+  $("csvgo").addEventListener("click", parse);
+
+  // JSON
+  const DATA = {"city": "Львів", "updated": "2026-12-14T08:00", "units": "C", "current": {"temp": -3, "feels": -7, "wind": 4, "sky": "хмарно"}, "forecast": [{"day": "пн", "max": 1, "min": -4}, {"day": "вт", "max": -1, "min": -6}, {"day": "ср", "max": 2, "min": -3}]};
+  const show = (path, v) => { $("jpath").textContent = `${path} → ${JSON.stringify(v)}`; };
+  const leaf = v => { const s = document.createElement("span"); s.className = typeof v === "string" ? "s" : "v"; s.textContent = JSON.stringify(v); return s; };
+  const grow = (ul, obj, path) => {
+    const arr = Array.isArray(obj);
+    (arr ? obj.map((v, i) => [i, v]) : Object.entries(obj)).forEach(([k, v]) => {
+      const li = document.createElement("li"), b = document.createElement("button");
+      const pth = arr ? `${path}[${k}]` : `${path}.${k}`;
+      b.textContent = arr ? `[${k}]` : `"${k}"`; b.addEventListener("click", () => show(pth, v));
+      li.append(b, ": ");
+      if (v && typeof v === "object") { li.append(Array.isArray(v) ? "[" : "{"); const u = document.createElement("ul"); grow(u, v, pth); li.append(u, Array.isArray(v) ? "]" : "}"); }
+      else li.append(leaf(v));
+      ul.appendChild(li);
+    });
+  };
+  grow($("tree"), DATA, "data");
+
+  // API
+  const TEMP = { Lviv: -3, Kyiv: -5, Odesa: 2 }, NAME = { Lviv: "Львів", Kyiv: "Київ", Odesa: "Одеса" };
+  const DAYS = ["пн", "вт", "ср", "чт", "пт"];
+  const url = () => {
+    const k = $("akey").checked ? `&amp;<b>key</b>=a1b2c3` : "";
+    $("aurl").innerHTML = `<i>https://api.pohoda.example/v1/forecast</i>?<b>city</b>=${$("acity").value}&amp;<b>days</b>=${$("adays").value}&amp;<b>units</b>=${$("aunits").value}${k}`;
+  };
+  ["acity", "adays", "aunits", "akey"].forEach(id => $(id).addEventListener("change", url)); url();
+  let times = [];
+  $("ago").addEventListener("click", () => {
+    const now = Date.now(); times = times.filter(t => now - t < 60000); times.push(now);
+    const city = $("acity").value, days = +$("adays").value, F = $("aunits").value === "F";
+    const conv = c => F ? Math.round(c * 9 / 5 + 32) : c;
+    let code, body;
+    if (times.length > 5) { code = 429; body = { error: "too many requests", retry_after_seconds: Math.ceil((60000 - (now - times[0])) / 1000) }; }
+    else if (!$("akey").checked) { code = 401; body = { error: "API key is missing" }; }
+    else if (!(city in TEMP)) { code = 404; body = { error: "city not found" }; }
+    else if (days > 5) { code = 400; body = { error: "days must be from 1 to 5" }; }
+    else {
+      code = 200; const t = TEMP[city];
+      body = { city: NAME[city], updated: "2026-12-14T08:00", units: F ? "F" : "C", current: { temp: conv(t), wind: 4 },
+        forecast: DAYS.slice(0, days).map((d, i) => ({ day: d, max: conv(t + 3 + i % 2), min: conv(t - 2 - i % 3) })) };
+    }
+    const TXT = { 200: "OK", 400: "неправильний запит", 401: "немає ключа", 404: "не знайдено", 429: "забагато запитів" };
+    $("acode").className = "msg " + (code === 200 ? "good" : "err");
+    $("acode").textContent = `Код стану: ${code} — ${TXT[code]}. Запитів за останню хвилину: ${Math.min(times.length, 99)}.`;
+    $("aout").hidden = false; $("aout").textContent = JSON.stringify(body, null, 2);
+  });
+}
+
+</script>
+</body>
+</html>

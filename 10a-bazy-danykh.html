@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Бази даних і СКБД · 10-А</title>
+<style>
+  * { box-sizing: border-box; }
+  :root { --a: #0f766e; --a2: #ecfdf5; }
+  body { margin: 0; background: #e9ecef; color: #111; font: 19px/1.4 "Segoe UI", Roboto, Arial, sans-serif; }
+  .sheet { max-width: 1120px; margin: 12px auto; background: #fff; border: 1px solid #c9ced3; padding: 14px 24px 18px; }
+  section { margin-top: 20px; }
+  h1 { font-size: 30px; margin: 0 0 8px; text-wrap: balance; }
+  h1 span { font-weight: 400; color: #555; font-size: 19px; }
+  h2 { font-size: 23px; margin: 0 0 8px; color: var(--a); border-bottom: 3px solid var(--a); padding-bottom: 2px; text-wrap: balance; }
+  h2 .no { display: inline-block; background: var(--a); color: #fff; border-radius: 50%; width: 1.6em; line-height: 1.6em; text-align: center; font-size: 19px; margin-right: 4px; }
+  h3 { margin: 0 0 4px; font-size: 20px; color: var(--a); }
+  p { margin: 0 0 8px; }
+  ol, ul { margin: 0 0 8px; padding-left: 1.4em; } li { margin-bottom: 3px; }
+  code { font-family: Consolas, "Courier New", monospace; font-weight: 700; background: #f1f3f5; padding: 0 3px; border-radius: 3px; }
+  pre { font-family: Consolas, Menlo, "Courier New", monospace; font-weight: 700; font-size: 17px; line-height: 1.4; background: #f4f6f9; border-left: 6px solid var(--a); border-radius: 4px; padding: 10px 12px; margin: 4px 0 10px; overflow-x: auto; }
+  pre.out { background: #f3faf4; border-left-color: #1a7f37; color: #14532d; }
+  .q pre { font-size: 16px; padding: 4px 8px; margin: 0 0 6px; }
+  .big { background: #fff6dd; border-left: 5px solid #c79100; padding: 8px 12px; }
+  .star { background: #eef8ee; border-left: 5px solid #1a7f37; padding: 6px 12px; margin-top: 8px; }
+  .rule { background: var(--a2); border-left: 5px solid var(--a); padding: 8px 12px; }
+  .ok { color: #1a7f37; } .bad { color: #b42318; }
+  .three { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+  .card { border: 2px solid #d5dae0; border-radius: 10px; padding: 8px 12px; } .card p { margin: 0; font-size: 18px; }
+  .wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; margin: 0 0 10px; font-size: 18px; }
+  td, th { border: 1px solid #c9ced3; padding: 4px 9px; text-align: left; vertical-align: top; }
+  th { background: #eef2f6; }
+  .num td { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  canvas.code { display: block; max-width: 100%; background: #f4f6f9; border-left: 6px solid var(--a); border-radius: 4px; margin: 4px 0 10px; }
+  .shot { display: block; max-width: 760px; width: 100%; height: auto; border: 1px solid #d5dae0; border-radius: 6px; margin: 4px 0 10px; }
+  button { font: inherit; font-size: 17px; padding: 4px 12px; border: 2px solid var(--a); border-radius: 5px; background: var(--a); color: #fff; font-weight: 700; cursor: pointer; }
+  .q button, button.ghost { background: #fff; color: var(--a); }
+  button:disabled { opacity: .55; cursor: default; }
+  button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #f5b400; outline-offset: 1px; }
+  .quiz { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 8px; margin-bottom: 4px; }
+  .q { border: 1px solid #d5dae0; border-radius: 6px; padding: 8px 12px; min-width: 0; }
+  .q p { margin-bottom: 6px; }
+  .ans { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  input { font: 700 19px Consolas, "Courier New", monospace; width: 9em; max-width: 100%; padding: 4px 8px; border: 2px solid #9aa4ae; border-radius: 5px; }
+  select { font: 700 17px "Segoe UI", Arial, sans-serif; padding: 5px 6px; border: 2px solid #9aa4ae; border-radius: 6px; background: #fff; color: #111; max-width: 100%; cursor: pointer; }
+  .q.yes { border-color: #1a7f37; background: #f3faf4; }
+  .q.no { border-color: #b42318; background: #fdf3f2; }
+  .mark { font-weight: 700; }
+  .q.yes .mark { color: #1a7f37; } .q.no .mark { color: #b42318; }
+  .game { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: end; margin-bottom: 10px; }
+  .game label { display: flex; flex-direction: column; font-size: 17px; font-weight: 700; }
+  .bugs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+  .bug { border: 2px dashed #9aa4ae; border-radius: 8px; padding: 4px 12px; font-weight: 700; color: #666; }
+  .bug.on { border-style: solid; border-color: #1a7f37; background: #f3faf4; color: #1a7f37; }
+  .gm { font-weight: 700; min-height: 1.4em; }
+  .score { position: sticky; bottom: 0; background: #fff; border-top: 3px solid var(--a); padding: 6px 0; font-weight: 700; font-size: 21px; margin-top: 14px; }
+  @media (max-width: 600px) { .sheet { padding: 10px 14px; margin: 0; } h1 { font-size: 25px; } }
+
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 10px; margin-bottom: 10px; }
+  .layers { display: grid; gap: 6px; max-width: 760px; margin: 6px 0 12px; }
+  .layers div { border: 2px solid #9aa4ae; border-radius: 10px; padding: 8px 14px; text-align: center; font-weight: 700; }
+  .layers small { display: block; font-weight: 400; font-size: 16px; }
+  .layers .os { border-color: var(--a); background: var(--a2); border-width: 3px; }
+  .layers .arr { border: 0; padding: 0; color: #666; font-size: 18px; line-height: 1; }
+  .rep { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 8px; }
+  .rep label { display: block; font-weight: 700; font-size: 17px; }
+  .rep input { width: 100%; font-family: "Segoe UI", Arial, sans-serif; font-size: 18px; }
+  #rsum { border: 3px solid #1a7f37; background: #f3faf4; border-radius: 10px; padding: 10px 14px; font-weight: 700; margin-top: 8px; }
+  kbd { font: 700 16px Consolas, monospace; border: 2px solid #9aa4ae; border-bottom-width: 3px; border-radius: 5px; padding: 0 5px; background: #fff; }
+  .steps { counter-reset: s; list-style: none; padding-left: 0; }
+  .steps > li { counter-increment: s; position: relative; padding-left: 2.2em; margin-bottom: 8px; }
+  .steps > li::before { content: counter(s); position: absolute; left: 0; top: 0; background: var(--a); color: #fff; border-radius: 50%; width: 1.6em; line-height: 1.6em; text-align: center; font-weight: 700; font-size: 16px; }
+  .gseq { font: 700 17px Consolas, monospace; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <h1>Бази даних: як знайти одне серед мільйона <span>· 10-А · 14.12</span></h1>
+
+<style>
+  .panel { border: 2px solid var(--a); border-radius: 10px; padding: 10px 14px; margin-bottom: 10px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; align-items: center; }
+  .btns button { background: #fff; color: var(--a); } .btns button[aria-pressed="true"] { background: var(--a); color: #fff; }
+  .panel label { font-weight: 700; font-size: 17px; }
+  .panel input { width: 8em; font-family: "Segoe UI", Arial, sans-serif; font-size: 18px; }
+  .sql { font: 700 17px Consolas, monospace; background: #1f2937; color: #a7f3d0; padding: 6px 10px; border-radius: 6px; margin: 6px 0; overflow-x: auto; white-space: nowrap; }
+  .msg { font-weight: 700; margin: 6px 0; } .msg.err { color: #b42318; } .msg.good { color: #1a7f37; }
+  #lib tr.hit td { background: #fff6dd; }
+  .fig { display: block; margin: 6px 0 12px; }
+  .vs td:first-child { font-weight: 700; }
+</style>
+
+<p class="big">У бібліотеці ліцею 2000 книжок, а облік ведуть у паперовій книзі. Прийшов учень: «Чи є вільний „Кобзар“? І хто взяв мою „Землю“?» Бібліотекарка гортає 80 сторінок… А в комп'ютері відповідь з'явилася б за секунду. Сьогодні дізнаємось, як це працює: що таке <b>база даних</b> і що таке <b>СКБД</b>.</p>
+
+  <section><h2><span class="no">1</span> Що таке база даних</h2>
+<p><b>База даних (БД)</b> — це впорядкований набір даних про якісь об'єкти, що зберігається в комп'ютері. Впорядкований — значить, усі дані розкладено за однаковими правилами, тому їх легко шукати.</p>
+<p>Найчастіше дані в базі лежать у <b>таблицях</b>. Таку базу називають <b>реляційною</b> (від англ. relation — зв'язок, відношення). Слова, які треба знати:</p>
+<div class="wrap"><table><tr><th>Слово</th><th>Що це</th><th>Приклад у бібліотеці</th></tr>
+<tr><td><b>Запис</b></td><td>один рядок таблиці — усе про один об'єкт</td><td>усе про одну книжку</td></tr>
+<tr><td><b>Поле</b></td><td>один стовпчик — одна ознака всіх об'єктів</td><td>«Автор», «Рік»</td></tr>
+<tr><td><b>Назва поля</b></td><td>підпис стовпчика</td><td>слово «Рік»</td></tr>
+<tr><td><b>Значення</b></td><td>те, що стоїть у клітинці: поле одного запису</td><td>1840</td></tr></table></div>
+<svg class="fig" style="width:100%;max-width:700px;height:auto" viewBox="0 0 700 270" role="img" aria-label="Таблиця «Книги» з полями ID, Назва, Автор, Рік. Рядок про книжку Тигролови виділено — це запис. Стовпчик Автор виділено — це поле. Одна клітинка, рік 1883, — це значення." font-family="Segoe UI, Arial, sans-serif"><rect x="20" y="60" width="50" height="38" fill="#eef2f6" stroke="#55606b"/><text x="28" y="85" font-size="17" font-weight="700">ID</text><rect x="70" y="60" width="190" height="38" fill="#eef2f6" stroke="#55606b"/><text x="78" y="85" font-size="17" font-weight="700">Назва</text><rect x="260" y="60" width="170" height="38" fill="#eef2f6" stroke="#55606b"/><text x="268" y="85" font-size="17" font-weight="700">Автор</text><rect x="430" y="60" width="70" height="38" fill="#eef2f6" stroke="#55606b"/><text x="438" y="85" font-size="17" font-weight="700">Рік</text><rect x="20" y="98" width="50" height="38" fill="#fff" stroke="#55606b"/><text x="28" y="123" font-size="17">1</text><rect x="70" y="98" width="190" height="38" fill="#fff" stroke="#55606b"/><text x="78" y="123" font-size="17">Кобзар</text><rect x="260" y="98" width="170" height="38" fill="#fff" stroke="#55606b"/><text x="268" y="123" font-size="17">Т. Шевченко</text><rect x="430" y="98" width="70" height="38" fill="#fff" stroke="#55606b"/><text x="438" y="123" font-size="17">1840</text><rect x="20" y="136" width="50" height="38" fill="#fff6dd" stroke="#55606b"/><text x="28" y="161" font-size="17">2</text><rect x="70" y="136" width="190" height="38" fill="#fff6dd" stroke="#55606b"/><text x="78" y="161" font-size="17">Тигролови</text><rect x="260" y="136" width="170" height="38" fill="#fff6dd" stroke="#55606b"/><text x="268" y="161" font-size="17">І. Багряний</text><rect x="430" y="136" width="70" height="38" fill="#fff6dd" stroke="#55606b"/><text x="438" y="161" font-size="17">1944</text><rect x="20" y="174" width="50" height="38" fill="#fff" stroke="#55606b"/><text x="28" y="199" font-size="17">3</text><rect x="70" y="174" width="190" height="38" fill="#fff" stroke="#55606b"/><text x="78" y="199" font-size="17">Захар Беркут</text><rect x="260" y="174" width="170" height="38" fill="#fff" stroke="#55606b"/><text x="268" y="199" font-size="17">І. Франко</text><rect x="430" y="174" width="70" height="38" fill="#fff" stroke="#55606b"/><text x="438" y="199" font-size="17">1883</text><rect x="263" y="63" width="164" height="146" fill="none" stroke="#0f766e" stroke-width="4" rx="4"/><text x="345" y="40" font-size="17" font-weight="700" fill="#0f766e" text-anchor="middle">поле (стовпчик)</text><line x1="345" y1="46" x2="345" y2="60" stroke="#0f766e" stroke-width="3"/><rect x="16" y="134" width="488" height="42" fill="none" stroke="#c79100" stroke-width="4" rx="4"/><line x1="504" y1="155.0" x2="540" y2="155.0" stroke="#c79100" stroke-width="3"/><text x="546" y="161.0" font-size="17" font-weight="700" fill="#8a6500">запис (рядок)</text><circle cx="458" cy="193.0" r="26" fill="none" stroke="#b42318" stroke-width="3"/><line x1="484" y1="199.0" x2="540" y2="233.0" stroke="#b42318" stroke-width="3"/><text x="546" y="239.0" font-size="17" font-weight="700" fill="#b42318">значення</text><text x="20" y="252" font-size="16" fill="#444">Таблиця «Книги»: кожен рядок — одна книжка, кожен стовпчик — одна її ознака</text></svg>
+<div class="quiz"><div class="q" data-k="0"></div><div class="q" data-k="1"></div><div class="q" data-k="2"></div><div class="q" data-k="3"></div></div>
+  </section>
+
+  <section><h2><span class="no">2</span> База бібліотеки: шукаємо і сортуємо</h2>
+<p>Ось таблиця «Книги» з бази бібліотеки ліцею. Поле «Примірників» — скільки однакових книжок є на полиці. Поле «Видана» — чи є зараз хоч один примірник в учня.</p>
+<div class="btns" id="sort"><b>Сортувати:</b><button data-c="0" data-d="1" aria-pressed="true">за ID</button><button data-c="3" data-d="1" aria-pressed="false">Рік: від старої</button><button data-c="1" data-d="1" aria-pressed="false">Назва: А → Я</button><button data-c="4" data-d="-1" aria-pressed="false">Примірників: від більшого</button></div>
+<div class="wrap"><table id="lib" class="num"><thead><tr><th>ID</th><th>Назва</th><th>Автор</th><th>Рік</th><th>Примірників</th><th>Видана</th></tr></thead><tbody><tr><td>1</td><td>Кобзар</td><td>Тарас Шевченко</td><td>1840</td><td>5</td><td>так</td></tr><tr><td>2</td><td>Тигролови</td><td>Іван Багряний</td><td>1944</td><td>3</td><td>ні</td></tr><tr><td>3</td><td>Захар Беркут</td><td>Іван Франко</td><td>1883</td><td>4</td><td>так</td></tr><tr><td>4</td><td>Лісова пісня</td><td>Леся Українка</td><td>1911</td><td>2</td><td>ні</td></tr><tr><td>5</td><td>Інтернат</td><td>Сергій Жадан</td><td>2017</td><td>1</td><td>так</td></tr><tr><td>6</td><td>Intermezzo</td><td>Михайло Коцюбинський</td><td>1908</td><td>3</td><td>ні</td></tr><tr><td>7</td><td>Гаррі Поттер і філософський камінь</td><td>Джоан Ролінґ</td><td>1997</td><td>6</td><td>так</td></tr><tr><td>8</td><td>Маленький принц</td><td>Антуан де Сент-Екзюпері</td><td>1943</td><td>4</td><td>ні</td></tr><tr><td>9</td><td>Кайдашева сім'я</td><td>Іван Нечуй-Левицький</td><td>1879</td><td>2</td><td>так</td></tr><tr><td>10</td><td>Мартін Іден</td><td>Джек Лондон</td><td>1909</td><td>1</td><td>так</td></tr><tr><td>11</td><td>Земля</td><td>Ольга Кобилянська</td><td>1902</td><td>2</td><td>ні</td></tr><tr><td>12</td><td>Аліса в Країні Див</td><td>Льюїс Керрол</td><td>1865</td><td>3</td><td>ні</td></tr></tbody></table></div>
+<p><b>Запит</b> — це питання до бази даних: «покажи всі записи, у яких…». Склади свій запит. Знайдені записи підсвітяться в таблиці жовтим, а нижче з'явиться їхня кількість.</p>
+<div class="panel"><div class="btns">
+<label>Поле <select id="qf"><option value="0">ID</option><option value="2">Автор</option><option value="3">Рік</option><option value="4">Примірників</option><option value="5">Видана</option></select></label>
+<label>Умова <select id="qo"><option value="&gt;">більше ніж</option><option value="&lt;">менше ніж</option><option value="=">дорівнює</option><option value="~">містить</option></select></label>
+<label>Значення <input id="qv" value="1900" autocomplete="off"></label>
+<button id="qgo">Виконати запит</button><button id="qclr" class="ghost">Скинути</button></div>
+<div class="sql" id="qsql">SELECT * FROM Книги WHERE Рік &gt; 1900;</div>
+<p class="msg" id="qmsg" aria-live="polite">Натисни «Виконати запит».</p></div>
+<p>Темний рядок вище — той самий запит мовою <b>SQL</b>. Нею розмовляють майже всі бази даних. Читається він так: «вибери (SELECT) усі поля (*) з (FROM) таблиці Книги, де (WHERE) Рік більше 1900». Вчити SQL сьогодні не треба — просто подивись, як він змінюється.</p>
+<div class="quiz"><div class="q" data-k="4"></div><div class="q" data-k="5"></div><div class="q" data-k="6"></div><div class="q" data-k="7"></div><div class="q" data-k="8"></div><div class="q" data-k="9"></div><div class="q" data-k="10"></div><div class="q" data-k="11"></div><div class="q" data-k="12"></div><div class="q" data-k="13"></div><div class="q" data-k="14"></div></div>
+  </section>
+
+  <section><h2><span class="no">3</span> Ключове поле: щоб не переплутати</h2>
+<p>У ліцеї можуть вчитися дві Олени Коваль. У бібліотеці можуть бути дві книжки «Кобзар» різних видань. Як базі зрозуміти, про кого чи про що йдеться? Для цього є <b>ключове поле</b> (ключ) — поле, значення якого <b>ніколи не повторюється</b>. За ним кожен запис можна знайти однозначно.</p>
+<div class="wrap"><table><tr><th>ID</th><th>Прізвище</th><th>Ім'я</th><th>Клас</th></tr>
+<tr><td>101</td><td>Коваль</td><td>Олена</td><td>10-А</td></tr><tr><td>102</td><td>Коваль</td><td>Олена</td><td>8-А</td></tr><tr><td>103</td><td>Мельник</td><td>Назар</td><td>10-А</td></tr><tr><td>104</td><td>Бойко</td><td>Софія</td><td>10-А</td></tr></table></div>
+<p>Прізвище повторюється, ім'я теж, клас теж. Не повторюється лише <b>ID</b> (від англ. identifier — ідентифікатор, «той, що розпізнає»). Часто його заповнює сама база: 1, 2, 3… Таке поле називають <b>лічильником</b>. Номер паспорта, номер посилки чи номер банківського рахунку — теж ключі.</p>
+<p>Спробуй додати нову книжку. База даних сама перевірить, чи все правильно.</p>
+<div class="panel"><div class="btns">
+<label>ID <input id="aid" value="7" autocomplete="off"></label>
+<label>Назва <input id="aname" value="Сто тисяч" autocomplete="off"></label>
+<label>Рік <input id="ayear" value="1890" autocomplete="off"></label>
+<button id="aadd">Додати запис</button></div>
+<p class="msg" id="amsg" aria-live="polite">Спершу натисни «Додати запис» як є. Потім виправ і спробуй ще.</p>
+<div class="wrap"><table id="anew" class="num"><tr><th>ID</th><th>Назва</th><th>Рік</th></tr></table></div></div>
+<div class="quiz"><div class="q" data-k="15"></div><div class="q" data-k="16"></div><div class="q" data-k="17"></div><div class="q" data-k="18"></div><div class="q" data-k="19"></div></div>
+  </section>
+
+  <section><h2><span class="no">4</span> Типи полів</h2>
+<p>Кожне поле має <b>тип</b> — який вид даних у ньому може бути. Тип задають, коли створюють таблицю. Тоді база не дасть записати в поле «Рік» слово, а в поле «Дата видачі» — 31 лютого.</p>
+<div class="wrap"><table><tr><th>Тип поля</th><th>Що зберігає</th><th>Приклад</th></tr>
+<tr><td><b>Текстовий</b></td><td>слова, літери, будь-які знаки</td><td>Назва, Автор, Прізвище</td></tr>
+<tr><td><b>Числовий</b></td><td>числа, з якими можна рахувати</td><td>Рік, Примірників, Ціна</td></tr>
+<tr><td><b>Дата/час</b></td><td>дату або час</td><td>Дата видачі, Дата народження</td></tr>
+<tr><td><b>Логічний</b></td><td>лише два значення: так або ні</td><td>Видана</td></tr>
+<tr><td><b>Лічильник</b></td><td>номер, який база ставить сама: 1, 2, 3…</td><td>ID</td></tr></table></div>
+<p class="rule">Цікаво: номер телефону — це <b>текстове</b> поле, хоч і складається з цифр. Його не додають і не множать, а ще він може починатися з 0 або «+»: <code>+380 67…</code>. Числове поле нуль на початку загубило б.</p>
+<div class="quiz"><div class="q" data-k="20"></div><div class="q" data-k="21"></div><div class="q" data-k="22"></div><div class="q" data-k="23"></div><div class="q" data-k="24"></div></div>
+  </section>
+
+  <section><h2><span class="no">5</span> Таблиці, пов'язані між собою</h2>
+<p>Хто яку книжку взяв, бібліотека записує в іншу таблицю — «Видачі». Назву й автора там не повторюють: досить написати <b>ID книжки</b>. Так дві таблиці <b>пов'язані</b> через ключ. Захочеш дізнатися назву — подивись у таблицю «Книги» рядок з цим ID.</p>
+<div class="wrap"><table class="num"><tr><th>№ видачі</th><th>ID книжки</th><th>Учень</th><th>Дата видачі</th></tr>
+<tr><td>1</td><td>7</td><td>Максим Гнатюк</td><td>01.12</td></tr><tr><td>2</td><td>1</td><td>Софія Бойко</td><td>03.12</td></tr><tr><td>3</td><td>10</td><td>Назар Мельник</td><td>08.12</td></tr><tr><td>4</td><td>5</td><td>Софія Бойко</td><td>09.12</td></tr></table></div>
+<p>Навіщо так складно? Якщо в назві книжки помилка, її виправлять <b>в одному місці</b> — у таблиці «Книги». А якби назву писали в кожній видачі, довелося б шукати й виправляти її сотні разів, і десь би точно забули.</p>
+<div class="quiz"><div class="q" data-k="25"></div><div class="q" data-k="26"></div><div class="q" data-k="27"></div><div class="q" data-k="28"></div></div>
+  </section>
+
+  <section><h2><span class="no">6</span> Що таке СКБД</h2>
+<p><b>СКБД</b> — система керування базами даних. Це <b>програма</b>, яка створює базу даних і працює з нею. Сама база — це дані. СКБД — той, хто з ними працює. Як у бібліотеці: книжки на полицях — це база, а бібліотекар, який знаходить, видає, ставить на місце й нікого не пускає без формуляра, — це СКБД.</p>
+<svg class="fig" style="width:100%;max-width:720px;height:auto" viewBox="0 0 720 285" role="img" aria-label="Схема. Учень, бібліотекар і програма сайту звертаються до СКБД. СКБД — це програма, яка шукає, додає, сортує, перевіряє і захищає. СКБД працює з базою даних, де лежать самі дані." font-family="Segoe UI, Arial, sans-serif"><circle cx="60" cy="50" r="16" fill="#cfe5f7" stroke="#1d4f9a" stroke-width="2"/><rect x="44" y="68" width="32" height="22" rx="8" fill="#cfe5f7" stroke="#1d4f9a" stroke-width="2"/><text x="60" y="112" font-size="15" text-anchor="middle">учень</text><line x1="110" y1="70" x2="250" y2="100" stroke="#55606b" stroke-width="3" marker-end="url(#ar)"/><circle cx="60" cy="130" r="16" fill="#cfe5f7" stroke="#1d4f9a" stroke-width="2"/><rect x="44" y="148" width="32" height="22" rx="8" fill="#cfe5f7" stroke="#1d4f9a" stroke-width="2"/><text x="60" y="192" font-size="15" text-anchor="middle">бібліотекар</text><line x1="110" y1="150" x2="250" y2="130" stroke="#55606b" stroke-width="3" marker-end="url(#ar)"/><circle cx="60" cy="210" r="16" fill="#cfe5f7" stroke="#1d4f9a" stroke-width="2"/><rect x="44" y="228" width="32" height="22" rx="8" fill="#cfe5f7" stroke="#1d4f9a" stroke-width="2"/><text x="60" y="272" font-size="15" text-anchor="middle">програма сайту</text><line x1="110" y1="230" x2="250" y2="160" stroke="#55606b" stroke-width="3" marker-end="url(#ar)"/><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#55606b"/></marker></defs><rect x="255" y="60" width="200" height="150" rx="14" fill="#ecfdf5" stroke="#0f766e" stroke-width="4"/><text x="355" y="100" font-size="21" font-weight="700" text-anchor="middle" fill="#0f766e">СКБД</text><text x="355" y="128" font-size="15" text-anchor="middle">програма:</text><text x="355" y="150" font-size="15" text-anchor="middle">шукає, додає, сортує,</text><text x="355" y="172" font-size="15" text-anchor="middle">перевіряє, захищає</text><line x1="460" y1="135" x2="545" y2="135" stroke="#55606b" stroke-width="3" marker-end="url(#ar)"/><line x1="545" y1="150" x2="462" y2="150" stroke="#55606b" stroke-width="3" marker-end="url(#ar)"/><path d="M555 80 v120 a70 20 0 0 0 140 0 v-120" fill="#fff6dd" stroke="#8a6500" stroke-width="3"/><ellipse cx="625" cy="80" rx="70" ry="20" fill="#ffeab0" stroke="#8a6500" stroke-width="3"/><path d="M555 120 a70 20 0 0 0 140 0 M555 160 a70 20 0 0 0 140 0" fill="none" stroke="#8a6500" stroke-width="2"/><text x="625" y="248" font-size="18" font-weight="700" text-anchor="middle" fill="#8a6500">база даних</text><text x="625" y="270" font-size="15" text-anchor="middle">самі дані</text></svg>
+<div class="wrap"><table><tr><th>Що вміє СКБД</th><th>Приклад</th></tr>
+<tr><td><b>Створити структуру</b>: таблиці, поля, типи, ключі</td><td>створити таблицю «Книги» з 6 полями</td></tr>
+<tr><td><b>Додати, змінити, видалити</b> записи</td><td>привезли нову книжку; виправили рік</td></tr>
+<tr><td><b>Шукати</b> за запитом</td><td>усі книжки після 1900 року</td></tr>
+<tr><td><b>Сортувати</b></td><td>від старої книжки до нової</td></tr>
+<tr><td><b>Перевіряти</b> дані</td><td>не пустити ID, який уже є; не пустити слово в числове поле</td></tr>
+<tr><td><b>Захищати</b>: хто що може бачити й змінювати</td><td>учень бачить лише свої книжки, бібліотекар — усі</td></tr>
+<tr><td><b>Давати роботу багатьом одночасно</b></td><td>сотні людей одночасно шукають посилку</td></tr>
+<tr><td><b>Робити звіти</b> й резервні копії</td><td>список боржників на друк; копія бази щоночі</td></tr></table></div>
+<p><b>Відомі СКБД.</b> На одному комп'ютері: <b>Microsoft Access</b>, <b>LibreOffice Base</b>. На серверах сайтів і застосунків: <b>MySQL</b>, <b>PostgreSQL</b>, <b>Microsoft SQL Server</b>, <b>Oracle</b>. Усередині телефона: <b>SQLite</b> — у ній, наприклад, зберігаються повідомлення та контакти багатьох застосунків.</p>
+<div class="quiz"><div class="q" data-k="29"></div><div class="q" data-k="30"></div><div class="q" data-k="31"></div><div class="q" data-k="32"></div><div class="q" data-k="33"></div><div class="q" data-k="34"></div></div>
+  </section>
+
+  <section><h2><span class="no">7</span> Чому не паперова книга і не простий список</h2>
+<div class="wrap"><table class="vs"><tr><th></th><th>Паперова книга або список у файлі</th><th>База даних + СКБД</th></tr>
+<tr><td>Пошук серед 1 000 000 записів</td><td>години</td><td>частка секунди</td></tr>
+<tr><td>Скільки людей працює водночас</td><td>одна</td><td>тисячі</td></tr>
+<tr><td>Помилки на зразок «рік = двадцять»</td><td>ніхто не помітить</td><td>база не пропустить</td></tr>
+<tr><td>Хто що бачить</td><td>хто взяв книгу обліку, той бачить усе</td><td>кожен — лише те, що йому дозволено</td></tr>
+<tr><td>Якщо загубити</td><td>дані зникли</td><td>є резервна копія</td></tr></table></div>
+<div class="quiz"><div class="q" data-k="35"></div><div class="q" data-k="36"></div></div>
+  </section>
+
+  <section><h2><span class="no">8</span> Бази даних навколо нас</h2>
+<p>Ти користуєшся базами даних щодня, навіть не помічаючи цього.</p>
+<div class="three">
+<div class="card"><h3>📦 Пошта</h3><p>Запис — одна посилка. Поля: номер посилки (ключ), відправник, отримувач, відділення, вага, статус.</p></div>
+<div class="card"><h3>📘 Електронний журнал</h3><p>Таблиці учнів, предметів, розкладу, тем уроків і домашніх завдань. Запис у таблиці «Уроки»: клас, предмет, дата, тема.</p></div>
+<div class="card"><h3>🏦 Банк</h3><p>Рахунки, картки, кожен платіж — окремий запис. Банк не може загубити жодної копійки, тому бази тут найсуворіші.</p></div>
+<div class="card"><h3>🎮 Гра онлайн</h3><p>Акаунти гравців, предмети в інвентарі, рекорди. Таблиця лідерів — це запит із сортуванням.</p></div>
+<div class="card"><h3>🛒 Інтернет-магазин</h3><p>Товари, ціни, залишки на складі, замовлення. Фільтр «до 500 грн» — це запит.</p></div>
+<div class="card"><h3>🎵 Музика</h3><p>Пісні, виконавці, альбоми, твої плейлисти. Пошук пісні — запит до бази.</p></div></div>
+<div class="quiz"><div class="q" data-k="37"></div><div class="q" data-k="38"></div><div class="q" data-k="39"></div><div class="q" data-k="40"></div></div>
+  </section>
+
+  <section><h2>Домашнє завдання</h2>
+<p>Вивчити, що таке база даних і СКБД.</p>
+<div class="star">Для охочих: придумай базу даних для своєї улюбленої справи (колекція, футбольна команда, ігри). Які в ній будуть поля і якого типу? Яке поле стане ключем?</div>
+  </section>
+
+  <div class="score" id="score" aria-live="polite">Правильно: 0 з 41</div>
+</div>
+<script>
+const QUIZ = [{"q": "Один рядок таблиці бази даних — це…", "ok": ["JUQwJUI3JUQwJUIwJUQwJUJGJUQwJUI4JUQxJTgx"], "show": "JUQwJUI3JUQwJUIwJUQwJUJGJUQwJUI4JUQxJTgx", "o": ["запис", "поле", "значення"], "code": ""}, {"q": "Один стовпчик таблиці бази даних — це…", "ok": ["JUQwJUJGJUQwJUJFJUQwJUJCJUQwJUI1"], "show": "JUQwJUJGJUQwJUJFJUQwJUJCJUQwJUI1", "o": ["запис", "поле", "значення"], "code": ""}, {"q": "Число 1883 у клітинці — це…", "ok": ["JUQwJUI3JUQwJUJEJUQwJUIwJUQxJTg3JUQwJUI1JUQwJUJEJUQwJUJEJUQxJThG"], "show": "JUQwJUI3JUQwJUJEJUQwJUIwJUQxJTg3JUQwJUI1JUQwJUJEJUQwJUJEJUQxJThG", "o": ["запис", "поле", "значення"], "code": ""}, {"q": "Базу даних, де дані лежать у пов'язаних таблицях, називають… Вибери слово.", "ok": ["JUQxJTgwJUQwJUI1JUQwJUJCJUQxJThGJUQxJTg2JUQxJTk2JUQwJUI5JUQwJUJEJUQwJUJFJUQxJThF"], "show": "JUQxJTgwJUQwJUI1JUQwJUJCJUQxJThGJUQxJTg2JUQxJTk2JUQwJUI5JUQwJUJEJUQwJUJFJUQxJThF", "o": ["реляційною", "паперовою", "текстовою"], "code": ""}, {"q": "Скільки записів у таблиці «Книги»? Введи число.", "ok": ["MTI="], "show": "MTI=", "o": null, "code": ""}, {"q": "Скільки полів у таблиці «Книги»? Введи число.", "ok": ["Ng=="], "show": "Ng==", "o": null, "code": ""}, {"q": "Виконай запит: Рік, більше ніж, 1900. Скільки записів знайдено? Введи число.", "ok": ["OA=="], "show": "OA==", "o": null, "code": ""}, {"q": "Виконай запит: Видана, дорівнює, так. Скільки записів знайдено? Введи число.", "ok": ["Ng=="], "show": "Ng==", "o": null, "code": ""}, {"q": "Виконай запит: Примірників, менше ніж, 3. Скільки записів знайдено? Введи число.", "ok": ["NQ=="], "show": "NQ==", "o": null, "code": ""}, {"q": "Виконай запит: Автор, містить, Іван. Скільки записів знайдено? Введи число.", "ok": ["Mw=="], "show": "Mw==", "o": null, "code": ""}, {"q": "Відсортуй «Рік: від старої». Яка книжка стоїть третьою?", "ok": ["JUQwJUJBJUQwJUIwJUQwJUI5JUQwJUI0JUQwJUIwJUQxJTg4JUQwJUI1JUQwJUIyJUQwJUIwJUQxJTgxJUQxJTk2JUQwJUJDJUQxJThG"], "show": "JUQwJTlBJUQwJUIwJUQwJUI5JUQwJUI0JUQwJUIwJUQxJTg4JUQwJUI1JUQwJUIyJUQwJUIwJTIwJUQxJTgxJUQxJTk2JUQwJUJDJyVEMSU4Rg==", "o": ["Кобзар", "Аліса в Країні Див", "Кайдашева сім'я", "Захар Беркут"], "code": ""}, {"q": "Відсортуй «Примірників: від більшого». Яка книжка стоїть першою?", "ok": ["JUQwJUIzJUQwJUIwJUQxJTgwJUQxJTgwJUQxJTk2JUQwJUJGJUQwJUJFJUQxJTgyJUQxJTgyJUQwJUI1JUQxJTgwJUQxJTk2JUQxJTg0JUQxJTk2JUQwJUJCJUQwJUJFJUQxJTgxJUQwJUJFJUQxJTg0JUQxJTgxJUQxJThDJUQwJUJBJUQwJUI4JUQwJUI5JUQwJUJBJUQwJUIwJUQwJUJDJUQxJTk2JUQwJUJEJUQxJThD"], "show": "JUQwJTkzJUQwJUIwJUQxJTgwJUQxJTgwJUQxJTk2JTIwJUQwJTlGJUQwJUJFJUQxJTgyJUQxJTgyJUQwJUI1JUQxJTgwJTIwJUQxJTk2JTIwJUQxJTg0JUQxJTk2JUQwJUJCJUQwJUJFJUQxJTgxJUQwJUJFJUQxJTg0JUQxJTgxJUQxJThDJUQwJUJBJUQwJUI4JUQwJUI5JTIwJUQwJUJBJUQwJUIwJUQwJUJDJUQxJTk2JUQwJUJEJUQxJThD", "o": ["Кобзар", "Гаррі Поттер і філософський камінь", "Захар Беркут", "Маленький принц"], "code": ""}, {"q": "Скільки всього примірників у бібліотеці (сума поля «Примірників»)? Введи число.", "ok": ["MzY="], "show": "MzY=", "o": null, "code": ""}, {"q": "Яке ID у книжки «Земля»? Введи число.", "ok": ["MTE="], "show": "MTE=", "o": null, "code": ""}, {"q": "Книжки, видані після 1900 року, які зараз ніхто не взяв: Рік більше 1900 <b>і</b> Видана = ні. Скільки їх? Порахуй за таблицею і введи число.", "ok": ["NQ=="], "show": "NQ==", "o": null, "code": ""}, {"q": "Ключове поле — це поле, значення якого…", "ok": ["JUQwJUJEJUQxJTk2JUQwJUJBJUQwJUJFJUQwJUJCJUQwJUI4JUQwJUJEJUQwJUI1JUQwJUJGJUQwJUJFJUQwJUIyJUQxJTgyJUQwJUJFJUQxJTgwJUQxJThFJUQxJThFJUQxJTgyJUQxJThDJUQxJTgxJUQxJThG"], "show": "JUQwJUJEJUQxJTk2JUQwJUJBJUQwJUJFJUQwJUJCJUQwJUI4JTIwJUQwJUJEJUQwJUI1JTIwJUQwJUJGJUQwJUJFJUQwJUIyJUQxJTgyJUQwJUJFJUQxJTgwJUQxJThFJUQxJThFJUQxJTgyJUQxJThDJUQxJTgxJUQxJThG", "o": ["ніколи не повторюються", "завжди числові", "завжди однакові"], "code": ""}, {"q": "Яке поле таблиці учнів може бути ключовим?", "ok": ["aWQ="], "show": "SUQ=", "o": ["ID", "Прізвище", "Ім'я", "Клас"], "code": ""}, {"q": "Додай книжку з ID 7, як є. Що відповіла база?", "ok": ["JUQwJUI3JUQwJUIwJUQwJUJGJUQwJUI4JUQxJTgxJUQwJUI3JUQxJTgyJUQwJUIwJUQwJUJBJUQwJUI4JUQwJUJDaWQlRDElODMlRDAlQjYlRDAlQjUlRDElOTQ="], "show": "JUQwJUI3JUQwJUIwJUQwJUJGJUQwJUI4JUQxJTgxJTIwJUQwJUI3JTIwJUQxJTgyJUQwJUIwJUQwJUJBJUQwJUI4JUQwJUJDJTIwSUQlMjAlRDElODMlRDAlQjYlRDAlQjUlMjAlRDElOTQ=", "o": ["запис з таким ID уже є", "запис додано", "рік не число"], "code": ""}, {"q": "Постав ID 13, а в полі «Рік» напиши словами «тисяча». Чи дозволить база додати запис?", "ok": ["JUQwJUJEJUQxJTk2"], "show": "JUQwJUJEJUQxJTk2", "o": ["так", "ні"], "code": ""}, {"q": "Чи може номер посилки бути ключовим полем у базі пошти?", "ok": ["JUQxJTgyJUQwJUIwJUQwJUJB"], "show": "JUQxJTgyJUQwJUIwJUQwJUJB", "o": ["так", "ні"], "code": ""}, {"q": "Тип поля «Автор»:", "ok": ["JUQxJTgyJUQwJUI1JUQwJUJBJUQxJTgxJUQxJTgyJUQwJUJFJUQwJUIyJUQwJUI4JUQwJUI5"], "show": "JUQxJTgyJUQwJUI1JUQwJUJBJUQxJTgxJUQxJTgyJUQwJUJFJUQwJUIyJUQwJUI4JUQwJUI5", "o": ["текстовий", "числовий", "дата/час", "логічний"], "code": ""}, {"q": "Тип поля «Рік»:", "ok": ["JUQxJTg3JUQwJUI4JUQxJTgxJUQwJUJCJUQwJUJFJUQwJUIyJUQwJUI4JUQwJUI5"], "show": "JUQxJTg3JUQwJUI4JUQxJTgxJUQwJUJCJUQwJUJFJUQwJUIyJUQwJUI4JUQwJUI5", "o": ["текстовий", "числовий", "дата/час", "логічний"], "code": ""}, {"q": "Тип поля «Видана» (так або ні):", "ok": ["JUQwJUJCJUQwJUJFJUQwJUIzJUQxJTk2JUQxJTg3JUQwJUJEJUQwJUI4JUQwJUI5"], "show": "JUQwJUJCJUQwJUJFJUQwJUIzJUQxJTk2JUQxJTg3JUQwJUJEJUQwJUI4JUQwJUI5", "o": ["текстовий", "числовий", "дата/час", "логічний"], "code": ""}, {"q": "Тип поля «Дата видачі»:", "ok": ["JUQwJUI0JUQwJUIwJUQxJTgyJUQwJUIwJTJGJUQxJTg3JUQwJUIwJUQxJTgx"], "show": "JUQwJUI0JUQwJUIwJUQxJTgyJUQwJUIwJTJGJUQxJTg3JUQwJUIwJUQxJTgx", "o": ["текстовий", "числовий", "дата/час", "логічний"], "code": ""}, {"q": "Тип поля «Номер телефону»:", "ok": ["JUQxJTgyJUQwJUI1JUQwJUJBJUQxJTgxJUQxJTgyJUQwJUJFJUQwJUIyJUQwJUI4JUQwJUI5"], "show": "JUQxJTgyJUQwJUI1JUQwJUJBJUQxJTgxJUQxJTgyJUQwJUJFJUQwJUIyJUQwJUI4JUQwJUI5", "o": ["текстовий", "числовий", "дата/час", "логічний"], "code": ""}, {"q": "Яку книжку взяв Назар Мельник? Знайди ID у таблиці «Видачі», а назву — у таблиці «Книги».", "ok": ["JUQwJUJDJUQwJUIwJUQxJTgwJUQxJTgyJUQxJTk2JUQwJUJEJUQxJTk2JUQwJUI0JUQwJUI1JUQwJUJE"], "show": "JUQwJTlDJUQwJUIwJUQxJTgwJUQxJTgyJUQxJTk2JUQwJUJEJTIwJUQwJTg2JUQwJUI0JUQwJUI1JUQwJUJE", "o": ["Кобзар", "Мартін Іден", "Інтернат", "Земля"], "code": ""}, {"q": "Хто взяв книжку з ID 7? Введи ім'я та прізвище.", "ok": ["JUQwJUJDJUQwJUIwJUQwJUJBJUQxJTgxJUQwJUI4JUQwJUJDJUQwJUIzJUQwJUJEJUQwJUIwJUQxJTgyJUQxJThFJUQwJUJB"], "show": "JUQwJTlDJUQwJUIwJUQwJUJBJUQxJTgxJUQwJUI4JUQwJUJDJTIwJUQwJTkzJUQwJUJEJUQwJUIwJUQxJTgyJUQxJThFJUQwJUJB", "o": null, "code": ""}, {"q": "Скільки книжок узяла Софія Бойко? Введи число.", "ok": ["Mg=="], "show": "Mg==", "o": null, "code": ""}, {"q": "Яке поле пов'язує таблиці «Видачі» і «Книги»?", "ok": ["aWQlRDAlQkElRDAlQkQlRDAlQjglRDAlQjYlRDAlQkElRDAlQjg="], "show": "SUQlMjAlRDAlQkElRDAlQkQlRDAlQjglRDAlQjYlRDAlQkElRDAlQjg=", "o": ["ID книжки", "Учень", "Дата видачі"], "code": ""}, {"q": "СКБД — це…", "ok": ["JUQwJUJGJUQxJTgwJUQwJUJFJUQwJUIzJUQxJTgwJUQwJUIwJUQwJUJDJUQwJUIwJUQwJUI0JUQwJUJCJUQxJThGJUQxJTgwJUQwJUJFJUQwJUIxJUQwJUJFJUQxJTgyJUQwJUI4JUQwJUI3JUQwJUIxJUQwJUIwJUQwJUI3JUQwJUIwJUQwJUJDJUQwJUI4JUQwJUI0JUQwJUIwJUQwJUJEJUQwJUI4JUQxJTg1"], "show": "JUQwJUJGJUQxJTgwJUQwJUJFJUQwJUIzJUQxJTgwJUQwJUIwJUQwJUJDJUQwJUIwJTIwJUQwJUI0JUQwJUJCJUQxJThGJTIwJUQxJTgwJUQwJUJFJUQwJUIxJUQwJUJFJUQxJTgyJUQwJUI4JTIwJUQwJUI3JTIwJUQwJUIxJUQwJUIwJUQwJUI3JUQwJUIwJUQwJUJDJUQwJUI4JTIwJUQwJUI0JUQwJUIwJUQwJUJEJUQwJUI4JUQxJTg1", "o": ["програма для роботи з базами даних", "самі дані про книжки", "аркуш паперу зі списком"], "code": ""}, {"q": "У порівнянні з бібліотекою СКБД — це…", "ok": ["JUQwJUIxJUQxJTk2JUQwJUIxJUQwJUJCJUQxJTk2JUQwJUJFJUQxJTgyJUQwJUI1JUQwJUJBJUQwJUIwJUQxJTgw"], "show": "JUQwJUIxJUQxJTk2JUQwJUIxJUQwJUJCJUQxJTk2JUQwJUJFJUQxJTgyJUQwJUI1JUQwJUJBJUQwJUIwJUQxJTgw", "o": ["книжки на полицях", "бібліотекар", "читальна зала"], "code": ""}, {"q": "Microsoft Access — це база даних чи СКБД?", "ok": ["JUQxJTgxJUQwJUJBJUQwJUIxJUQwJUI0"], "show": "JUQwJUExJUQwJTlBJUQwJTkxJUQwJTk0", "o": ["база даних", "СКБД"], "code": ""}, {"q": "У застосунку банку ти бачиш лише свої рахунки, а працівник банку — рахунки всіх клієнтів. Яку роботу СКБД тут видно?", "ok": ["JUQwJUI3JUQwJUIwJUQxJTg1JUQwJUI4JUQxJTgxJUQxJTgyJUQxJTk2JUQwJUJGJUQxJTgwJUQwJUIwJUQwJUIyJUQwJUIwJUQwJUI0JUQwJUJFJUQxJTgxJUQxJTgyJUQxJTgzJUQwJUJGJUQxJTgz"], "show": "JUQwJUI3JUQwJUIwJUQxJTg1JUQwJUI4JUQxJTgxJUQxJTgyJTIwJUQxJTk2JTIwJUQwJUJGJUQxJTgwJUQwJUIwJUQwJUIyJUQwJUIwJTIwJUQwJUI0JUQwJUJFJUQxJTgxJUQxJTgyJUQxJTgzJUQwJUJGJUQxJTgz", "o": ["захист і права доступу", "сортування", "резервна копія"], "code": ""}, {"q": "База не дала записати ID, який уже є. Яку роботу СКБД тут видно?", "ok": ["JUQwJUJGJUQwJUI1JUQxJTgwJUQwJUI1JUQwJUIyJUQxJTk2JUQxJTgwJUQwJUJBJUQwJUIwJUQwJUI0JUQwJUIwJUQwJUJEJUQwJUI4JUQxJTg1"], "show": "JUQwJUJGJUQwJUI1JUQxJTgwJUQwJUI1JUQwJUIyJUQxJTk2JUQxJTgwJUQwJUJBJUQwJUIwJTIwJUQwJUI0JUQwJUIwJUQwJUJEJUQwJUI4JUQxJTg1", "o": ["перевірка даних", "сортування", "звіт"], "code": ""}, {"q": "Яка СКБД працює всередині телефонів і зберігає дані застосунків?", "ok": ["c3FsaXRl"], "show": "U1FMaXRl", "o": ["SQLite", "Microsoft Access", "LibreOffice Base"], "code": ""}, {"q": "Чи можуть тисячі людей одночасно працювати з однією базою даних?", "ok": ["JUQxJTgyJUQwJUIwJUQwJUJB"], "show": "JUQxJTgyJUQwJUIwJUQwJUJB", "o": ["так", "ні"], "code": ""}, {"q": "Чи перевірить паперова книга обліку, що в поле «Рік» написали слово?", "ok": ["JUQwJUJEJUQxJTk2"], "show": "JUQwJUJEJUQxJTk2", "o": ["так", "ні"], "code": ""}, {"q": "У базі пошти один запис — це…", "ok": ["JUQwJUJFJUQwJUI0JUQwJUJEJUQwJUIwJUQwJUJGJUQwJUJFJUQxJTgxJUQwJUI4JUQwJUJCJUQwJUJBJUQwJUIw"], "show": "JUQwJUJFJUQwJUI0JUQwJUJEJUQwJUIwJTIwJUQwJUJGJUQwJUJFJUQxJTgxJUQwJUI4JUQwJUJCJUQwJUJBJUQwJUIw", "o": ["одна посилка", "вага всіх посилок", "усе відділення"], "code": ""}, {"q": "Яке поле бази пошти краще за все підходить на роль ключа?", "ok": ["JUQwJUJEJUQwJUJFJUQwJUJDJUQwJUI1JUQxJTgwJUQwJUJGJUQwJUJFJUQxJTgxJUQwJUI4JUQwJUJCJUQwJUJBJUQwJUI4"], "show": "JUQwJUJEJUQwJUJFJUQwJUJDJUQwJUI1JUQxJTgwJTIwJUQwJUJGJUQwJUJFJUQxJTgxJUQwJUI4JUQwJUJCJUQwJUJBJUQwJUI4", "o": ["номер посилки", "вага", "відділення", "статус"], "code": ""}, {"q": "У магазині ти вмикаєш фільтр «ціна до 500 грн». Що робить СКБД магазину?", "ok": ["JUQwJUIyJUQwJUI4JUQwJUJBJUQwJUJFJUQwJUJEJUQxJTgzJUQxJTk0JUQwJUI3JUQwJUIwJUQwJUJGJUQwJUI4JUQxJTgy"], "show": "JUQwJUIyJUQwJUI4JUQwJUJBJUQwJUJFJUQwJUJEJUQxJTgzJUQxJTk0JTIwJUQwJUI3JUQwJUIwJUQwJUJGJUQwJUI4JUQxJTgy", "o": ["виконує запит", "видаляє дорогі товари", "робить резервну копію"], "code": ""}, {"q": "Таблиця лідерів у грі показує гравців від найбільшого рахунку до найменшого. Яку роботу СКБД тут видно?", "ok": ["JUQxJTgxJUQwJUJFJUQxJTgwJUQxJTgyJUQxJTgzJUQwJUIyJUQwJUIwJUQwJUJEJUQwJUJEJUQxJThG"], "show": "JUQxJTgxJUQwJUJFJUQxJTgwJUQxJTgyJUQxJTgzJUQwJUIyJUQwJUIwJUQwJUJEJUQwJUJEJUQxJThG", "o": ["сортування", "захист", "видалення"], "code": ""}];
+const $ = id => document.getElementById(id);
+const KW = /^(for|in|if|elif|else|while|and|or|import|print|input|int)$/;
+function drawCode(cv) {
+  const lines = JSON.parse(cv.dataset.code).split("\n");
+  const fs = 18, lh = 27, pad = 12, dpr = window.devicePixelRatio || 1;
+  const ctx = cv.getContext("2d");
+  const font = `${fs}px Menlo, Consolas, "DejaVu Sans Mono", monospace`;
+  ctx.font = font;
+  const cw = ctx.measureText("M").width;
+  const W = Math.ceil(pad * 2 + cw * (Math.max(...lines.map(l => l.length)) + 4));
+  const H = pad * 2 + lh * lines.length - 6;
+  cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + "px";
+  ctx.scale(dpr, dpr); ctx.font = font; ctx.textBaseline = "top";
+  lines.forEach((ln, i) => {
+    const y = pad + i * lh;
+    ctx.fillStyle = "#9ca3af"; ctx.fillText(String(i + 1).padStart(2), pad, y);
+    let x = pad + cw * 4;
+    for (const t of ln.match(/"[^"]*"|\w+|\s+|./g) || []) {
+      ctx.fillStyle = t[0] === '"' ? "#15803d" : KW.test(t) ? "#7e22ce" : /^\d+$/.test(t) ? "#c2410c" : "#111";
+      ctx.fillText(t, x, y); x += cw * t.length;
+    }
+  });
+}
+document.querySelectorAll("canvas.code").forEach(drawCode);
+const norm = v => v.toLowerCase().replace(/[\s"'«»]/g, "").replace(/,/g, ".").replace(/−/g, "-");
+const enc = v => btoa(encodeURIComponent(v));
+const dec = v => decodeURIComponent(atob(v));
+const esc = v => v.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+let right = 0;
+document.querySelectorAll(".q[data-k]").forEach(el => {
+  const k = +el.dataset.k, t = QUIZ[k];
+  const field = t.o ? `<select id="a${k}" aria-label="Відповідь ${k + 1}"><option value="">вибери</option>${t.o.map(o => `<option>${esc(o)}</option>`).join("")}</select>`
+    : `<input id="a${k}" autocomplete="off" spellcheck="false" aria-label="Відповідь ${k + 1}">`;
+  el.id = "q" + k;
+  el.innerHTML = `<p><b>${k + 1}.</b> ${t.q}</p>${t.code ? `<pre>${esc(t.code)}</pre>` : ""}<div class="ans">${field}<button data-q="${k}">Перевірити</button><span class="mark" id="m${k}"></span></div>`;
+});
+function check(k) {
+  const box = $("q" + k), f = $("a" + k), t = QUIZ[k];
+  if (box.classList.contains("yes") || box.classList.contains("no")) return;
+  if (!f.value.trim()) { f.focus(); return; }
+  const good = t.ok.includes(enc(norm(f.value)));
+  box.classList.add(good ? "yes" : "no");
+  f.disabled = true;
+  box.querySelector("button").disabled = true;
+  $("m" + k).textContent = good ? "✓ Правильно" : `✗ Правильно: ${dec(t.show)}`;
+  if (good) right++;
+  $("score").textContent = `Правильно: ${right} з ${QUIZ.length}`;
+}
+document.addEventListener("click", e => { const b = e.target.closest("button[data-q]"); if (b) check(+b.dataset.q); });
+document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id && /^a\d+$/.test(e.target.id)) check(+e.target.id.slice(1)); });
+
+{
+  const tb = $("lib").tBodies[0], rows = [...tb.rows];
+  const val = (r, c) => r.cells[c].textContent;
+  const isNum = c => c === 0 || c === 3 || c === 4;
+  $("sort").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    const c = +b.dataset.c, d = +b.dataset.d;
+    [...$("sort").querySelectorAll("button")].forEach(z => z.setAttribute("aria-pressed", String(z === b)));
+    const s = [...tb.rows].sort((x, y) => d * (isNum(c) ? val(x, c) - val(y, c) : val(x, c).localeCompare(val(y, c), "uk")));
+    s.forEach(r => tb.appendChild(r));
+  });
+  const NAMES = ["ID", "Назва", "Автор", "Рік", "Примірників", "Видана"];
+  const OPS = { ">": "&gt;", "<": "&lt;", "=": "=", "~": "LIKE" };
+  const sqlText = () => {
+    const c = +$("qf").value, o = $("qo").value, v = $("qv").value.trim();
+    const lit = isNum(c) && o !== "~" ? v : (o === "~" ? `'%${v}%'` : `'${v}'`);
+    $("qsql").textContent = `SELECT * FROM Книги WHERE ${NAMES[c]} ${o === "~" ? "LIKE" : o} ${lit};`;
+  };
+  ["qf", "qo", "qv"].forEach(id => $(id).addEventListener("input", sqlText));
+  const run = () => {
+    sqlText();
+    const c = +$("qf").value, o = $("qo").value, v = $("qv").value.trim();
+    if (!v) { $("qmsg").textContent = "Впиши значення."; return; }
+    if (isNum(c) && o !== "~" && !/^-?\d+$/.test(v)) { $("qmsg").textContent = `Поле «${NAMES[c]}» числове: впиши число.`; return; }
+    let n = 0;
+    rows.forEach(r => {
+      const x = val(r, c);
+      let ok;
+      if (o === "~") ok = x.toLowerCase().includes(v.toLowerCase());
+      else if (isNum(c)) ok = o === ">" ? +x > +v : o === "<" ? +x < +v : +x === +v;
+      else ok = o === "=" ? x.toLowerCase() === v.toLowerCase() : o === ">" ? x.localeCompare(v, "uk") > 0 : x.localeCompare(v, "uk") < 0;
+      r.classList.toggle("hit", ok); if (ok) n++;
+    });
+    $("qmsg").textContent = `Знайдено записів: ${n}.`;
+  };
+  $("qgo").addEventListener("click", run);
+  $("qv").addEventListener("keydown", e => { if (e.key === "Enter") run(); });
+  $("qclr").addEventListener("click", () => { rows.forEach(r => r.classList.remove("hit")); $("qmsg").textContent = "Натисни «Виконати запит»."; });
+
+  const used = new Set(rows.map(r => val(r, 0)));
+  $("aadd").addEventListener("click", () => {
+    const id = $("aid").value.trim(), nm = $("aname").value.trim(), y = $("ayear").value.trim(), m = $("amsg");
+    m.className = "msg err";
+    if (!id) { m.textContent = "Помилка: ключове поле ID не може бути порожнім."; return; }
+    if (!/^\d+$/.test(id)) { m.textContent = "Помилка: ID — це число."; return; }
+    if (used.has(id)) { m.textContent = `Помилка: запис з таким ID уже є (ID ${id}). Ключове поле не може повторюватися.`; return; }
+    if (!nm) { m.textContent = "Помилка: поле «Назва» не може бути порожнім."; return; }
+    if (!/^\d+$/.test(y)) { m.textContent = `Помилка: поле «Рік» числове, а «${y}» — не число.`; return; }
+    if (+y > 2026) { m.textContent = `Помилка: рік ${y} ще не настав.`; return; }
+    used.add(id);
+    const r = $("anew").insertRow(); [id, nm, y].forEach(v => { r.insertCell().textContent = v; });
+    m.className = "msg good"; m.textContent = `Запис додано: ID ${id}.`;
+  });
+}
+
+</script>
+</body>
+</html>

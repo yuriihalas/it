@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Інформаційні потреби і цифровий простір · 7-А</title>
+<style>
+  * { box-sizing: border-box; }
+  :root { --a: #0f766e; --a2: #ecfdf5; }
+  body { margin: 0; background: #e9ecef; color: #111; font: 19px/1.4 "Segoe UI", Roboto, Arial, sans-serif; }
+  .sheet { max-width: 1120px; margin: 12px auto; background: #fff; border: 1px solid #c9ced3; padding: 14px 24px 18px; }
+  section { margin-top: 20px; }
+  h1 { font-size: 30px; margin: 0 0 8px; text-wrap: balance; }
+  h1 span { font-weight: 400; color: #555; font-size: 19px; }
+  h2 { font-size: 23px; margin: 0 0 8px; color: var(--a); border-bottom: 3px solid var(--a); padding-bottom: 2px; text-wrap: balance; }
+  h2 .no { display: inline-block; background: var(--a); color: #fff; border-radius: 50%; width: 1.6em; line-height: 1.6em; text-align: center; font-size: 19px; margin-right: 4px; }
+  h3 { margin: 0 0 4px; font-size: 20px; color: var(--a); }
+  p { margin: 0 0 8px; }
+  ol, ul { margin: 0 0 8px; padding-left: 1.4em; } li { margin-bottom: 3px; }
+  code { font-family: Consolas, "Courier New", monospace; font-weight: 700; background: #f1f3f5; padding: 0 3px; border-radius: 3px; }
+  pre { font-family: Consolas, Menlo, "Courier New", monospace; font-weight: 700; font-size: 17px; line-height: 1.4; background: #f4f6f9; border-left: 6px solid var(--a); border-radius: 4px; padding: 10px 12px; margin: 4px 0 10px; overflow-x: auto; }
+  pre.out { background: #f3faf4; border-left-color: #1a7f37; color: #14532d; }
+  .q pre { font-size: 16px; padding: 4px 8px; margin: 0 0 6px; }
+  .big { background: #fff6dd; border-left: 5px solid #c79100; padding: 8px 12px; }
+  .star { background: #eef8ee; border-left: 5px solid #1a7f37; padding: 6px 12px; margin-top: 8px; }
+  .rule { background: var(--a2); border-left: 5px solid var(--a); padding: 8px 12px; }
+  .ok { color: #1a7f37; } .bad { color: #b42318; }
+  .three { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+  .card { border: 2px solid #d5dae0; border-radius: 10px; padding: 8px 12px; } .card p { margin: 0; font-size: 18px; }
+  .wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; margin: 0 0 10px; font-size: 18px; }
+  td, th { border: 1px solid #c9ced3; padding: 4px 9px; text-align: left; vertical-align: top; }
+  th { background: #eef2f6; }
+  .num td { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  canvas.code { display: block; max-width: 100%; background: #f4f6f9; border-left: 6px solid var(--a); border-radius: 4px; margin: 4px 0 10px; }
+  .shot { display: block; max-width: 760px; width: 100%; height: auto; border: 1px solid #d5dae0; border-radius: 6px; margin: 4px 0 10px; }
+  button { font: inherit; font-size: 17px; padding: 4px 12px; border: 2px solid var(--a); border-radius: 5px; background: var(--a); color: #fff; font-weight: 700; cursor: pointer; }
+  .q button, button.ghost { background: #fff; color: var(--a); }
+  button:disabled { opacity: .55; cursor: default; }
+  button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #f5b400; outline-offset: 1px; }
+  .quiz { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 8px; margin-bottom: 4px; }
+  .q { border: 1px solid #d5dae0; border-radius: 6px; padding: 8px 12px; min-width: 0; }
+  .q p { margin-bottom: 6px; }
+  .ans { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  input { font: 700 19px Consolas, "Courier New", monospace; width: 9em; max-width: 100%; padding: 4px 8px; border: 2px solid #9aa4ae; border-radius: 5px; }
+  select { font: 700 17px "Segoe UI", Arial, sans-serif; padding: 5px 6px; border: 2px solid #9aa4ae; border-radius: 6px; background: #fff; color: #111; max-width: 100%; cursor: pointer; }
+  .q.yes { border-color: #1a7f37; background: #f3faf4; }
+  .q.no { border-color: #b42318; background: #fdf3f2; }
+  .mark { font-weight: 700; }
+  .q.yes .mark { color: #1a7f37; } .q.no .mark { color: #b42318; }
+  .game { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: end; margin-bottom: 10px; }
+  .game label { display: flex; flex-direction: column; font-size: 17px; font-weight: 700; }
+  .bugs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+  .bug { border: 2px dashed #9aa4ae; border-radius: 8px; padding: 4px 12px; font-weight: 700; color: #666; }
+  .bug.on { border-style: solid; border-color: #1a7f37; background: #f3faf4; color: #1a7f37; }
+  .gm { font-weight: 700; min-height: 1.4em; }
+  .score { position: sticky; bottom: 0; background: #fff; border-top: 3px solid var(--a); padding: 6px 0; font-weight: 700; font-size: 21px; margin-top: 14px; }
+  @media (max-width: 600px) { .sheet { padding: 10px 14px; margin: 0; } h1 { font-size: 25px; } }
+
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 10px; margin-bottom: 10px; }
+  .layers { display: grid; gap: 6px; max-width: 760px; margin: 6px 0 12px; }
+  .layers div { border: 2px solid #9aa4ae; border-radius: 10px; padding: 8px 14px; text-align: center; font-weight: 700; }
+  .layers small { display: block; font-weight: 400; font-size: 16px; }
+  .layers .os { border-color: var(--a); background: var(--a2); border-width: 3px; }
+  .layers .arr { border: 0; padding: 0; color: #666; font-size: 18px; line-height: 1; }
+  .rep { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 8px; }
+  .rep label { display: block; font-weight: 700; font-size: 17px; }
+  .rep input { width: 100%; font-family: "Segoe UI", Arial, sans-serif; font-size: 18px; }
+  #rsum { border: 3px solid #1a7f37; background: #f3faf4; border-radius: 10px; padding: 10px 14px; font-weight: 700; margin-top: 8px; }
+  kbd { font: 700 16px Consolas, monospace; border: 2px solid #9aa4ae; border-bottom-width: 3px; border-radius: 5px; padding: 0 5px; background: #fff; }
+  .steps { counter-reset: s; list-style: none; padding-left: 0; }
+  .steps > li { counter-increment: s; position: relative; padding-left: 2.2em; margin-bottom: 8px; }
+  .steps > li::before { content: counter(s); position: absolute; left: 0; top: 0; background: var(--a); color: #fff; border-radius: 50%; width: 1.6em; line-height: 1.6em; text-align: center; font-weight: 700; font-size: 16px; }
+  .gseq { font: 700 17px Consolas, monospace; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <h1>Мій цифровий простір: що мені треба і як навести лад <span>· 7-А · 14.12</span></h1>
+
+<style>
+  .panel { border: 2px solid var(--a); border-radius: 10px; padding: 12px 14px; margin: 10px 0; }
+  .item { font-size: 22px; font-weight: 700; border: 3px dashed #9aa4ae; border-radius: 10px; padding: 10px 14px; margin: 6px 0 10px; max-width: 30em; }
+  .shelves { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; } .shelves button { background: #fff; color: #111; border-color: #9aa4ae; }
+  .bins { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 8px; }
+  .bins div { border: 2px solid #d5dae0; border-radius: 10px; padding: 6px 10px; min-height: 3em; font-size: 17px; } .bins b { display: block; }
+  .apps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 6px; max-width: 760px; }
+  .apps label { display: flex; gap: 8px; align-items: center; border: 2px solid #d5dae0; border-radius: 8px; padding: 4px 10px; } .apps input { width: 22px; height: 22px; }
+  .meter { height: 22px; background: #eef1f4; border-radius: 11px; overflow: hidden; max-width: 760px; margin: 8px 0; } .meter div { height: 100%; background: #dc2626; transition: width .3s; }
+  .tcards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 8px; }
+  .tcard { border: 2px solid #d5dae0; border-radius: 10px; padding: 8px 12px; } .tcard p { margin-bottom: 6px; } .tcard button { margin-right: 6px; }
+  .tcard.yes { border-color: #1a7f37; background: #f3faf4; } .tcard.no { border-color: #b42318; background: #fdf3f2; }
+  .cards { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; } .cards button { background: #fff; color: #111; border-color: #9aa4ae; }
+  .slots { list-style: none; padding: 0; } .slots li { border: 2px dashed #9aa4ae; border-radius: 8px; padding: 4px 12px; margin-bottom: 5px; min-height: 2.2em; max-width: 30em; } .slots li.in { border-style: solid; border-color: var(--a); background: var(--a2); font-weight: 700; }
+  .plan { border: 4px double #0f766e; border-radius: 12px; background: var(--a2); padding: 10px 16px; margin-top: 8px; } .plan li { margin-bottom: 4px; }
+</style>
+
+<p class="big">Сьогодні з'ясуємо, <b>навіщо</b> ми шукаємо інформацію, <b>що</b> лежить у нашому телефоні й комп'ютері і як навести там лад, щоб головне було під рукою, а сміття не заважало.</p>
+
+  <section><h2><span class="no">1</span> Що таке інформаційна потреба</h2>
+<p class="rule"><b>Інформаційна потреба</b> — це коли тобі бракує відомостей, щоб щось зробити або вирішити. Ти знаєш, що чогось не знаєш, і хочеш дізнатися.</p>
+<div class="two"><div class="card"><h3>Це інформаційна потреба</h3><p>Оля не знає, о котрій автобус до бабусі. Їй треба <b>дізнатися</b> розклад.</p></div>
+<div class="card"><h3>Це не інформаційна потреба</h3><p>Оля хоче пити. Їй треба не дізнатися, а <b>випити води</b>. Але «де тут найближча крамниця?» — уже інформаційна потреба.</p></div></div>
+<p>Підказка: інформаційну потребу майже завжди можна сказати питанням. <i>Коли? Де? Як? Що задали? Скільки коштує?</i></p>
+<p>Інформаційні потреби бувають різні. Ось п'ять груп:</p>
+<div class="wrap"><table><tr><th>Група</th><th>Приклад потреби</th><th>Де шукати</th></tr>
+<tr><td><b>навчання</b></td><td>що задали з математики</td><td>електронний щоденник, сайт учителя</td></tr>
+<tr><td><b>щоденні справи</b></td><td>о котрій автобус, яка завтра погода</td><td>розклад перевізника, застосунок погоди</td></tr>
+<tr><td><b>здоров'я і безпека</b></td><td>що робити, якщо обпікся; що означає сигнал тривоги</td><td>лікар, офіційні служби, довідник першої допомоги</td></tr>
+<tr><td><b>дозвілля</b></td><td>який фільм подивитися, як пройти рівень у грі</td><td>відгуки, відео, сайти кінотеатрів</td></tr>
+<tr><td><b>спілкування</b></td><td>номер телефону друга, коли день народження бабусі</td><td>контакти, календар</td></tr></table></div>
+<p>Кожна людина має свої потреби. Футболіст шукає розклад матчів, а художниця — уроки малювання. Тому й цифровий простір у кожного свій.</p>
+<div class="quiz"><div class="q" data-k="0"></div><div class="q" data-k="1"></div><div class="q" data-k="2"></div><div class="q" data-k="3"></div><div class="q" data-k="4"></div><div class="q" data-k="5"></div><div class="q" data-k="6"></div></div>
+  </section>
+
+  <section><h2><span class="no">2</span> Твій персональний цифровий простір</h2>
+<p class="rule"><b>Персональний цифровий простір</b> — це все твоє в цифровому світі: пристрої, акаунти, файли, закладки, підписки, застосунки і сповіщення. <b>Інформаційне наповнення</b> — це те, що в ньому лежить і що туди потрапляє щодня.</p>
+<svg viewBox="0 0 640 300" style="width:100%;max-width:640px;height:auto" role="img" aria-label="Телефон з папками і кімната з полицями: цифровий простір схожий на кімнату" font-family="Segoe UI, Arial, sans-serif">
+<rect x="20" y="10" width="170" height="280" rx="22" fill="#1f2937"/><rect x="30" y="30" width="150" height="240" rx="8" fill="#e0f2fe"/>
+<rect x="85" y="17" width="40" height="6" rx="3" fill="#4b5563"/>
+<g font-size="12" text-anchor="middle">
+<rect x="42" y="45" width="56" height="50" rx="10" fill="#fff" stroke="#0f766e" stroke-width="2"/><rect x="50" y="54" width="18" height="14" rx="3" fill="#0f766e"/><rect x="72" y="54" width="18" height="14" rx="3" fill="#14b8a6"/><rect x="50" y="72" width="18" height="14" rx="3" fill="#5eead4"/><text x="70" y="110">Навчання</text>
+<rect x="112" y="45" width="56" height="50" rx="10" fill="#fff" stroke="#7c3aed" stroke-width="2"/><rect x="120" y="54" width="18" height="14" rx="3" fill="#7c3aed"/><rect x="142" y="54" width="18" height="14" rx="3" fill="#a78bfa"/><text x="140" y="110">Дозвілля</text>
+<rect x="42" y="125" width="56" height="50" rx="10" fill="#fff" stroke="#b45309" stroke-width="2"/><path d="M60 140 h20 v22 h-20 z" fill="#fde68a" stroke="#b45309"/><text x="70" y="190">Важливе</text>
+<rect x="112" y="125" width="56" height="50" rx="10" fill="#fff" stroke="#64748b" stroke-width="2"/><path d="M130 140 h20 l-2 24 h-16 z" fill="#cbd5e1" stroke="#475569"/><path d="M127 140 h26" stroke="#475569" stroke-width="3"/><text x="140" y="190">Кошик</text>
+<circle cx="164" cy="128" r="0" fill="none"/>
+<rect x="42" y="205" width="126" height="40" rx="8" fill="#fff" stroke="#dc2626" stroke-width="2"/><circle cx="58" cy="225" r="9" fill="#dc2626"/><text x="58" y="229" fill="#fff" font-weight="700">9</text><text x="112" y="229">сповіщень</text>
+</g>
+<text x="230" y="155" font-size="40" fill="#0f766e">≈</text>
+<rect x="280" y="20" width="340" height="250" rx="10" fill="#fef9ef" stroke="#c79100" stroke-width="2"/>
+<rect x="300" y="40" width="130" height="150" fill="#d6a76c" stroke="#8a5a2b" stroke-width="2"/><path d="M300 90 h130 M300 140 h130" stroke="#8a5a2b" stroke-width="3"/>
+<rect x="308" y="58" width="12" height="30" fill="#0f766e"/><rect x="322" y="52" width="12" height="36" fill="#14b8a6"/><rect x="336" y="62" width="12" height="26" fill="#7c3aed"/><rect x="308" y="108" width="30" height="30" fill="#fde68a" stroke="#b45309"/>
+<text x="365" y="210" font-size="15" text-anchor="middle">шафа = папки</text>
+<rect x="460" y="40" width="140" height="90" fill="#fff" stroke="#475569" stroke-width="2"/><rect x="470" y="50" width="50" height="30" fill="#fecaca"/><rect x="528" y="50" width="62" height="22" fill="#bbf7d0"/><rect x="470" y="88" width="62" height="30" fill="#bfdbfe"/><rect x="540" y="80" width="50" height="38" fill="#fde68a"/>
+<text x="530" y="150" font-size="15" text-anchor="middle">дошка = сповіщення</text>
+<rect x="470" y="175" width="120" height="70" fill="#a16207" stroke="#713f12" stroke-width="2"/><circle cx="578" cy="210" r="4" fill="#fde047"/><rect x="480" y="160" width="40" height="14" fill="#fff" stroke="#475569"/>
+<text x="530" y="262" font-size="15" text-anchor="middle">двері = що впускаєш</text>
+</svg>
+<p>Цифровий простір схожий на кімнату. Якщо в кімнаті безлад, шкарпетку не знайдеш. Якщо безлад у телефоні, не знайдеш потрібне фото чи домашнє.</p>
+<div class="wrap"><table><tr><th>Слово</th><th>Що це простими словами</th><th>У кімнаті це…</th></tr>
+<tr><td><b>файл</b></td><td>один документ, фото, пісня чи відео</td><td>одна річ</td></tr>
+<tr><td><b>папка</b></td><td>місце, де лежать файли однієї теми</td><td>полиця в шафі</td></tr>
+<tr><td><b>хмарне сховище</b></td><td>місце в інтернеті для твоїх файлів; їх видно з будь-якого пристрою, де ти ввійшов в акаунт</td><td>шафа, до якої є ключ з будь-якого місця</td></tr>
+<tr><td><b>закладка</b></td><td>збережене посилання на сайт у браузері, щоб відкрити його одним натиском</td><td>закладка в книжці</td></tr>
+<tr><td><b>підписка</b></td><td>канал, розсилка чи сторінка, звідки тобі самі приходять нові дописи</td><td>газета, яку щоранку кидають у скриньку</td></tr>
+<tr><td><b>сповіщення</b></td><td>повідомлення застосунку, яке вискакує на екрані й часто дзвенить</td><td>дзвінок у двері</td></tr></table></div>
+<p class="rule"><b>Головне:</b> ти сам вирішуєш, що впускати у свій простір. Підписатися легко — а потім ці дописи щодня забирають твій час. Тому підписуйся лише на те, що справді потрібне.</p>
+<div class="quiz"><div class="q" data-k="7"></div><div class="q" data-k="8"></div><div class="q" data-k="9"></div><div class="q" data-k="10"></div><div class="q" data-k="11"></div></div>
+  </section>
+
+  <section><h2><span class="no">3</span> Наведи лад</h2>
+<p>У Тараса в телефоні безлад: усе в одній купі. Допоможи йому. Читай, що за річ, і натискай, куди її покласти.</p>
+<ul><li><b>📚 Навчання</b> — те, що потрібно для уроків.</li><li><b>🎮 Дозвілля</b> — ігри, музика, розваги.</li><li><b>🔐 Важливе особисте</b> — те, що не можна загубити й не можна показувати всім.</li><li><b>🗑 Кошик</b> — сміття, обман і те, що треба видалити.</li></ul>
+<div class="panel"><p id="sn">Річ 1 з 12</p><div class="item" id="si"></div>
+<div class="shelves" id="sb"><button data-s="0">📚 Навчання</button><button data-s="1">🎮 Дозвілля</button><button data-s="2">🔐 Важливе особисте</button><button data-s="3">🗑 Кошик</button></div>
+<p class="gm" id="sm" aria-live="polite"></p>
+<div class="bins" id="bins"><div><b>📚 Навчання</b><span></span></div><div><b>🎮 Дозвілля</b><span></span></div><div><b>🔐 Важливе особисте</b><span></span></div><div><b>🗑 Кошик</b><span></span></div></div>
+<p><button class="ghost" id="sr">Почати спочатку</button></p></div>
+<div class="quiz"><div class="q" data-k="12"></div><div class="q" data-k="13"></div><div class="q" data-k="14"></div><div class="q" data-k="15"></div></div>
+  </section>
+
+  <section><h2><span class="no">4</span> Забагато сповіщень</h2>
+<p class="rule"><b>Інформаційне перевантаження</b> — це коли інформації так багато, що важко знайти головне і зосередитися. Голова «закипає», а справа стоїть.</p>
+<p>Кожне сповіщення відриває від справи. Ти глянув на екран — і думка втекла. Щоб повернутися до задачі, теж потрібен час.</p>
+<p>Ось телефон Соні. Біля кожного застосунку написано, <b>скільки сповіщень він надсилає за день</b>. Вимикай і вмикай сповіщення та дивись, що буде. У нашій грі вважаємо, що <b>кожне сповіщення забирає 2 хвилини уваги</b>.</p>
+<div class="panel"><div class="apps"><label><input type="checkbox" checked data-n="40"> Гра «Ферма» — 40</label><label><input type="checkbox" checked data-n="25"> Відеосервіс — 25</label><label><input type="checkbox" checked data-n="30"> Чат класу — 30</label><label><input type="checkbox" checked data-n="15"> Інтернет-магазин — 15</label><label><input type="checkbox" checked data-n="3"> Електронний щоденник — 3</label><label><input type="checkbox" checked data-n="2"> Погода — 2</label></div>
+<div class="meter"><div id="nm"></div></div><p class="gm" id="nt" aria-live="polite"></p></div>
+<p><b>Інформаційна гігієна</b> — це звички, які бережуть твою увагу, як чищення зубів береже зуби:</p>
+<ul><li>вимкни сповіщення, без яких можна обійтися (ігри, магазини);</li><li>відпишися від каналів, які не читаєш уже місяць;</li><li>перевіряй чати у визначений час, а не щохвилини;</li><li>за годину до сну відклади телефон.</li></ul>
+<div class="quiz"><div class="q" data-k="16"></div><div class="q" data-k="17"></div><div class="q" data-k="18"></div><div class="q" data-k="19"></div><div class="q" data-k="20"></div><div class="q" data-k="21"></div></div>
+  </section>
+
+  <section><h2><span class="no">5</span> Кому довіряти</h2>
+<p>У твій простір щодня летить безліч дописів. Не все з цього — правда. Перш ніж повірити, проціди інформацію крізь сито з п'яти питань.</p>
+<svg viewBox="0 0 520 230" style="width:100%;max-width:520px;height:auto" role="img" aria-label="Сито: зверху багато різної інформації, крізь нього проходить лише перевірена" font-family="Segoe UI, Arial, sans-serif">
+<g font-size="13" text-anchor="middle">
+<rect x="20" y="10" width="90" height="26" rx="6" fill="#fecaca"/><text x="65" y="28">ШОК!!!</text>
+<rect x="120" y="4" width="110" height="26" rx="6" fill="#bbf7d0"/><text x="175" y="22">сайт школи</text>
+<rect x="240" y="12" width="120" height="26" rx="6" fill="#fecaca"/><text x="300" y="30">перешли всім</text>
+<rect x="370" y="4" width="130" height="26" rx="6" fill="#bbf7d0"/><text x="435" y="22">енциклопедія</text>
+<rect x="60" y="44" width="120" height="26" rx="6" fill="#fecaca"/><text x="120" y="62">купи пігулки</text>
+<rect x="300" y="44" width="150" height="26" rx="6" fill="#bbf7d0"/><text x="375" y="62">служба погоди</text>
+</g>
+<path d="M30 85 H490 L300 175 H220 Z" fill="#e0f2fe" stroke="#0f766e" stroke-width="3"/>
+<path d="M60 100 H460 M100 118 H420 M140 136 H380 M180 154 H340" stroke="#0f766e" stroke-dasharray="6 6" stroke-width="2"/>
+<text x="260" y="128" font-size="15" text-anchor="middle" font-weight="700">5 питань-перевірок</text>
+<path d="M260 178 v18" stroke="#1a7f37" stroke-width="4"/><path d="M252 192 l8 10 l8 -10" fill="#1a7f37"/>
+<rect x="180" y="204" width="160" height="24" rx="6" fill="#bbf7d0" stroke="#1a7f37"/><text x="260" y="221" font-size="14" text-anchor="middle">лишаю собі</text>
+</svg>
+<div class="wrap"><table><tr><th>№</th><th>Питання</th><th>Тривожний знак</th></tr>
+<tr><td>1</td><td><b>Хто автор?</b></td><td>автор невідомий, канал без назви</td></tr>
+<tr><td>2</td><td><b>Коли написано?</b></td><td>немає дати або новина давня</td></tr>
+<tr><td>3</td><td><b>Чи пишуть про це інші надійні джерела?</b></td><td>більше ніде немає</td></tr>
+<tr><td>4</td><td><b>Навіщо це написано?</b></td><td>хочуть щось продати або налякати</td></tr>
+<tr><td>5</td><td><b>Як написано?</b></td><td>«ШОК!!!», великі літери, «перешли всім»</td></tr></table></div>
+<p><b>Надійне джерело</b> — те, де видно автора й дату, де пишуть спокійно і де те саме підтверджують інші. Наприклад, офіційний сайт школи, служба погоди, енциклопедія.</p>
+<div class="panel"><p><b>Гра «Сито».</b> Прочитай кожну картку й натисни «довіряю» або «сумніваюсь».</p>
+<div class="tcards" id="tc"><div class="tcard" data-i="0"><p>Розклад дзвінків на сайті школи. Оновлено вчора.</p><button data-v="0">довіряю</button><button data-v="1" class="ghost">сумніваюсь</button><p class="gm"></p></div><div class="tcard" data-i="1"><p>«ШОК!!! Завтра в усій країні скасують уроки! Перешли всім!» Канал без назви, автор невідомий.</p><button data-v="0">довіряю</button><button data-v="1" class="ghost">сумніваюсь</button><p class="gm"></p></div><div class="tcard" data-i="2"><p>Прогноз погоди на завтра в застосунку служби погоди.</p><button data-v="0">довіряю</button><button data-v="1" class="ghost">сумніваюсь</button><p class="gm"></p></div><div class="tcard" data-i="3"><p>Відео блогера: «Ці пігулки лікують усе! Купуй за посиланням».</p><button data-v="0">довіряю</button><button data-v="1" class="ghost">сумніваюсь</button><p class="gm"></p></div><div class="tcard" data-i="4"><p>Стаття в енциклопедії: є автор, дата і список джерел.</p><button data-v="0">довіряю</button><button data-v="1" class="ghost">сумніваюсь</button><p class="gm"></p></div><div class="tcard" data-i="5"><p>Знімок екрана «новини» без посилання і без дати.</p><button data-v="0">довіряю</button><button data-v="1" class="ghost">сумніваюсь</button><p class="gm"></p></div></div>
+<p class="gm" id="tm" aria-live="polite"></p></div>
+<div class="quiz"><div class="q" data-k="22"></div><div class="q" data-k="23"></div><div class="q" data-k="24"></div><div class="q" data-k="25"></div></div>
+  </section>
+
+  <section><h2><span class="no">6</span> Від потреби до порядку</h2>
+<p>Коли тобі щось треба дізнатися, працюй за чотирма кроками. Склади їх у правильному порядку: натискай від першого до останнього.</p>
+<div class="panel"><div class="cards" id="oc"></div><ol class="slots" id="os"></ol><button class="ghost" id="ob">Почати спочатку</button><p class="gm" id="om" aria-live="polite"></p></div>
+<div class="quiz"><div class="q" data-k="26"></div><div class="q" data-k="27"></div><div class="q" data-k="28"></div></div>
+  </section>
+
+  <section><h2><span class="no">7</span> Мій цифровий простір</h2>
+<p>Вибери свою мету. Сторінка підкаже, що додати у свій простір, а що краще прибрати. Спробуй різні цілі й подумай, що з цього підходить саме тобі.</p>
+<div class="game"><label>Моя мета <select id="need"><option value="">вибери</option><option>Краще вчити англійську</option><option>Не забувати домашнє</option><option>Малювати</option><option>Займатися спортом</option><option>Знати новини свого міста</option><option>Програмувати</option></select></label></div>
+<div class="plan" id="plan" hidden></div>
+  </section>
+
+  <section><h2>Перевір себе</h2>
+<div class="quiz"><div class="q" data-k="29"></div><div class="q" data-k="30"></div><div class="q" data-k="31"></div><div class="q" data-k="32"></div><div class="q" data-k="33"></div><div class="q" data-k="34"></div><div class="q" data-k="35"></div><div class="q" data-k="36"></div></div>
+  </section>
+
+  <section><h2>Домашнє завдання</h2>
+<p>Вивчити, що таке інформаційна потреба. Навести 2 приклади своїх інформаційних потреб: що тобі треба дізнатися і де ти це шукатимеш.</p>
+  </section>
+
+  <div class="score" id="score" aria-live="polite">Правильно: 0 з 37</div>
+</div>
+<script>
+const QUIZ = [{"q": "Що таке інформаційна потреба?", "ok": ["JUQwJUJBJUQwJUJFJUQwJUJCJUQwJUI4JUQwJUIxJUQxJTgwJUQwJUIwJUQwJUJBJUQxJTgzJUQxJTk0JUQwJUIyJUQxJTk2JUQwJUI0JUQwJUJFJUQwJUJDJUQwJUJFJUQxJTgxJUQxJTgyJUQwJUI1JUQwJUI5LiVEMSU4OSVEMCVCRSVEMCVCMSVEMSU4OSVEMCVCRSVEMSU4MSVEMSU4QyVEMCVCNyVEMSU4MCVEMCVCRSVEMCVCMSVEMCVCOCVEMSU4MiVEMCVCOCVEMCVCMCVEMCVCMSVEMCVCRSVEMCVCMiVEMCVCOCVEMSU4MCVEMSU5NiVEMSU4OCVEMCVCOCVEMSU4MiVEMCVCOA=="], "show": "JUQwJUJBJUQwJUJFJUQwJUJCJUQwJUI4JTIwJUQwJUIxJUQxJTgwJUQwJUIwJUQwJUJBJUQxJTgzJUQxJTk0JTIwJUQwJUIyJUQxJTk2JUQwJUI0JUQwJUJFJUQwJUJDJUQwJUJFJUQxJTgxJUQxJTgyJUQwJUI1JUQwJUI5JTJDJTIwJUQxJTg5JUQwJUJFJUQwJUIxJTIwJUQxJTg5JUQwJUJFJUQxJTgxJUQxJThDJTIwJUQwJUI3JUQxJTgwJUQwJUJFJUQwJUIxJUQwJUI4JUQxJTgyJUQwJUI4JTIwJUQwJUIwJUQwJUIxJUQwJUJFJTIwJUQwJUIyJUQwJUI4JUQxJTgwJUQxJTk2JUQxJTg4JUQwJUI4JUQxJTgyJUQwJUI4", "o": ["коли хочеться їсти", "коли бракує відомостей, щоб щось зробити або вирішити", "коли телефон розрядився"], "code": ""}, {"q": "Максим хоче спати. Це інформаційна потреба?", "ok": ["JUQwJUJEJUQxJTk2"], "show": "JUQwJUJEJUQxJTk2", "o": ["так", "ні"], "code": ""}, {"q": "Максим хоче знати, о котрій завтра перший урок. Це інформаційна потреба?", "ok": ["JUQxJTgyJUQwJUIwJUQwJUJB"], "show": "JUQxJTgyJUQwJUIwJUQwJUJB", "o": ["так", "ні"], "code": ""}, {"q": "До якої групи з таблиці належить потреба «що задали з історії»?", "ok": ["JUQwJUJEJUQwJUIwJUQwJUIyJUQxJTg3JUQwJUIwJUQwJUJEJUQwJUJEJUQxJThG"], "show": "JUQwJUJEJUQwJUIwJUQwJUIyJUQxJTg3JUQwJUIwJUQwJUJEJUQwJUJEJUQxJThG", "o": ["навчання", "щоденні справи", "здоров'я і безпека", "дозвілля", "спілкування"], "code": ""}, {"q": "До якої групи з таблиці належить потреба «яка завтра погода»?", "ok": ["JUQxJTg5JUQwJUJFJUQwJUI0JUQwJUI1JUQwJUJEJUQwJUJEJUQxJTk2JUQxJTgxJUQwJUJGJUQxJTgwJUQwJUIwJUQwJUIyJUQwJUI4"], "show": "JUQxJTg5JUQwJUJFJUQwJUI0JUQwJUI1JUQwJUJEJUQwJUJEJUQxJTk2JTIwJUQxJTgxJUQwJUJGJUQxJTgwJUQwJUIwJUQwJUIyJUQwJUI4", "o": ["навчання", "щоденні справи", "здоров'я і безпека", "дозвілля", "спілкування"], "code": ""}, {"q": "До якої групи з таблиці належить потреба «що робити, якщо обпікся»?", "ok": ["JUQwJUI3JUQwJUI0JUQwJUJFJUQxJTgwJUQwJUJFJUQwJUIyJUQxJThGJUQxJTk2JUQwJUIxJUQwJUI1JUQwJUI3JUQwJUJGJUQwJUI1JUQwJUJBJUQwJUIw"], "show": "JUQwJUI3JUQwJUI0JUQwJUJFJUQxJTgwJUQwJUJFJUQwJUIyJyVEMSU4RiUyMCVEMSU5NiUyMCVEMCVCMSVEMCVCNSVEMCVCNyVEMCVCRiVEMCVCNSVEMCVCQSVEMCVCMA==", "o": ["навчання", "щоденні справи", "здоров'я і безпека", "дозвілля", "спілкування"], "code": ""}, {"q": "До якої групи з таблиці належить потреба «який фільм подивитися»?", "ok": ["JUQwJUI0JUQwJUJFJUQwJUI3JUQwJUIyJUQxJTk2JUQwJUJCJUQwJUJCJUQxJThG"], "show": "JUQwJUI0JUQwJUJFJUQwJUI3JUQwJUIyJUQxJTk2JUQwJUJCJUQwJUJCJUQxJThG", "o": ["навчання", "щоденні справи", "здоров'я і безпека", "дозвілля", "спілкування"], "code": ""}, {"q": "Як називається збережене посилання на сайт у браузері?", "ok": ["JUQwJUI3JUQwJUIwJUQwJUJBJUQwJUJCJUQwJUIwJUQwJUI0JUQwJUJBJUQwJUIw"], "show": "JUQwJUI3JUQwJUIwJUQwJUJBJUQwJUJCJUQwJUIwJUQwJUI0JUQwJUJBJUQwJUIw", "o": ["папка", "закладка", "підписка", "сповіщення"], "code": ""}, {"q": "Як називається канал, звідки тобі самі приходять нові дописи?", "ok": ["JUQwJUJGJUQxJTk2JUQwJUI0JUQwJUJGJUQwJUI4JUQxJTgxJUQwJUJBJUQwJUIw"], "show": "JUQwJUJGJUQxJTk2JUQwJUI0JUQwJUJGJUQwJUI4JUQxJTgxJUQwJUJBJUQwJUIw", "o": ["папка", "закладка", "підписка", "файл"], "code": ""}, {"q": "Як називається місце, де лежать файли однієї теми?", "ok": ["JUQwJUJGJUQwJUIwJUQwJUJGJUQwJUJBJUQwJUIw"], "show": "JUQwJUJGJUQwJUIwJUQwJUJGJUQwJUJBJUQwJUIw", "o": ["папка", "закладка", "підписка", "сповіщення"], "code": ""}, {"q": "Ти зберіг реферат у хмарному сховищі вдома. Чи відкриєш ти його в школі, якщо ввійдеш у свій акаунт?", "ok": ["JUQxJTgyJUQwJUIwJUQwJUJB"], "show": "JUQxJTgyJUQwJUIwJUQwJUJB", "o": ["так", "ні"], "code": ""}, {"q": "Що в таблиці схоже на дзвінок у двері?", "ok": ["JUQxJTgxJUQwJUJGJUQwJUJFJUQwJUIyJUQxJTk2JUQxJTg5JUQwJUI1JUQwJUJEJUQwJUJEJUQxJThG"], "show": "JUQxJTgxJUQwJUJGJUQwJUJFJUQwJUIyJUQxJTk2JUQxJTg5JUQwJUI1JUQwJUJEJUQwJUJEJUQxJThG", "o": ["файл", "папка", "закладка", "сповіщення"], "code": ""}, {"q": "Куди Тарасові покласти «Коди відновлення акаунта»?", "ok": ["JUYwJTlGJTk0JTkwJUQwJUIyJUQwJUIwJUQwJUI2JUQwJUJCJUQwJUI4JUQwJUIyJUQwJUI1JUQwJUJFJUQxJTgxJUQwJUJFJUQwJUIxJUQwJUI4JUQxJTgxJUQxJTgyJUQwJUI1"], "show": "JUYwJTlGJTk0JTkwJTIwJUQwJTkyJUQwJUIwJUQwJUI2JUQwJUJCJUQwJUI4JUQwJUIyJUQwJUI1JTIwJUQwJUJFJUQxJTgxJUQwJUJFJUQwJUIxJUQwJUI4JUQxJTgxJUQxJTgyJUQwJUI1", "o": ["📚 Навчання", "🎮 Дозвілля", "🔐 Важливе особисте", "🗑 Кошик"], "code": ""}, {"q": "Куди Тарасові покласти лист «Ти виграв телефон! Натисни тут»?", "ok": ["JUYwJTlGJTk3JTkxJUQwJUJBJUQwJUJFJUQxJTg4JUQwJUI4JUQwJUJB"], "show": "JUYwJTlGJTk3JTkxJTIwJUQwJTlBJUQwJUJFJUQxJTg4JUQwJUI4JUQwJUJB", "o": ["📚 Навчання", "🎮 Дозвілля", "🔐 Важливе особисте", "🗑 Кошик"], "code": ""}, {"q": "Куди Тарасові покласти «Розклад уроків»?", "ok": ["JUYwJTlGJTkzJTlBJUQwJUJEJUQwJUIwJUQwJUIyJUQxJTg3JUQwJUIwJUQwJUJEJUQwJUJEJUQxJThG"], "show": "JUYwJTlGJTkzJTlBJTIwJUQwJTlEJUQwJUIwJUQwJUIyJUQxJTg3JUQwJUIwJUQwJUJEJUQwJUJEJUQxJThG", "o": ["📚 Навчання", "🎮 Дозвілля", "🔐 Важливе особисте", "🗑 Кошик"], "code": ""}, {"q": "Скільки речей у Тараса з 12 мають потрапити в кошик? Порахуй у грі. Введи число.", "ok": ["Mw=="], "show": "Mw==", "o": null, "code": ""}, {"q": "Скільки сповіщень за день отримує Соня, коли ввімкнено всі 6 застосунків? Введи число.", "ok": ["MTE1"], "show": "MTE1", "o": null, "code": ""}, {"q": "Соня лишила тільки «Електронний щоденник» і «Погоду». Скільки сповіщень за день? Введи число.", "ok": ["NQ=="], "show": "NQ==", "o": null, "code": ""}, {"q": "Скільки хвилин уваги забирають 115 сповіщень, якщо кожне забирає 2 хвилини? Введи число.", "ok": ["MjMw"], "show": "MjMw", "o": null, "code": ""}, {"q": "Який застосунок Соні надсилає найбільше сповіщень?", "ok": ["JUQwJUIzJUQxJTgwJUQwJUIwJUQxJTg0JUQwJUI1JUQxJTgwJUQwJUJDJUQwJUIw"], "show": "JUQwJTkzJUQxJTgwJUQwJUIwJTIwJUMyJUFCJUQwJUE0JUQwJUI1JUQxJTgwJUQwJUJDJUQwJUIwJUMyJUJC", "o": ["Гра «Ферма»", "Відеосервіс", "Чат класу", "Інтернет-магазин", "Електронний щоденник", "Погода"], "code": ""}, {"q": "Як називають стан, коли інформації так багато, що важко знайти головне?", "ok": ["JUQxJTk2JUQwJUJEJUQxJTg0JUQwJUJFJUQxJTgwJUQwJUJDJUQwJUIwJUQxJTg2JUQxJTk2JUQwJUI5JUQwJUJEJUQwJUI1JUQwJUJGJUQwJUI1JUQxJTgwJUQwJUI1JUQwJUIyJUQwJUIwJUQwJUJEJUQxJTgyJUQwJUIwJUQwJUI2JUQwJUI1JUQwJUJEJUQwJUJEJUQxJThG"], "show": "JUQxJTk2JUQwJUJEJUQxJTg0JUQwJUJFJUQxJTgwJUQwJUJDJUQwJUIwJUQxJTg2JUQxJTk2JUQwJUI5JUQwJUJEJUQwJUI1JTIwJUQwJUJGJUQwJUI1JUQxJTgwJUQwJUI1JUQwJUIyJUQwJUIwJUQwJUJEJUQxJTgyJUQwJUIwJUQwJUI2JUQwJUI1JUQwJUJEJUQwJUJEJUQxJThG", "o": ["інформаційна потреба", "інформаційне перевантаження", "хмарне сховище"], "code": ""}, {"q": "Яка з цих звичок — інформаційна гігієна?", "ok": ["JUQwJUIyJUQxJTk2JUQwJUI0JUQwJUJGJUQwJUI4JUQxJTgxJUQwJUIwJUQxJTgyJUQwJUI4JUQxJTgxJUQxJThGJUQwJUIyJUQxJTk2JUQwJUI0JUQwJUJBJUQwJUIwJUQwJUJEJUQwJUIwJUQwJUJCJUQxJTgzLiVEMSU4RiVEMCVCQSVEMCVCOCVEMCVCOSVEMCVCRCVEMCVCNSVEMSU4NyVEMCVCOCVEMSU4MiVEMCVCMCVEMSU5NCVEMSU4OA=="], "show": "JUQwJUIyJUQxJTk2JUQwJUI0JUQwJUJGJUQwJUI4JUQxJTgxJUQwJUIwJUQxJTgyJUQwJUI4JUQxJTgxJUQxJThGJTIwJUQwJUIyJUQxJTk2JUQwJUI0JTIwJUQwJUJBJUQwJUIwJUQwJUJEJUQwJUIwJUQwJUJCJUQxJTgzJTJDJTIwJUQxJThGJUQwJUJBJUQwJUI4JUQwJUI5JTIwJUQwJUJEJUQwJUI1JTIwJUQxJTg3JUQwJUI4JUQxJTgyJUQwJUIwJUQxJTk0JUQxJTg4", "o": ["підписатися на 50 нових каналів", "відписатися від каналу, який не читаєш", "перевіряти чат щохвилини"], "code": ""}, {"q": "Допис: «ТЕРМІНОВО!!! Перешли всім друзям!» Автора не видно. Довіряти чи сумніватися?", "ok": ["JUQxJTgxJUQxJTgzJUQwJUJDJUQwJUJEJUQxJTk2JUQwJUIyJUQwJUIwJUQxJTgyJUQwJUI4JUQxJTgxJUQxJThG"], "show": "JUQxJTgxJUQxJTgzJUQwJUJDJUQwJUJEJUQxJTk2JUQwJUIyJUQwJUIwJUQxJTgyJUQwJUI4JUQxJTgxJUQxJThG", "o": ["довіряти", "сумніватися"], "code": ""}, {"q": "Яке з цих джерел надійніше для розкладу дзвінків?", "ok": ["JUQxJTgxJUQwJUIwJUQwJUI5JUQxJTgyJUQxJTg4JUQwJUJBJUQwJUJFJUQwJUJCJUQwJUI4"], "show": "JUQxJTgxJUQwJUIwJUQwJUI5JUQxJTgyJTIwJUQxJTg4JUQwJUJBJUQwJUJFJUQwJUJCJUQwJUI4", "o": ["сайт школи", "анонімний канал", "знімок екрана без дати"], "code": ""}, {"q": "Блогер радить пігулки і дає посилання, щоб купити. Яке питання з таблиці тут найважливіше? Введи його номер.", "ok": ["NA=="], "show": "NA==", "o": null, "code": ""}, {"q": "Новина є лише в одному каналі і більше ніде. Яке питання з таблиці це помічає? Введи його номер.", "ok": ["Mw=="], "show": "Mw==", "o": null, "code": ""}, {"q": "Який крок іде першим?", "ok": ["JUQwJUI3JUQxJTgwJUQwJUJFJUQwJUI3JUQxJTgzJUQwJUJDJUQxJTk2JUQxJTgyJUQwJUI4LiVEMSU4OSVEMCVCRSVEMSU4MSVEMCVCMCVEMCVCQyVEMCVCNSVEMSU4MiVEMSU4MCVEMCVCNSVEMCVCMSVEMCVCMCVEMCVCNCVEMSU5NiVEMCVCNyVEMCVCRCVEMCVCMCVEMSU4MiVEMCVCOCVEMSU4MSVEMSU4Rg=="], "show": "JUQwJUI3JUQxJTgwJUQwJUJFJUQwJUI3JUQxJTgzJUQwJUJDJUQxJTk2JUQxJTgyJUQwJUI4JTJDJTIwJUQxJTg5JUQwJUJFJTIwJUQxJTgxJUQwJUIwJUQwJUJDJUQwJUI1JTIwJUQxJTgyJUQxJTgwJUQwJUI1JUQwJUIxJUQwJUIwJTIwJUQwJUI0JUQxJTk2JUQwJUI3JUQwJUJEJUQwJUIwJUQxJTgyJUQwJUI4JUQxJTgxJUQxJThG", "o": ["зрозуміти, що саме треба дізнатися", "вибрати джерело", "перевірити, чи можна довіряти", "зберегти в потрібне місце"], "code": ""}, {"q": "Який крок іде одразу після «вибрати джерело»?", "ok": ["JUQwJUJGJUQwJUI1JUQxJTgwJUQwJUI1JUQwJUIyJUQxJTk2JUQxJTgwJUQwJUI4JUQxJTgyJUQwJUI4LiVEMSU4NyVEMCVCOCVEMCVCQyVEMCVCRSVEMCVCNiVEMCVCRCVEMCVCMCVEMCVCNCVEMCVCRSVEMCVCMiVEMSU5NiVEMSU4MCVEMSU4RiVEMSU4MiVEMCVCOA=="], "show": "JUQwJUJGJUQwJUI1JUQxJTgwJUQwJUI1JUQwJUIyJUQxJTk2JUQxJTgwJUQwJUI4JUQxJTgyJUQwJUI4JTJDJTIwJUQxJTg3JUQwJUI4JTIwJUQwJUJDJUQwJUJFJUQwJUI2JUQwJUJEJUQwJUIwJTIwJUQwJUI0JUQwJUJFJUQwJUIyJUQxJTk2JUQxJTgwJUQxJThGJUQxJTgyJUQwJUI4", "o": ["зрозуміти, що саме треба дізнатися", "вибрати джерело", "перевірити, чи можна довіряти", "зберегти в потрібне місце"], "code": ""}, {"q": "Навіщо зберігати знайдене в потрібну папку чи закладки?", "ok": ["JUQxJTg5JUQwJUJFJUQwJUIxJUQwJUJEJUQwJUIwJUQxJTgxJUQxJTgyJUQxJTgzJUQwJUJGJUQwJUJEJUQwJUJFJUQwJUIzJUQwJUJFJUQxJTgwJUQwJUIwJUQwJUI3JUQxJTgzJUQxJTg4JUQwJUIyJUQwJUI4JUQwJUI0JUQwJUJBJUQwJUJFJUQwJUI3JUQwJUJEJUQwJUIwJUQwJUI5JUQxJTgyJUQwJUI4"], "show": "JUQxJTg5JUQwJUJFJUQwJUIxJTIwJUQwJUJEJUQwJUIwJUQxJTgxJUQxJTgyJUQxJTgzJUQwJUJGJUQwJUJEJUQwJUJFJUQwJUIzJUQwJUJFJTIwJUQxJTgwJUQwJUIwJUQwJUI3JUQxJTgzJTIwJUQxJTg4JUQwJUIyJUQwJUI4JUQwJUI0JUQwJUJBJUQwJUJFJTIwJUQwJUI3JUQwJUJEJUQwJUIwJUQwJUI5JUQxJTgyJUQwJUI4", "o": ["щоб телефон працював швидше", "щоб наступного разу швидко знайти", "щоб ніхто не бачив"], "code": ""}, {"q": "Персональний цифровий простір — це…", "ok": ["JUQxJTgzJUQxJTgxJUQwJUI1JUQxJTgyJUQwJUIyJUQwJUJFJUQxJTk0JUQwJUIyJUQxJTg2JUQwJUI4JUQxJTg0JUQxJTgwJUQwJUJFJUQwJUIyJUQwJUJFJUQwJUJDJUQxJTgzJUQxJTgxJUQwJUIyJUQxJTk2JUQxJTgyJUQxJTk2JTNBJUQwJUJGJUQxJTgwJUQwJUI4JUQxJTgxJUQxJTgyJUQxJTgwJUQwJUJFJUQxJTk3LiVEMCVCMCVEMCVCQSVEMCVCMCVEMSU4MyVEMCVCRCVEMSU4MiVEMCVCOC4lRDElODQlRDAlQjAlRDAlQjklRDAlQkIlRDAlQjguJUQwJUJGJUQxJTk2JUQwJUI0JUQwJUJGJUQwJUI4JUQxJTgxJUQwJUJBJUQwJUI4"], "show": "JUQxJTgzJUQxJTgxJUQwJUI1JTIwJUQxJTgyJUQwJUIyJUQwJUJFJUQxJTk0JTIwJUQwJUIyJTIwJUQxJTg2JUQwJUI4JUQxJTg0JUQxJTgwJUQwJUJFJUQwJUIyJUQwJUJFJUQwJUJDJUQxJTgzJTIwJUQxJTgxJUQwJUIyJUQxJTk2JUQxJTgyJUQxJTk2JTNBJTIwJUQwJUJGJUQxJTgwJUQwJUI4JUQxJTgxJUQxJTgyJUQxJTgwJUQwJUJFJUQxJTk3JTJDJTIwJUQwJUIwJUQwJUJBJUQwJUIwJUQxJTgzJUQwJUJEJUQxJTgyJUQwJUI4JTJDJTIwJUQxJTg0JUQwJUIwJUQwJUI5JUQwJUJCJUQwJUI4JTJDJTIwJUQwJUJGJUQxJTk2JUQwJUI0JUQwJUJGJUQwJUI4JUQxJTgxJUQwJUJBJUQwJUI4", "o": ["лише твій телефон", "усе твоє в цифровому світі: пристрої, акаунти, файли, підписки", "сайт школи"], "code": ""}, {"q": "Інформаційне наповнення — це…", "ok": ["JUQxJTgyJUQwJUI1LiVEMSU4OSVEMCVCRSVEMCVCQiVEMCVCNSVEMCVCNiVEMCVCOCVEMSU4MiVEMSU4QyVEMSU4MyVEMSU4MiVEMCVCMiVEMCVCRSVEMSU5NCVEMCVCQyVEMSU4MyVEMCVCRiVEMSU4MCVEMCVCRSVEMSU4MSVEMSU4MiVEMCVCRSVEMSU4MCVEMSU5NiVEMCVCOSVEMCVCRiVEMCVCRSVEMSU4MiVEMSU4MCVEMCVCMCVEMCVCRiVEMCVCQiVEMSU4RiVEMSU5NCVEMSU4MiVEMSU4MyVEMCVCNCVEMCVCOCVEMSU4OSVEMCVCRSVEMCVCNCVEMCVCRCVEMSU4Rg=="], "show": "JUQxJTgyJUQwJUI1JTJDJTIwJUQxJTg5JUQwJUJFJTIwJUQwJUJCJUQwJUI1JUQwJUI2JUQwJUI4JUQxJTgyJUQxJThDJTIwJUQxJTgzJTIwJUQxJTgyJUQwJUIyJUQwJUJFJUQxJTk0JUQwJUJDJUQxJTgzJTIwJUQwJUJGJUQxJTgwJUQwJUJFJUQxJTgxJUQxJTgyJUQwJUJFJUQxJTgwJUQxJTk2JTIwJUQwJUI5JTIwJUQwJUJGJUQwJUJFJUQxJTgyJUQxJTgwJUQwJUIwJUQwJUJGJUQwJUJCJUQxJThGJUQxJTk0JTIwJUQxJTgyJUQxJTgzJUQwJUI0JUQwJUI4JTIwJUQxJTg5JUQwJUJFJUQwJUI0JUQwJUJEJUQxJThG", "o": ["заряд батареї", "те, що лежить у твоєму просторі й потрапляє туди щодня", "кількість пристроїв"], "code": ""}, {"q": "Хто вирішує, на що ти підписаний?", "ok": ["JUQxJThGJUQxJTgxJUQwJUIwJUQwJUJD"], "show": "JUQxJThGJTIwJUQxJTgxJUQwJUIwJUQwJUJD", "o": ["я сам", "телефон", "сусід"], "code": ""}, {"q": "Ірина шукає, як доглядати за кошеням. Це інформаційна потреба?", "ok": ["JUQxJTgyJUQwJUIwJUQwJUJB"], "show": "JUQxJTgyJUQwJUIwJUQwJUJB", "o": ["так", "ні"], "code": ""}, {"q": "Скільки груп інформаційних потреб у таблиці в розділі 1? Введи число.", "ok": ["NQ=="], "show": "NQ==", "o": null, "code": ""}, {"q": "Скільки питань у ситі з розділу 5? Введи число.", "ok": ["NQ=="], "show": "NQ==", "o": null, "code": ""}, {"q": "Що краще зробити зі сповіщеннями гри під час уроків?", "ok": ["JUQwJUIyJUQwJUI4JUQwJUJDJUQwJUJBJUQwJUJEJUQxJTgzJUQxJTgyJUQwJUI4"], "show": "JUQwJUIyJUQwJUI4JUQwJUJDJUQwJUJBJUQwJUJEJUQxJTgzJUQxJTgyJUQwJUI4", "o": ["вимкнути", "увімкнути звук", "нічого"], "code": ""}, {"q": "Де зберігати файли, щоб відкрити їх і вдома, і в школі?", "ok": ["JUQxJTgzJUQxJTg1JUQwJUJDJUQwJUIwJUQxJTgwJUQwJUJEJUQwJUJFJUQwJUJDJUQxJTgzJUQxJTgxJUQxJTg1JUQwJUJFJUQwJUIyJUQwJUI4JUQxJTg5JUQxJTk2"], "show": "JUQxJTgzJTIwJUQxJTg1JUQwJUJDJUQwJUIwJUQxJTgwJUQwJUJEJUQwJUJFJUQwJUJDJUQxJTgzJTIwJUQxJTgxJUQxJTg1JUQwJUJFJUQwJUIyJUQwJUI4JUQxJTg5JUQxJTk2", "o": ["у хмарному сховищі", "у кошику", "у сповіщеннях"], "code": ""}];
+const $ = id => document.getElementById(id);
+const KW = /^(for|in|if|elif|else|while|and|or|import|print|input|int)$/;
+function drawCode(cv) {
+  const lines = JSON.parse(cv.dataset.code).split("\n");
+  const fs = 18, lh = 27, pad = 12, dpr = window.devicePixelRatio || 1;
+  const ctx = cv.getContext("2d");
+  const font = `${fs}px Menlo, Consolas, "DejaVu Sans Mono", monospace`;
+  ctx.font = font;
+  const cw = ctx.measureText("M").width;
+  const W = Math.ceil(pad * 2 + cw * (Math.max(...lines.map(l => l.length)) + 4));
+  const H = pad * 2 + lh * lines.length - 6;
+  cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + "px";
+  ctx.scale(dpr, dpr); ctx.font = font; ctx.textBaseline = "top";
+  lines.forEach((ln, i) => {
+    const y = pad + i * lh;
+    ctx.fillStyle = "#9ca3af"; ctx.fillText(String(i + 1).padStart(2), pad, y);
+    let x = pad + cw * 4;
+    for (const t of ln.match(/"[^"]*"|\w+|\s+|./g) || []) {
+      ctx.fillStyle = t[0] === '"' ? "#15803d" : KW.test(t) ? "#7e22ce" : /^\d+$/.test(t) ? "#c2410c" : "#111";
+      ctx.fillText(t, x, y); x += cw * t.length;
+    }
+  });
+}
+document.querySelectorAll("canvas.code").forEach(drawCode);
+const norm = v => v.toLowerCase().replace(/[\s"'«»]/g, "").replace(/,/g, ".").replace(/−/g, "-");
+const enc = v => btoa(encodeURIComponent(v));
+const dec = v => decodeURIComponent(atob(v));
+const esc = v => v.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+let right = 0;
+document.querySelectorAll(".q[data-k]").forEach(el => {
+  const k = +el.dataset.k, t = QUIZ[k];
+  const field = t.o ? `<select id="a${k}" aria-label="Відповідь ${k + 1}"><option value="">вибери</option>${t.o.map(o => `<option>${esc(o)}</option>`).join("")}</select>`
+    : `<input id="a${k}" autocomplete="off" spellcheck="false" aria-label="Відповідь ${k + 1}">`;
+  el.id = "q" + k;
+  el.innerHTML = `<p><b>${k + 1}.</b> ${t.q}</p>${t.code ? `<pre>${esc(t.code)}</pre>` : ""}<div class="ans">${field}<button data-q="${k}">Перевірити</button><span class="mark" id="m${k}"></span></div>`;
+});
+function check(k) {
+  const box = $("q" + k), f = $("a" + k), t = QUIZ[k];
+  if (box.classList.contains("yes") || box.classList.contains("no")) return;
+  if (!f.value.trim()) { f.focus(); return; }
+  const good = t.ok.includes(enc(norm(f.value)));
+  box.classList.add(good ? "yes" : "no");
+  f.disabled = true;
+  box.querySelector("button").disabled = true;
+  $("m" + k).textContent = good ? "✓ Правильно" : `✗ Правильно: ${dec(t.show)}`;
+  if (good) right++;
+  $("score").textContent = `Правильно: ${right} з ${QUIZ.length}`;
+}
+document.addEventListener("click", e => { const b = e.target.closest("button[data-q]"); if (b) check(+b.dataset.q); });
+document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id && /^a\d+$/.test(e.target.id)) check(+e.target.id.slice(1)); });
+
+{
+  const SORT = [["Презентація з біології", 0], ["Відео «Як пройти 5 рівень у грі»", 1], ["Коди відновлення акаунта", 2], ["Лист «Ти виграв телефон! Натисни тут»", 3], ["Розклад уроків", 0], ["Плейлист улюблених пісень", 1], ["Номери телефонів батьків", 2], ["Випадковий знімок екрана: чорний квадрат", 3], ["Закладка «Онлайн-словник англійської»", 0], ["Підписка на канал про майнкрафт", 1], ["Повідомлення «Перешли 10 друзям, бо буде біда»", 3], ["Фото учнівського квитка", 2]], SHELF = ["📚 Навчання", "🎮 Дозвілля", "🔐 Важливе особисте", "🗑 Кошик"];
+  let i = 0, good = 0, trash = 0;
+  const bins = [...$("bins").children].map(d => d.querySelector("span"));
+  const show = () => {
+    if (i >= SORT.length) { $("si").textContent = "Усе розкладено!"; $("sn").textContent = `Правильно з першого разу: ${good} з ${SORT.length}. У кошику: ${trash}.`; $("sb").hidden = true; return; }
+    $("sn").textContent = `Річ ${i + 1} з ${SORT.length}`; $("si").textContent = SORT[i][0]; $("sb").hidden = false;
+  };
+  let tried = false;
+  $("sb").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b || i >= SORT.length) return;
+    const s = +b.dataset.s, r = SORT[i][1];
+    if (s !== r) { $("sm").textContent = `Ні, не туди. Перечитай, що означає «${SHELF[s]}», і спробуй ще.`; tried = true; return; }
+    if (!tried) good++; tried = false; if (r === 3) trash++;
+    bins[r].textContent += (bins[r].textContent ? "; " : "") + SORT[i][0];
+    $("sm").textContent = `✓ «${SORT[i][0]}» → ${SHELF[r]}`; i++; show();
+  });
+  $("sr").addEventListener("click", () => { i = good = trash = 0; tried = false; bins.forEach(b => b.textContent = ""); $("sm").textContent = ""; show(); });
+  show();
+
+  const boxes = [...document.querySelectorAll(".apps input")];
+  const upd = () => {
+    const n = boxes.filter(b => b.checked).reduce((s, b) => s + +b.dataset.n, 0), m = n * 2;
+    $("nm").style.width = (n / 115 * 100) + "%";
+    $("nt").textContent = `Сповіщень за день: ${n}. Уваги забирають: ${m} хв` + (m >= 60 ? ` — це ${Math.floor(m / 60)} год ${m % 60} хв.` : ".");
+  };
+  boxes.forEach(b => b.addEventListener("change", upd)); upd();
+
+  const TRUST = [["Розклад дзвінків на сайті школи. Оновлено вчора.", 0, "Офіційний сайт, свіжа дата."], ["«ШОК!!! Завтра в усій країні скасують уроки! Перешли всім!» Канал без назви, автор невідомий.", 1, "Невідомий автор, крик у заголовку, просять переслати."], ["Прогноз погоди на завтра в застосунку служби погоди.", 0, "Це робота синоптиків, прогноз на завтра."], ["Відео блогера: «Ці пігулки лікують усе! Купуй за посиланням».", 1, "Хочуть продати. Про здоров'я питають лікаря."], ["Стаття в енциклопедії: є автор, дата і список джерел.", 0, "Видно, хто написав, коли і звідки взяв."], ["Знімок екрана «новини» без посилання і без дати.", 1, "Не видно, звідки це і коли. Знімок легко підробити."]]; let tok = 0;
+  $("tc").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    const c = b.closest(".tcard"), t = TRUST[+c.dataset.i], v = +b.dataset.v, right = v === t[1];
+    if (c.classList.contains("yes")) return;
+    c.className = "tcard " + (right ? "yes" : "no");
+    c.querySelector(".gm").textContent = (right ? "✓ Так. " : "Подумай ще. ") + t[2];
+    if (right) { tok++; c.querySelectorAll("button").forEach(x => x.disabled = true); }
+    $("tm").textContent = `Правильно розпізнано: ${tok} з ${TRUST.length}.`;
+  });
+
+  const right = ["зрозуміти, що саме треба дізнатися", "вибрати джерело", "перевірити, чи можна довіряти", "зберегти в потрібне місце"], mixed = [right[2], right[0], right[3], right[1]]; let pick = [];
+  const draw = () => {
+    $("oc").innerHTML = mixed.map(x => `<button data-x="${x}" ${pick.includes(x) ? "disabled" : ""}>${x}</button>`).join("");
+    $("os").innerHTML = right.map((_, k) => `<li class="${pick[k] ? "in" : ""}">${k + 1}. ${pick[k] || ""}</li>`).join("");
+    if (pick.length < right.length) { $("om").textContent = ""; return; }
+    $("om").textContent = right.every((x, k) => x === pick[k]) ? "✓ Правильно! Спершу думаєш, потім шукаєш, перевіряєш і зберігаєш." : "Ще не так. Що можна шукати, поки не знаєш, що саме треба? Натисни «Почати спочатку».";
+  };
+  $("oc").addEventListener("click", e => { const b = e.target.closest("button"); if (b && !b.disabled) { pick.push(b.dataset.x); draw(); } });
+  $("ob").addEventListener("click", () => { pick = []; draw(); }); draw();
+
+  const NEEDS = {"Краще вчити англійську": ["папку «Англійська» на диску", "закладку на онлайн-словник", "канал з одним новим словом на день", "сповіщення ігор під час уроків"], "Не забувати домашнє": ["папку «Домашні завдання» з підпапками за предметами", "закладку на електронний щоденник", "чат класу (з вимкненим звуком)", "сповіщення магазинів"], "Малювати": ["папку «Мої малюнки»", "закладку на безплатну програму для малювання", "канал художника з уроками", "відео, які показують без кінця одне за одним"], "Займатися спортом": ["папку «Тренування»", "закладку на розклад секції", "канал тренера з вправами", "рекламу «схудни за 3 дні»"], "Знати новини свого міста": ["папку «Корисне про місто»", "закладку на сайт міської ради", "офіційний канал свого міста", "анонімні канали з «сенсаціями»"], "Програмувати": ["папку «Мої програми»", "закладку на документацію Python", "канал з короткими задачами", "сповіщення про знижки в іграх"]};
+  $("need").addEventListener("change", () => {
+    const v = NEEDS[$("need").value]; $("plan").hidden = !v; if (!v) return;
+    $("plan").innerHTML = `<b>Мета: ${$("need").value}</b><ul><li>📁 Створи ${v[0]}.</li><li>🔖 Додай ${v[1]}.</li><li>📰 Підпишись на ${v[2]}.</li><li>🚫 Прибери ${v[3]}.</li></ul>`;
+  });
+}
+
+</script>
+</body>
+</html>
