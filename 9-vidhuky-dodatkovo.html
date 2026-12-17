@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Детектив відгуків · 9 клас</title>
+<style>
+  * { box-sizing: border-box; }
+  :root { --a: #0f766e; --a2: #ecfdf5; }
+  body { margin: 0; background: #e9ecef; color: #111; font: 19px/1.4 "Segoe UI", Roboto, Arial, sans-serif; }
+  .sheet { max-width: 1120px; margin: 12px auto; background: #fff; border: 1px solid #c9ced3; padding: 14px 24px 18px; }
+  section { margin-top: 20px; }
+  h1 { font-size: 30px; margin: 0 0 8px; text-wrap: balance; }
+  h1 span { font-weight: 400; color: #555; font-size: 19px; }
+  h2 { font-size: 23px; margin: 0 0 8px; color: var(--a); border-bottom: 3px solid var(--a); padding-bottom: 2px; text-wrap: balance; }
+  h2 .no { display: inline-block; background: var(--a); color: #fff; border-radius: 50%; width: 1.6em; line-height: 1.6em; text-align: center; font-size: 19px; margin-right: 4px; }
+  h3 { margin: 0 0 4px; font-size: 20px; color: var(--a); }
+  p { margin: 0 0 8px; }
+  ol, ul { margin: 0 0 8px; padding-left: 1.4em; } li { margin-bottom: 3px; }
+  code { font-family: Consolas, "Courier New", monospace; font-weight: 700; background: #f1f3f5; padding: 0 3px; border-radius: 3px; }
+  pre { font-family: Consolas, Menlo, "Courier New", monospace; font-weight: 700; font-size: 17px; line-height: 1.4; background: #f4f6f9; border-left: 6px solid var(--a); border-radius: 4px; padding: 10px 12px; margin: 4px 0 10px; overflow-x: auto; }
+  pre.out { background: #f3faf4; border-left-color: #1a7f37; color: #14532d; }
+  .q pre { font-size: 16px; padding: 4px 8px; margin: 0 0 6px; }
+  .big { background: #fff6dd; border-left: 5px solid #c79100; padding: 8px 12px; }
+  .star { background: #eef8ee; border-left: 5px solid #1a7f37; padding: 6px 12px; margin-top: 8px; }
+  .rule { background: var(--a2); border-left: 5px solid var(--a); padding: 8px 12px; }
+  .ok { color: #1a7f37; } .bad { color: #b42318; }
+  .three { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+  .card { border: 2px solid #d5dae0; border-radius: 10px; padding: 8px 12px; } .card p { margin: 0; font-size: 18px; }
+  .wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; margin: 0 0 10px; font-size: 18px; }
+  td, th { border: 1px solid #c9ced3; padding: 4px 9px; text-align: left; vertical-align: top; }
+  th { background: #eef2f6; }
+  .num td { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  canvas.code { display: block; max-width: 100%; background: #f4f6f9; border-left: 6px solid var(--a); border-radius: 4px; margin: 4px 0 10px; }
+  .shot { display: block; max-width: 760px; width: 100%; height: auto; border: 1px solid #d5dae0; border-radius: 6px; margin: 4px 0 10px; }
+  button { font: inherit; font-size: 17px; padding: 4px 12px; border: 2px solid var(--a); border-radius: 5px; background: var(--a); color: #fff; font-weight: 700; cursor: pointer; }
+  .q button, button.ghost { background: #fff; color: var(--a); }
+  button:disabled { opacity: .55; cursor: default; }
+  button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #f5b400; outline-offset: 1px; }
+  .quiz { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 8px; margin-bottom: 4px; }
+  .q { border: 1px solid #d5dae0; border-radius: 6px; padding: 8px 12px; min-width: 0; }
+  .q p { margin-bottom: 6px; }
+  .ans { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  input { font: 700 19px Consolas, "Courier New", monospace; width: 9em; max-width: 100%; padding: 4px 8px; border: 2px solid #9aa4ae; border-radius: 5px; }
+  select { font: 700 17px "Segoe UI", Arial, sans-serif; padding: 5px 6px; border: 2px solid #9aa4ae; border-radius: 6px; background: #fff; color: #111; max-width: 100%; cursor: pointer; }
+  .q.yes { border-color: #1a7f37; background: #f3faf4; }
+  .q.no { border-color: #b42318; background: #fdf3f2; }
+  .mark { font-weight: 700; }
+  .q.yes .mark { color: #1a7f37; } .q.no .mark { color: #b42318; }
+  .game { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: end; margin-bottom: 10px; }
+  .game label { display: flex; flex-direction: column; font-size: 17px; font-weight: 700; }
+  .bugs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+  .bug { border: 2px dashed #9aa4ae; border-radius: 8px; padding: 4px 12px; font-weight: 700; color: #666; }
+  .bug.on { border-style: solid; border-color: #1a7f37; background: #f3faf4; color: #1a7f37; }
+  .gm { font-weight: 700; min-height: 1.4em; }
+  .score { position: sticky; bottom: 0; background: #fff; border-top: 3px solid var(--a); padding: 6px 0; font-weight: 700; font-size: 21px; margin-top: 14px; }
+  @media (max-width: 600px) { .sheet { padding: 10px 14px; margin: 0; } h1 { font-size: 25px; } }
+
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 10px; margin-bottom: 10px; }
+  .layers { display: grid; gap: 6px; max-width: 760px; margin: 6px 0 12px; }
+  .layers div { border: 2px solid #9aa4ae; border-radius: 10px; padding: 8px 14px; text-align: center; font-weight: 700; }
+  .layers small { display: block; font-weight: 400; font-size: 16px; }
+  .layers .os { border-color: var(--a); background: var(--a2); border-width: 3px; }
+  .layers .arr { border: 0; padding: 0; color: #666; font-size: 18px; line-height: 1; }
+  .rep { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 8px; }
+  .rep label { display: block; font-weight: 700; font-size: 17px; }
+  .rep input { width: 100%; font-family: "Segoe UI", Arial, sans-serif; font-size: 18px; }
+  #rsum { border: 3px solid #1a7f37; background: #f3faf4; border-radius: 10px; padding: 10px 14px; font-weight: 700; margin-top: 8px; }
+  kbd { font: 700 16px Consolas, monospace; border: 2px solid #9aa4ae; border-bottom-width: 3px; border-radius: 5px; padding: 0 5px; background: #fff; }
+  .steps { counter-reset: s; list-style: none; padding-left: 0; }
+  .steps > li { counter-increment: s; position: relative; padding-left: 2.2em; margin-bottom: 8px; }
+  .steps > li::before { content: counter(s); position: absolute; left: 0; top: 0; background: var(--a); color: #fff; border-radius: 50%; width: 1.6em; line-height: 1.6em; text-align: center; font-weight: 700; font-size: 16px; }
+  .gseq { font: 700 17px Consolas, monospace; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <h1>Детектив відгуків <span>· 9-А, 9-Б · додатково</span></h1>
+
+<style>
+  .panel { border: 2px solid var(--a); border-radius: 10px; padding: 10px 14px; margin: 10px 0; }
+  #fk td:first-child { text-align: center; } #fk input { width: 24px; height: 24px; } #fk tr.off td { text-decoration: line-through; color: #64748b; background: #f1f5f9; } #fk tr.off td:first-child { text-decoration: none; }
+  @media (max-width: 600px) { #fk { font-size: 15px; } #fk th, #fk td { padding: 5px 4px; } #fk th:first-child { font-size: 13px; } }
+  .msg { font-weight: 700; font-size: 20px; margin: 8px 0 0; }
+  .q select { max-width: 100%; }
+</style>
+<p>Ти вже пройшов урок про відгуки. Тепер ти — детектив. Знайди підробки, перевір опитування і розгадай, хто яку оцінку поставив.</p>
+
+  <section><h2><span class="no">1</span> Справа про підроблені відгуки</h2>
+<p>Деякі люди обманюють. Вони самі пишуть багато гарних відгуків про свою гру. Це <b>підроблені відгуки</b>.</p>
+<p>Підробку видає <b>група</b> відгуків, у якій є всі три ознаки:</p>
+<ul><li>різні гравці написали <b>однаковий текст</b>;</li><li>відгуки з'явилися <b>майже одночасно</b>;</li><li>у тексті <b>немає подробиць</b> про гру.</li></ul>
+<p>Один короткий відгук — ще не доказ. Людина могла просто написати мало.</p>
+<p>Ось відгуки про гру «Піратський скарб» за один день. Познач підроблені. Сторінка викреслить їх і заново порахує середню оцінку.</p>
+<div class="panel"><div class="wrap"><table id="fk"><thead><tr><th>Підробка?</th><th>№</th><th>Час</th><th>Оцінка</th><th>Текст</th></tr></thead><tbody>
+<tr><td><input type="checkbox" data-s="5" aria-label="Гравець 1 — підробка"></td><td>1</td><td>14:02</td><td><b>5</b></td><td>Найкраща гра у світі!!!</td></tr><tr><td><input type="checkbox" data-s="2" aria-label="Гравець 2 — підробка"></td><td>2</td><td>10:15</td><td><b>2</b></td><td>На рівні 2 зникає кнопка паузи.</td></tr><tr><td><input type="checkbox" data-s="5" aria-label="Гравець 3 — підробка"></td><td>3</td><td>14:02</td><td><b>5</b></td><td>Найкраща гра у світі!!!</td></tr><tr><td><input type="checkbox" data-s="3" aria-label="Гравець 4 — підробка"></td><td>4</td><td>11:40</td><td><b>3</b></td><td>Цікаво, але мало рівнів.</td></tr><tr><td><input type="checkbox" data-s="5" aria-label="Гравець 5 — підробка"></td><td>5</td><td>14:03</td><td><b>5</b></td><td>Найкраща гра у світі!!!</td></tr><tr><td><input type="checkbox" data-s="1" aria-label="Гравець 6 — підробка"></td><td>6</td><td>16:20</td><td><b>1</b></td><td>Гра закривається після меню.</td></tr><tr><td><input type="checkbox" data-s="5" aria-label="Гравець 7 — підробка"></td><td>7</td><td>14:03</td><td><b>5</b></td><td>Найкраща гра у світі!!!</td></tr><tr><td><input type="checkbox" data-s="4" aria-label="Гравець 8 — підробка"></td><td>8</td><td>18:05</td><td><b>4</b></td><td>Гарна музика, незручне меню.</td></tr></tbody></table></div>
+<p class="msg" id="fk_m" aria-live="polite"></p></div>
+<div class="quiz"><div class="q" data-k="0"></div><div class="q" data-k="1"></div><div class="q" data-k="2"></div><div class="q" data-k="3"></div></div>
+  </section>
+
+  <section><h2><span class="no">2</span> Справа про однакову середню оцінку</h2>
+<p>Дві гри оцінили по 10 гравців. На діаграмі видно, скільки гравців поставили кожну оцінку.</p>
+<div class="two"><div><svg viewBox="0 0 360 232" style="width:100%;max-width:420px;height:auto" role="img" aria-label="Гра «Ферма»: кількість гравців за оцінками" font-family="Segoe UI, Arial, sans-serif"><text x="8" y="24" font-size="20" font-weight="700">Гра «Ферма»</text><text x="30" y="61" font-size="20" font-weight="700" text-anchor="end">5</text><polygon points="46.0,43.0 48.7,50.3 56.5,50.6 50.4,55.4 52.5,62.9 46.0,58.6 39.5,62.9 41.6,55.4 35.5,50.6 43.3,50.3" fill="#f5b400" stroke="#92600a" stroke-width="1.5"/><rect x="66" y="40" width="232" height="28" rx="4" fill="#f1f5f9"/><text x="310" y="61" font-size="20" font-weight="700">0</text><text x="30" y="98" font-size="20" font-weight="700" text-anchor="end">4</text><polygon points="46.0,80.0 48.7,87.3 56.5,87.6 50.4,92.4 52.5,99.9 46.0,95.6 39.5,99.9 41.6,92.4 35.5,87.6 43.3,87.3" fill="#f5b400" stroke="#92600a" stroke-width="1.5"/><rect x="66" y="77" width="232" height="28" rx="4" fill="#f1f5f9"/><rect x="66" y="77" width="29" height="28" rx="4" fill="#0f766e"/><text x="310" y="98" font-size="20" font-weight="700">1</text><text x="30" y="135" font-size="20" font-weight="700" text-anchor="end">3</text><polygon points="46.0,117.0 48.7,124.3 56.5,124.6 50.4,129.4 52.5,136.9 46.0,132.6 39.5,136.9 41.6,129.4 35.5,124.6 43.3,124.3" fill="#f5b400" stroke="#92600a" stroke-width="1.5"/><rect x="66" y="114" width="232" height="28" rx="4" fill="#f1f5f9"/><rect x="66" y="114" width="232" height="28" rx="4" fill="#0f766e"/><text x="310" y="135" font-size="20" font-weight="700">8</text><text x="30" y="172" font-size="20" font-weight="700" text-anchor="end">2</text><polygon points="46.0,154.0 48.7,161.3 56.5,161.6 50.4,166.4 52.5,173.9 46.0,169.6 39.5,173.9 41.6,166.4 35.5,161.6 43.3,161.3" fill="#f5b400" stroke="#92600a" stroke-width="1.5"/><rect x="66" y="151" width="232" height="28" rx="4" fill="#f1f5f9"/><rect x="66" y="151" width="29" height="28" rx="4" fill="#0f766e"/><text x="310" y="172" font-size="20" font-weight="700">1</text><text x="30" y="209" font-size="20" font-weight="700" text-anchor="end">1</text><polygon points="46.0,191.0 48.7,198.3 56.5,198.6 50.4,203.4 52.5,210.9 46.0,206.6 39.5,210.9 41.6,203.4 35.5,198.6 43.3,198.3" fill="#f5b400" stroke="#92600a" stroke-width="1.5"/><rect x="66" y="188" width="232" height="28" rx="4" fill="#f1f5f9"/><text x="310" y="209" font-size="20" font-weight="700">0</text></svg></div><div><svg viewBox="0 0 360 232" style="width:100%;max-width:420px;height:auto" role="img" aria-label="Гра «Привид»: кількість гравців за оцінками" font-family="Segoe UI, Arial, sans-serif"><text x="8" y="24" font-size="20" font-weight="700">Гра «Привид»</text><text x="30" y="61" font-size="20" font-weight="700" text-anchor="end">5</text><polygon points="46.0,43.0 48.7,50.3 56.5,50.6 50.4,55.4 52.5,62.9 46.0,58.6 39.5,62.9 41.6,55.4 35.5,50.6 43.3,50.3" fill="#f5b400" stroke="#92600a" stroke-width="1.5"/><rect x="66" y="40" width="232" height="28" rx="4" fill="#f1f5f9"/><rect x="66" y="40" width="145" height="28" rx="4" fill="#7e22ce"/><text x="310" y="61" font-size="20" font-weight="700">5</text><text x="30" y="98" font-size="20" font-weight="700" text-anchor="end">4</text><polygon points="46.0,80.0 48.7,87.3 56.5,87.6 50.4,92.4 52.5,99.9 46.0,95.6 39.5,99.9 41.6,92.4 35.5,87.6 43.3,87.3" fill="#f5b400" stroke="#92600a" stroke-width="1.5"/><rect x="66" y="77" width="232" height="28" rx="4" fill="#f1f5f9"/><text x="310" y="98" font-size="20" font-weight="700">0</text><text x="30" y="135" font-size="20" font-weight="700" text-anchor="end">3</text><polygon points="46.0,117.0 48.7,124.3 56.5,124.6 50.4,129.4 52.5,136.9 46.0,132.6 39.5,136.9 41.6,129.4 35.5,124.6 43.3,124.3" fill="#f5b400" stroke="#92600a" stroke-width="1.5"/><rect x="66" y="114" width="232" height="28" rx="4" fill="#f1f5f9"/><text x="310" y="135" font-size="20" font-weight="700">0</text><text x="30" y="172" font-size="20" font-weight="700" text-anchor="end">2</text><polygon points="46.0,154.0 48.7,161.3 56.5,161.6 50.4,166.4 52.5,173.9 46.0,169.6 39.5,173.9 41.6,166.4 35.5,161.6 43.3,161.3" fill="#f5b400" stroke="#92600a" stroke-width="1.5"/><rect x="66" y="151" width="232" height="28" rx="4" fill="#f1f5f9"/><text x="310" y="172" font-size="20" font-weight="700">0</text><text x="30" y="209" font-size="20" font-weight="700" text-anchor="end">1</text><polygon points="46.0,191.0 48.7,198.3 56.5,198.6 50.4,203.4 52.5,210.9 46.0,206.6 39.5,210.9 41.6,203.4 35.5,198.6 43.3,198.3" fill="#f5b400" stroke="#92600a" stroke-width="1.5"/><rect x="66" y="188" width="232" height="28" rx="4" fill="#f1f5f9"/><rect x="66" y="188" width="145" height="28" rx="4" fill="#7e22ce"/><text x="310" y="209" font-size="20" font-weight="700">5</text></svg></div></div>
+<div class="quiz"><div class="q" data-k="4"></div><div class="q" data-k="5"></div><div class="q" data-k="6"></div><div class="q" data-k="7"></div></div>
+<p class="rule"><b>Висновок детектива:</b> середня оцінка не показує всього. Дивись ще й на діаграму.</p>
+  </section>
+
+  <section><h2><span class="no">3</span> Справа про неправильне опитування</h2>
+<p>Усіх людей спитати неможливо. Тому питають лише частину. Цю частину називають <b>вибіркою</b>.</p>
+<p>Вибірка має бути <b>схожа на всіх</b>, для кого зроблено програму. Якщо спитати тільки друзів, вони захочуть тебе підтримати. Результат буде неправдивий.</p>
+<div class="quiz"><div class="q" data-k="8"></div><div class="q" data-k="9"></div><div class="q" data-k="10"></div><div class="q" data-k="11"></div></div>
+  </section>
+
+  <section><h2><span class="no">4</span> Справа про важкий рівень</h2>
+<p>Розробник мовчки спостерігав за трьома гравцями. Він рахував, скільки <b>спроб</b> треба кожному, щоб пройти рівень.</p>
+<div class="wrap"><table class="num"><tr><th>Рівень</th><th>Гравець 1</th><th>Гравець 2</th><th>Гравець 3</th></tr>
+<tr><td><b>1</b></td><td>1</td><td>2</td><td>1</td></tr><tr><td><b>2</b></td><td>2</td><td>1</td><td>2</td></tr><tr><td><b>3</b></td><td>7</td><td>9</td><td>8</td></tr><tr><td><b>4</b></td><td>2</td><td>3</td><td>1</td></tr></table></div>
+<div class="quiz"><div class="q" data-k="12"></div><div class="q" data-k="13"></div><div class="q" data-k="14"></div><div class="q" data-k="15"></div></div>
+  </section>
+
+  <section><h2><span class="no">5</span> Відповідь розробника</h2>
+<p>Розробник відповідає на відгуки. Гарна відповідь <b>ввічлива</b> і <b>корисна</b>. Корисна — це коли розробник ставить питання про помилку або пише, що він зробить.</p>
+<div class="quiz"><div class="q" data-k="16"></div><div class="q" data-k="17"></div><div class="q" data-k="18"></div></div>
+  </section>
+
+  <section><h2><span class="no">6</span> Головна загадка: хто яку оцінку поставив?</h2>
+<p>Ярина, Максим, Соломія і Остап оцінили одну гру. Оцінки були такі: <b>2, 3, 4 і 5</b>. Кожен поставив <b>іншу</b> оцінку. Є три підказки:</p>
+<ol><li>Максим і Соломія разом поставили 7 зірок.</li><li>Оцінка Соломії вища за оцінку Максима.</li><li>Оцінка Остапа вища за оцінку Соломії.</li></ol>
+<div class="quiz"><div class="q" data-k="19"></div><div class="q" data-k="20"></div><div class="q" data-k="21"></div><div class="q" data-k="22"></div></div>
+  </section>
+
+  <div class="score" id="score" aria-live="polite">Правильно: 0 з 23</div>
+</div>
+<script>
+const QUIZ = [{"q": "Скільки підроблених відгуків у таблиці? Введи число.", "ok": ["NA=="], "show": "NA==", "o": null, "code": ""}, {"q": "Познач усі підробки. Яка середня оцінка справжніх відгуків? Введи число з однією цифрою після коми.", "ok": ["Mi41"], "show": "MiUyQzU=", "o": null, "code": ""}, {"q": "Як підробки змінили середню оцінку гри?", "ok": ["JUQwJUI3JUQxJTgwJUQwJUJFJUQwJUIxJUQwJUI4JUQwJUJCJUQwJUI4JUQxJTk3JUQxJTk3JUQwJUIyJUQwJUI4JUQxJTg5JUQwJUJFJUQxJThF"], "show": "JUQwJUI3JUQxJTgwJUQwJUJFJUQwJUIxJUQwJUI4JUQwJUJCJUQwJUI4JTIwJUQxJTk3JUQxJTk3JTIwJUQwJUIyJUQwJUI4JUQxJTg5JUQwJUJFJUQxJThF", "o": ["зробили її вищою", "зробили її нижчою", "не змінили її"], "code": ""}, {"q": "Під іншою грою є один відгук: «Супер!» Більше там відгуків немає. Чи доведено, що це підробка?", "ok": ["JUQwJUJEJUQxJTk2LiVEMSU4NiVEMCVCNSVEMCVCQiVEMCVCOCVEMSU4OCVEMCVCNSVEMCVCQSVEMCVCRSVEMSU4MCVEMCVCRSVEMSU4MiVEMCVCQSVEMCVCOCVEMCVCOSVEMCVCMiVEMSU5NiVEMCVCNCVEMCVCMyVEMSU4MyVEMCVCQQ=="], "show": "JUQwJUJEJUQxJTk2JTJDJTIwJUQxJTg2JUQwJUI1JTIwJUQwJUJCJUQwJUI4JUQxJTg4JUQwJUI1JTIwJUQwJUJBJUQwJUJFJUQxJTgwJUQwJUJFJUQxJTgyJUQwJUJBJUQwJUI4JUQwJUI5JTIwJUQwJUIyJUQxJTk2JUQwJUI0JUQwJUIzJUQxJTgzJUQwJUJB", "o": ["так, бо в ньому немає подробиць", "так, бо він хвалить гру", "ні, це лише короткий відгук"], "code": ""}, {"q": "Яка середня оцінка гри «Ферма»? Введи число.", "ok": ["Mw=="], "show": "Mw==", "o": null, "code": ""}, {"q": "Яка середня оцінка гри «Привид»? Введи число.", "ok": ["Mw=="], "show": "Mw==", "o": null, "code": ""}, {"q": "Скільки гравців поставили грі «Привид» саме оцінку 3? Введи число.", "ok": ["MA=="], "show": "MA==", "o": null, "code": ""}, {"q": "Що правда про гру «Привид»?", "ok": ["JUQwJUJGJUQwJUJFJUQwJUJCJUQwJUJFJUQwJUIyJUQwJUI4JUQwJUJEJUQxJTk2JUQwJUIyJUQwJUJFJUQwJUJEJUQwJUIwJUQwJUI0JUQxJTgzJUQwJUI2JUQwJUI1JUQwJUJGJUQwJUJFJUQwJUI0JUQwJUJFJUQwJUIxJUQwJUIwJUQxJTk0JUQxJTgyJUQxJThDJUQxJTgxJUQxJThGLiVEMCVCMCVEMCVCRiVEMCVCRSVEMCVCQiVEMCVCRSVEMCVCMiVEMCVCOCVEMCVCRCVEMSU5NiVFMiU4MCU5NCVEMCVCRCVEMSU5Ng=="], "show": "JUQwJUJGJUQwJUJFJUQwJUJCJUQwJUJFJUQwJUIyJUQwJUI4JUQwJUJEJUQxJTk2JTIwJUQwJUIyJUQwJUJFJUQwJUJEJUQwJUIwJTIwJUQwJUI0JUQxJTgzJUQwJUI2JUQwJUI1JTIwJUQwJUJGJUQwJUJFJUQwJUI0JUQwJUJFJUQwJUIxJUQwJUIwJUQxJTk0JUQxJTgyJUQxJThDJUQxJTgxJUQxJThGJTJDJTIwJUQwJUIwJTIwJUQwJUJGJUQwJUJFJUQwJUJCJUQwJUJFJUQwJUIyJUQwJUI4JUQwJUJEJUQxJTk2JTIwJUUyJTgwJTk0JTIwJUQwJUJEJUQxJTk2", "o": ["усім вона здається середньою", "половині вона дуже подобається, а половині — ні", "вона подобається більше, ніж «Ферма»"], "code": ""}, {"q": "Гру зробили для п'ятикласників. Кого треба спитати, чи вона зрозуміла?", "ok": ["MTAlRDAlQkYlRDElOEYlRDElODIlRDAlQjglRDAlQkElRDAlQkIlRDAlQjAlRDElODElRDAlQkQlRDAlQjglRDAlQkElRDElOTYlRDAlQjIuJUQxJThGJUQwJUJBJUQxJTk2JUQwJUIxJUQwJUIwJUQxJTg3JUQwJUIwJUQxJTgyJUQxJThDJUQwJUIzJUQxJTgwJUQxJTgzJUQwJUIyJUQwJUJGJUQwJUI1JUQxJTgwJUQxJTg4JUQwJUI1"], "show": "MTAlMjAlRDAlQkYnJUQxJThGJUQxJTgyJUQwJUI4JUQwJUJBJUQwJUJCJUQwJUIwJUQxJTgxJUQwJUJEJUQwJUI4JUQwJUJBJUQxJTk2JUQwJUIyJTJDJTIwJUQxJThGJUQwJUJBJUQxJTk2JTIwJUQwJUIxJUQwJUIwJUQxJTg3JUQwJUIwJUQxJTgyJUQxJThDJTIwJUQwJUIzJUQxJTgwJUQxJTgzJTIwJUQwJUIyJUQwJUJGJUQwJUI1JUQxJTgwJUQxJTg4JUQwJUI1", "o": ["10 найкращих друзів автора", "10 п'ятикласників, які бачать гру вперше", "10 п'ятикласників, які вже пройшли всю гру", "10 одинадцятикласників, які люблять ігри"], "code": ""}, {"q": "Автор спитав лише учасників чату «Ми любимо Піратський скарб». Усі поставили 5. Що не так із цим опитуванням?", "ok": ["JUQxJTgxJUQwJUJGJUQwJUI4JUQxJTgyJUQwJUIwJUQwJUJCJUQwJUI4JUQwJUJCJUQwJUI4JUQxJTg4JUQwJUI1JUQxJTgyJUQwJUI4JUQxJTg1LiVEMCVCQSVEMCVCRSVEMCVCQyVEMSU4MyVEMCVCMyVEMSU4MCVEMCVCMCVEMCVCMiVEMCVCNiVEMCVCNSVEMCVCRiVEMCVCRSVEMCVCNCVEMCVCRSVEMCVCMSVEMCVCMCVEMSU5NCVEMSU4MiVEMSU4QyVEMSU4MSVEMSU4Rg=="], "show": "JUQxJTgxJUQwJUJGJUQwJUI4JUQxJTgyJUQwJUIwJUQwJUJCJUQwJUI4JTIwJUQwJUJCJUQwJUI4JUQxJTg4JUQwJUI1JTIwJUQxJTgyJUQwJUI4JUQxJTg1JTJDJTIwJUQwJUJBJUQwJUJFJUQwJUJDJUQxJTgzJTIwJUQwJUIzJUQxJTgwJUQwJUIwJTIwJUQwJUIyJUQwJUI2JUQwJUI1JTIwJUQwJUJGJUQwJUJFJUQwJUI0JUQwJUJFJUQwJUIxJUQwJUIwJUQxJTk0JUQxJTgyJUQxJThDJUQxJTgxJUQxJThG", "o": ["спитали лише тих, кому гра вже подобається", "у чаті не можна ставити питання", "оцінка 5 завжди підроблена"], "code": ""}, {"q": "У школі 600 учнів. Опитали 30. Який це відсоток учнів? Введи число без знака %.", "ok": ["NQ=="], "show": "NQ==", "o": null, "code": ""}, {"q": "Гру оцінюють хлопці й дівчата з 5-го і 6-го класів. Яка вибірка найбільше схожа на всіх?", "ok": ["JUQwJUJGJUQwJUJFNSVEMSU4NSVEMCVCQiVEMCVCRSVEMCVCRiVEMSU4NiVEMSU5NiVEMCVCMiVEMSU5NjUlRDAlQjQlRDElOTYlRDAlQjIlRDElODclRDAlQjAlRDElODIlRDAlQjclRDAlQkElRDAlQkUlRDAlQjYlRDAlQkQlRDAlQkUlRDAlQjMlRDAlQkUlRDAlQkElRDAlQkIlRDAlQjAlRDElODElRDElODM="], "show": "JUQwJUJGJUQwJUJFJTIwNSUyMCVEMSU4NSVEMCVCQiVEMCVCRSVEMCVCRiVEMSU4NiVEMSU5NiVEMCVCMiUyMCVEMSU5NiUyMDUlMjAlRDAlQjQlRDElOTYlRDAlQjIlRDElODclRDAlQjAlRDElODIlMjAlRDAlQjclMjAlRDAlQkElRDAlQkUlRDAlQjYlRDAlQkQlRDAlQkUlRDAlQjMlRDAlQkUlMjAlRDAlQkElRDAlQkIlRDAlQjAlRDElODElRDElODM=", "o": ["20 хлопців із 6-го класу", "по 5 хлопців і 5 дівчат з кожного класу", "20 дівчат із 5-го класу"], "code": ""}, {"q": "Який рівень найважчий для всіх трьох гравців? Введи номер рівня.", "ok": ["Mw=="], "show": "Mw==", "o": null, "code": ""}, {"q": "Скільки спроб у середньому витратив один гравець на цей рівень? Введи число.", "ok": ["OA=="], "show": "OA==", "o": null, "code": ""}, {"q": "Один гравець сказав: «Рівень 3 — легкий». Але він витратив на нього найбільше спроб з усіх трьох. Який це гравець? Введи номер гравця.", "ok": ["Mg=="], "show": "Mg==", "o": null, "code": ""}, {"q": "Рівні мають ставати важчими поступово. Що варто зробити з рівнем 3?", "ok": ["JUQwJUI3JUQxJTgwJUQwJUJFJUQwJUIxJUQwJUI4JUQxJTgyJUQwJUI4JUQwJUI5JUQwJUJFJUQwJUIzJUQwJUJFJUQwJUJCJUQwJUI1JUQwJUIzJUQxJTg4JUQwJUI4JUQwJUJDJUQwJUI3JUQwJUIwJUQxJTgwJUQxJTk2JUQwJUIyJUQwJUI1JUQwJUJEJUQxJThDNA=="], "show": "JUQwJUI3JUQxJTgwJUQwJUJFJUQwJUIxJUQwJUI4JUQxJTgyJUQwJUI4JTIwJUQwJUI5JUQwJUJFJUQwJUIzJUQwJUJFJTIwJUQwJUJCJUQwJUI1JUQwJUIzJUQxJTg4JUQwJUI4JUQwJUJDJTIwJUQwJUI3JUQwJUIwJTIwJUQxJTgwJUQxJTk2JUQwJUIyJUQwJUI1JUQwJUJEJUQxJThDJTIwNA==", "o": ["зробити його ще важчим", "поставити його першим", "зробити його легшим за рівень 4"], "code": ""}, {"q": "Відгук: «Ваша гра жахлива! Вона постійно вилітає!» Яка відповідь і ввічлива, і корисна?", "ok": ["JUQwJUJGJUQwJUI1JUQxJTgwJUQwJUI1JUQwJUJGJUQxJTgwJUQwJUJFJUQxJTg4JUQxJTgzJUQxJTk0JUQwJUJDJUQwJUJFLiVEMCVCRCVEMCVCMCVEMSU4RiVEMCVCQSVEMCVCRSVEMCVCQyVEMSU4MyVEMSU4MCVEMSU5NiVEMCVCMiVEMCVCRCVEMSU5NiVEMCVCMyVEMSU4MCVEMCVCMCVEMCVCMiVEMCVCOCVEMCVCQiVEMSU5NiVEMSU4MiVEMCVCMCVEMSU5NCUzRg=="], "show": "JUQwJTlGJUQwJUI1JUQxJTgwJUQwJUI1JUQwJUJGJUQxJTgwJUQwJUJFJUQxJTg4JUQxJTgzJUQxJTk0JUQwJUJDJUQwJUJFLiUyMCVEMCU5RCVEMCVCMCUyMCVEMSU4RiVEMCVCQSVEMCVCRSVEMCVCQyVEMSU4MyUyMCVEMSU4MCVEMSU5NiVEMCVCMiVEMCVCRCVEMSU5NiUyMCVEMCVCMyVEMSU4MCVEMCVCMCUyMCVEMCVCMiVEMCVCOCVEMCVCQiVEMSU5NiVEMSU4MiVEMCVCMCVEMSU5NCUzRg==", "o": ["Дякуємо за відгук! Гарного дня!", "Перепрошуємо. На якому рівні гра вилітає?", "В інших гравців нічого не вилітає."], "code": ""}, {"q": "Відповідь: «Дякуємо за відгук! Гарного дня!» Чого їй бракує?", "ok": ["JUQwJUJBJUQwJUJFJUQxJTgwJUQwJUI4JUQxJTgxJUQxJTgyJUQxJTk2JUQwJUI0JUQwJUJCJUQxJThGJUQwJUIzJUQxJTgwJUQwJUIwJUQwJUIyJUQxJTg2JUQxJThG"], "show": "JUQwJUJBJUQwJUJFJUQxJTgwJUQwJUI4JUQxJTgxJUQxJTgyJUQxJTk2JTIwJUQwJUI0JUQwJUJCJUQxJThGJTIwJUQwJUIzJUQxJTgwJUQwJUIwJUQwJUIyJUQxJTg2JUQxJThG", "o": ["ввічливості", "користі для гравця", "нічого не бракує"], "code": ""}, {"q": "Гравець написав: «На рівні 2 немає звуку». Що він уже повідомив розробнику?", "ok": ["JUQxJTk2JUQwJUI0JUQwJUI1LiVEMSU5NiVEMSU4OSVEMCVCRSVEMSU4MSVEMSU4MiVEMCVCMCVEMCVCQiVEMCVCRSVEMSU4MSVEMSU4Rg=="], "show": "JUQxJTk2JTIwJUQwJUI0JUQwJUI1JTJDJTIwJUQxJTk2JTIwJUQxJTg5JUQwJUJFJTIwJUQxJTgxJUQxJTgyJUQwJUIwJUQwJUJCJUQwJUJFJUQxJTgxJUQxJThG", "o": ["лише де сталася помилка", "лише що сталося", "і де, і що сталося"], "code": ""}, {"q": "Яку оцінку поставила Ярина? Введи число.", "ok": ["Mg=="], "show": "Mg==", "o": null, "code": ""}, {"q": "Яку оцінку поставив Максим? Введи число.", "ok": ["Mw=="], "show": "Mw==", "o": null, "code": ""}, {"q": "Яку оцінку поставила Соломія? Введи число.", "ok": ["NA=="], "show": "NA==", "o": null, "code": ""}, {"q": "Яку оцінку поставив Остап? Введи число.", "ok": ["NQ=="], "show": "NQ==", "o": null, "code": ""}];
+const $ = id => document.getElementById(id);
+const KW = /^(for|in|if|elif|else|while|and|or|import|print|input|int)$/;
+function drawCode(cv) {
+  const lines = JSON.parse(cv.dataset.code).split("\n");
+  const fs = 18, lh = 27, pad = 12, dpr = window.devicePixelRatio || 1;
+  const ctx = cv.getContext("2d");
+  const font = `${fs}px Menlo, Consolas, "DejaVu Sans Mono", monospace`;
+  ctx.font = font;
+  const cw = ctx.measureText("M").width;
+  const W = Math.ceil(pad * 2 + cw * (Math.max(...lines.map(l => l.length)) + 4));
+  const H = pad * 2 + lh * lines.length - 6;
+  cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + "px";
+  ctx.scale(dpr, dpr); ctx.font = font; ctx.textBaseline = "top";
+  lines.forEach((ln, i) => {
+    const y = pad + i * lh;
+    ctx.fillStyle = "#9ca3af"; ctx.fillText(String(i + 1).padStart(2), pad, y);
+    let x = pad + cw * 4;
+    for (const t of ln.match(/"[^"]*"|\w+|\s+|./g) || []) {
+      ctx.fillStyle = t[0] === '"' ? "#15803d" : KW.test(t) ? "#7e22ce" : /^\d+$/.test(t) ? "#c2410c" : "#111";
+      ctx.fillText(t, x, y); x += cw * t.length;
+    }
+  });
+}
+document.querySelectorAll("canvas.code").forEach(drawCode);
+const norm = v => v.toLowerCase().replace(/[\s"'«»]/g, "").replace(/,/g, ".").replace(/−/g, "-");
+const enc = v => btoa(encodeURIComponent(v));
+const dec = v => decodeURIComponent(atob(v));
+const esc = v => v.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+let right = 0;
+document.querySelectorAll(".q[data-k]").forEach(el => {
+  const k = +el.dataset.k, t = QUIZ[k];
+  const field = t.o ? `<select id="a${k}" aria-label="Відповідь ${k + 1}"><option value="">вибери</option>${t.o.map(o => `<option>${esc(o)}</option>`).join("")}</select>`
+    : `<input id="a${k}" autocomplete="off" spellcheck="false" aria-label="Відповідь ${k + 1}">`;
+  el.id = "q" + k;
+  el.innerHTML = `<p><b>${k + 1}.</b> ${t.q}</p>${t.code ? `<pre>${esc(t.code)}</pre>` : ""}<div class="ans">${field}<button data-q="${k}">Перевірити</button><span class="mark" id="m${k}"></span></div>`;
+});
+function check(k) {
+  const box = $("q" + k), f = $("a" + k), t = QUIZ[k];
+  if (box.classList.contains("yes") || box.classList.contains("no")) return;
+  if (!f.value.trim()) { f.focus(); return; }
+  const good = t.ok.includes(enc(norm(f.value)));
+  box.classList.add(good ? "yes" : "no");
+  f.disabled = true;
+  box.querySelector("button").disabled = true;
+  $("m" + k).textContent = good ? "✓ Правильно" : `✗ Правильно: ${dec(t.show)}`;
+  if (good) right++;
+  $("score").textContent = `Правильно: ${right} з ${QUIZ.length}`;
+}
+document.addEventListener("click", e => { const b = e.target.closest("button[data-q]"); if (b) check(+b.dataset.q); });
+document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id && /^a\d+$/.test(e.target.id)) check(+e.target.id.slice(1)); });
+
+{
+  const go = () => {
+    let s = 0, n = 0;
+    $("fk").querySelectorAll("tbody tr").forEach(r => { const c = r.querySelector("input"); r.classList.toggle("off", c.checked); if (!c.checked) { s += +c.dataset.s; n++; } });
+    $("fk_m").textContent = n ? `Лишилося відгуків: ${n}. Середня оцінка: ${String(Math.round(s / n * 100) / 100).replace(".", ",")}.` : "Ти викреслив усі відгуки.";
+  };
+  $("fk").addEventListener("change", go); go();
+}
+
+</script>
+</body>
+</html>
