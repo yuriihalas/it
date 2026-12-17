@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Відгуки користувачів і звіт · 9 клас</title>
+<style>
+  * { box-sizing: border-box; }
+  :root { --a: #0f766e; --a2: #ecfdf5; }
+  body { margin: 0; background: #e9ecef; color: #111; font: 19px/1.4 "Segoe UI", Roboto, Arial, sans-serif; }
+  .sheet { max-width: 1120px; margin: 12px auto; background: #fff; border: 1px solid #c9ced3; padding: 14px 24px 18px; }
+  section { margin-top: 20px; }
+  h1 { font-size: 30px; margin: 0 0 8px; text-wrap: balance; }
+  h1 span { font-weight: 400; color: #555; font-size: 19px; }
+  h2 { font-size: 23px; margin: 0 0 8px; color: var(--a); border-bottom: 3px solid var(--a); padding-bottom: 2px; text-wrap: balance; }
+  h2 .no { display: inline-block; background: var(--a); color: #fff; border-radius: 50%; width: 1.6em; line-height: 1.6em; text-align: center; font-size: 19px; margin-right: 4px; }
+  h3 { margin: 0 0 4px; font-size: 20px; color: var(--a); }
+  p { margin: 0 0 8px; }
+  ol, ul { margin: 0 0 8px; padding-left: 1.4em; } li { margin-bottom: 3px; }
+  code { font-family: Consolas, "Courier New", monospace; font-weight: 700; background: #f1f3f5; padding: 0 3px; border-radius: 3px; }
+  pre { font-family: Consolas, Menlo, "Courier New", monospace; font-weight: 700; font-size: 17px; line-height: 1.4; background: #f4f6f9; border-left: 6px solid var(--a); border-radius: 4px; padding: 10px 12px; margin: 4px 0 10px; overflow-x: auto; }
+  pre.out { background: #f3faf4; border-left-color: #1a7f37; color: #14532d; }
+  .q pre { font-size: 16px; padding: 4px 8px; margin: 0 0 6px; }
+  .big { background: #fff6dd; border-left: 5px solid #c79100; padding: 8px 12px; }
+  .star { background: #eef8ee; border-left: 5px solid #1a7f37; padding: 6px 12px; margin-top: 8px; }
+  .rule { background: var(--a2); border-left: 5px solid var(--a); padding: 8px 12px; }
+  .ok { color: #1a7f37; } .bad { color: #b42318; }
+  .three { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+  .card { border: 2px solid #d5dae0; border-radius: 10px; padding: 8px 12px; } .card p { margin: 0; font-size: 18px; }
+  .wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; margin: 0 0 10px; font-size: 18px; }
+  td, th { border: 1px solid #c9ced3; padding: 4px 9px; text-align: left; vertical-align: top; }
+  th { background: #eef2f6; }
+  .num td { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  canvas.code { display: block; max-width: 100%; background: #f4f6f9; border-left: 6px solid var(--a); border-radius: 4px; margin: 4px 0 10px; }
+  .shot { display: block; max-width: 760px; width: 100%; height: auto; border: 1px solid #d5dae0; border-radius: 6px; margin: 4px 0 10px; }
+  button { font: inherit; font-size: 17px; padding: 4px 12px; border: 2px solid var(--a); border-radius: 5px; background: var(--a); color: #fff; font-weight: 700; cursor: pointer; }
+  .q button, button.ghost { background: #fff; color: var(--a); }
+  button:disabled { opacity: .55; cursor: default; }
+  button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #f5b400; outline-offset: 1px; }
+  .quiz { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 8px; margin-bottom: 4px; }
+  .q { border: 1px solid #d5dae0; border-radius: 6px; padding: 8px 12px; min-width: 0; }
+  .q p { margin-bottom: 6px; }
+  .ans { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  input { font: 700 19px Consolas, "Courier New", monospace; width: 9em; max-width: 100%; padding: 4px 8px; border: 2px solid #9aa4ae; border-radius: 5px; }
+  select { font: 700 17px "Segoe UI", Arial, sans-serif; padding: 5px 6px; border: 2px solid #9aa4ae; border-radius: 6px; background: #fff; color: #111; max-width: 100%; cursor: pointer; }
+  .q.yes { border-color: #1a7f37; background: #f3faf4; }
+  .q.no { border-color: #b42318; background: #fdf3f2; }
+  .mark { font-weight: 700; }
+  .q.yes .mark { color: #1a7f37; } .q.no .mark { color: #b42318; }
+  .game { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: end; margin-bottom: 10px; }
+  .game label { display: flex; flex-direction: column; font-size: 17px; font-weight: 700; }
+  .bugs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+  .bug { border: 2px dashed #9aa4ae; border-radius: 8px; padding: 4px 12px; font-weight: 700; color: #666; }
+  .bug.on { border-style: solid; border-color: #1a7f37; background: #f3faf4; color: #1a7f37; }
+  .gm { font-weight: 700; min-height: 1.4em; }
+  .score { position: sticky; bottom: 0; background: #fff; border-top: 3px solid var(--a); padding: 6px 0; font-weight: 700; font-size: 21px; margin-top: 14px; }
+  @media (max-width: 600px) { .sheet { padding: 10px 14px; margin: 0; } h1 { font-size: 25px; } }
+
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 10px; margin-bottom: 10px; }
+  .layers { display: grid; gap: 6px; max-width: 760px; margin: 6px 0 12px; }
+  .layers div { border: 2px solid #9aa4ae; border-radius: 10px; padding: 8px 14px; text-align: center; font-weight: 700; }
+  .layers small { display: block; font-weight: 400; font-size: 16px; }
+  .layers .os { border-color: var(--a); background: var(--a2); border-width: 3px; }
+  .layers .arr { border: 0; padding: 0; color: #666; font-size: 18px; line-height: 1; }
+  .rep { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 8px; }
+  .rep label { display: block; font-weight: 700; font-size: 17px; }
+  .rep input { width: 100%; font-family: "Segoe UI", Arial, sans-serif; font-size: 18px; }
+  #rsum { border: 3px solid #1a7f37; background: #f3faf4; border-radius: 10px; padding: 10px 14px; font-weight: 700; margin-top: 8px; }
+  kbd { font: 700 16px Consolas, monospace; border: 2px solid #9aa4ae; border-bottom-width: 3px; border-radius: 5px; padding: 0 5px; background: #fff; }
+  .steps { counter-reset: s; list-style: none; padding-left: 0; }
+  .steps > li { counter-increment: s; position: relative; padding-left: 2.2em; margin-bottom: 8px; }
+  .steps > li::before { content: counter(s); position: absolute; left: 0; top: 0; background: var(--a); color: #fff; border-radius: 50%; width: 1.6em; line-height: 1.6em; text-align: center; font-weight: 700; font-size: 16px; }
+  .gseq { font: 700 17px Consolas, monospace; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <h1>Що кажуть користувачі: відгуки і звіт <span>· 9-А, 9-Б · 17.12</span></h1>
+
+<style>
+  .panel { border: 2px solid var(--a); border-radius: 10px; padding: 10px 14px; margin: 10px 0; }
+  .btns { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; }
+  .now { font-size: 24px; font-weight: 700; background: #fff6dd; border-left: 6px solid #f5b400; border-radius: 6px; padding: 12px 14px; margin: 8px 0; min-height: 2.9em; }
+  .bx { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); gap: 8px; }
+  .bx > div { border: 2px solid #9aa4ae; border-radius: 10px; padding: 8px 10px; background: #fff; }
+  .bx button { width: 100%; } .bx small { display: block; font-size: 16px; margin: 4px 0; }
+  .bx ul { list-style: none; padding: 0; margin: 6px 0 0; } .bx li { background: var(--a2); border-radius: 6px; padding: 4px 8px; margin-bottom: 4px; font-size: 16px; }
+  .msg { font-weight: 700; min-height: 1.5em; margin: 4px 0; }
+  .btns button[aria-pressed="true"] { background: var(--a); color: #fff; }
+  #rv tr.off { display: none; } .stars { color: #b45309; white-space: nowrap; letter-spacing: 1px; }
+  .fx label { display: flex; gap: 10px; align-items: center; border: 2px solid #9aa4ae; border-radius: 8px; padding: 8px 12px; margin-bottom: 6px; cursor: pointer; background: #fff; flex-wrap: wrap; }
+  .fx input { width: 24px; height: 24px; flex: none; } .fx label:has(input:checked) { border-color: var(--a); background: var(--a2); } .fx b { flex: 1 1 170px; }
+  .sl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 14px; margin: 10px 0; } .sl figure { margin: 0; } .sl figcaption { text-align: center; }
+  .frm label { display: block; font-weight: 700; margin-bottom: 8px; } .frm input { width: 100%; font: 18px "Segoe UI", Arial, sans-serif; }
+  .q select { max-width: 100%; }
+</style>
+<p>Ти зробив програму або гру. Що про неї думають інші люди? Сьогодні ти прочитаєш відгуки, знайдеш головну проблему і складеш короткий звіт.</p>
+
+  <section><h2><span class="no">1</span> Що таке відгук</h2>
+<p><b>Користувач</b> — це людина, яка користується програмою. У грі користувача називають <b>гравцем</b>.</p>
+<p><b>Розробник</b> — це людина, яка робить програму.</p>
+<p><b>Відгук</b> — це думка користувача про програму. У відгуку часто є дві частини: <b>оцінка</b> і <b>текст</b>.</p>
+<div class="wrap"><svg viewBox="0 0 560 170" style="width:100%;max-width:560px;height:auto" role="img" aria-label="Відгук: оцінка 2 зірки з 5 і текст Гра зависає на рівні 3" font-family="Segoe UI, Arial, sans-serif"><rect x="4" y="4" width="330" height="162" rx="12" fill="#fff" stroke="#64748b" stroke-width="2"/><circle cx="40" cy="42" r="20" fill="#0f766e"/><circle cx="40" cy="36" r="7" fill="#fff"/><path d="M27 54a13 11 0 0 1 26 0z" fill="#fff"/><text x="72" y="49" font-size="20" font-weight="700">Гравець 2</text><polygon points="36.0,75.0 39.2,83.6 48.4,84.0 41.2,89.7 43.6,98.5 36.0,93.5 28.4,98.5 30.8,89.7 23.6,84.0 32.8,83.6" fill="#f5b400" stroke="#92600a" stroke-width="1.5"/><polygon points="66.0,75.0 69.2,83.6 78.4,84.0 71.2,89.7 73.6,98.5 66.0,93.5 58.4,98.5 60.8,89.7 53.6,84.0 62.8,83.6" fill="#f5b400" stroke="#92600a" stroke-width="1.5"/><polygon points="96.0,75.0 99.2,83.6 108.4,84.0 101.2,89.7 103.6,98.5 96.0,93.5 88.4,98.5 90.8,89.7 83.6,84.0 92.8,83.6" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/><polygon points="126.0,75.0 129.2,83.6 138.4,84.0 131.2,89.7 133.6,98.5 126.0,93.5 118.4,98.5 120.8,89.7 113.6,84.0 122.8,83.6" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/><polygon points="156.0,75.0 159.2,83.6 168.4,84.0 161.2,89.7 163.6,98.5 156.0,93.5 148.4,98.5 150.8,89.7 143.6,84.0 152.8,83.6" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/><text x="22" y="138" font-size="20">Гра зависає на рівні 3.</text><path d="M348 88h32" stroke="#b45309" stroke-width="3"/><text x="388" y="94" font-size="20" font-weight="700" fill="#b45309">оцінка: 2 з 5</text><path d="M348 132h32" stroke="#b45309" stroke-width="3"/><text x="388" y="138" font-size="20" font-weight="700" fill="#b45309">текст відгуку</text></svg></div>
+<p>Навіщо розробнику відгуки? Розробник знає свою гру дуже добре. Тому він не помічає деяких проблем. Користувач бачить гру вперше. Він помічає ці проблеми.</p>
+<p>Відгуки збирають трьома способами:</p>
+<div class="wrap"><table><tr><th>Спосіб</th><th>Що роблять</th></tr>
+<tr><td><b>Опитування</b></td><td>Ставлять людям питання. Люди відповідають.</td></tr>
+<tr><td><b>Спостереження</b></td><td>Мовчки дивляться, як людина грає. Помічають, де їй важко.</td></tr>
+<tr><td><b>Відгуки в магазині програм</b></td><td>Читають оцінки й тексти, наприклад у Google Play.</td></tr></table></div>
+<div class="quiz"><div class="q" data-k="0"></div><div class="q" data-k="1"></div><div class="q" data-k="2"></div><div class="q" data-k="3"></div></div>
+  </section>
+
+  <section><h2><span class="no">2</span> Гра «Розклади відгуки»</h2>
+<p>Учні зробили гру «Космокіт». Кіт літає в космосі і збирає зірки. Прийшло 12 відгуків. Вони з'являються по одному. Натисни коробку, яка підходить.</p>
+<div class="panel"><p id="s_no"></p><div class="now" id="s_now" aria-live="polite"></div><p class="msg" id="s_msg" aria-live="polite"></p>
+<div class="bx" id="s_bx"><div><button data-b="0">Помилка</button><small>у грі щось не працює</small><ul></ul></div><div><button data-b="1">Ідея</button><small>людина просить додати нове</small><ul></ul></div><div><button data-b="2">Похвала</button><small>людина пише, що саме їй подобається</small><ul></ul></div><div><button data-b="3">Порожній відгук</button><small>незрозуміло, що саме добре чи погано</small><ul></ul></div></div>
+<div class="btns"><button class="ghost" id="s_re">Почати спочатку</button></div></div>
+<p>Розклав усі 12 відгуків? Подивись у коробки і дай відповіді.</p>
+<div class="quiz"><div class="q" data-k="4"></div><div class="q" data-k="5"></div><div class="q" data-k="6"></div><div class="q" data-k="7"></div></div>
+<h3>Корисний відгук</h3>
+<p>Гра зламалася. Як написати про це розробнику? Напиши дві речі: <b>де</b> це сталося і <b>що</b> сталося.</p>
+<div class="two"><div class="card"><h3>Погано</h3><p>«Гра не працює!»</p><p>Розробник не знає, де шукати помилку.</p></div><div class="card"><h3>Добре</h3><p>«На рівні 3 я натиснув паузу. Гра закрилася».</p><p>Розробник знає, де шукати помилку.</p></div></div>
+<div class="quiz"><div class="q" data-k="8"></div></div>
+  </section>
+
+  <section><h2><span class="no">3</span> Порахуй відгуки</h2>
+<p><b>Аналіз відгуків</b> — це коли відгуки читають, рахують і шукають головну проблему.</p>
+<p>Ось 10 нових відгуків про «Космокота». Кнопки під цим текстом залишають у таблиці лише потрібні рядки.</p>
+<div class="btns" id="rf"><button class="ghost" data-w="" aria-pressed="true">Усі відгуки</button><button class="ghost" data-w="зависає" aria-pressed="false">Слово «зависає»</button><button class="ghost" data-w="дрібні" aria-pressed="false">Слово «дрібні»</button></div>
+<div class="wrap"><table id="rv"><thead><tr><th>Гравець</th><th>Оцінка</th><th>Текст відгуку</th></tr></thead><tbody>
+<tr data-t="класна музика!"><td>Гравець 1</td><td><b>5</b> <span class="stars" aria-hidden="true">★★★★★</span></td><td>Класна музика!</td></tr><tr data-t="гра зависає на рівні 3."><td>Гравець 2</td><td><b>2</b> <span class="stars" aria-hidden="true">★★☆☆☆</span></td><td>Гра зависає на рівні 3.</td></tr><tr data-t="цікаво, але літери дрібні."><td>Гравець 3</td><td><b>4</b> <span class="stars" aria-hidden="true">★★★★☆</span></td><td>Цікаво, але літери дрібні.</td></tr><tr data-t="зависає! не можу грати."><td>Гравець 4</td><td><b>1</b> <span class="stars" aria-hidden="true">★☆☆☆☆</span></td><td>Зависає! Не можу грати.</td></tr><tr data-t="кіт дуже милий."><td>Гравець 5</td><td><b>5</b> <span class="stars" aria-hidden="true">★★★★★</span></td><td>Кіт дуже милий.</td></tr><tr data-t="літери дрібні, погано видно."><td>Гравець 6</td><td><b>3</b> <span class="stars" aria-hidden="true">★★★☆☆</span></td><td>Літери дрібні, погано видно.</td></tr><tr data-t="гра зависає щоразу."><td>Гравець 7</td><td><b>2</b> <span class="stars" aria-hidden="true">★★☆☆☆</span></td><td>Гра зависає щоразу.</td></tr><tr data-t="рівні цікаві."><td>Гравець 8</td><td><b>5</b> <span class="stars" aria-hidden="true">★★★★★</span></td><td>Рівні цікаві.</td></tr><tr data-t="додайте ще рівні."><td>Гравець 9</td><td><b>4</b> <span class="stars" aria-hidden="true">★★★★☆</span></td><td>Додайте ще рівні.</td></tr><tr data-t="зависає після меню."><td>Гравець 10</td><td><b>1</b> <span class="stars" aria-hidden="true">★☆☆☆☆</span></td><td>Зависає після меню.</td></tr></tbody></table></div>
+<div class="quiz"><div class="q" data-k="9"></div><div class="q" data-k="10"></div><div class="q" data-k="11"></div><div class="q" data-k="12"></div></div>
+<h3>Середня оцінка</h3>
+<p>Щоб знайти <b>середню оцінку</b>, додай усі оцінки. Потім поділи суму на кількість оцінок.</p>
+<p>Приклад з іншої гри. Було три оцінки: 5, 4 і 3. Їхня сума — 12. Оцінок — 3. Середня оцінка — 12 : 3 = <b>4</b>.</p>
+<div class="quiz"><div class="q" data-k="13"></div><div class="q" data-k="14"></div></div>
+<h3>Діаграма оцінок</h3>
+<p>Розробники виправили гру. Вийшла версія 2. Її оцінили теж 10 гравців. Числа праворуч — це кількість гравців.</p>
+<div class="two"><div><svg viewBox="0 0 360 232" style="width:100%;max-width:420px;height:auto" role="img" aria-label="Версія 1: " font-family="Segoe UI, Arial, sans-serif"><text x="8" y="24" font-size="20" font-weight="700">Версія 1</text><text x="30" y="61" font-size="20" font-weight="700" text-anchor="end">5</text><polygon points="46.0,43.0 48.7,50.3 56.5,50.6 50.4,55.4 52.5,62.9 46.0,58.6 39.5,62.9 41.6,55.4 35.5,50.6 43.3,50.3" fill="#f5b400" stroke="#92600a" stroke-width="1.5"/><rect x="66" y="40" width="230" height="28" rx="4" fill="#f1f5f9"/><rect x="66" y="40" width="138" height="28" rx="4" fill="#94a3b8"/><text x="308" y="61" font-size="20" font-weight="700">3</text><text x="30" y="98" font-size="20" font-weight="700" text-anchor="end">4</text><polygon points="46.0,80.0 48.7,87.3 56.5,87.6 50.4,92.4 52.5,99.9 46.0,95.6 39.5,99.9 41.6,92.4 35.5,87.6 43.3,87.3" fill="#f5b400" stroke="#92600a" stroke-width="1.5"/><rect x="66" y="77" width="230" height="28" rx="4" fill="#f1f5f9"/><rect x="66" y="77" width="92" height="28" rx="4" fill="#94a3b8"/><text x="308" y="98" font-size="20" font-weight="700">2</text><text x="30" y="135" font-size="20" font-weight="700" text-anchor="end">3</text><polygon points="46.0,117.0 48.7,124.3 56.5,124.6 50.4,129.4 52.5,136.9 46.0,132.6 39.5,136.9 41.6,129.4 35.5,124.6 43.3,124.3" fill="#f5b400" stroke="#92600a" stroke-width="1.5"/><rect x="66" y="114" width="230" height="28" rx="4" fill="#f1f5f9"/><rect x="66" y="114" width="46" height="28" rx="4" fill="#94a3b8"/><text x="308" y="135" font-size="20" font-weight="700">1</text><text x="30" y="172" font-size="20" font-weight="700" text-anchor="end">2</text><polygon points="46.0,154.0 48.7,161.3 56.5,161.6 50.4,166.4 52.5,173.9 46.0,169.6 39.5,173.9 41.6,166.4 35.5,161.6 43.3,161.3" fill="#f5b400" stroke="#92600a" stroke-width="1.5"/><rect x="66" y="151" width="230" height="28" rx="4" fill="#f1f5f9"/><rect x="66" y="151" width="92" height="28" rx="4" fill="#94a3b8"/><text x="308" y="172" font-size="20" font-weight="700">2</text><text x="30" y="209" font-size="20" font-weight="700" text-anchor="end">1</text><polygon points="46.0,191.0 48.7,198.3 56.5,198.6 50.4,203.4 52.5,210.9 46.0,206.6 39.5,210.9 41.6,203.4 35.5,198.6 43.3,198.3" fill="#f5b400" stroke="#92600a" stroke-width="1.5"/><rect x="66" y="188" width="230" height="28" rx="4" fill="#f1f5f9"/><rect x="66" y="188" width="92" height="28" rx="4" fill="#94a3b8"/><text x="308" y="209" font-size="20" font-weight="700">2</text></svg></div><div><svg viewBox="0 0 360 232" style="width:100%;max-width:420px;height:auto" role="img" aria-label="Версія 2: " font-family="Segoe UI, Arial, sans-serif"><text x="8" y="24" font-size="20" font-weight="700">Версія 2</text><text x="30" y="61" font-size="20" font-weight="700" text-anchor="end">5</text><polygon points="46.0,43.0 48.7,50.3 56.5,50.6 50.4,55.4 52.5,62.9 46.0,58.6 39.5,62.9 41.6,55.4 35.5,50.6 43.3,50.3" fill="#f5b400" stroke="#92600a" stroke-width="1.5"/><rect x="66" y="40" width="230" height="28" rx="4" fill="#f1f5f9"/><rect x="66" y="40" width="230" height="28" rx="4" fill="#0f766e"/><text x="308" y="61" font-size="20" font-weight="700">5</text><text x="30" y="98" font-size="20" font-weight="700" text-anchor="end">4</text><polygon points="46.0,80.0 48.7,87.3 56.5,87.6 50.4,92.4 52.5,99.9 46.0,95.6 39.5,99.9 41.6,92.4 35.5,87.6 43.3,87.3" fill="#f5b400" stroke="#92600a" stroke-width="1.5"/><rect x="66" y="77" width="230" height="28" rx="4" fill="#f1f5f9"/><rect x="66" y="77" width="138" height="28" rx="4" fill="#0f766e"/><text x="308" y="98" font-size="20" font-weight="700">3</text><text x="30" y="135" font-size="20" font-weight="700" text-anchor="end">3</text><polygon points="46.0,117.0 48.7,124.3 56.5,124.6 50.4,129.4 52.5,136.9 46.0,132.6 39.5,136.9 41.6,129.4 35.5,124.6 43.3,124.3" fill="#f5b400" stroke="#92600a" stroke-width="1.5"/><rect x="66" y="114" width="230" height="28" rx="4" fill="#f1f5f9"/><rect x="66" y="114" width="46" height="28" rx="4" fill="#0f766e"/><text x="308" y="135" font-size="20" font-weight="700">1</text><text x="30" y="172" font-size="20" font-weight="700" text-anchor="end">2</text><polygon points="46.0,154.0 48.7,161.3 56.5,161.6 50.4,166.4 52.5,173.9 46.0,169.6 39.5,173.9 41.6,166.4 35.5,161.6 43.3,161.3" fill="#f5b400" stroke="#92600a" stroke-width="1.5"/><rect x="66" y="151" width="230" height="28" rx="4" fill="#f1f5f9"/><rect x="66" y="151" width="46" height="28" rx="4" fill="#0f766e"/><text x="308" y="172" font-size="20" font-weight="700">1</text><text x="30" y="209" font-size="20" font-weight="700" text-anchor="end">1</text><polygon points="46.0,191.0 48.7,198.3 56.5,198.6 50.4,203.4 52.5,210.9 46.0,206.6 39.5,210.9 41.6,203.4 35.5,198.6 43.3,198.3" fill="#f5b400" stroke="#92600a" stroke-width="1.5"/><rect x="66" y="188" width="230" height="28" rx="4" fill="#f1f5f9"/><text x="308" y="209" font-size="20" font-weight="700">0</text></svg></div></div>
+<div class="quiz"><div class="q" data-k="15"></div><div class="q" data-k="16"></div><div class="q" data-k="17"></div></div>
+  </section>
+
+  <section><h2><span class="no">4</span> Що виправити спочатку</h2>
+<p>Розробник не встигає зробити все одразу. Він вибирає те, що допоможе <b>найбільшій кількості людей</b>.</p>
+<p><b>Твоє завдання.</b> До виходу нової версії є <b>5 днів</b>. Вибери, що зробити. Кожна людина написала лише про одну річ.</p>
+<div class="panel fx" id="fx"><label><input type="checkbox" data-d="3" data-m="8"><b>Гра зависає</b><span>днів роботи: 3</span><span>просять: 8 людей</span></label><label><input type="checkbox" data-d="1" data-m="3"><b>Тихий звук</b><span>днів роботи: 1</span><span>просять: 3 людини</span></label><label><input type="checkbox" data-d="2" data-m="5"><b>Дрібні літери</b><span>днів роботи: 2</span><span>просять: 5 людей</span></label><label><input type="checkbox" data-d="4" data-m="9"><b>Новий рівень</b><span>днів роботи: 4</span><span>просять: 9 людей</span></label><label><input type="checkbox" data-d="1" data-m="1"><b>Новий костюм для кота</b><span>днів роботи: 1</span><span>просять: 1 людина</span></label>
+<p class="msg" id="fx_m" aria-live="polite"></p></div>
+<div class="quiz"><div class="q" data-k="18"></div><div class="q" data-k="19"></div><div class="q" data-k="20"></div></div>
+  </section>
+
+  <section><h2><span class="no">5</span> Чесні питання</h2>
+<p>Розробник ставить питання, щоб дізнатися правду. Але деякі питання <b>підказують відповідь</b>. Такі питання називають <b>навідними</b>. Після них люди частіше погоджуються, і розробник не дізнається правди.</p>
+<div class="two"><div class="card"><h3>Навідне питання</h3><p>«Тобі ж сподобався наш класний кіт?»</p><p>Тут уже є відповідь: «класний».</p></div><div class="card"><h3>Чесне питання</h3><p>«Що ти думаєш про кота?»</p><p>Людина сама вирішує, що сказати.</p></div></div>
+<p>Учні склали чотири питання для опитування:</p>
+<ol><li>Правда ж, наша гра найкраща?</li><li>Що тобі було важко в грі?</li><li>Тобі ж сподобалася наша чудова музика?</li><li>Яку оцінку від 1 до 5 ти даєш грі?</li></ol>
+<div class="quiz"><div class="q" data-k="21"></div><div class="q" data-k="22"></div><div class="q" data-k="23"></div><div class="q" data-k="24"></div></div>
+  </section>
+
+  <section><h2><span class="no">6</span> Звіт про проєкт</h2>
+<p><b>Звіт</b> — це короткий текст про роботу. У ньому пишуть, що зробили і що вийшло. Наш звіт має чотири частини:</p>
+<div class="wrap"><table><tr><th>Частина звіту</th><th>Приклад</th></tr><tr><td><b>1. Що ми зробили</b></td><td>Ми зробили гру «Космокіт». Кіт збирає зірки.</td></tr><tr><td><b>2. Що сказали користувачі</b></td><td>Гру перевірили 10 гравців. Четверо написали, що гра зависає.</td></tr><tr><td><b>3. Що ми виправили</b></td><td>Ми виправили зависання і збільшили літери.</td></tr><tr><td><b>4. Що далі</b></td><td>Ми додамо новий рівень.</td></tr></table></div>
+<p>У звіті пишуть <b>факти</b>. <b>Факт</b> можна перевірити. Наприклад: «Гру перевірили 10 гравців». <b>Думку</b> перевірити не можна. Наприклад: «Наша гра найгарніша».</p>
+<div class="quiz"><div class="q" data-k="25"></div><div class="q" data-k="26"></div><div class="q" data-k="27"></div><div class="q" data-k="28"></div></div>
+  </section>
+
+  <section><h2><span class="no">7</span> Презентація проєкту</h2>
+<p><b>Презентація</b> — це розповідь зі слайдами. <b>Слайд</b> — це одна сторінка презентації. Є три правила гарного слайда:</p>
+<ol class="steps"><li>Один слайд — одна думка.</li><li>Мало слів.</li><li>Великі літери. Їх видно з останньої парти.</li></ol>
+<div class="sl"><figure><svg viewBox="0 0 320 180" style="width:100%;height:auto" role="img" aria-label="Слайд А" font-family="Segoe UI, Arial, sans-serif"><rect x="1" y="1" width="318" height="178" rx="6" fill="#fff" stroke="#64748b" stroke-width="2"/><text x="14" y="24" font-size="11">Наша гра називається Космокіт, і ми її робили три тижні,</text><text x="14" y="41" font-size="11">і потім ми дали її десятьом гравцям, і вони написали</text><text x="14" y="58" font-size="11">нам різні відгуки, і чотири гравці написали, що гра</text><text x="14" y="75" font-size="11">зависає, а двоє гравців написали, що літери дрібні,</text><text x="14" y="92" font-size="11">а ще комусь сподобалася музика, а комусь кіт, і тому</text><text x="14" y="109" font-size="11">ми вирішили спершу виправити зависання, а потім уже</text><text x="14" y="126" font-size="11">літери, бо про зависання написало більше людей, а далі</text><text x="14" y="143" font-size="11">ми хочемо зробити нові рівні і ще одного героя, але</text><text x="14" y="160" font-size="11">поки що не знаємо, коли саме ми це встигнемо зробити.</text></svg><figcaption><b>Слайд А</b></figcaption></figure><figure><svg viewBox="0 0 320 180" style="width:100%;height:auto" role="img" aria-label="Слайд Б" font-family="Segoe UI, Arial, sans-serif"><rect x="1" y="1" width="318" height="178" rx="6" fill="#fff" stroke="#64748b" stroke-width="2"/><text x="160" y="36" text-anchor="middle" font-size="24" font-weight="700" fill="#0f766e">Що кажуть гравці</text><rect x="24" y="58" width="184" height="32" rx="5" fill="#b42318"/><text x="34" y="81" font-size="18" fill="#fff" font-weight="700">Гра зависає</text><text x="220" y="82" font-size="24" font-weight="700">4</text><rect x="24" y="104" width="150" height="32" rx="5" fill="#b45309"/><text x="34" y="127" font-size="18" fill="#fff" font-weight="700">Дрібні літери</text><text x="186" y="128" font-size="24" font-weight="700">2</text><text x="24" y="166" font-size="17">кількість гравців</text></svg><figcaption><b>Слайд Б</b></figcaption></figure></div>
+<div class="quiz"><div class="q" data-k="29"></div><div class="q" data-k="30"></div><div class="q" data-k="31"></div></div>
+  </section>
+
+  <section><h2><span class="no">8</span> Твій звіт із трьох речень</h2>
+<p>Згадай будь-який свій проєкт: гру, програму, малюнок, модель. Заповни поля. Сторінка складе звіт.</p>
+<div class="panel frm"><label>Назва проєкту<input id="r1" maxlength="60" placeholder="Космокіт"></label>
+<label>Що в ньому можна робити?<input id="r2" maxlength="120" placeholder="збирати зірки в космосі"></label>
+<label>Що сказали люди, які його бачили?<input id="r3" maxlength="120" placeholder="гра зависає на рівні 3"></label>
+<label>Що ти зробиш далі?<input id="r4" maxlength="120" placeholder="виправлю зависання"></label></div>
+<p class="now" id="r_out" aria-live="polite"></p>
+  </section>
+
+  <section><h2>Домашнє завдання</h2>
+<p>Підготувати 3 речення про свій проєкт для звіту. Розділ 8 допоможе.</p>
+  </section>
+
+  <div class="score" id="score" aria-live="polite">Правильно: 0 з 32</div>
+</div>
+<script>
+const QUIZ = [{"q": "Хто пише відгук про програму?", "ok": ["JUQwJUJBJUQwJUJFJUQxJTgwJUQwJUI4JUQxJTgxJUQxJTgyJUQxJTgzJUQwJUIyJUQwJUIwJUQxJTg3"], "show": "JUQwJUJBJUQwJUJFJUQxJTgwJUQwJUI4JUQxJTgxJUQxJTgyJUQxJTgzJUQwJUIyJUQwJUIwJUQxJTg3", "o": ["користувач", "процесор", "антивірус"], "code": ""}, {"q": "Подивись на малюнок. Скільки зірок поставив Гравець 2? Введи число.", "ok": ["Mg=="], "show": "Mg==", "o": null, "code": ""}, {"q": "Розробник сидить поруч. Він нічого не питає. Він дивиться, як учень грає. Який це спосіб?", "ok": ["JUQxJTgxJUQwJUJGJUQwJUJFJUQxJTgxJUQxJTgyJUQwJUI1JUQxJTgwJUQwJUI1JUQwJUI2JUQwJUI1JUQwJUJEJUQwJUJEJUQxJThG"], "show": "JUQxJTgxJUQwJUJGJUQwJUJFJUQxJTgxJUQxJTgyJUQwJUI1JUQxJTgwJUQwJUI1JUQwJUI2JUQwJUI1JUQwJUJEJUQwJUJEJUQxJThG", "o": ["опитування", "спостереження", "відгуки в магазині програм"], "code": ""}, {"q": "Розробник дав 20 людям листок із трьома питаннями. Який це спосіб?", "ok": ["JUQwJUJFJUQwJUJGJUQwJUI4JUQxJTgyJUQxJTgzJUQwJUIyJUQwJUIwJUQwJUJEJUQwJUJEJUQxJThG"], "show": "JUQwJUJFJUQwJUJGJUQwJUI4JUQxJTgyJUQxJTgzJUQwJUIyJUQwJUIwJUQwJUJEJUQwJUJEJUQxJThG", "o": ["опитування", "спостереження", "відгуки в магазині програм"], "code": ""}, {"q": "Скільки відгуків лежить у коробці «Помилка»? Введи число.", "ok": ["NA=="], "show": "NA==", "o": null, "code": ""}, {"q": "Скільки відгуків лежить у коробці «Порожній відгук»? Введи число.", "ok": ["Mg=="], "show": "Mg==", "o": null, "code": ""}, {"q": "«Додайте в гру магазин із костюмами». Яка це коробка?", "ok": ["JUQxJTk2JUQwJUI0JUQwJUI1JUQxJThG"], "show": "JUQwJTg2JUQwJUI0JUQwJUI1JUQxJThG", "o": ["Помилка", "Ідея", "Похвала", "Порожній відгук"], "code": ""}, {"q": "«Натискаю стрілку вправо, а кіт летить уліво». Яка це коробка?", "ok": ["JUQwJUJGJUQwJUJFJUQwJUJDJUQwJUI4JUQwJUJCJUQwJUJBJUQwJUIw"], "show": "JUQwJTlGJUQwJUJFJUQwJUJDJUQwJUI4JUQwJUJCJUQwJUJBJUQwJUIw", "o": ["Помилка", "Ідея", "Похвала", "Порожній відгук"], "code": ""}, {"q": "У якому відгуку написано і де, і що сталося?", "ok": ["JUQwJUJEJUQwJUIwJUQxJTgwJUQxJTk2JUQwJUIyJUQwJUJEJUQxJTk2NSVEMCVCNyVEMCVCRCVEMCVCOCVEMCVCQSVEMCVCMCVEMSU5NCVEMCVCQSVEMSU5NiVEMSU4Mi4="], "show": "JUQwJTlEJUQwJUIwJTIwJUQxJTgwJUQxJTk2JUQwJUIyJUQwJUJEJUQxJTk2JTIwNSUyMCVEMCVCNyVEMCVCRCVEMCVCOCVEMCVCQSVEMCVCMCVEMSU5NCUyMCVEMCVCQSVEMSU5NiVEMSU4Mi4=", "o": ["Жах, а не гра!", "На рівні 5 зникає кіт.", "Усе зламалося."], "code": ""}, {"q": "Скільки гравців написали, що гра зависає? Введи число.", "ok": ["NA=="], "show": "NA==", "o": null, "code": ""}, {"q": "Скільки гравців написали про дрібні літери? Введи число.", "ok": ["Mg=="], "show": "Mg==", "o": null, "code": ""}, {"q": "Про яку проблему написало більше гравців?", "ok": ["JUQwJUIzJUQxJTgwJUQwJUIwJUQwJUI3JUQwJUIwJUQwJUIyJUQwJUI4JUQxJTgxJUQwJUIwJUQxJTk0"], "show": "JUQwJUIzJUQxJTgwJUQwJUIwJTIwJUQwJUI3JUQwJUIwJUQwJUIyJUQwJUI4JUQxJTgxJUQwJUIwJUQxJTk0", "o": ["гра зависає", "дрібні літери"], "code": ""}, {"q": "Скільки гравців поставили оцінку 5? Введи число.", "ok": ["Mw=="], "show": "Mw==", "o": null, "code": ""}, {"q": "Гра «Робот» отримала дві оцінки: 5 і 1. Яка в неї середня оцінка? Введи число.", "ok": ["Mw=="], "show": "Mw==", "o": null, "code": ""}, {"q": "Повернися до таблиці з 10 відгуками про «Космокота». Яка середня оцінка гри? Введи число з однією цифрою після коми.", "ok": ["My4y"], "show": "MyUyQzI=", "o": null, "code": ""}, {"q": "Скільки гравців поставили версії 2 оцінку 5? Введи число.", "ok": ["NQ=="], "show": "NQ==", "o": null, "code": ""}, {"q": "Скільки гравців поставили версії 2 оцінку 1? Введи число.", "ok": ["MA=="], "show": "MA==", "o": null, "code": ""}, {"q": "Середня оцінка версії 1 — 3,2. Середня оцінка версії 2 — 4,2. Чи стала середня оцінка вищою?", "ok": ["JUQxJTgyJUQwJUIwJUQwJUJB"], "show": "JUQxJTgyJUQwJUIwJUQwJUJB", "o": ["так", "ні"], "code": ""}, {"q": "Зроби лише «Новий рівень» і «Тихий звук». Скільком людям ти допоможеш? Введи число.", "ok": ["MTI="], "show": "MTI=", "o": null, "code": ""}, {"q": "Чи вистачить 5 днів на «Гра зависає» і «Новий рівень» разом?", "ok": ["JUQwJUJEJUQxJTk2"], "show": "JUQwJUJEJUQxJTk2", "o": ["так", "ні"], "code": ""}, {"q": "Яка найбільша кількість людей, яким можна допомогти за 5 днів? Спробуй різні набори. Введи число.", "ok": ["MTM="], "show": "MTM=", "o": null, "code": ""}, {"q": "Питання 1 навідне чи чесне?", "ok": ["JUQwJUJEJUQwJUIwJUQwJUIyJUQxJTk2JUQwJUI0JUQwJUJEJUQwJUI1"], "show": "JUQwJUJEJUQwJUIwJUQwJUIyJUQxJTk2JUQwJUI0JUQwJUJEJUQwJUI1", "o": ["навідне", "чесне"], "code": ""}, {"q": "Питання 2 навідне чи чесне?", "ok": ["JUQxJTg3JUQwJUI1JUQxJTgxJUQwJUJEJUQwJUI1"], "show": "JUQxJTg3JUQwJUI1JUQxJTgxJUQwJUJEJUQwJUI1", "o": ["навідне", "чесне"], "code": ""}, {"q": "Питання 3 навідне чи чесне?", "ok": ["JUQwJUJEJUQwJUIwJUQwJUIyJUQxJTk2JUQwJUI0JUQwJUJEJUQwJUI1"], "show": "JUQwJUJEJUQwJUIwJUQwJUIyJUQxJTk2JUQwJUI0JUQwJUJEJUQwJUI1", "o": ["навідне", "чесне"], "code": ""}, {"q": "Питання 4 навідне чи чесне?", "ok": ["JUQxJTg3JUQwJUI1JUQxJTgxJUQwJUJEJUQwJUI1"], "show": "JUQxJTg3JUQwJUI1JUQxJTgxJUQwJUJEJUQwJUI1", "o": ["навідне", "чесне"], "code": ""}, {"q": "«Ми збільшили літери в меню». Яка це частина звіту?", "ok": ["JUQxJTg5JUQwJUJFJUQwJUJDJUQwJUI4JUQwJUIyJUQwJUI4JUQwJUJGJUQxJTgwJUQwJUIwJUQwJUIyJUQwJUI4JUQwJUJCJUQwJUI4"], "show": "JUQwJUE5JUQwJUJFJTIwJUQwJUJDJUQwJUI4JTIwJUQwJUIyJUQwJUI4JUQwJUJGJUQxJTgwJUQwJUIwJUQwJUIyJUQwJUI4JUQwJUJCJUQwJUI4", "o": ["Що ми зробили", "Що сказали користувачі", "Що ми виправили", "Що далі"], "code": ""}, {"q": "«П'ятеро гравців поставили оцінку 5». Яка це частина звіту?", "ok": ["JUQxJTg5JUQwJUJFJUQxJTgxJUQwJUJBJUQwJUIwJUQwJUI3JUQwJUIwJUQwJUJCJUQwJUI4JUQwJUJBJUQwJUJFJUQxJTgwJUQwJUI4JUQxJTgxJUQxJTgyJUQxJTgzJUQwJUIyJUQwJUIwJUQxJTg3JUQxJTk2"], "show": "JUQwJUE5JUQwJUJFJTIwJUQxJTgxJUQwJUJBJUQwJUIwJUQwJUI3JUQwJUIwJUQwJUJCJUQwJUI4JTIwJUQwJUJBJUQwJUJFJUQxJTgwJUQwJUI4JUQxJTgxJUQxJTgyJUQxJTgzJUQwJUIyJUQwJUIwJUQxJTg3JUQxJTk2", "o": ["Що ми зробили", "Що сказали користувачі", "Що ми виправили", "Що далі"], "code": ""}, {"q": "«Гру перевірили 25 учнів». Це факт чи думка?", "ok": ["JUQxJTg0JUQwJUIwJUQwJUJBJUQxJTgy"], "show": "JUQxJTg0JUQwJUIwJUQwJUJBJUQxJTgy", "o": ["факт", "думка"], "code": ""}, {"q": "«Наш кіт — наймиліший у світі». Це факт чи думка?", "ok": ["JUQwJUI0JUQxJTgzJUQwJUJDJUQwJUJBJUQwJUIw"], "show": "JUQwJUI0JUQxJTgzJUQwJUJDJUQwJUJBJUQwJUIw", "o": ["факт", "думка"], "code": ""}, {"q": "На якому слайді виконано всі три правила?", "ok": ["JUQxJTgxJUQwJUJCJUQwJUIwJUQwJUI5JUQwJUI0JUQwJUIx"], "show": "JUQxJTgxJUQwJUJCJUQwJUIwJUQwJUI5JUQwJUI0JTIwJUQwJTkx", "o": ["слайд А", "слайд Б"], "code": ""}, {"q": "Подивись на слайд Б. Скільки гравців написали про дрібні літери? Введи число.", "ok": ["Mg=="], "show": "Mg==", "o": null, "code": ""}, {"q": "Виступ триває 3 хвилини. Кожен слайд показують 30 секунд. Скільки слайдів покажуть? Введи число.", "ok": ["Ng=="], "show": "Ng==", "o": null, "code": ""}];
+const $ = id => document.getElementById(id);
+const KW = /^(for|in|if|elif|else|while|and|or|import|print|input|int)$/;
+function drawCode(cv) {
+  const lines = JSON.parse(cv.dataset.code).split("\n");
+  const fs = 18, lh = 27, pad = 12, dpr = window.devicePixelRatio || 1;
+  const ctx = cv.getContext("2d");
+  const font = `${fs}px Menlo, Consolas, "DejaVu Sans Mono", monospace`;
+  ctx.font = font;
+  const cw = ctx.measureText("M").width;
+  const W = Math.ceil(pad * 2 + cw * (Math.max(...lines.map(l => l.length)) + 4));
+  const H = pad * 2 + lh * lines.length - 6;
+  cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + "px";
+  ctx.scale(dpr, dpr); ctx.font = font; ctx.textBaseline = "top";
+  lines.forEach((ln, i) => {
+    const y = pad + i * lh;
+    ctx.fillStyle = "#9ca3af"; ctx.fillText(String(i + 1).padStart(2), pad, y);
+    let x = pad + cw * 4;
+    for (const t of ln.match(/"[^"]*"|\w+|\s+|./g) || []) {
+      ctx.fillStyle = t[0] === '"' ? "#15803d" : KW.test(t) ? "#7e22ce" : /^\d+$/.test(t) ? "#c2410c" : "#111";
+      ctx.fillText(t, x, y); x += cw * t.length;
+    }
+  });
+}
+document.querySelectorAll("canvas.code").forEach(drawCode);
+const norm = v => v.toLowerCase().replace(/[\s"'«»]/g, "").replace(/,/g, ".").replace(/−/g, "-");
+const enc = v => btoa(encodeURIComponent(v));
+const dec = v => decodeURIComponent(atob(v));
+const esc = v => v.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+let right = 0;
+document.querySelectorAll(".q[data-k]").forEach(el => {
+  const k = +el.dataset.k, t = QUIZ[k];
+  const field = t.o ? `<select id="a${k}" aria-label="Відповідь ${k + 1}"><option value="">вибери</option>${t.o.map(o => `<option>${esc(o)}</option>`).join("")}</select>`
+    : `<input id="a${k}" autocomplete="off" spellcheck="false" aria-label="Відповідь ${k + 1}">`;
+  el.id = "q" + k;
+  el.innerHTML = `<p><b>${k + 1}.</b> ${t.q}</p>${t.code ? `<pre>${esc(t.code)}</pre>` : ""}<div class="ans">${field}<button data-q="${k}">Перевірити</button><span class="mark" id="m${k}"></span></div>`;
+});
+function check(k) {
+  const box = $("q" + k), f = $("a" + k), t = QUIZ[k];
+  if (box.classList.contains("yes") || box.classList.contains("no")) return;
+  if (!f.value.trim()) { f.focus(); return; }
+  const good = t.ok.includes(enc(norm(f.value)));
+  box.classList.add(good ? "yes" : "no");
+  f.disabled = true;
+  box.querySelector("button").disabled = true;
+  $("m" + k).textContent = good ? "✓ Правильно" : `✗ Правильно: ${dec(t.show)}`;
+  if (good) right++;
+  $("score").textContent = `Правильно: ${right} з ${QUIZ.length}`;
+}
+document.addEventListener("click", e => { const b = e.target.closest("button[data-q]"); if (b) check(+b.dataset.q); });
+document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id && /^a\d+$/.test(e.target.id)) check(+e.target.id.slice(1)); });
+
+{
+  const S = [["Гра закрилася сама, коли я дійшов до рівня 3.", 0], ["Додайте гру для двох гравців.", 1], ["Дуже гарна музика в меню.", 2], ["Фу.", 3], ["Натискаю паузу, а гра не зупиняється.", 0], ["Мені подобається, як кіт стрибає.", 2], ["Хочу ще одного героя — пса.", 1], ["Я зібрав 10 зірок, а гра показує 0.", 0], ["Не сподобалося.", 3], ["Рівень 2 цікавий: там є лабіринт.", 2], ["Кнопка «Звук» не вмикає звук.", 0], ["Зробіть темні кольори для вечора.", 1]], B = ["Помилка", "Ідея", "Похвала", "Порожній відгук"], HINT = ["у грі щось не працює", "людина просить додати нове", "людина пише, що саме подобається", "незрозуміло, що саме добре чи погано"];
+  let k = 0; const uls = [...$("s_bx").querySelectorAll("ul")], bs = [...$("s_bx").querySelectorAll("button")];
+  const show = () => { const end = k >= S.length; $("s_no").textContent = end ? "Усі відгуки розкладено." : `Відгук ${k + 1} з ${S.length}`; $("s_now").textContent = end ? "Готово! Тепер подивись у коробки." : "«" + S[k][0] + "»"; bs.forEach(b => b.disabled = end); };
+  const re = () => { k = 0; uls.forEach(u => u.textContent = ""); $("s_msg").textContent = ""; show(); };
+  $("s_bx").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b || k >= S.length) return;
+    const i = +b.dataset.b;
+    if (i === S[k][1]) { const li = document.createElement("li"); li.textContent = S[k][0]; uls[i].append(li); $("s_msg").textContent = "✓ Так. Це «" + B[i] + "»."; $("s_msg").style.color = "#1a7f37"; k++; show(); }
+    else { $("s_msg").textContent = "✗ Ні. «" + B[i] + "» — це коли " + HINT[i] + ". Спробуй ще раз."; $("s_msg").style.color = "#b42318"; }
+  });
+  $("s_re").addEventListener("click", re); re();
+
+  $("rf").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    [...$("rf").children].forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    $("rv").querySelectorAll("tbody tr").forEach(r => r.classList.toggle("off", !r.dataset.t.includes(b.dataset.w)));
+  });
+
+  const fx = () => {
+    let d = 0, m = 0; $("fx").querySelectorAll("input:checked").forEach(c => { d += +c.dataset.d; m += +c.dataset.m; });
+    const bad = d > 5;
+    $("fx_m").textContent = bad ? `Потрібно днів: ${d}. Є лише 5. Прибери щось.` : `Потрібно днів: ${d} з 5. Допоможеш людям: ${m}.`;
+    $("fx_m").style.color = bad ? "#b42318" : "#1a7f37";
+  };
+  $("fx").addEventListener("change", fx); fx();
+
+  const rep = () => {
+    const v = i => $("r" + i).value.trim().replace(/[.!?\s]+$/, "") || "…";
+    $("r_out").textContent = `1. Мій проєкт «${v(1)}»: у ньому можна ${v(2)}. 2. Користувачі сказали: «${v(3)}». 3. Далі я ${v(4)}.`;
+  };
+  [1, 2, 3, 4].forEach(i => $("r" + i).addEventListener("input", rep)); rep();
+}
+
+</script>
+</body>
+</html>
