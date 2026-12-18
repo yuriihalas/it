@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Задачі з підступом · 10-Б</title>
+<style>
+  * { box-sizing: border-box; }
+  :root { --a: #0f766e; --a2: #ecfdf5; }
+  body { margin: 0; background: #e9ecef; color: #111; font: 19px/1.4 "Segoe UI", Roboto, Arial, sans-serif; }
+  .sheet { max-width: 1120px; margin: 12px auto; background: #fff; border: 1px solid #c9ced3; padding: 14px 24px 18px; }
+  section { margin-top: 20px; }
+  h1 { font-size: 30px; margin: 0 0 8px; text-wrap: balance; }
+  h1 span { font-weight: 400; color: #555; font-size: 19px; }
+  h2 { font-size: 23px; margin: 0 0 8px; color: var(--a); border-bottom: 3px solid var(--a); padding-bottom: 2px; text-wrap: balance; }
+  h2 .no { display: inline-block; background: var(--a); color: #fff; border-radius: 50%; width: 1.6em; line-height: 1.6em; text-align: center; font-size: 19px; margin-right: 4px; }
+  h3 { margin: 0 0 4px; font-size: 20px; color: var(--a); }
+  p { margin: 0 0 8px; }
+  ol, ul { margin: 0 0 8px; padding-left: 1.4em; } li { margin-bottom: 3px; }
+  code { font-family: Consolas, "Courier New", monospace; font-weight: 700; background: #f1f3f5; padding: 0 3px; border-radius: 3px; }
+  pre { font-family: Consolas, Menlo, "Courier New", monospace; font-weight: 700; font-size: 17px; line-height: 1.4; background: #f4f6f9; border-left: 6px solid var(--a); border-radius: 4px; padding: 10px 12px; margin: 4px 0 10px; overflow-x: auto; }
+  pre.out { background: #f3faf4; border-left-color: #1a7f37; color: #14532d; }
+  .q pre { font-size: 16px; padding: 4px 8px; margin: 0 0 6px; }
+  .big { background: #fff6dd; border-left: 5px solid #c79100; padding: 8px 12px; }
+  .star { background: #eef8ee; border-left: 5px solid #1a7f37; padding: 6px 12px; margin-top: 8px; }
+  .rule { background: var(--a2); border-left: 5px solid var(--a); padding: 8px 12px; }
+  .ok { color: #1a7f37; } .bad { color: #b42318; }
+  .three { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+  .card { border: 2px solid #d5dae0; border-radius: 10px; padding: 8px 12px; } .card p { margin: 0; font-size: 18px; }
+  .wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; margin: 0 0 10px; font-size: 18px; }
+  td, th { border: 1px solid #c9ced3; padding: 4px 9px; text-align: left; vertical-align: top; }
+  th { background: #eef2f6; }
+  .num td { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  canvas.code { display: block; max-width: 100%; background: #f4f6f9; border-left: 6px solid var(--a); border-radius: 4px; margin: 4px 0 10px; }
+  .shot { display: block; max-width: 760px; width: 100%; height: auto; border: 1px solid #d5dae0; border-radius: 6px; margin: 4px 0 10px; }
+  button { font: inherit; font-size: 17px; padding: 4px 12px; border: 2px solid var(--a); border-radius: 5px; background: var(--a); color: #fff; font-weight: 700; cursor: pointer; }
+  .q button, button.ghost { background: #fff; color: var(--a); }
+  button:disabled { opacity: .55; cursor: default; }
+  button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #f5b400; outline-offset: 1px; }
+  .quiz { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 8px; margin-bottom: 4px; }
+  .q { border: 1px solid #d5dae0; border-radius: 6px; padding: 8px 12px; min-width: 0; }
+  .q p { margin-bottom: 6px; }
+  .ans { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  input { font: 700 19px Consolas, "Courier New", monospace; width: 9em; max-width: 100%; padding: 4px 8px; border: 2px solid #9aa4ae; border-radius: 5px; }
+  select { font: 700 17px "Segoe UI", Arial, sans-serif; padding: 5px 6px; border: 2px solid #9aa4ae; border-radius: 6px; background: #fff; color: #111; max-width: 100%; cursor: pointer; }
+  .q.yes { border-color: #1a7f37; background: #f3faf4; }
+  .q.no { border-color: #b42318; background: #fdf3f2; }
+  .mark { font-weight: 700; }
+  .q.yes .mark { color: #1a7f37; } .q.no .mark { color: #b42318; }
+  .game { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: end; margin-bottom: 10px; }
+  .game label { display: flex; flex-direction: column; font-size: 17px; font-weight: 700; }
+  .bugs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+  .bug { border: 2px dashed #9aa4ae; border-radius: 8px; padding: 4px 12px; font-weight: 700; color: #666; }
+  .bug.on { border-style: solid; border-color: #1a7f37; background: #f3faf4; color: #1a7f37; }
+  .gm { font-weight: 700; min-height: 1.4em; }
+  .score { position: sticky; bottom: 0; background: #fff; border-top: 3px solid var(--a); padding: 6px 0; font-weight: 700; font-size: 21px; margin-top: 14px; }
+  @media (max-width: 600px) { .sheet { padding: 10px 14px; margin: 0; } h1 { font-size: 25px; } }
+
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 10px; margin-bottom: 10px; }
+  .layers { display: grid; gap: 6px; max-width: 760px; margin: 6px 0 12px; }
+  .layers div { border: 2px solid #9aa4ae; border-radius: 10px; padding: 8px 14px; text-align: center; font-weight: 700; }
+  .layers small { display: block; font-weight: 400; font-size: 16px; }
+  .layers .os { border-color: var(--a); background: var(--a2); border-width: 3px; }
+  .layers .arr { border: 0; padding: 0; color: #666; font-size: 18px; line-height: 1; }
+  .rep { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 8px; }
+  .rep label { display: block; font-weight: 700; font-size: 17px; }
+  .rep input { width: 100%; font-family: "Segoe UI", Arial, sans-serif; font-size: 18px; }
+  #rsum { border: 3px solid #1a7f37; background: #f3faf4; border-radius: 10px; padding: 10px 14px; font-weight: 700; margin-top: 8px; }
+  kbd { font: 700 16px Consolas, monospace; border: 2px solid #9aa4ae; border-bottom-width: 3px; border-radius: 5px; padding: 0 5px; background: #fff; }
+  .steps { counter-reset: s; list-style: none; padding-left: 0; }
+  .steps > li { counter-increment: s; position: relative; padding-left: 2.2em; margin-bottom: 8px; }
+  .steps > li::before { content: counter(s); position: absolute; left: 0; top: 0; background: var(--a); color: #fff; border-radius: 50%; width: 1.6em; line-height: 1.6em; text-align: center; font-weight: 700; font-size: 16px; }
+  .gseq { font: 700 17px Consolas, monospace; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <h1>Задачі з підступом <span>· 10-Б · 18.12 · додатково</span></h1>
+<style>
+.panel { border: 2px solid #d5dae0; border-radius: 10px; padding: 10px 14px; background: #f8fafc; margin: 8px 0 12px; }
+.panel label { margin-right: 14px; display: inline-block; margin-bottom: 6px; }
+.panel input[type=number] { width: 5em; }
+.chl { list-style: none; padding-left: 0; columns: 2 240px; }
+.chl li { break-inside: avoid; margin-bottom: 4px; }
+.chl input { width: auto; }
+.res { font-weight: 700; }
+.warn { color: #b42318; font-weight: 700; }
+.good { color: #1a7f37; font-weight: 700; }
+.fig { width: 100%; height: auto; display: block; max-width: 560px; margin: 8px 0 12px; border: 2px solid #d5dae0; border-radius: 8px; background: #fff; }
+</style>
+<p class="big">Задачі з підступом. У кожній перша відповідь, що спадає на думку, часто хибна. Спершу прикинь, потім порахуй. Калькулятором користуватися можна.</p>
+
+  <section><h2><span class="no">1</span> Відсотки від відсотків</h2>
+<p>Відсоток завжди рахують <b>від чогось</b>. Після першої зміни «ціле» вже інше. Тому +20 % і потім −20 % не повертають до початку.</p>
+<p><b>Відсотковий пункт (п. п.)</b> — різниця між двома відсотками. Ставка була 10 %, стала 12 %: вона зросла на <b>2 відсоткові пункти</b>. А відносно старої ставки це зростання на 2 : 10 = 0,2, тобто на <b>20 %</b>. Новини часто плутають ці два слова.</p>
+<p><b>Прості відсотки</b> щоразу рахують від початкової суми. <b>Складні</b> — від суми разом із уже нарахованими відсотками.</p>
+<div class="quiz"><div class="q" data-k="0"></div><div class="q" data-k="1"></div><div class="q" data-k="2"></div><div class="q" data-k="3"></div><div class="q" data-k="4"></div><div class="q" data-k="5"></div></div>
+  </section>
+
+  <section><h2><span class="no">2</span> Середня швидкість — не середнє швидкостей</h2>
+<p>Автомобіль їде до міста 120 км зі швидкістю 60 км/год, а назад ті самі 120 км — зі швидкістю 40 км/год. Хочеться сказати: середня швидкість (60 + 40) : 2 = 50. Але <b>середня швидкість = весь шлях : увесь час</b>. На повільній дорозі авто їде довше, тож вона важить більше.</p>
+<div class="quiz"><div class="q" data-k="6"></div><div class="q" data-k="7"></div></div>
+  </section>
+
+  <section><h2><span class="no">3</span> Оптимізація з обмеженнями</h2>
+<p><b>Оптимізація</b> — пошук найкращого варіанта. <b>Цільова функція</b> — те, що робимо найбільшим чи найменшим (корисність, прибуток, вартість). <b>Обмеження</b> — умови, які не можна порушити (вага, час, гроші).</p>
+<h3>Рюкзак до 8 кг</h3>
+<p>Турист може взяти щонайбільше 8 кг. Для кожної речі він вирішив, наскільки вона корисна в поході, від 1 до 10. Треба набрати найбільшу корисність і не перевищити 8 кг.</p>
+<div class="panel"><ul class="chl" id="rk"><li><label><input type="checkbox" data-w="4" data-v="10"> намет — 4 кг, корисність 10</label></li><li><label><input type="checkbox" data-w="2" data-v="7"> спальник — 2 кг, корисність 7</label></li><li><label><input type="checkbox" data-w="3" data-v="9"> їжа — 3 кг, корисність 9</label></li><li><label><input type="checkbox" data-w="1" data-v="4"> ліхтарик — 1 кг, корисність 4</label></li><li><label><input type="checkbox" data-w="1" data-v="6"> аптечка — 1 кг, корисність 6</label></li><li><label><input type="checkbox" data-w="2" data-v="5"> фотоапарат — 2 кг, корисність 5</label></li><li><label><input type="checkbox" data-w="1" data-v="2"> книжка — 1 кг, корисність 2</label></li></ul>
+<p>Вага: <span class="res" id="rw">0</span> кг з 8 · Корисність: <span class="res" id="rv">0</span> · <span id="ro"></span></p></div>
+<p><b>Жадібний спосіб</b> — брати речі по черзі, починаючи з найкориснішої, поки вони влазять у рюкзак. Він простий, але не завжди найкращий.</p>
+<h3>Майстерня</h3>
+<p>Майстер має 12 годин на тиждень. Стіл він робить за 3 год і заробляє на ньому 400 грн. Стілець — за 1 год і 150 грн. Дерева вистачає щонайбільше на 6 стільців.</p>
+<div class="panel"><label>Столів <input id="ws" type="number" min="0" max="6" value="4"></label><label>Стільців <input id="wc" type="number" min="0" max="12" value="0"></label>
+<p>Годин: <span class="res" id="wh">—</span> з 12 · Прибуток: <span class="res" id="wp">—</span> · <span id="wo"></span></p></div>
+<div class="quiz"><div class="q" data-k="8"></div><div class="q" data-k="9"></div><div class="q" data-k="10"></div><div class="q" data-k="11"></div><div class="q" data-k="12"></div><div class="q" data-k="13"></div></div>
+  </section>
+
+  <section><h2><span class="no">4</span> Підбір параметра — без комп'ютера</h2>
+<p>Підбір параметра змінює вхідне число, поки формула не дасть потрібне. Те саме можна зробити міркуванням: дивимось, де результат переходить через потрібне число.</p>
+<p>Шукаємо x, при якому <code>x² − 10 = 0</code>:</p>
+<div class="wrap"><table class="num"><tr><th>x</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr><tr><th>x² − 10</th><td>−9</td><td>−6</td><td>−1</td><td>6</td><td>15</td></tr></table></div>
+<p>Підбір параметра знаходить <b>один</b> розв'язок — зазвичай той, що ближче до числа, з якого почали. Інші розв'язки він може пропустити.</p>
+<div class="quiz"><div class="q" data-k="14"></div><div class="q" data-k="15"></div><div class="q" data-k="16"></div></div>
+  </section>
+
+  <section><h2><span class="no">5</span> Де модель ламається</h2>
+<p>Модель — спрощення. Формула рахує для будь-яких чисел, навіть тих, яких у житті не буває. Тому результат перевіряють здоровим глуздом.</p>
+<p>Телефон заряджений на 100 %, щогодини батарея втрачає 8 %. Модель: <code>=100-8*B1</code>, де B1 — кількість годин.</p>
+<p>Ще одна пастка — округлення. <code>ROUNDUP</code> округлює вгору, <code>ROUNDDOWN</code> — униз. Яке брати, залежить від задачі: людей треба перевезти всіх, а в коробку кладуть лише повну кількість.</p>
+<div class="quiz"><div class="q" data-k="17"></div><div class="q" data-k="18"></div><div class="q" data-k="19"></div><div class="q" data-k="20"></div><div class="q" data-k="21"></div></div>
+  </section>
+
+  <section><h2><span class="no">6</span> Чесні дані</h2>
+<p><b>Вибірка</b> — люди, яких опитали. Якщо вибірку взяли з одного особливого місця, висновок про всіх буде хибним.</p>
+<p><b>Накопичувальний графік</b> показує суму з першого дня. Він ніколи не спадає, навіть коли щодня стає менше.</p>
+<svg class="fig" viewBox="0 0 460 240" role="img" aria-label="Сірі стовпчики — реєстрації за день: 50, 40, 30, 20, вони спадають. Зелена лінія — усього з першого дня: 50, 90, 120, 140, вона росте."><rect x="1" y="1" width="458" height="238" fill="#fff"/><line x1="50" x2="448" y1="204.0" y2="204.0" stroke="#555"/><text x="44" y="209.0" font-size="13" text-anchor="end" fill="#444">0</text><line x1="50" x2="448" y1="144.0" y2="144.0" stroke="#eef0f3"/><text x="44" y="149.0" font-size="13" text-anchor="end" fill="#444">50</text><line x1="50" x2="448" y1="84.0" y2="84.0" stroke="#eef0f3"/><text x="44" y="89.0" font-size="13" text-anchor="end" fill="#444">100</text><line x1="50" x2="448" y1="24.0" y2="24.0" stroke="#eef0f3"/><text x="44" y="29.0" font-size="13" text-anchor="end" fill="#444">150</text><rect x="60" y="144.0" width="26" height="60.0" fill="#9aa4ae"/><text x="73" y="224" font-size="13" text-anchor="middle" fill="#444">день 1</text><rect x="155" y="156.0" width="26" height="48.0" fill="#9aa4ae"/><text x="168" y="224" font-size="13" text-anchor="middle" fill="#444">день 2</text><rect x="250" y="168.0" width="26" height="36.0" fill="#9aa4ae"/><text x="263" y="224" font-size="13" text-anchor="middle" fill="#444">день 3</text><rect x="345" y="180.0" width="26" height="24.0" fill="#9aa4ae"/><text x="358" y="224" font-size="13" text-anchor="middle" fill="#444">день 4</text><polyline points="100,144.0 195,96.0 290,60.0 385,36.0" fill="none" stroke="#0f766e" stroke-width="4"/><circle cx="100" cy="144.0" r="5" fill="#0f766e"/><circle cx="195" cy="96.0" r="5" fill="#0f766e"/><circle cx="290" cy="60.0" r="5" fill="#0f766e"/><circle cx="385" cy="36.0" r="5" fill="#0f766e"/><rect x="58" y="6" width="14" height="12" fill="#9aa4ae"/><text x="78" y="17" font-size="13" fill="#222">за день</text><rect x="160" y="10" width="20" height="4" fill="#0f766e"/><text x="186" y="17" font-size="13" fill="#222">усього з першого дня</text></svg>
+<div class="quiz"><div class="q" data-k="22"></div><div class="q" data-k="23"></div><div class="q" data-k="24"></div></div>
+  </section>
+
+  <div class="score" id="score" aria-live="polite">Правильно: 0 з 25</div>
+</div>
+<script>
+const QUIZ = [{"q": "Ціна 1000 грн. Спершу її підняли на 20 %, потім знизили на 20 %. Скільки тепер коштує товар, грн? Введи число.", "ok": ["OTYw"], "show": "OTYw", "o": null, "code": ""}, {"q": "Ставка за вкладом була 10 %, стала 12 %. На скільки відсоткових пунктів вона зросла? Введи число.", "ok": ["Mg=="], "show": "Mg==", "o": null, "code": ""}, {"q": "Ставка була 10 %, стала 12 %. На скільки відсотків вона зросла відносно старої? Введи число.", "ok": ["MjA="], "show": "MjA=", "o": null, "code": ""}, {"q": "Зарплату щороку підвищують на 10 % від тієї, що є зараз. На скільки відсотків вона зросте за 3 роки? Введи число з десятковою частиною.", "ok": ["MzMuMQ=="], "show": "MzMlMkMx", "o": null, "code": ""}, {"q": "Реклама: «Позика всього 1 % на день!». Взяли 1000 грн на 30 днів, відсотки прості. Скільки гривень переплати? Введи число.", "ok": ["MzAw"], "show": "MzAw", "o": null, "code": ""}, {"q": "Скільки відсотків на рік (365 днів) — це «1 % на день» простими відсотками? Введи число.", "ok": ["MzY1"], "show": "MzY1", "o": null, "code": ""}, {"q": "Скільки годин триває вся поїздка туди й назад? Введи число.", "ok": ["NQ=="], "show": "NQ==", "o": null, "code": ""}, {"q": "Яка середня швидкість за всю поїздку, км/год? Введи число.", "ok": ["NDg="], "show": "NDg=", "o": null, "code": ""}, {"q": "Яку найбільшу корисність можна набрати в рюкзак до 8 кг? Введи число.", "ok": ["Mjg="], "show": "Mjg=", "o": null, "code": ""}, {"q": "Яку корисність дасть жадібний спосіб (брати найкорисніші речі по черзі)? Введи число.", "ok": ["MjU="], "show": "MjU=", "o": null, "code": ""}, {"q": "Чи завжди жадібний спосіб дає найкращий набір?", "ok": ["JUQwJUJEJUQxJTk2"], "show": "JUQwJUJEJUQxJTk2", "o": ["так", "ні"], "code": ""}, {"q": "Який найбільший прибуток майстра за тиждень, грн? Введи число.", "ok": ["MTcwMA=="], "show": "MTcwMA==", "o": null, "code": ""}, {"q": "Скільки стільців у найприбутковішому плані? Введи число.", "ok": ["Ng=="], "show": "Ng==", "o": null, "code": ""}, {"q": "Що приносить більше грошей за одну годину роботи?", "ok": ["JUQxJTgxJUQxJTgyJUQxJTk2JUQwJUJCJUQwJUI1JUQxJTg2JUQxJThD"], "show": "JUQxJTgxJUQxJTgyJUQxJTk2JUQwJUJCJUQwJUI1JUQxJTg2JUQxJThD", "o": ["стіл", "стілець", "однаково"], "code": ""}, {"q": "Між якими цілими числами є додатний розв'язок рівняння x² − 10 = 0?", "ok": ["MyVEMSU5NjQ="], "show": "MyUyMCVEMSU5NiUyMDQ=", "o": ["2 і 3", "3 і 4", "4 і 5", "9 і 10"], "code": ""}, {"q": "Скільки розв'язків має рівняння x² = 10? Введи число.", "ok": ["Mg=="], "show": "Mg==", "o": null, "code": ""}, {"q": "Вклад 10 000 грн під 10 % річних, відсотки складні. Через скільки повних років на ньому вперше буде понад 15 000 грн? Введи число.", "ok": ["NQ=="], "show": "NQ==", "o": null, "code": ""}, {"q": "Що покаже формула через 15 годин? Введи число зі знаком мінус.", "ok": ["LTIw", "LTIw"], "show": "JUUyJTg4JTkyMjA=", "o": null, "code": ""}, {"q": "Чи може батарея насправді мати −20 %?", "ok": ["JUQwJUJEJUQxJTk2"], "show": "JUQwJUJEJUQxJTk2", "o": ["так", "ні"], "code": ""}, {"q": "Через скільки годин батарея сяде до 0 %? Введи число з десятковою частиною.", "ok": ["MTIuNQ=="], "show": "MTIlMkM1", "o": null, "code": ""}, {"q": "13 людей їдуть ліфтом, у ліфт вміщується 4. Скільки поїздок треба, щоб підняти всіх? Введи число.", "ok": ["NA=="], "show": "NA==", "o": null, "code": ""}, {"q": "50 ручок розкладають у коробки по 12. Скільки коробок буде заповнено повністю? Введи число.", "ok": ["NA=="], "show": "NA==", "o": null, "code": ""}, {"q": "Опитали 50 людей у спортзалі: 90 % з них займаються спортом. Чи можна сказати, що 90 % усіх жителів міста займаються спортом?", "ok": ["JUQwJUJEJUQxJTk2"], "show": "JUQwJUJEJUQxJTk2", "o": ["так", "ні"], "code": ""}, {"q": "Скільки людей зареєструвалось усього за 4 дні? Введи число.", "ok": ["MTQw"], "show": "MTQw", "o": null, "code": ""}, {"q": "Зелена лінія «усього з першого дня» росте. Чи означає це, що щодня реєструється більше людей?", "ok": ["JUQwJUJEJUQxJTk2"], "show": "JUQwJUJEJUQxJTk2", "o": ["так", "ні"], "code": ""}];
+const $ = id => document.getElementById(id);
+const KW = /^(for|in|if|elif|else|while|and|or|import|print|input|int)$/;
+function drawCode(cv) {
+  const lines = JSON.parse(cv.dataset.code).split("\n");
+  const fs = 18, lh = 27, pad = 12, dpr = window.devicePixelRatio || 1;
+  const ctx = cv.getContext("2d");
+  const font = `${fs}px Menlo, Consolas, "DejaVu Sans Mono", monospace`;
+  ctx.font = font;
+  const cw = ctx.measureText("M").width;
+  const W = Math.ceil(pad * 2 + cw * (Math.max(...lines.map(l => l.length)) + 4));
+  const H = pad * 2 + lh * lines.length - 6;
+  cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + "px";
+  ctx.scale(dpr, dpr); ctx.font = font; ctx.textBaseline = "top";
+  lines.forEach((ln, i) => {
+    const y = pad + i * lh;
+    ctx.fillStyle = "#9ca3af"; ctx.fillText(String(i + 1).padStart(2), pad, y);
+    let x = pad + cw * 4;
+    for (const t of ln.match(/"[^"]*"|\w+|\s+|./g) || []) {
+      ctx.fillStyle = t[0] === '"' ? "#15803d" : KW.test(t) ? "#7e22ce" : /^\d+$/.test(t) ? "#c2410c" : "#111";
+      ctx.fillText(t, x, y); x += cw * t.length;
+    }
+  });
+}
+document.querySelectorAll("canvas.code").forEach(drawCode);
+const norm = v => v.toLowerCase().replace(/[\s"'«»]/g, "").replace(/,/g, ".").replace(/−/g, "-");
+const enc = v => btoa(encodeURIComponent(v));
+const dec = v => decodeURIComponent(atob(v));
+const esc = v => v.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+let right = 0;
+document.querySelectorAll(".q[data-k]").forEach(el => {
+  const k = +el.dataset.k, t = QUIZ[k];
+  const field = t.o ? `<select id="a${k}" aria-label="Відповідь ${k + 1}"><option value="">вибери</option>${t.o.map(o => `<option>${esc(o)}</option>`).join("")}</select>`
+    : `<input id="a${k}" autocomplete="off" spellcheck="false" aria-label="Відповідь ${k + 1}">`;
+  el.id = "q" + k;
+  el.innerHTML = `<p><b>${k + 1}.</b> ${t.q}</p>${t.code ? `<pre>${esc(t.code)}</pre>` : ""}<div class="ans">${field}<button data-q="${k}">Перевірити</button><span class="mark" id="m${k}"></span></div>`;
+});
+function check(k) {
+  const box = $("q" + k), f = $("a" + k), t = QUIZ[k];
+  if (box.classList.contains("yes") || box.classList.contains("no")) return;
+  if (!f.value.trim()) { f.focus(); return; }
+  const good = t.ok.includes(enc(norm(f.value)));
+  box.classList.add(good ? "yes" : "no");
+  f.disabled = true;
+  box.querySelector("button").disabled = true;
+  $("m" + k).textContent = good ? "✓ Правильно" : `✗ Правильно: ${dec(t.show)}`;
+  if (good) right++;
+  $("score").textContent = `Правильно: ${right} з ${QUIZ.length}`;
+}
+document.addEventListener("click", e => { const b = e.target.closest("button[data-q]"); if (b) check(+b.dataset.q); });
+document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id && /^a\d+$/.test(e.target.id)) check(+e.target.id.slice(1)); });
+
+{
+  const boxes = [...document.querySelectorAll("#rk input")];
+  const rk = () => {
+    let w = 0, v = 0;
+    boxes.forEach(b => { if (b.checked) { w += +b.dataset.w; v += +b.dataset.v; } });
+    $("rw").textContent = w; $("rv").textContent = v;
+    $("ro").innerHTML = w > 8 ? '<span class="warn">рюкзак заважкий</span>' : '<span class="good">вага в нормі</span>';
+  };
+  boxes.forEach(b => b.addEventListener("change", rk)); rk();
+  const n = id => Math.max(0, Math.floor(+$(id).value || 0));
+  const ws = () => {
+    const s = n("ws"), c = n("wc"), h = 3 * s + c;
+    $("wh").textContent = h; $("wp").textContent = (400 * s + 150 * c) + " грн";
+    $("wo").innerHTML = h > 12 ? '<span class="warn">не вистачає часу</span>' : c > 6 ? '<span class="warn">не вистачає дерева</span>' : '<span class="good">план можливий</span>';
+  };
+  ["ws", "wc"].forEach(id => $(id).addEventListener("input", ws)); ws();
+}
+
+</script>
+</body>
+</html>

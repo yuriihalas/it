@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Помилка — це підказка · 5 клас</title>
+<style>
+  * { box-sizing: border-box; }
+  :root { --a: #0f766e; --a2: #ecfdf5; }
+  body { margin: 0; background: #e9ecef; color: #111; font: 19px/1.4 "Segoe UI", Roboto, Arial, sans-serif; }
+  .sheet { max-width: 1120px; margin: 12px auto; background: #fff; border: 1px solid #c9ced3; padding: 14px 24px 18px; }
+  section { margin-top: 20px; }
+  h1 { font-size: 30px; margin: 0 0 8px; text-wrap: balance; }
+  h1 span { font-weight: 400; color: #555; font-size: 19px; }
+  h2 { font-size: 23px; margin: 0 0 8px; color: var(--a); border-bottom: 3px solid var(--a); padding-bottom: 2px; text-wrap: balance; }
+  h2 .no { display: inline-block; background: var(--a); color: #fff; border-radius: 50%; width: 1.6em; line-height: 1.6em; text-align: center; font-size: 19px; margin-right: 4px; }
+  h3 { margin: 0 0 4px; font-size: 20px; color: var(--a); }
+  p { margin: 0 0 8px; }
+  ol, ul { margin: 0 0 8px; padding-left: 1.4em; } li { margin-bottom: 3px; }
+  code { font-family: Consolas, "Courier New", monospace; font-weight: 700; background: #f1f3f5; padding: 0 3px; border-radius: 3px; }
+  pre { font-family: Consolas, Menlo, "Courier New", monospace; font-weight: 700; font-size: 17px; line-height: 1.4; background: #f4f6f9; border-left: 6px solid var(--a); border-radius: 4px; padding: 10px 12px; margin: 4px 0 10px; overflow-x: auto; }
+  pre.out { background: #f3faf4; border-left-color: #1a7f37; color: #14532d; }
+  .q pre { font-size: 16px; padding: 4px 8px; margin: 0 0 6px; }
+  .big { background: #fff6dd; border-left: 5px solid #c79100; padding: 8px 12px; }
+  .star { background: #eef8ee; border-left: 5px solid #1a7f37; padding: 6px 12px; margin-top: 8px; }
+  .rule { background: var(--a2); border-left: 5px solid var(--a); padding: 8px 12px; }
+  .ok { color: #1a7f37; } .bad { color: #b42318; }
+  .three { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+  .card { border: 2px solid #d5dae0; border-radius: 10px; padding: 8px 12px; } .card p { margin: 0; font-size: 18px; }
+  .wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; margin: 0 0 10px; font-size: 18px; }
+  td, th { border: 1px solid #c9ced3; padding: 4px 9px; text-align: left; vertical-align: top; }
+  th { background: #eef2f6; }
+  .num td { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  canvas.code { display: block; max-width: 100%; background: #f4f6f9; border-left: 6px solid var(--a); border-radius: 4px; margin: 4px 0 10px; }
+  .shot { display: block; max-width: 760px; width: 100%; height: auto; border: 1px solid #d5dae0; border-radius: 6px; margin: 4px 0 10px; }
+  button { font: inherit; font-size: 17px; padding: 4px 12px; border: 2px solid var(--a); border-radius: 5px; background: var(--a); color: #fff; font-weight: 700; cursor: pointer; }
+  .q button, button.ghost { background: #fff; color: var(--a); }
+  button:disabled { opacity: .55; cursor: default; }
+  button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #f5b400; outline-offset: 1px; }
+  .quiz { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 8px; margin-bottom: 4px; }
+  .q { border: 1px solid #d5dae0; border-radius: 6px; padding: 8px 12px; min-width: 0; }
+  .q p { margin-bottom: 6px; }
+  .ans { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  input { font: 700 19px Consolas, "Courier New", monospace; width: 9em; max-width: 100%; padding: 4px 8px; border: 2px solid #9aa4ae; border-radius: 5px; }
+  select { font: 700 17px "Segoe UI", Arial, sans-serif; padding: 5px 6px; border: 2px solid #9aa4ae; border-radius: 6px; background: #fff; color: #111; max-width: 100%; cursor: pointer; }
+  .q.yes { border-color: #1a7f37; background: #f3faf4; }
+  .q.no { border-color: #b42318; background: #fdf3f2; }
+  .mark { font-weight: 700; }
+  .q.yes .mark { color: #1a7f37; } .q.no .mark { color: #b42318; }
+  .game { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: end; margin-bottom: 10px; }
+  .game label { display: flex; flex-direction: column; font-size: 17px; font-weight: 700; }
+  .bugs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+  .bug { border: 2px dashed #9aa4ae; border-radius: 8px; padding: 4px 12px; font-weight: 700; color: #666; }
+  .bug.on { border-style: solid; border-color: #1a7f37; background: #f3faf4; color: #1a7f37; }
+  .gm { font-weight: 700; min-height: 1.4em; }
+  .score { position: sticky; bottom: 0; background: #fff; border-top: 3px solid var(--a); padding: 6px 0; font-weight: 700; font-size: 21px; margin-top: 14px; }
+  @media (max-width: 600px) { .sheet { padding: 10px 14px; margin: 0; } h1 { font-size: 25px; } }
+
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 10px; margin-bottom: 10px; }
+  .layers { display: grid; gap: 6px; max-width: 760px; margin: 6px 0 12px; }
+  .layers div { border: 2px solid #9aa4ae; border-radius: 10px; padding: 8px 14px; text-align: center; font-weight: 700; }
+  .layers small { display: block; font-weight: 400; font-size: 16px; }
+  .layers .os { border-color: var(--a); background: var(--a2); border-width: 3px; }
+  .layers .arr { border: 0; padding: 0; color: #666; font-size: 18px; line-height: 1; }
+  .rep { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 8px; }
+  .rep label { display: block; font-weight: 700; font-size: 17px; }
+  .rep input { width: 100%; font-family: "Segoe UI", Arial, sans-serif; font-size: 18px; }
+  #rsum { border: 3px solid #1a7f37; background: #f3faf4; border-radius: 10px; padding: 10px 14px; font-weight: 700; margin-top: 8px; }
+  kbd { font: 700 16px Consolas, monospace; border: 2px solid #9aa4ae; border-bottom-width: 3px; border-radius: 5px; padding: 0 5px; background: #fff; }
+  .steps { counter-reset: s; list-style: none; padding-left: 0; }
+  .steps > li { counter-increment: s; position: relative; padding-left: 2.2em; margin-bottom: 8px; }
+  .steps > li::before { content: counter(s); position: absolute; left: 0; top: 0; background: var(--a); color: #fff; border-radius: 50%; width: 1.6em; line-height: 1.6em; text-align: center; font-weight: 700; font-size: 16px; }
+  .gseq { font: 700 17px Consolas, monospace; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <h1>Помилка — це підказка <span>· 5-А, 5-Б · 18.12</span></h1>
+
+<style>
+
+  body { font-size: 20px; line-height: 1.5; }
+  .pg { display: inline-block; vertical-align: top; font: 700 16px/1.25 "Segoe UI", Arial, sans-serif; color: #fff; margin: 4px 0 6px; max-width: 100%; }
+  .pg .b { display: table; border-collapse: separate; padding: 5px 10px; border-radius: 6px; margin: 2px 0; white-space: nowrap; }
+  .b.mot { background: #4c97ff; } .b.pen { background: #0fbd8c; } .b.ctrl { background: #e6a21a; } .b.look { background: #9966ff; }
+  .pg .in { display: block; border-left: 14px solid #e6a21a; padding-left: 4px; }
+  .pg .end { display: block; width: 90px; height: 10px; background: #e6a21a; border-radius: 0 0 6px 6px; margin-bottom: 2px; }
+  .pg .v { display: inline-block; background: #fff; color: #111; border-radius: 10px; padding: 0 7px; }
+  .pg select { font: 700 16px Consolas, monospace; padding: 0 3px; border: 2px solid #111; border-radius: 8px; }
+  .q { overflow-x: auto; }
+  .story { background: #fffdf5; border: 2px solid #e8dfc4; border-radius: 10px; padding: 12px 18px; margin-bottom: 10px; max-width: 46em; }
+  .story p:last-child { margin: 0; }
+  .panel { border: 2px solid var(--a); border-radius: 10px; padding: 12px 14px; margin: 10px 0; }
+  .play { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: flex-start; margin: 6px 0 12px; }
+  .play > div { min-width: 0; }
+  .play .side { flex: 1 1 260px; }
+  .pic { width: 260px; max-width: 100%; height: auto; display: block; background: #fff; border: 2px solid #d5dae0; border-radius: 8px; }
+  .small { font-size: 16px; color: #444; }
+  .legend span { display: inline-block; margin-right: 14px; font-size: 16px; }
+  .thumbs { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0 10px; }
+  .thumbs figure { margin: 0; text-align: center; font-weight: 700; font-size: 16px; }
+  .thumbs svg { width: 150px; height: 150px; display: block; background: #fff; border: 2px solid #d5dae0; border-radius: 8px; }
+  .cards { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+  .cards button { background: #fff; color: #111; border-color: #9aa4ae; font-weight: 400; }
+  .slots { list-style: none; padding: 0; }
+  .slots li { border: 2px dashed #9aa4ae; border-radius: 8px; padding: 4px 12px; margin-bottom: 5px; min-height: 2.2em; max-width: 34em; }
+  .slots li.in { border-style: solid; border-color: var(--a); background: var(--a2); font-weight: 700; }
+
+  .cardpic { width: 300px; max-width: 100%; height: auto; display: block; border-radius: 10px; }
+  .hz.got { stroke: #4ade80; }
+  .found { list-style: none; padding: 0; } .found li { font-weight: 700; color: #1a7f37; }
+  .disc { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 10px; }
+  .disc .card span { font-size: 40px; }
+  .mk { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 8px; max-width: 46em; }
+  .mk label { font-weight: 700; display: block; } .mk select, .mk input { width: 100%; font-size: 18px; }
+  #mycard { width: 420px; max-width: 100%; height: auto; display: block; border-radius: 10px; }
+  .chk label { display: block; font-size: 19px; margin: 4px 0; } .chk input { width: 22px; height: 22px; vertical-align: middle; margin-right: 8px; }
+  .sem td:first-child { font-weight: 700; white-space: nowrap; }
+</style>
+<div class="story"><p>Кіт-художник робить <b>проєкт</b>: новорічну листівку для бабусі. Ідея і план уже є. Сьогодні — <b>виконання</b> й <b>перевірка</b>.</p>
+<p>Кіт малює командами. І, звісно, помиляється. Але він знає секрет: <b>помилка — це підказка</b>. Вона показує, що зробити краще.</p></div>
+<p class="big"><b>Як працювати:</b> читай, клацай, пробуй. Не вийшло з першого разу? Це нормально. Спробуй ще раз.</p>
+
+  <section><h2><span class="no">1</span> Що таке помилка</h2>
+<p class="rule"><b>Помилка</b> — це коли вийшло не так, як задумали. Наприклад, хотів квадрат, а лінії не зійшлися.</p>
+<p>Помилки роблять усі: і діти, і дорослі програмісти. Важливо не боятися їх, а <b>знаходити й виправляти</b>. Ось як це робити:</p>
+<svg viewBox="0 0 620 250" style="width:100%;max-width:620px;height:auto;display:block" role="img" aria-label="Коло: зробив, перевірив, знайшов помилку, виправив і знову перевірив" font-family="Segoe UI, Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#334155"/></marker></defs><rect x="20" y="20" width="220" height="60" rx="12" fill="#dbeafe" stroke="#334155" stroke-width="2"/><text x="130" y="57" text-anchor="middle" font-size="19" font-weight="700" fill="#111">1. Зробив</text><rect x="380" y="20" width="220" height="60" rx="12" fill="#dcfce7" stroke="#334155" stroke-width="2"/><text x="490" y="57" text-anchor="middle" font-size="19" font-weight="700" fill="#111">2. Перевірив</text><rect x="380" y="170" width="220" height="60" rx="12" fill="#fef3c7" stroke="#334155" stroke-width="2"/><text x="490" y="207" text-anchor="middle" font-size="19" font-weight="700" fill="#111">3. Знайшов помилку</text><rect x="20" y="170" width="220" height="60" rx="12" fill="#fce7f3" stroke="#334155" stroke-width="2"/><text x="130" y="207" text-anchor="middle" font-size="19" font-weight="700" fill="#111">4. Виправив</text><line x1="242" y1="50" x2="376" y2="50" stroke="#334155" stroke-width="3" marker-end="url(#ar)"/><line x1="490" y1="82" x2="490" y2="166" stroke="#334155" stroke-width="3" marker-end="url(#ar)"/><line x1="378" y1="200" x2="244" y2="200" stroke="#334155" stroke-width="3" marker-end="url(#ar)"/><path d="M200 168 Q300 110 376 70" fill="none" stroke="#334155" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#ar)"/><text x="330" y="150" text-anchor="middle" font-size="16" fill="#334155">і знову перевір</text></svg>
+<div class="wrap"><table><tr><th>Крок</th><th>Що робимо</th></tr>
+<tr><td>1. Зробив</td><td>склав програму і запустив</td></tr>
+<tr><td>2. Перевірив</td><td>порівняв те, що вийшло, з тим, що задумав</td></tr>
+<tr><td>3. Знайшов помилку</td><td>знайшов, у якому саме місці відмінність</td></tr>
+<tr><td>4. Виправив</td><td>змінив <b>одну</b> річ і знову перевірив</td></tr></table></div>
+<p class="rule"><b>Чому одну?</b> Якщо змінити багато всього одразу, не зрозумієш, що саме допомогло. А якщо стане гірше — не знатимеш, що повернути.</p>
+<div class="quiz"><div class="q" data-k="0"></div><div class="q" data-k="1"></div><div class="q" data-k="2"></div><div class="q" data-k="3"></div></div>
+  </section>
+
+  <section><h2><span class="no">2</span> Майстерня кота: знайди і виправ</h2>
+<p>Згадай команди кота. Він ходить з олівцем і лишає лінію.</p>
+<div class="wrap"><table><tr><th>Команда</th><th>Що робить кіт</th></tr>
+<tr><td><span class="pg"><span class="b pen">опустити олівець</span></span></td><td>починає малювати лінію</td></tr>
+<tr><td><span class="pg"><span class="b mot">перемістити на <span class="v">50</span> кроків</span></span></td><td>іде вперед на 50 кроків (−50 — іде назад)</td></tr>
+<tr><td><span class="pg"><span class="b mot">поворот ↻ на <span class="v">90</span> градусів</span></span></td><td>повертає праворуч (↺ — ліворуч)</td></tr>
+<tr><td><span class="pg"><span class="b ctrl">повторити <span class="v">4</span></span><span class="in"></span><span class="end"></span></span></td><td>робить усе, що всередині, 4 рази</td></tr></table></div>
+<p class="rule"><b>Повне коло — 360°.</b> Щоб фігура замкнулася, усі повороти разом мають дати 360°. Трикутник: 3 × 120 = 360. Квадрат: 4 × 90 = 360.</p>
+<p><b>Що робити:</b> у кожній програмі <b>одне число неправильне</b>. Натисни «Запустити» і подивись, що вийшло. Порівняй червону лінію із сірою. Зміни одне число у віконці й запусти знову. Скільки спроб — не важливо. Важливо дійти до кінця.</p>
+<p class="legend"><span>▬ <b style="color:#94a3b8">сіре</b> — як треба</span><span>▬ <b style="color:#dc2626">червоне</b> — що вийшло</span><span>▬ <b style="color:#16a34a">зелене</b> — збіглося!</span></p>
+<div class="panel"><h3>1. Ялинка</h3><p>Кіт хотів намалювати: <b>трикутна ялинка</b>. Сіре — як треба.</p>
+<div class="play"><div><svg id="tv0" class="pic" viewBox="0 0 260 260" role="img" aria-label="Малюнок: Ялинка"></svg></div>
+<div class="side"><span class="pg"><span class="b pen">опустити олівець</span><span class="b ctrl">повторити <select id="t0n0" aria-label="Число 1"><option selected>3</option><option>4</option><option>5</option><option>6</option></select></span><span class="in"><span class="b mot">перемістити на <select id="t0n1" aria-label="Число 2"><option>50</option><option selected>100</option><option>150</option></select> кроків</span><span class="b mot">поворот ↺ на <select id="t0n2" aria-label="Число 3"><option>60</option><option selected>90</option><option>120</option><option>144</option></select> градусів</span></span><span class="end"></span></span>
+<p><button data-run="0">▶ Запустити</button></p><p class="gm" id="tm0" aria-live="polite"></p></div></div></div><div class="panel"><h3>2. Зірка</h3><p>Кіт хотів намалювати: <b>п'ятикутна зірка</b>. Сіре — як треба.</p>
+<div class="play"><div><svg id="tv1" class="pic" viewBox="0 0 260 260" role="img" aria-label="Малюнок: Зірка"></svg></div>
+<div class="side"><span class="pg"><span class="b pen">опустити олівець</span><span class="b ctrl">повторити <select id="t1n0" aria-label="Число 1"><option>3</option><option selected>4</option><option>5</option><option>6</option></select></span><span class="in"><span class="b mot">перемістити на <select id="t1n1" aria-label="Число 2"><option>50</option><option selected>100</option><option>150</option></select> кроків</span><span class="b mot">поворот ↻ на <select id="t1n2" aria-label="Число 3"><option>90</option><option>120</option><option selected>144</option></select> градусів</span></span><span class="end"></span></span>
+<p><button data-run="1">▶ Запустити</button></p><p class="gm" id="tm1" aria-live="polite"></p></div></div></div><div class="panel"><h3>3. Сніжинка</h3><p>Кіт хотів намалювати: <b>сніжинка з 8 променів</b>. Сіре — як треба.</p>
+<div class="play"><div><svg id="tv2" class="pic" viewBox="0 0 260 260" role="img" aria-label="Малюнок: Сніжинка"></svg></div>
+<div class="side"><span class="pg"><span class="b pen">опустити олівець</span><span class="b ctrl">повторити <select id="t2n0" aria-label="Число 1"><option>4</option><option>6</option><option selected>8</option></select></span><span class="in"><span class="b mot">перемістити на <select id="t2n1" aria-label="Число 2"><option>30</option><option selected>60</option><option>90</option></select> кроків</span><span class="b mot">перемістити на <select id="t2n2" aria-label="Число 3"><option selected>-60</option><option>60</option></select> кроків</span><span class="b mot">поворот ↻ на <select id="t2n3" aria-label="Число 4"><option selected>30</option><option>45</option><option>60</option><option>90</option></select> градусів</span></span><span class="end"></span></span>
+<p><button data-run="2">▶ Запустити</button></p><p class="gm" id="tm2" aria-live="polite"></p></div></div></div><div class="panel"><h3>4. Подарунок</h3><p>Кіт хотів намалювати: <b>квадратна коробка з подарунком</b>. Сіре — як треба.</p>
+<div class="play"><div><svg id="tv3" class="pic" viewBox="0 0 260 260" role="img" aria-label="Малюнок: Подарунок"></svg></div>
+<div class="side"><span class="pg"><span class="b pen">опустити олівець</span><span class="b ctrl">повторити <select id="t3n0" aria-label="Число 1"><option>3</option><option selected>4</option><option>5</option></select></span><span class="in"><span class="b mot">перемістити на <select id="t3n1" aria-label="Число 2"><option selected>40</option><option>60</option><option>80</option><option>100</option></select> кроків</span><span class="b mot">поворот ↻ на <select id="t3n2" aria-label="Число 3"><option>60</option><option selected>90</option><option>120</option></select> градусів</span></span><span class="end"></span></span>
+<p><button data-run="3">▶ Запустити</button></p><p class="gm" id="tm3" aria-live="polite"></p></div></div></div>
+<div class="quiz"><div class="q" data-k="4"></div><div class="q" data-k="5"></div><div class="q" data-k="6"></div><div class="q" data-k="7"></div><div class="q" data-k="8"></div></div>
+  </section>
+
+  <section><h2><span class="no">3</span> Перевірка: знайди 4 відмінності</h2>
+<p class="rule"><b>Перевірити</b> — означає порівняти те, що вийшло, з тим, що задумали. Програмісти це називають <b>тестуванням</b>. Людина, яка шукає помилки, — <b>тестувальник</b>.</p>
+<p>Кіт намалював листівку. Ліворуч — ескіз (як задумали). Праворуч — що вийшло. <b>Натисни на правій картинці</b> там, де є відмінність.</p>
+<div class="play"><figure style="margin:0"><figcaption><b>Ескіз</b></figcaption><svg viewBox="0 0 300 210" class="cardpic" role="img" aria-label="Ескіз листівки" font-family="Segoe UI, Arial, sans-serif"><rect width="300" height="210" rx="10" fill="#14213d"/><polygon points="110,55 80,90 140,90" fill="#15803d" stroke="#bbf7d0" stroke-width="2"/><polygon points="110,72 68,118 152,118" fill="#15803d" stroke="#bbf7d0" stroke-width="2"/><polygon points="110,98 55,150 165,150" fill="#15803d" stroke="#bbf7d0" stroke-width="2"/><rect x="100" y="150" width="20" height="16" fill="#6b4423"/><polygon points="110.0,30.0 118.2,55.3 96.7,39.7 123.3,39.7 101.8,55.3" fill="none" stroke="#fde047" stroke-width="3" stroke-linejoin="round"/><line x1="210" y1="50" x2="222.0" y2="50.0" stroke="#e2e8f0" stroke-width="2.5" stroke-linecap="round"/><line x1="210" y1="50" x2="218.5" y2="58.5" stroke="#e2e8f0" stroke-width="2.5" stroke-linecap="round"/><line x1="210" y1="50" x2="210.0" y2="62.0" stroke="#e2e8f0" stroke-width="2.5" stroke-linecap="round"/><line x1="210" y1="50" x2="201.5" y2="58.5" stroke="#e2e8f0" stroke-width="2.5" stroke-linecap="round"/><line x1="210" y1="50" x2="198.0" y2="50.0" stroke="#e2e8f0" stroke-width="2.5" stroke-linecap="round"/><line x1="210" y1="50" x2="201.5" y2="41.5" stroke="#e2e8f0" stroke-width="2.5" stroke-linecap="round"/><line x1="210" y1="50" x2="210.0" y2="38.0" stroke="#e2e8f0" stroke-width="2.5" stroke-linecap="round"/><line x1="210" y1="50" x2="218.5" y2="41.5" stroke="#e2e8f0" stroke-width="2.5" stroke-linecap="round"/><line x1="250" y1="95" x2="262.0" y2="95.0" stroke="#e2e8f0" stroke-width="2.5" stroke-linecap="round"/><line x1="250" y1="95" x2="258.5" y2="103.5" stroke="#e2e8f0" stroke-width="2.5" stroke-linecap="round"/><line x1="250" y1="95" x2="250.0" y2="107.0" stroke="#e2e8f0" stroke-width="2.5" stroke-linecap="round"/><line x1="250" y1="95" x2="241.5" y2="103.5" stroke="#e2e8f0" stroke-width="2.5" stroke-linecap="round"/><line x1="250" y1="95" x2="238.0" y2="95.0" stroke="#e2e8f0" stroke-width="2.5" stroke-linecap="round"/><line x1="250" y1="95" x2="241.5" y2="86.5" stroke="#e2e8f0" stroke-width="2.5" stroke-linecap="round"/><line x1="250" y1="95" x2="250.0" y2="83.0" stroke="#e2e8f0" stroke-width="2.5" stroke-linecap="round"/><line x1="250" y1="95" x2="258.5" y2="86.5" stroke="#e2e8f0" stroke-width="2.5" stroke-linecap="round"/><line x1="205" y1="135" x2="217.0" y2="135.0" stroke="#e2e8f0" stroke-width="2.5" stroke-linecap="round"/><line x1="205" y1="135" x2="213.5" y2="143.5" stroke="#e2e8f0" stroke-width="2.5" stroke-linecap="round"/><line x1="205" y1="135" x2="205.0" y2="147.0" stroke="#e2e8f0" stroke-width="2.5" stroke-linecap="round"/><line x1="205" y1="135" x2="196.5" y2="143.5" stroke="#e2e8f0" stroke-width="2.5" stroke-linecap="round"/><line x1="205" y1="135" x2="193.0" y2="135.0" stroke="#e2e8f0" stroke-width="2.5" stroke-linecap="round"/><line x1="205" y1="135" x2="196.5" y2="126.5" stroke="#e2e8f0" stroke-width="2.5" stroke-linecap="round"/><line x1="205" y1="135" x2="205.0" y2="123.0" stroke="#e2e8f0" stroke-width="2.5" stroke-linecap="round"/><line x1="205" y1="135" x2="213.5" y2="126.5" stroke="#e2e8f0" stroke-width="2.5" stroke-linecap="round"/><text x="150" y="196" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">З Новим роком!</text></svg></figure><figure style="margin:0"><figcaption><b>Що вийшло</b></figcaption><svg id="diff" viewBox="0 0 300 210" class="cardpic" role="img" aria-label="Листівка, яку намалював кіт" font-family="Segoe UI, Arial, sans-serif" style="cursor:pointer"><rect width="300" height="210" rx="10" fill="#14213d"/><polygon points="110,80 70,118 150,118" fill="#15803d" stroke="#bbf7d0" stroke-width="2"/><polygon points="110,100 55,150 165,150" fill="#15803d" stroke="#bbf7d0" stroke-width="2"/><rect x="100" y="150" width="20" height="16" fill="#6b4423"/><polyline points="110.0,46.0 118.2,71.3 96.7,55.7 123.3,55.7 101.8,71.3" fill="none" stroke="#fde047" stroke-width="3" stroke-linejoin="round"/><line x1="210" y1="50" x2="222.0" y2="50.0" stroke="#e2e8f0" stroke-width="2.5" stroke-linecap="round"/><line x1="210" y1="50" x2="218.5" y2="58.5" stroke="#e2e8f0" stroke-width="2.5" stroke-linecap="round"/><line x1="210" y1="50" x2="210.0" y2="62.0" stroke="#e2e8f0" stroke-width="2.5" stroke-linecap="round"/><line x1="210" y1="50" x2="201.5" y2="58.5" stroke="#e2e8f0" stroke-width="2.5" stroke-linecap="round"/><line x1="210" y1="50" x2="198.0" y2="50.0" stroke="#e2e8f0" stroke-width="2.5" stroke-linecap="round"/><line x1="210" y1="50" x2="201.5" y2="41.5" stroke="#e2e8f0" stroke-width="2.5" stroke-linecap="round"/><line x1="210" y1="50" x2="210.0" y2="38.0" stroke="#e2e8f0" stroke-width="2.5" stroke-linecap="round"/><line x1="210" y1="50" x2="218.5" y2="41.5" stroke="#e2e8f0" stroke-width="2.5" stroke-linecap="round"/><line x1="205" y1="135" x2="217.0" y2="135.0" stroke="#e2e8f0" stroke-width="2.5" stroke-linecap="round"/><line x1="205" y1="135" x2="213.5" y2="143.5" stroke="#e2e8f0" stroke-width="2.5" stroke-linecap="round"/><line x1="205" y1="135" x2="205.0" y2="147.0" stroke="#e2e8f0" stroke-width="2.5" stroke-linecap="round"/><line x1="205" y1="135" x2="196.5" y2="143.5" stroke="#e2e8f0" stroke-width="2.5" stroke-linecap="round"/><line x1="205" y1="135" x2="193.0" y2="135.0" stroke="#e2e8f0" stroke-width="2.5" stroke-linecap="round"/><line x1="205" y1="135" x2="196.5" y2="126.5" stroke="#e2e8f0" stroke-width="2.5" stroke-linecap="round"/><line x1="205" y1="135" x2="205.0" y2="123.0" stroke="#e2e8f0" stroke-width="2.5" stroke-linecap="round"/><line x1="205" y1="135" x2="213.5" y2="126.5" stroke="#e2e8f0" stroke-width="2.5" stroke-linecap="round"/><text x="150" y="196" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">З Новим рокм!</text><rect class="hz" data-i="0" x="88" y="38" width="44" height="38" rx="8" fill="transparent" stroke="none" stroke-width="3"/><rect class="hz" data-i="1" x="48" y="78" width="124" height="90" rx="8" fill="transparent" stroke="none" stroke-width="3"/><rect class="hz" data-i="2" x="226" y="72" width="48" height="46" rx="8" fill="transparent" stroke="none" stroke-width="3"/><rect class="hz" data-i="3" x="40" y="174" width="220" height="30" rx="8" fill="transparent" stroke="none" stroke-width="3"/></svg></figure></div>
+<p class="gm" id="dm" aria-live="polite">Знайдено 0 з 4.</p><ul class="found" id="dl"></ul>
+<p><b>Порада тестувальника.</b> Перевіряй по частинах: спершу ялинку, потім зірку, сніжинки, напис. А ще дай листівку другові. Він бачить її вперше, тому помітить те, до чого ти вже звик.</p>
+<div class="quiz"><div class="q" data-k="9"></div><div class="q" data-k="10"></div><div class="q" data-k="11"></div><div class="q" data-k="12"></div></div>
+  </section>
+
+  <section><h2><span class="no">4</span> Помилка — шанс зробити краще</h2>
+<p>Після перевірки бувають два види змін:</p>
+<div class="two"><div class="card"><h3>🔧 Виправлення помилки</h3><p>Робимо так, як <b>задумали</b>. Зірка не замкнулася — домальовуємо лінію.</p></div>
+<div class="card"><h3>✨ Покращення</h3><p>Помилки немає, але можна зробити <b>ще краще</b>, ніж задумали. Наприклад, додати сніг, щоб листівка стала святковішою.</p></div></div>
+<p>Буває, що помилка навіть підказує нову ідею. Ось дві справжні історії:</p>
+<div class="disc"><div class="card"><span>📒</span><h3>Папірці, що клеяться</h3><p>Учений хотів зробити дуже міцний клей. А вийшов слабкий: він тримав, але легко відклеювався. Здавалося б — невдача. Через кілька років його колега намазав цим клеєм закладки для книжки. Так з'явилися кольорові папірці-наліпки, які можна переклеювати.</p></div>
+<div class="card"><span>🧫</span><h3>Забута чашка</h3><p>Учений Александер Флемінг поїхав відпочивати й лишив на столі чашки з мікробами. Повернувся — а в одній чашці виросла пліснява. І навколо неї мікроби зникли! Так знайшли перші ліки проти мікробів — пеніцилін.</p></div></div>
+<p>Це помилка чи покращення?</p>
+<div class="quiz"><div class="q" data-k="13"></div><div class="q" data-k="14"></div><div class="q" data-k="15"></div><div class="q" data-k="16"></div><div class="q" data-k="17"></div></div>
+  </section>
+
+  <section><h2><span class="no">5</span> Твоя листівка</h2>
+<p>Тепер ти — художник. Вибери, що буде на листівці. Кіт одразу намалює. Поруч — його програма для однієї фігури.</p>
+<div class="mk"><label>Фон <select id="cbg"><option>нічне небо</option><option>зимовий ранок</option><option>червоний</option></select></label><label>Фігура <select id="cfg"><option selected>зірка</option><option>сніжинка</option><option>ялинка</option></select></label>
+<label>Скільки фігур <select id="cnum"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></label><label>Колір фігур <select id="ccol"><option>жовтий</option><option>білий</option><option>зелений</option><option>блакитний</option></select></label>
+<label>Напис <input id="ctxt" maxlength="22" value="З Новим роком!" autocomplete="off"></label></div>
+<div class="play"><div><svg id="mycard" viewBox="0 0 420 260" role="img" aria-label="Твоя листівка"></svg></div><div class="side"><p><b>Програма кота для однієї фігури:</b></p><div class="fb" data-f="зірка" hidden><span class="pg"><span class="b pen">опустити олівець</span><span class="b ctrl">повторити <span class="v">5</span></span><span class="in"><span class="b mot">перемістити на <span class="v">40</span> кроків</span><span class="b mot">поворот ↻ на <span class="v">144</span> градусів</span></span><span class="end"></span></span></div><div class="fb" data-f="сніжинка" hidden><span class="pg"><span class="b pen">опустити олівець</span><span class="b ctrl">повторити <span class="v">8</span></span><span class="in"><span class="b mot">перемістити на <span class="v">18</span> кроків</span><span class="b mot">перемістити на <span class="v">-18</span> кроків</span><span class="b mot">поворот ↻ на <span class="v">45</span> градусів</span></span><span class="end"></span></span></div><div class="fb" data-f="ялинка" hidden><span class="pg"><span class="b pen">опустити олівець</span><span class="b ctrl">повторити <span class="v">3</span></span><span class="in"><span class="b mot">перемістити на <span class="v">40</span> кроків</span><span class="b mot">поворот ↺ на <span class="v">120</span> градусів</span></span><span class="end"></span></span></div></div></div>
+<h3>Перевір свою листівку</h3>
+<div class="chk"><label><input type="checkbox" class="ck"> Фігури видно добре: колір не зливається з фоном.</label>
+<label><input type="checkbox" class="ck"> Фігури не налазять на напис.</label>
+<label><input type="checkbox" class="ck"> У написі немає помилок.</label>
+<label><input type="checkbox" class="ck"> Сусід по парті подивився на листівку й не знайшов помилок.</label></div>
+<p class="gm" id="cm" aria-live="polite"></p>
+<div class="quiz"><div class="q" data-k="18"></div></div>
+  </section>
+
+  <section><h2><span class="no">6</span> Згадаймо семестр</h2>
+<p>Ось що ми вивчили цього півріччя:</p>
+<div class="wrap"><table class="sem"><tr><th>Слово</th><th>Що означає</th></tr>
+<tr><td>Алгоритм</td><td>послідовність кроків, яка веде до результату</td></tr>
+<tr><td>Виконавець</td><td>той, хто виконує команди: кіт, робот, людина</td></tr>
+<tr><td>Повторення</td><td>«повторити N» — зробити те саме N разів</td></tr>
+<tr><td>Розгалуження</td><td>«якщо … то … інакше» — вибір дії за умовою</td></tr>
+<tr><td>Модель</td><td>спрощена копія справжнього предмета: глобус, карта, іграшковий літак</td></tr>
+<tr><td>Проєкт</td><td>справа з метою й строком: ідея і мета → план → виконання → перевірка → презентація</td></tr></table></div>
+<div class="quiz"><div class="q" data-k="19"></div><div class="q" data-k="20"></div><div class="q" data-k="21"></div><div class="q" data-k="22"></div><div class="q" data-k="23"></div><div class="q" data-k="24"></div></div>
+  </section>
+
+  <section><h2>Домашнє завдання</h2>
+<p>Повторити вивчене за семестр.</p>
+  </section>
+
+  <div class="score" id="score" aria-live="polite">Правильно: 0 з 25</div>
+</div>
+<script>
+const QUIZ = [{"q": "Кіт хотів квадрат, а лінії не зійшлися. Як це назвати?", "ok": ["JUQwJUJGJUQwJUJFJUQwJUJDJUQwJUI4JUQwJUJCJUQwJUJBJUQwJUIw"], "show": "JUQwJUJGJUQwJUJFJUQwJUJDJUQwJUI4JUQwJUJCJUQwJUJBJUQwJUIw", "o": ["помилка", "покращення", "презентація"], "code": ""}, {"q": "Малюнок вийшов не такий, як задумали. Що зробити спершу?", "ok": ["JUQwJUJGJUQwJUJFJUQxJTgwJUQxJTk2JUQwJUIyJUQwJUJEJUQxJThGJUQxJTgyJUQwJUI4JUQxJTk2JUQwJUI3JUQwJUI3JUQwJUIwJUQwJUI0JUQxJTgzJUQwJUJDJUQwJUIwJUQwJUJEJUQwJUI4JUQwJUJDJUQxJTk2JUQwJUI3JUQwJUJEJUQwJUIwJUQwJUI5JUQxJTgyJUQwJUI4LiVEMCVCNCVEMCVCNSVEMCVCMiVEMSU5NiVEMCVCNCVEMCVCQyVEMSU5NiVEMCVCRCVEMCVCRCVEMSU5NiVEMSU4MSVEMSU4MiVEMSU4Qw=="], "show": "JUQwJUJGJUQwJUJFJUQxJTgwJUQxJTk2JUQwJUIyJUQwJUJEJUQxJThGJUQxJTgyJUQwJUI4JTIwJUQxJTk2JUQwJUI3JTIwJUQwJUI3JUQwJUIwJUQwJUI0JUQxJTgzJUQwJUJDJUQwJUIwJUQwJUJEJUQwJUI4JUQwJUJDJTIwJUQxJTk2JTIwJUQwJUI3JUQwJUJEJUQwJUIwJUQwJUI5JUQxJTgyJUQwJUI4JTJDJTIwJUQwJUI0JUQwJUI1JTIwJUQwJUIyJUQxJTk2JUQwJUI0JUQwJUJDJUQxJTk2JUQwJUJEJUQwJUJEJUQxJTk2JUQxJTgxJUQxJTgyJUQxJThD", "o": ["почати все з нуля", "порівняти із задуманим і знайти, де відмінність", "змінити всі числа навмання"], "code": ""}, {"q": "Кіт виправив одне число. Що йому зробити одразу після цього?", "ok": ["JUQwJUI3JUQwJUIwJUQwJUJGJUQxJTgzJUQxJTgxJUQxJTgyJUQwJUI4JUQxJTgyJUQwJUI4JUQxJTg5JUQwJUI1JUQxJTgwJUQwJUIwJUQwJUI3JUQxJTk2JUQwJUJGJUQwJUI1JUQxJTgwJUQwJUI1JUQwJUIyJUQxJTk2JUQxJTgwJUQwJUI4JUQxJTgyJUQwJUI4"], "show": "JUQwJUI3JUQwJUIwJUQwJUJGJUQxJTgzJUQxJTgxJUQxJTgyJUQwJUI4JUQxJTgyJUQwJUI4JTIwJUQxJTg5JUQwJUI1JTIwJUQxJTgwJUQwJUIwJUQwJUI3JTIwJUQxJTk2JTIwJUQwJUJGJUQwJUI1JUQxJTgwJUQwJUI1JUQwJUIyJUQxJTk2JUQxJTgwJUQwJUI4JUQxJTgyJUQwJUI4", "o": ["запустити ще раз і перевірити", "виправити ще кілька чисел", "показати листівку бабусі"], "code": ""}, {"q": "Чому краще змінювати лише одну річ за раз?", "ok": ["JUQwJUIyJUQwJUI4JUQwJUI0JUQwJUJEJUQwJUJFLiVEMSU4RiVEMCVCQSVEMCVCMCVEMCVCNyVEMCVCQyVEMSU5NiVEMCVCRCVEMCVCMCVEMCVCNCVEMCVCRSVEMCVCRiVEMCVCRSVEMCVCQyVEMCVCRSVEMCVCMyVEMCVCQiVEMCVCMA=="], "show": "JUQwJUIyJUQwJUI4JUQwJUI0JUQwJUJEJUQwJUJFJTJDJTIwJUQxJThGJUQwJUJBJUQwJUIwJTIwJUQwJUI3JUQwJUJDJUQxJTk2JUQwJUJEJUQwJUIwJTIwJUQwJUI0JUQwJUJFJUQwJUJGJUQwJUJFJUQwJUJDJUQwJUJFJUQwJUIzJUQwJUJCJUQwJUIw", "o": ["видно, яка зміна допомогла", "так програма коротша", "бо дві речі змінювати заборонено"], "code": ""}, {"q": "Кіт малює трикутну ялинку. Яке число треба замість «?» Введи число.<br><span class=\"pg\"><span class=\"b ctrl\">повторити <span class=\"v\">3</span></span><span class=\"in\"><span class=\"b mot\">перемістити на <span class=\"v\">100</span> кроків</span><span class=\"b mot\">поворот ↺ на <span class=\"v\">?</span> градусів</span></span><span class=\"end\"></span></span>", "ok": ["MTIw"], "show": "MTIw", "o": null, "code": ""}, {"q": "Кіт малює п'ятикутну зірку. Скільки разів треба повторити? Введи число.<br><span class=\"pg\"><span class=\"b ctrl\">повторити <span class=\"v\">?</span></span><span class=\"in\"><span class=\"b mot\">перемістити на <span class=\"v\">100</span> кроків</span><span class=\"b mot\">поворот ↻ на <span class=\"v\">144</span> градусів</span></span><span class=\"end\"></span></span>", "ok": ["NQ=="], "show": "NQ==", "o": null, "code": ""}, {"q": "Сніжинка має 8 променів. На скільки градусів кіт повертає після кожного? Введи число.", "ok": ["NDU="], "show": "NDU=", "o": null, "code": ""}, {"q": "Кіт хотів великий квадрат, а вийшов маленький. У якому блоці помилка?", "ok": ["JUQwJUJGJUQwJUI1JUQxJTgwJUQwJUI1JUQwJUJDJUQxJTk2JUQxJTgxJUQxJTgyJUQwJUI4JUQxJTgyJUQwJUI4JUQwJUJEJUQwJUIwJUUyJTgwJUE2JUQwJUJBJUQxJTgwJUQwJUJFJUQwJUJBJUQxJTk2JUQwJUIy"], "show": "JUQwJUJGJUQwJUI1JUQxJTgwJUQwJUI1JUQwJUJDJUQxJTk2JUQxJTgxJUQxJTgyJUQwJUI4JUQxJTgyJUQwJUI4JTIwJUQwJUJEJUQwJUIwJTIwJUUyJTgwJUE2JTIwJUQwJUJBJUQxJTgwJUQwJUJFJUQwJUJBJUQxJTk2JUQwJUIy", "o": ["повторити", "перемістити на … кроків", "поворот на … градусів"], "code": ""}, {"q": "Кіт виконав цю програму, але аркуш лишився порожній. Якої команди бракує?<br><span class=\"pg\"><span class=\"b ctrl\">повторити <span class=\"v\">4</span></span><span class=\"in\"><span class=\"b mot\">перемістити на <span class=\"v\">80</span> кроків</span><span class=\"b mot\">поворот ↻ на <span class=\"v\">90</span> градусів</span></span><span class=\"end\"></span></span>", "ok": ["JUQwJUJFJUQwJUJGJUQxJTgzJUQxJTgxJUQxJTgyJUQwJUI4JUQxJTgyJUQwJUI4JUQwJUJFJUQwJUJCJUQxJTk2JUQwJUIyJUQwJUI1JUQxJTg2JUQxJThD"], "show": "JUQwJUJFJUQwJUJGJUQxJTgzJUQxJTgxJUQxJTgyJUQwJUI4JUQxJTgyJUQwJUI4JTIwJUQwJUJFJUQwJUJCJUQxJTk2JUQwJUIyJUQwJUI1JUQxJTg2JUQxJThD", "o": ["опустити олівець", "підняти олівець", "повторити"], "code": ""}, {"q": "Скільки ярусів у ялинки на ескізі? Введи число.", "ok": ["Mw=="], "show": "Mw==", "o": null, "code": ""}, {"q": "Скільки сніжинок кіт має домалювати? Введи число.", "ok": ["MQ=="], "show": "MQ==", "o": null, "code": ""}, {"q": "Яке слово в написі з помилкою?", "ok": ["JUQxJTgwJUQwJUJFJUQwJUJBJUQwJUJD"], "show": "JUQxJTgwJUQwJUJFJUQwJUJBJUQwJUJD", "o": ["З", "Новим", "рокм"], "code": ""}, {"q": "Чому корисно дати листівку другові на перевірку?", "ok": ["JUQwJUIyJUQxJTk2JUQwJUJEJUQwJUJGJUQwJUJFJUQwJUJDJUQxJTk2JUQxJTgyJUQwJUI4JUQxJTgyJUQxJThDJUQxJTgyJUQwJUI1LiVEMSU4OSVEMCVCRSVEMSU4MiVEMCVCOCVEMCVCRiVEMSU4MCVEMCVCRSVEMCVCRiVEMSU4MyVEMSU4MSVEMSU4MiVEMCVCOCVEMCVCMg=="], "show": "JUQwJUIyJUQxJTk2JUQwJUJEJTIwJUQwJUJGJUQwJUJFJUQwJUJDJUQxJTk2JUQxJTgyJUQwJUI4JUQxJTgyJUQxJThDJTIwJUQxJTgyJUQwJUI1JTJDJTIwJUQxJTg5JUQwJUJFJTIwJUQxJTgyJUQwJUI4JTIwJUQwJUJGJUQxJTgwJUQwJUJFJUQwJUJGJUQxJTgzJUQxJTgxJUQxJTgyJUQwJUI4JUQwJUIy", "o": ["він помітить те, що ти пропустив", "друг завжди малює краще", "щоб самому не перевіряти"], "code": ""}, {"q": "Зірка на ялинці не замкнулася. Домалювати лінію — це…", "ok": ["JUQwJUIyJUQwJUI4JUQwJUJGJUQxJTgwJUQwJUIwJUQwJUIyJUQwJUJCJUQwJUI1JUQwJUJEJUQwJUJEJUQxJThGJUQwJUJGJUQwJUJFJUQwJUJDJUQwJUI4JUQwJUJCJUQwJUJBJUQwJUI4"], "show": "JUQwJUIyJUQwJUI4JUQwJUJGJUQxJTgwJUQwJUIwJUQwJUIyJUQwJUJCJUQwJUI1JUQwJUJEJUQwJUJEJUQxJThGJTIwJUQwJUJGJUQwJUJFJUQwJUJDJUQwJUI4JUQwJUJCJUQwJUJBJUQwJUI4", "o": ["виправлення помилки", "покращення"], "code": ""}, {"q": "Листівка вже така, як на ескізі. Кіт додає сніг, щоб було гарніше. Це…", "ok": ["JUQwJUJGJUQwJUJFJUQwJUJBJUQxJTgwJUQwJUIwJUQxJTg5JUQwJUI1JUQwJUJEJUQwJUJEJUQxJThG"], "show": "JUQwJUJGJUQwJUJFJUQwJUJBJUQxJTgwJUQwJUIwJUQxJTg5JUQwJUI1JUQwJUJEJUQwJUJEJUQxJThG", "o": ["виправлення помилки", "покращення"], "code": ""}, {"q": "У написі «З Новим рокм!» додати букву «о» — це…", "ok": ["JUQwJUIyJUQwJUI4JUQwJUJGJUQxJTgwJUQwJUIwJUQwJUIyJUQwJUJCJUQwJUI1JUQwJUJEJUQwJUJEJUQxJThGJUQwJUJGJUQwJUJFJUQwJUJDJUQwJUI4JUQwJUJCJUQwJUJBJUQwJUI4"], "show": "JUQwJUIyJUQwJUI4JUQwJUJGJUQxJTgwJUQwJUIwJUQwJUIyJUQwJUJCJUQwJUI1JUQwJUJEJUQwJUJEJUQxJThGJTIwJUQwJUJGJUQwJUJFJUQwJUJDJUQwJUI4JUQwJUJCJUQwJUJBJUQwJUI4", "o": ["виправлення помилки", "покращення"], "code": ""}, {"q": "Учений хотів міцний клей, а вийшов слабкий. Що з нього потім зробили?", "ok": ["JUQwJUJGJUQwJUIwJUQwJUJGJUQxJTk2JUQxJTgwJUQxJTg2JUQxJTk2LSVEMCVCRCVEMCVCMCVEMCVCQiVEMSU5NiVEMCVCRiVEMCVCQSVEMCVCOC4lRDElOEYlRDAlQkElRDElOTYlRDAlQkMlRDAlQkUlRDAlQjYlRDAlQkQlRDAlQjAlRDAlQkYlRDAlQjUlRDElODAlRDAlQjUlRDAlQkElRDAlQkIlRDAlQjUlRDElOEUlRDAlQjIlRDAlQjAlRDElODIlRDAlQjg="], "show": "JUQwJUJGJUQwJUIwJUQwJUJGJUQxJTk2JUQxJTgwJUQxJTg2JUQxJTk2LSVEMCVCRCVEMCVCMCVEMCVCQiVEMSU5NiVEMCVCRiVEMCVCQSVEMCVCOCUyQyUyMCVEMSU4RiVEMCVCQSVEMSU5NiUyMCVEMCVCQyVEMCVCRSVEMCVCNiVEMCVCRCVEMCVCMCUyMCVEMCVCRiVEMCVCNSVEMSU4MCVEMCVCNSVEMCVCQSVEMCVCQiVEMCVCNSVEMSU4RSVEMCVCMiVEMCVCMCVEMSU4MiVEMCVCOA==", "o": ["клей для меблів", "папірці-наліпки, які можна переклеювати", "нічого, його викинули"], "code": ""}, {"q": "Що Флемінг побачив у забутій чашці?", "ok": ["JUQwJUJEJUQwJUIwJUQwJUIyJUQwJUJBJUQwJUJFJUQwJUJCJUQwJUJFJUQwJUJGJUQwJUJCJUQxJTk2JUQxJTgxJUQwJUJEJUQxJThGJUQwJUIyJUQwJUI4JUQwJUJDJUQxJTk2JUQwJUJBJUQxJTgwJUQwJUJFJUQwJUIxJUQwJUI4JUQwJUI3JUQwJUJEJUQwJUI4JUQwJUJBJUQwJUJCJUQwJUI4"], "show": "JUQwJUJEJUQwJUIwJUQwJUIyJUQwJUJBJUQwJUJFJUQwJUJCJUQwJUJFJTIwJUQwJUJGJUQwJUJCJUQxJTk2JUQxJTgxJUQwJUJEJUQxJThGJUQwJUIyJUQwJUI4JTIwJUQwJUJDJUQxJTk2JUQwJUJBJUQxJTgwJUQwJUJFJUQwJUIxJUQwJUI4JTIwJUQwJUI3JUQwJUJEJUQwJUI4JUQwJUJBJUQwJUJCJUQwJUI4", "o": ["навколо плісняви мікроби зникли", "мікроби стали більшими", "чашка тріснула від холоду"], "code": ""}, {"q": "Ти показуєш листівку класу й розповідаєш, як її робив. Який це етап проєкту?", "ok": ["JUQwJUJGJUQxJTgwJUQwJUI1JUQwJUI3JUQwJUI1JUQwJUJEJUQxJTgyJUQwJUIwJUQxJTg2JUQxJTk2JUQxJThG"], "show": "JUQwJUJGJUQxJTgwJUQwJUI1JUQwJUI3JUQwJUI1JUQwJUJEJUQxJTgyJUQwJUIwJUQxJTg2JUQxJTk2JUQxJThG", "o": ["ідея і мета", "план", "виконання", "перевірка", "презентація"], "code": ""}, {"q": "Алгоритм — це…", "ok": ["JUQwJUJGJUQwJUJFJUQxJTgxJUQwJUJCJUQxJTk2JUQwJUI0JUQwJUJFJUQwJUIyJUQwJUJEJUQxJTk2JUQxJTgxJUQxJTgyJUQxJThDJUQwJUJBJUQxJTgwJUQwJUJFJUQwJUJBJUQxJTk2JUQwJUIyLiVEMSU4RiVEMCVCQSVEMCVCMCVEMCVCMiVEMCVCNSVEMCVCNCVEMCVCNSVEMCVCNCVEMCVCRSVEMSU4MCVEMCVCNSVEMCVCNyVEMSU4MyVEMCVCQiVEMSU4QyVEMSU4MiVEMCVCMCVEMSU4MiVEMSU4Mw=="], "show": "JUQwJUJGJUQwJUJFJUQxJTgxJUQwJUJCJUQxJTk2JUQwJUI0JUQwJUJFJUQwJUIyJUQwJUJEJUQxJTk2JUQxJTgxJUQxJTgyJUQxJThDJTIwJUQwJUJBJUQxJTgwJUQwJUJFJUQwJUJBJUQxJTk2JUQwJUIyJTJDJTIwJUQxJThGJUQwJUJBJUQwJUIwJTIwJUQwJUIyJUQwJUI1JUQwJUI0JUQwJUI1JTIwJUQwJUI0JUQwJUJFJTIwJUQxJTgwJUQwJUI1JUQwJUI3JUQxJTgzJUQwJUJCJUQxJThDJUQxJTgyJUQwJUIwJUQxJTgyJUQxJTgz", "o": ["будь-яка картинка", "послідовність кроків, яка веде до результату", "комп'ютерна гра"], "code": ""}, {"q": "Хто в нашій листівці виконавець?", "ok": ["JUQwJUJBJUQxJTk2JUQxJTgy"], "show": "JUQwJUJBJUQxJTk2JUQxJTgy", "o": ["кіт", "бабуся", "листівка"], "code": ""}, {"q": "Скільки разів кіт нявкне? Введи число.<br><span class=\"pg\"><span class=\"b ctrl\">повторити <span class=\"v\">3</span></span><span class=\"in\"><span class=\"b ctrl\">повторити <span class=\"v\">2</span></span><span class=\"in\"><span class=\"b look\">нявкнути</span></span><span class=\"end\"></span></span><span class=\"end\"></span></span>", "ok": ["Ng=="], "show": "Ng==", "o": null, "code": ""}, {"q": "Правило кота: якщо йде сніг, то взяти санки, інакше — взяти м'яч. Сніг не йде. Що візьме кіт?", "ok": ["JUQwJUJDJUQxJThGJUQxJTg3"], "show": "JUQwJUJDJyVEMSU4RiVEMSU4Nw==", "o": ["санки", "м'яч", "і санки, і м'яч"], "code": ""}, {"q": "Глобус — це модель…", "ok": ["JUQwJUI3JUQwJUI1JUQwJUJDJUQwJUJCJUQxJTk2"], "show": "JUQwJTk3JUQwJUI1JUQwJUJDJUQwJUJCJUQxJTk2", "o": ["Місяця", "Землі", "м'яча"], "code": ""}, {"q": "Який етап проєкту йде одразу після виконання?", "ok": ["JUQwJUJGJUQwJUI1JUQxJTgwJUQwJUI1JUQwJUIyJUQxJTk2JUQxJTgwJUQwJUJBJUQwJUIw"], "show": "JUQwJUJGJUQwJUI1JUQxJTgwJUQwJUI1JUQwJUIyJUQxJTk2JUQxJTgwJUQwJUJBJUQwJUIw", "o": ["ідея і мета", "план", "виконання", "перевірка", "презентація"], "code": ""}];
+const $ = id => document.getElementById(id);
+const KW = /^(for|in|if|elif|else|while|and|or|import|print|input|int)$/;
+function drawCode(cv) {
+  const lines = JSON.parse(cv.dataset.code).split("\n");
+  const fs = 18, lh = 27, pad = 12, dpr = window.devicePixelRatio || 1;
+  const ctx = cv.getContext("2d");
+  const font = `${fs}px Menlo, Consolas, "DejaVu Sans Mono", monospace`;
+  ctx.font = font;
+  const cw = ctx.measureText("M").width;
+  const W = Math.ceil(pad * 2 + cw * (Math.max(...lines.map(l => l.length)) + 4));
+  const H = pad * 2 + lh * lines.length - 6;
+  cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + "px";
+  ctx.scale(dpr, dpr); ctx.font = font; ctx.textBaseline = "top";
+  lines.forEach((ln, i) => {
+    const y = pad + i * lh;
+    ctx.fillStyle = "#9ca3af"; ctx.fillText(String(i + 1).padStart(2), pad, y);
+    let x = pad + cw * 4;
+    for (const t of ln.match(/"[^"]*"|\w+|\s+|./g) || []) {
+      ctx.fillStyle = t[0] === '"' ? "#15803d" : KW.test(t) ? "#7e22ce" : /^\d+$/.test(t) ? "#c2410c" : "#111";
+      ctx.fillText(t, x, y); x += cw * t.length;
+    }
+  });
+}
+document.querySelectorAll("canvas.code").forEach(drawCode);
+const norm = v => v.toLowerCase().replace(/[\s"'«»]/g, "").replace(/,/g, ".").replace(/−/g, "-");
+const enc = v => btoa(encodeURIComponent(v));
+const dec = v => decodeURIComponent(atob(v));
+const esc = v => v.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+let right = 0;
+document.querySelectorAll(".q[data-k]").forEach(el => {
+  const k = +el.dataset.k, t = QUIZ[k];
+  const field = t.o ? `<select id="a${k}" aria-label="Відповідь ${k + 1}"><option value="">вибери</option>${t.o.map(o => `<option>${esc(o)}</option>`).join("")}</select>`
+    : `<input id="a${k}" autocomplete="off" spellcheck="false" aria-label="Відповідь ${k + 1}">`;
+  el.id = "q" + k;
+  el.innerHTML = `<p><b>${k + 1}.</b> ${t.q}</p>${t.code ? `<pre>${esc(t.code)}</pre>` : ""}<div class="ans">${field}<button data-q="${k}">Перевірити</button><span class="mark" id="m${k}"></span></div>`;
+});
+function check(k) {
+  const box = $("q" + k), f = $("a" + k), t = QUIZ[k];
+  if (box.classList.contains("yes") || box.classList.contains("no")) return;
+  if (!f.value.trim()) { f.focus(); return; }
+  const good = t.ok.includes(enc(norm(f.value)));
+  box.classList.add(good ? "yes" : "no");
+  f.disabled = true;
+  box.querySelector("button").disabled = true;
+  $("m" + k).textContent = good ? "✓ Правильно" : `✗ Правильно: ${dec(t.show)}`;
+  if (good) right++;
+  $("score").textContent = `Правильно: ${right} з ${QUIZ.length}`;
+}
+document.addEventListener("click", e => { const b = e.target.closest("button[data-q]"); if (b) check(+b.dataset.q); });
+document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id && /^a\d+$/.test(e.target.id)) check(+e.target.id.slice(1)); });
+
+{
+  const TASKS = [{"prog": [["pen"], ["rep", 3, [["mv", 100], ["lt", 120]]]], "ok": [3, 100, 120], "hint": "Подивись на блок «поворот». Трикутник має 3 однакові повороти, разом 360°."}, {"prog": [["pen"], ["rep", 5, [["mv", 100], ["rt", 144]]]], "ok": [5, 100, 144], "hint": "Подивись на блок «повторити». У зірки 5 променів."}, {"prog": [["pen"], ["rep", 8, [["mv", 60], ["mv", -60], ["rt", 45]]]], "ok": [8, 60, -60, 45], "hint": "Подивись на останній блок «поворот». 8 променів мають обійти повне коло, 360°."}, {"prog": [["pen"], ["rep", 4, [["mv", 80], ["rt", 90]]]], "ok": [4, 80, 90], "hint": "Повороти правильні. Сіра коробка більша. Подивись, скільки кроків робить кіт."}];
+  const run = (prog) => {
+    const segs = []; let x = 0, y = 0, a = 0, pen = false;
+    const go = p => p.forEach(c => {
+      if (c[0] === "pen") pen = true;
+      else if (c[0] === "up") pen = false;
+      else if (c[0] === "mv") { const nx = x + c[1] * Math.cos(a * Math.PI / 180), ny = y + c[1] * Math.sin(a * Math.PI / 180); if (pen) segs.push([x, y, nx, ny]); x = nx; y = ny; }
+      else if (c[0] === "rt") a = (a + c[1]) % 360;
+      else if (c[0] === "lt") a = (a - c[1] + 360) % 360;
+      else if (c[0] === "rep") for (let i = 0; i < c[1]; i++) go(c[2]);
+    });
+    go(prog); return segs;
+  };
+  const fill = (prog, vals) => { let k = 0; const f = p => p.map(c => c[0] === "rep" ? ["rep", vals[k++], f(c[2])] : (c[0] === "mv" || c[0] === "rt" || c[0] === "lt") ? [c[0], vals[k++]] : c); return f(prog); };
+  const fit = (all, W, pad) => {
+    const xs = [0], ys = [0]; all.forEach(s => { xs.push(s[0], s[2]); ys.push(s[1], s[3]); });
+    const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+    const k = (W - 2 * pad) / Math.max(x1 - x0, y1 - y0, 1);
+    return [k, (W - (x1 - x0) * k) / 2 - x0 * k, (W - (y1 - y0) * k) / 2 - y0 * k];
+  };
+  const lines = (segs, [k, ox, oy], col, w) => segs.map(s => `<line x1="${(s[0] * k + ox).toFixed(1)}" y1="${(s[1] * k + oy).toFixed(1)}" x2="${(s[2] * k + ox).toFixed(1)}" y2="${(s[3] * k + oy).toFixed(1)}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>`).join("");
+  const tries = TASKS.map(() => 0);
+  const draw = (i, mine) => {
+    const t = TASKS[i], goal = run(t.prog), vals = t.ok.map((_, k) => +$(`t${i}n${k}`).value);
+    const got = run(fill(t.prog, vals));
+    const key = ss => new Set(ss.map(q => { const a = [q[0], q[1]].map(Math.round).join(","), b = [q[2], q[3]].map(Math.round).join(","); return a < b ? a + "|" + b : b + "|" + a; }));
+    const g1 = key(goal), g2 = key(got), same = g1.size === g2.size && [...g1].every(x => g2.has(x));
+    const f = fit(goal.concat(mine ? got : []), 260, 22);
+    $("tv" + i).innerHTML = lines(goal, f, "#cbd5e1", 9) + (mine ? lines(got, f, same ? "#16a34a" : "#dc2626", 3) : "") + `<circle cx="${f[1].toFixed(1)}" cy="${f[2].toFixed(1)}" r="5" fill="#64748b"/>`;
+    return same;
+  };
+  TASKS.forEach((_, i) => draw(i, false));
+  document.addEventListener("click", e => {
+    const b = e.target.closest("button[data-run]"); if (!b) return;
+    const i = +b.dataset.run; tries[i]++;
+    const ok = draw(i, true), m = $("tm" + i);
+    if (ok) m.textContent = `✓ Вийшло! Спроб: ${tries[i]}. Кожна спроба щось підказала.`;
+    else m.textContent = `Спроба ${tries[i]}: ще не збігається. Порівняй червоне із сірим.` + (tries[i] >= 2 ? " Підказка: " + TASKS[i].hint : "");
+  });
+
+  const ZT = ["Зірка не замкнулася: бракує однієї лінії.", "У ялинки 2 яруси, а на ескізі 3.", "Тут бракує сніжинки.", "У слові «роком» пропущена буква «о»."]; let found = 0;
+  $("diff").addEventListener("click", e => {
+    const z = e.target.closest(".hz");
+    if (!z) { $("dm").textContent = `Тут усе як на ескізі. Шукай далі. Знайдено ${found} з 4.`; return; }
+    if (z.classList.contains("got")) return;
+    z.classList.add("got"); found++;
+    const li = document.createElement("li"); li.textContent = "✓ " + ZT[+z.dataset.i]; $("dl").appendChild(li);
+    $("dm").textContent = found === 4 ? "✓ Усі 4 відмінності знайдено! Ти справжній тестувальник." : `Знайдено ${found} з 4.`;
+  });
+
+  const FIG = {"зірка": [["pen"], ["rep", 5, [["mv", 40], ["rt", 144]]]], "сніжинка": [["pen"], ["rep", 8, [["mv", 18], ["mv", -18], ["rt", 45]]]], "ялинка": [["pen"], ["rep", 3, [["mv", 40], ["lt", 120]]]]};
+  const BG = { "нічне небо": ["#14213d", "#fff"], "зимовий ранок": ["#dbeafe", "#1e3a8a"], "червоний": ["#b91c1c", "#fff"] };
+  const COL = { "жовтий": "#fde047", "білий": "#ffffff", "зелений": "#16a34a", "блакитний": "#7dd3fc" };
+  const card = () => {
+    const f = $("cfg").value, n = +$("cnum").value, [bg, tc] = BG[$("cbg").value], col = COL[$("ccol").value];
+    const segs = run(FIG[f]); const xs = segs.flatMap(s => [s[0], s[2]]), ys = segs.flatMap(s => [s[1], s[3]]);
+    const cx = (Math.min(...xs) + Math.max(...xs)) / 2, cy = (Math.min(...ys) + Math.max(...ys)) / 2;
+    let s = `<rect width="420" height="260" rx="12" fill="${bg}"/>`;
+    for (let i = 0; i < n; i++) {
+      const px = 420 * (i + 1) / (n + 1), py = 95 + (i % 2) * 30;
+      s += segs.map(q => `<line x1="${(q[0] - cx + px).toFixed(1)}" y1="${(q[1] - cy + py).toFixed(1)}" x2="${(q[2] - cx + px).toFixed(1)}" y2="${(q[3] - cy + py).toFixed(1)}" stroke="${col}" stroke-width="3" stroke-linecap="round"/>`).join("");
+    }
+    s += `<text x="210" y="225" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="${tc}">${esc($("ctxt").value)}</text>`;
+    $("mycard").innerHTML = s;
+    document.querySelectorAll(".fb").forEach(d => d.hidden = d.dataset.f !== f);
+  };
+  ["cbg", "cfg", "cnum", "ccol"].forEach(i => $(i).addEventListener("change", card)); $("ctxt").addEventListener("input", card); card();
+  document.querySelectorAll(".ck").forEach(c => c.addEventListener("change", () => {
+    const n = [...document.querySelectorAll(".ck")].filter(x => x.checked).length;
+    $("cm").textContent = n === 4 ? "🎉 Листівка перевірена й готова! Можна дарувати." : n ? `Перевірено ${n} з 4.` : "";
+  }));
+}
+
+</script>
+</body>
+</html>

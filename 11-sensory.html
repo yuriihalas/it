@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Датчики смартфона · 11</title>
+<style>
+  * { box-sizing: border-box; }
+  :root { --a: #0f766e; --a2: #ecfdf5; }
+  body { margin: 0; background: #e9ecef; color: #111; font: 19px/1.4 "Segoe UI", Roboto, Arial, sans-serif; }
+  .sheet { max-width: 1120px; margin: 12px auto; background: #fff; border: 1px solid #c9ced3; padding: 14px 24px 18px; }
+  section { margin-top: 20px; }
+  h1 { font-size: 30px; margin: 0 0 8px; text-wrap: balance; }
+  h1 span { font-weight: 400; color: #555; font-size: 19px; }
+  h2 { font-size: 23px; margin: 0 0 8px; color: var(--a); border-bottom: 3px solid var(--a); padding-bottom: 2px; text-wrap: balance; }
+  h2 .no { display: inline-block; background: var(--a); color: #fff; border-radius: 50%; width: 1.6em; line-height: 1.6em; text-align: center; font-size: 19px; margin-right: 4px; }
+  h3 { margin: 0 0 4px; font-size: 20px; color: var(--a); }
+  p { margin: 0 0 8px; }
+  ol, ul { margin: 0 0 8px; padding-left: 1.4em; } li { margin-bottom: 3px; }
+  code { font-family: Consolas, "Courier New", monospace; font-weight: 700; background: #f1f3f5; padding: 0 3px; border-radius: 3px; }
+  pre { font-family: Consolas, Menlo, "Courier New", monospace; font-weight: 700; font-size: 17px; line-height: 1.4; background: #f4f6f9; border-left: 6px solid var(--a); border-radius: 4px; padding: 10px 12px; margin: 4px 0 10px; overflow-x: auto; }
+  pre.out { background: #f3faf4; border-left-color: #1a7f37; color: #14532d; }
+  .q pre { font-size: 16px; padding: 4px 8px; margin: 0 0 6px; }
+  .big { background: #fff6dd; border-left: 5px solid #c79100; padding: 8px 12px; }
+  .star { background: #eef8ee; border-left: 5px solid #1a7f37; padding: 6px 12px; margin-top: 8px; }
+  .rule { background: var(--a2); border-left: 5px solid var(--a); padding: 8px 12px; }
+  .ok { color: #1a7f37; } .bad { color: #b42318; }
+  .three { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+  .card { border: 2px solid #d5dae0; border-radius: 10px; padding: 8px 12px; } .card p { margin: 0; font-size: 18px; }
+  .wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; margin: 0 0 10px; font-size: 18px; }
+  td, th { border: 1px solid #c9ced3; padding: 4px 9px; text-align: left; vertical-align: top; }
+  th { background: #eef2f6; }
+  .num td { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  canvas.code { display: block; max-width: 100%; background: #f4f6f9; border-left: 6px solid var(--a); border-radius: 4px; margin: 4px 0 10px; }
+  .shot { display: block; max-width: 760px; width: 100%; height: auto; border: 1px solid #d5dae0; border-radius: 6px; margin: 4px 0 10px; }
+  button { font: inherit; font-size: 17px; padding: 4px 12px; border: 2px solid var(--a); border-radius: 5px; background: var(--a); color: #fff; font-weight: 700; cursor: pointer; }
+  .q button, button.ghost { background: #fff; color: var(--a); }
+  button:disabled { opacity: .55; cursor: default; }
+  button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #f5b400; outline-offset: 1px; }
+  .quiz { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 8px; margin-bottom: 4px; }
+  .q { border: 1px solid #d5dae0; border-radius: 6px; padding: 8px 12px; min-width: 0; }
+  .q p { margin-bottom: 6px; }
+  .ans { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  input { font: 700 19px Consolas, "Courier New", monospace; width: 9em; max-width: 100%; padding: 4px 8px; border: 2px solid #9aa4ae; border-radius: 5px; }
+  select { font: 700 17px "Segoe UI", Arial, sans-serif; padding: 5px 6px; border: 2px solid #9aa4ae; border-radius: 6px; background: #fff; color: #111; max-width: 100%; cursor: pointer; }
+  .q.yes { border-color: #1a7f37; background: #f3faf4; }
+  .q.no { border-color: #b42318; background: #fdf3f2; }
+  .mark { font-weight: 700; }
+  .q.yes .mark { color: #1a7f37; } .q.no .mark { color: #b42318; }
+  .game { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: end; margin-bottom: 10px; }
+  .game label { display: flex; flex-direction: column; font-size: 17px; font-weight: 700; }
+  .bugs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+  .bug { border: 2px dashed #9aa4ae; border-radius: 8px; padding: 4px 12px; font-weight: 700; color: #666; }
+  .bug.on { border-style: solid; border-color: #1a7f37; background: #f3faf4; color: #1a7f37; }
+  .gm { font-weight: 700; min-height: 1.4em; }
+  .score { position: sticky; bottom: 0; background: #fff; border-top: 3px solid var(--a); padding: 6px 0; font-weight: 700; font-size: 21px; margin-top: 14px; }
+  @media (max-width: 600px) { .sheet { padding: 10px 14px; margin: 0; } h1 { font-size: 25px; } }
+
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 10px; margin-bottom: 10px; }
+  .layers { display: grid; gap: 6px; max-width: 760px; margin: 6px 0 12px; }
+  .layers div { border: 2px solid #9aa4ae; border-radius: 10px; padding: 8px 14px; text-align: center; font-weight: 700; }
+  .layers small { display: block; font-weight: 400; font-size: 16px; }
+  .layers .os { border-color: var(--a); background: var(--a2); border-width: 3px; }
+  .layers .arr { border: 0; padding: 0; color: #666; font-size: 18px; line-height: 1; }
+  .rep { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 8px; }
+  .rep label { display: block; font-weight: 700; font-size: 17px; }
+  .rep input { width: 100%; font-family: "Segoe UI", Arial, sans-serif; font-size: 18px; }
+  #rsum { border: 3px solid #1a7f37; background: #f3faf4; border-radius: 10px; padding: 10px 14px; font-weight: 700; margin-top: 8px; }
+  kbd { font: 700 16px Consolas, monospace; border: 2px solid #9aa4ae; border-bottom-width: 3px; border-radius: 5px; padding: 0 5px; background: #fff; }
+  .steps { counter-reset: s; list-style: none; padding-left: 0; }
+  .steps > li { counter-increment: s; position: relative; padding-left: 2.2em; margin-bottom: 8px; }
+  .steps > li::before { content: counter(s); position: absolute; left: 0; top: 0; background: var(--a); color: #fff; border-radius: 50%; width: 1.6em; line-height: 1.6em; text-align: center; font-weight: 700; font-size: 16px; }
+  .gseq { font: 700 17px Consolas, monospace; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <h1>Що відчуває телефон: дані датчиків <span>· 11 · 18.12</span></h1>
+
+<style>
+  .panel { border: 2px solid var(--a); border-radius: 10px; padding: 10px 14px; margin-bottom: 10px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; align-items: center; }
+  .panel label { font-weight: 700; font-size: 17px; }
+  .panel input[type=range] { width: 220px; max-width: 100%; padding: 0; border: 0; }
+  .fig { display: block; margin: 6px 0 12px; }
+  .msg { font-weight: 700; margin: 6px 0; }
+  .xyz { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin: 6px 0; }
+  .xyz div { border: 2px solid #d5dae0; border-radius: 8px; padding: 6px 10px; text-align: center; font: 700 22px Consolas, monospace; }
+  .xyz small { display: block; font: 400 15px "Segoe UI", Arial, sans-serif; color: #555; }
+  .btns button.on { background: #fff6dd; color: #111; border-color: #c79100; }
+  #plot { display: block; width: 100%; height: auto; background: #fbfcfd; border: 1px solid #d5dae0; border-radius: 6px; }
+</style>
+
+<p class="big">Поверни телефон — і картинка на екрані повернеться слідом. Піднеси до вуха — екран згасне. Пройдись — крокомір додасть кроки. Телефон «відчуває» світ: у ньому десяток <b>датчиків</b>. Сьогодні розберемося, що вони міряють, які дані дають програмі і чому ці дані треба чистити, перш ніж рахувати.</p>
+
+  <section><h2><span class="no">1</span> Що таке датчик</h2>
+<p><b>Датчик</b>, або <b>сенсор</b> (це одне й те саме), — пристрій, який вимірює фізичну величину і перетворює її на сигнал: рух, світло, тиск, тепло, звук.</p>
+<p>Програма не розуміє «світло» чи «нахил». Вона розуміє лише числа. Тому сигнал датчика проходить через <b>перетворювач</b> (АЦП, аналого-цифровий перетворювач), і програма отримує <b>число</b>. Багато чисел підряд — це <b>масив</b> даних.</p>
+<svg class="fig" style="width:100%;max-width:740px;height:auto" viewBox="0 0 740 160" role="img" aria-label="Ланцюжок: фізична величина у світі, датчик, електричний сигнал, перетворювач сигналу на число, програма отримує масив чисел." font-family="Segoe UI, Arial, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#55606b"/></marker></defs><rect x="8" y="20" width="128" height="96" rx="12" fill="#fff" stroke="#9aa4ae" stroke-width="2"/><text x="72" y="56" font-size="26" text-anchor="middle">🌍</text><text x="72" y="84" font-size="17" font-weight="700" text-anchor="middle">світ</text><text x="72" y="104" font-size="12.5" text-anchor="middle" fill="#444">рух, світло, тиск</text><line x1="138" y1="68" x2="153" y2="68" stroke="#55606b" stroke-width="3" marker-end="url(#ar)"/><rect x="156" y="20" width="128" height="96" rx="12" fill="#ecfdf5" stroke="#0f766e" stroke-width="3"/><text x="220" y="56" font-size="26" text-anchor="middle">🔲</text><text x="220" y="84" font-size="17" font-weight="700" text-anchor="middle">датчик</text><text x="220" y="104" font-size="12.5" text-anchor="middle" fill="#444">відчуває величину</text><line x1="286" y1="68" x2="301" y2="68" stroke="#55606b" stroke-width="3" marker-end="url(#ar)"/><rect x="304" y="20" width="128" height="96" rx="12" fill="#fff" stroke="#9aa4ae" stroke-width="2"/><text x="368" y="56" font-size="26" text-anchor="middle">〰️</text><text x="368" y="84" font-size="17" font-weight="700" text-anchor="middle">сигнал</text><text x="368" y="104" font-size="12.5" text-anchor="middle" fill="#444">напруга в проводі</text><line x1="434" y1="68" x2="449" y2="68" stroke="#55606b" stroke-width="3" marker-end="url(#ar)"/><rect x="452" y="20" width="128" height="96" rx="12" fill="#ecfdf5" stroke="#0f766e" stroke-width="3"/><text x="516" y="56" font-size="26" text-anchor="middle">🔢</text><text x="516" y="84" font-size="17" font-weight="700" text-anchor="middle">перетворювач</text><text x="516" y="104" font-size="12.5" text-anchor="middle" fill="#444">сигнал → число</text><line x1="582" y1="68" x2="597" y2="68" stroke="#55606b" stroke-width="3" marker-end="url(#ar)"/><rect x="600" y="20" width="128" height="96" rx="12" fill="#fff" stroke="#9aa4ae" stroke-width="2"/><text x="664" y="56" font-size="26" text-anchor="middle">💻</text><text x="664" y="84" font-size="17" font-weight="700" text-anchor="middle">програма</text><text x="664" y="104" font-size="12.5" text-anchor="middle" fill="#444">масив чисел</text><text x="370" y="146" font-size="15" text-anchor="middle" fill="#0f766e">Приклад: телефон нахилили → датчик відчув → напруга змінилась → число 4,9 → гра повернула кермо</text></svg>
+<div class="quiz"><div class="q" data-k="0"></div><div class="q" data-k="1"></div><div class="q" data-k="2"></div></div>
+  </section>
+
+  <section><h2><span class="no">2</span> Датчики смартфона</h2>
+<svg class="fig" style="width:100%;max-width:640px;height:auto" viewBox="60 0 560 400" role="img" aria-label="Смартфон. Зверху камера, динамік, датчики наближення і освітленості. Внизу мікрофон і сканер відбитка. Усередині мікросхеми: акселерометр, гіроскоп, магнітометр, барометр, приймач GPS." font-family="Segoe UI, Arial, sans-serif"><rect x="250" y="10" width="200" height="380" rx="30" fill="#1f2937"/><rect x="262" y="48" width="176" height="300" rx="8" fill="#e8f3f1"/><circle cx="350" cy="30" r="7" fill="#64748b"/><rect x="310" y="24" width="24" height="5" rx="2" fill="#94a3b8"/><circle cx="372" cy="27" r="3" fill="#fbbf24"/><rect x="330" y="368" width="40" height="6" rx="3" fill="#64748b"/><circle cx="350" cy="300" r="20" fill="none" stroke="#0f766e" stroke-width="2" stroke-dasharray="4 3"/><path d="M340 300 q10 -14 20 0 M336 306 q14 -22 28 0" fill="none" stroke="#0f766e" stroke-width="2"/><rect x="282" y="95" width="136" height="150" rx="8" fill="#fff" stroke="#0f766e" stroke-width="2"/><text x="350" y="88" font-size="12" text-anchor="middle" fill="#0f766e">всередині, у мікросхемах</text><text x="350" y="122" font-size="15" font-weight="700" text-anchor="middle">акселерометр</text><text x="350" y="152" font-size="15" font-weight="700" text-anchor="middle">гіроскоп</text><text x="350" y="182" font-size="15" font-weight="700" text-anchor="middle">магнітометр</text><text x="350" y="212" font-size="15" font-weight="700" text-anchor="middle">барометр</text><text x="350" y="242" font-size="15" font-weight="700" text-anchor="middle">приймач GPS</text><text x="236" y="35" font-size="15" font-weight="700" text-anchor="end">камера</text><line x1="240" y1="30" x2="340" y2="30" stroke="#55606b" stroke-width="1.5"/><text x="236" y="90" font-size="15" font-weight="700" text-anchor="end">датчики наближення</text><line x1="240" y1="85" x2="335" y2="27" stroke="#55606b" stroke-width="1.5"/><text x="236" y="110" font-size="15" font-weight="700" text-anchor="end">і освітленості</text><text x="236" y="305" font-size="15" font-weight="700" text-anchor="end">сканер відбитка</text><line x1="240" y1="300" x2="330" y2="300" stroke="#55606b" stroke-width="1.5"/><text x="464" y="375" font-size="15" font-weight="700">мікрофон</text><line x1="462" y1="371" x2="372" y2="371" stroke="#55606b" stroke-width="1.5"/><text x="464" y="30" font-size="15" font-weight="700">динамік</text><line x1="462" y1="26" x2="336" y2="26" stroke="#55606b" stroke-width="1.5"/></svg>
+<div class="wrap"><table><tr><th>Датчик</th><th>Що вимірює</th><th>Одиниці</th><th>Навіщо телефону</th></tr>
+<tr><td><b>акселерометр</b></td><td>прискорення: як різко рухається телефон і куди тягне сила тяжіння</td><td>м/с²</td><td>поворот екрана, крокомір, ігри з нахилом</td></tr>
+<tr><td><b>гіроскоп</b></td><td>швидкість обертання навколо осей</td><td>градуси чи радіани за секунду</td><td>панорами, VR, стабілізація відео, точне керування в іграх</td></tr>
+<tr><td><b>магнітометр</b></td><td>магнітне поле, зокрема поле Землі</td><td>мкТл (мікротесла)</td><td>компас: куди дивиться телефон</td></tr>
+<tr><td><b>GPS</b> (супутникова навігація)</td><td>місце на Землі. Телефон лише <b>приймає</b> сигнали супутників і сам рахує, де він</td><td>широта і довгота в градусах</td><td>мапи, доставка, таксі</td></tr>
+<tr><td><b>датчик освітленості</b></td><td>скільки світла падає на екран</td><td>лк (люкс)</td><td>автояскравість екрана</td></tr>
+<tr><td><b>датчик наближення</b></td><td>чи є щось дуже близько до екрана</td><td>сантиметри або просто «близько / далеко»</td><td>гасить екран, коли телефон біля вуха</td></tr>
+<tr><td><b>барометр</b></td><td>атмосферний тиск. Вище над землею — тиск менший</td><td>гПа (гектопаскалі)</td><td>на якому ти поверсі, висота в горах</td></tr>
+<tr><td><b>мікрофон</b></td><td>звук: коливання повітря</td><td>гучність у дБ (децибелах)</td><td>дзвінки, голосові команди</td></tr>
+<tr><td><b>камера</b></td><td>світло від кожної точки — масив пікселів</td><td>колір пікселя: три числа R, G, B</td><td>фото, відео, сканування QR-коду</td></tr>
+<tr><td><b>сканер відбитка</b></td><td>візерунок шкіри пальця</td><td>картинка візерунка</td><td>розблокування телефона</td></tr></table></div>
+<p>Для порівняння: у класі вдень близько 300 лк, на вулиці в сонячний день — до 100 000 лк. Тиск на рівні моря — близько 1013 гПа.</p>
+<div class="quiz"><div class="q" data-k="3"></div><div class="q" data-k="4"></div><div class="q" data-k="5"></div><div class="q" data-k="6"></div><div class="q" data-k="7"></div><div class="q" data-k="8"></div><div class="q" data-k="9"></div></div>
+  </section>
+
+  <section><h2><span class="no">3</span> Акселерометр: три осі і сила тяжіння</h2>
+<p>Акселерометр міряє по трьох <b>осях</b> — трьох напрямках, прив'язаних до телефона. Тому одне вимірювання — це <b>три числа</b>: x, y, z.</p>
+<svg class="fig" style="width:100%;max-width:600px;height:auto" viewBox="60 0 560 240" role="img" aria-label="Осі телефона: x вправо вздовж екрана, y вгору вздовж екрана, z перпендикулярно до екрана, назустріч тому, хто дивиться." font-family="Segoe UI, Arial, sans-serif"><defs><marker id="ax" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b42318"/></marker></defs><rect x="120" y="30" width="110" height="200" rx="16" fill="#1f2937"/><rect x="128" y="50" width="94" height="160" rx="5" fill="#e8f3f1"/><line x1="175" y1="130" x2="275" y2="130" stroke="#b42318" stroke-width="4" marker-end="url(#ax)"/><text x="282" y="136" font-size="22" font-weight="700" fill="#b42318">x</text><line x1="175" y1="130" x2="175" y2="12" stroke="#b42318" stroke-width="4" marker-end="url(#ax)"/><text x="186" y="22" font-size="22" font-weight="700" fill="#b42318">y</text><line x1="175" y1="130" x2="110" y2="190" stroke="#b42318" stroke-width="4" marker-end="url(#ax)"/><text x="86" y="210" font-size="22" font-weight="700" fill="#b42318">z</text><circle cx="175" cy="130" r="5" fill="#b42318"/><text x="330" y="80" font-size="16"><tspan font-weight="700">x</tspan> — вправо вздовж екрана</text><text x="330" y="112" font-size="16"><tspan font-weight="700">y</tspan> — вгору вздовж екрана</text><text x="330" y="144" font-size="16"><tspan font-weight="700">z</tspan> — з екрана на тебе</text></svg>
+<p>Навіть коли телефон лежить нерухомо, акселерометр показує близько <b>9,8 м/с²</b> — це сила тяжіння Землі. Вона діє на ту вісь, що дивиться вгору. Так телефон і знає, як він повернутий. Натисни на положення телефона:</p>
+<div class="panel"><div class="btns" id="pos"></div>
+<div class="xyz"><div><small>x, м/с²</small><span id="ax">—</span></div><div><small>y, м/с²</small><span id="ay">—</span></div><div><small>z, м/с²</small><span id="az">—</span></div><div><small>довжина вектора</small><span id="am">—</span></div></div>
+<p class="msg" id="apos" aria-live="polite">Вибери положення.</p></div>
+<p>Телефон у кишені весь час крутиться, тож окремі осі заплутують. Тому часто рахують <b>довжину вектора</b> — загальну силу без напрямку: <code>√(x² + y² + z²)</code>. Для нерухомого телефона вона завжди близько 9,8, хоч як його поверни.</p>
+<div class="quiz"><div class="q" data-k="10"></div><div class="q" data-k="11"></div><div class="q" data-k="12"></div><div class="q" data-k="13"></div></div>
+  </section>
+
+  <section><h2><span class="no">4</span> Частота опитування: скільки разів за секунду</h2>
+<p>Датчик не міряє безперервно. Він робить вимірювання знову і знову через однакові проміжки. <b>Частота опитування</b> — скільки вимірювань за одну секунду. Її міряють у <b>герцах</b> (Гц): 50 Гц — це 50 вимірювань щосекунди, тобто одне кожні 1000 / 50 = 20 мс (мілісекунд).</p>
+<p>Кожне вимірювання записують разом із часом. Виходить таблиця — по суті, масив записів:</p>
+<div class="wrap"><table class="num"><tr><th>час, мс</th><th>x</th><th>y</th><th>z</th></tr>
+<tr><td>0</td><td>0,1</td><td>0,2</td><td>9,8</td></tr><tr><td>20</td><td>0,0</td><td>0,3</td><td>9,7</td></tr><tr><td>40</td><td>0,2</td><td>0,1</td><td>9,9</td></tr><tr><td>60</td><td>0,1</td><td>0,2</td><td>9,8</td></tr></table></div>
+<p class="rule">Вища частота — точніше видно швидкі рухи, але більше даних і швидше сідає батарея. Крокоміру вистачає 25–50 Гц, грі — 60 Гц і більше.</p>
+<div class="quiz"><div class="q" data-k="14"></div><div class="q" data-k="15"></div><div class="q" data-k="16"></div><div class="q" data-k="17"></div><div class="q" data-k="18"></div></div>
+  </section>
+
+  <section><h2><span class="no">5</span> Шум, похибка і калібрування</h2>
+<p>Поклади телефон на стіл: він не рухається, а числа все одно трохи «тремтять»: 9,8; 9,7; 9,9; 9,8… Це <b>шум</b> — дрібні випадкові коливання показів, яких насправді немає. Шум є в кожного датчика.</p>
+<p><b>Похибка</b> — різниця між тим, що показав датчик, і справжнім значенням. Якщо датчик <b>завжди</b> помиляється на одну й ту саму величину, це <b>зсув</b>.</p>
+<p><b>Калібрування</b> — налаштування датчика за відомим значенням. Наприклад, телефон лежить нерухомо, отже справжнє значення 9,8. Датчик показує 10,1 — зсув 0,3. Відтепер з кожного показу програма віднімає 0,3. Компас калібрують, коли повільно водять телефоном «вісімкою».</p>
+<div class="quiz"><div class="q" data-k="19"></div><div class="q" data-k="20"></div><div class="q" data-k="21"></div><div class="q" data-k="22"></div></div>
+  </section>
+
+  <section><h2><span class="no">6</span> Лічильник кроків: поріг і згладжування</h2>
+<p>Під час ходьби кожен крок дає <b>пік</b> — короткий стрибок довжини вектора вище за 9,8. Найпростіший крокомір працює з <b>порогом</b> — межею. Крок рахують, коли значення <b>перейшло поріг знизу вгору</b>: попереднє було менше за поріг, а нове — не менше.</p>
+<p>Але шум теж дає дрібні стрибки. Щоб їх прибрати, дані <b>згладжують</b>. Найпростіший спосіб — <b>ковзне середнє</b>: замість кожного значення беруть середнє з нього і кількох попередніх. Скільки значень беруть — це <b>вікно</b>.</p>
+<p>Наприклад, значення 10,0; 10,6; 9,4; 10,2; 13,4; 9,6. Ковзне середнє з вікном 3 для третього числа: (10,0 + 10,6 + 9,4) / 3 = 10,0.</p>
+<p>Нижче — запис справжньої ходьби: 4 секунди, 25 вимірювань за секунду. Сіра лінія — сирі дані, зелена — після згладжування, червона — поріг, точки — нараховані кроки. Рухай повзунки.</p>
+<div class="panel">
+<div class="btns"><label>Поріг: <span id="tv"></span> <input type="range" id="thr" min="9.8" max="13" step="0.1" value="10"></label>
+<label>Вікно: <span id="wv"></span> <input type="range" id="win" min="1" max="9" step="1" value="1"></label></div>
+<svg id="plot" viewBox="0 0 760 270" role="img" aria-label="Графік прискорення під час ходьби з лінією порогу і позначками нарахованих кроків"></svg>
+<p class="msg" id="steps" aria-live="polite"></p></div>
+<p class="rule">Замалий поріг — шум рахується як кроки. Завеликий — слабкі кроки губляться. Завелике вікно — згладжування «з'їдає» самі піки.</p>
+<div class="quiz"><div class="q" data-k="23"></div><div class="q" data-k="24"></div><div class="q" data-k="25"></div><div class="q" data-k="26"></div><div class="q" data-k="27"></div><div class="q" data-k="28"></div><div class="q" data-k="29"></div></div>
+  </section>
+
+  <section><h2><span class="no">7</span> Як прочитати датчик у JavaScript</h2>
+<p>Браузер на телефоні вміє читати датчики. Сайт має працювати через <b>https</b>, і браузер може спитати в людини <b>дозвіл</b>. На ноутбуці без акселерометра код просто нічого не отримає.</p>
+<pre>const acc = new Accelerometer({ frequency: 50 });
+acc.addEventListener("reading", () =&gt; {
+  console.log(acc.x, acc.y, acc.z);
+});
+acc.start();</pre>
+<div class="wrap"><table><tr><th>Рядок</th><th>Що робить</th></tr>
+<tr><td><code>new Accelerometer({ frequency: 50 })</code></td><td>створює об'єкт датчика з частотою 50 Гц</td></tr>
+<tr><td><code>addEventListener("reading", …)</code></td><td>подія <b>reading</b> — «нове вимірювання готове». Функція виконається щоразу, коли воно прийде</td></tr>
+<tr><td><code>console.log(acc.x, acc.y, acc.z)</code></td><td>виводить три числа: прискорення по осях</td></tr>
+<tr><td><code>acc.start()</code></td><td>вмикає датчик. Без цього рядка подій не буде</td></tr></table></div>
+<p>Старіший спосіб, який працює в більшості телефонів, — подія <code>devicemotion</code> вікна браузера:</p>
+<pre>window.addEventListener("devicemotion", e =&gt; {
+  const a = e.accelerationIncludingGravity;
+  console.log(a.x, a.y, a.z);
+});</pre>
+<div class="wrap"><table><tr><th>Рядок</th><th>Що робить</th></tr>
+<tr><td><code>"devicemotion"</code></td><td>подія «телефон рухається»: приходить багато разів за секунду</td></tr>
+<tr><td><code>e.accelerationIncludingGravity</code></td><td>прискорення разом із силою тяжіння: x, y, z</td></tr></table></div>
+<p>А ось серце крокоміра. Функцію <code>onValue</code> викликають для кожного нового значення:</p>
+<pre>const T = 11;
+let steps = 0;
+let prev = 9.8;
+function onValue(v) {
+  if (prev &lt; T &amp;&amp; v &gt;= T) steps++;
+  prev = v;
+}</pre>
+<div class="wrap"><table><tr><th>Рядок</th><th>Що робить</th></tr>
+<tr><td><code>const T = 11</code></td><td>поріг</td></tr>
+<tr><td><code>let prev = 9.8</code></td><td>попереднє значення; на старті — як у спокої</td></tr>
+<tr><td><code>if (prev &lt; T &amp;&amp; v &gt;= T) steps++</code></td><td>було нижче порогу, стало не нижче — це крок</td></tr>
+<tr><td><code>prev = v</code></td><td>запам'ятовує поточне значення для наступного разу</td></tr></table></div>
+<div class="quiz"><div class="q" data-k="30"></div><div class="q" data-k="31"></div><div class="q" data-k="32"></div><div class="q" data-k="33"></div><div class="q" data-k="34"></div></div>
+  </section>
+
+  <section><h2><span class="no">8</span> Датчики і приватність</h2>
+<p>Дані датчиків багато розповідають про людину. GPS показує, де ти живеш і якою дорогою ходиш до школи. Акселерометр — коли ти спиш, ходиш чи їдеш. Мікрофон і камера — що відбувається поруч.</p>
+<p>Тому доступ до GPS, мікрофона і камери застосунок має попросити, а ти можеш дозволити або відмовити. Перелік дозволів кожного застосунку є в налаштуваннях телефона. Правило просте: дозвіл має бути потрібен для роботи застосунку.</p>
+<div class="quiz"><div class="q" data-k="35"></div><div class="q" data-k="36"></div><div class="q" data-k="37"></div></div>
+  </section>
+
+  <section><h2>Домашнє завдання</h2>
+<p>Вивчити, які датчики є у смартфоні.</p>
+<div class="star">Для охочих: відкрий у налаштуваннях свого телефона дозволи застосунків. Який застосунок має доступ до місцезнаходження, хоча йому це не потрібно?</div>
+  </section>
+
+  <div class="score" id="score" aria-live="polite">Правильно: 0 з 38</div>
+</div>
+<script>
+const QUIZ = [{"q": "Що зрештою отримує програма від датчика?", "ok": ["JUQxJTg3JUQwJUI4JUQxJTgxJUQwJUJCJUQwJUJF"], "show": "JUQxJTg3JUQwJUI4JUQxJTgxJUQwJUJCJUQwJUJF", "o": ["число", "електричний струм", "фото величини", "текстовий опис"], "code": ""}, {"q": "Датчик і сенсор — це…", "ok": ["JUQwJUJFJUQwJUI0JUQwJUJEJUQwJUI1JUQwJUI5JUQxJTgyJUQwJUI1JUQxJTgxJUQwJUIwJUQwJUJDJUQwJUI1"], "show": "JUQwJUJFJUQwJUI0JUQwJUJEJUQwJUI1JTIwJUQwJUI5JTIwJUQxJTgyJUQwJUI1JTIwJUQxJTgxJUQwJUIwJUQwJUJDJUQwJUI1", "o": ["одне й те саме", "різні пристрої: сенсор лише в телефонах", "датчик — програма, а сенсор — пристрій"], "code": ""}, {"q": "Що робить АЦП (аналого-цифровий перетворювач)?", "ok": ["JUQwJUJGJUQwJUI1JUQxJTgwJUQwJUI1JUQxJTgyJUQwJUIyJUQwJUJFJUQxJTgwJUQxJThFJUQxJTk0JUQxJTgxJUQwJUI4JUQwJUIzJUQwJUJEJUQwJUIwJUQwJUJCJUQwJUJEJUQwJUIwJUQxJTg3JUQwJUI4JUQxJTgxJUQwJUJCJUQwJUJF"], "show": "JUQwJUJGJUQwJUI1JUQxJTgwJUQwJUI1JUQxJTgyJUQwJUIyJUQwJUJFJUQxJTgwJUQxJThFJUQxJTk0JTIwJUQxJTgxJUQwJUI4JUQwJUIzJUQwJUJEJUQwJUIwJUQwJUJCJTIwJUQwJUJEJUQwJUIwJTIwJUQxJTg3JUQwJUI4JUQxJTgxJUQwJUJCJUQwJUJF", "o": ["перетворює сигнал на число", "збільшує яскравість екрана", "надсилає дані в інтернет"], "code": ""}, {"q": "Який датчик потрібен застосунку-компасу?", "ok": ["JUQwJUJDJUQwJUIwJUQwJUIzJUQwJUJEJUQxJTk2JUQxJTgyJUQwJUJFJUQwJUJDJUQwJUI1JUQxJTgyJUQxJTgw"], "show": "JUQwJUJDJUQwJUIwJUQwJUIzJUQwJUJEJUQxJTk2JUQxJTgyJUQwJUJFJUQwJUJDJUQwJUI1JUQxJTgyJUQxJTgw", "o": ["акселерометр", "гіроскоп", "магнітометр", "GPS", "датчик освітленості", "датчик наближення", "барометр"], "code": ""}, {"q": "Який датчик гасить екран, коли ти говориш по телефону?", "ok": ["JUQwJUI0JUQwJUIwJUQxJTgyJUQxJTg3JUQwJUI4JUQwJUJBJUQwJUJEJUQwJUIwJUQwJUIxJUQwJUJCJUQwJUI4JUQwJUI2JUQwJUI1JUQwJUJEJUQwJUJEJUQxJThG"], "show": "JUQwJUI0JUQwJUIwJUQxJTgyJUQxJTg3JUQwJUI4JUQwJUJBJTIwJUQwJUJEJUQwJUIwJUQwJUIxJUQwJUJCJUQwJUI4JUQwJUI2JUQwJUI1JUQwJUJEJUQwJUJEJUQxJThG", "o": ["акселерометр", "гіроскоп", "магнітометр", "GPS", "датчик освітленості", "датчик наближення", "барометр"], "code": ""}, {"q": "Ти вийшов з темного під'їзду на сонце, і екран став яскравішим. Який датчик спрацював?", "ok": ["JUQwJUI0JUQwJUIwJUQxJTgyJUQxJTg3JUQwJUI4JUQwJUJBJUQwJUJFJUQxJTgxJUQwJUIyJUQxJTk2JUQxJTgyJUQwJUJCJUQwJUI1JUQwJUJEJUQwJUJFJUQxJTgxJUQxJTgyJUQxJTk2"], "show": "JUQwJUI0JUQwJUIwJUQxJTgyJUQxJTg3JUQwJUI4JUQwJUJBJTIwJUQwJUJFJUQxJTgxJUQwJUIyJUQxJTk2JUQxJTgyJUQwJUJCJUQwJUI1JUQwJUJEJUQwJUJFJUQxJTgxJUQxJTgyJUQxJTk2", "o": ["акселерометр", "гіроскоп", "магнітометр", "GPS", "датчик освітленості", "датчик наближення", "барометр"], "code": ""}, {"q": "Застосунок у торговому центрі показує, на якому ти поверсі, навіть без GPS. Який датчик це вміє?", "ok": ["JUQwJUIxJUQwJUIwJUQxJTgwJUQwJUJFJUQwJUJDJUQwJUI1JUQxJTgyJUQxJTgw"], "show": "JUQwJUIxJUQwJUIwJUQxJTgwJUQwJUJFJUQwJUJDJUQwJUI1JUQxJTgyJUQxJTgw", "o": ["акселерометр", "гіроскоп", "магнітометр", "GPS", "датчик освітленості", "датчик наближення", "барометр"], "code": ""}, {"q": "У якій одиниці вимірює світло датчик освітленості?", "ok": ["JUQwJUJCJUQwJUJB"], "show": "JUQwJUJCJUQwJUJB", "o": ["лк", "гПа", "м/с²", "мкТл"], "code": ""}, {"q": "Чи надсилає телефон свої координати супутникам GPS, щоб дізнатися, де він?", "ok": ["JUQwJUJEJUQxJTk2"], "show": "JUQwJUJEJUQxJTk2", "o": ["так", "ні"], "code": ""}, {"q": "Камера дає програмі…", "ok": ["JUQwJUJDJUQwJUIwJUQxJTgxJUQwJUI4JUQwJUIyJUQwJUJGJUQxJTk2JUQwJUJBJUQxJTgxJUQwJUI1JUQwJUJCJUQxJTk2JUQwJUIy"], "show": "JUQwJUJDJUQwJUIwJUQxJTgxJUQwJUI4JUQwJUIyJTIwJUQwJUJGJUQxJTk2JUQwJUJBJUQxJTgxJUQwJUI1JUQwJUJCJUQxJTk2JUQwJUIy", "o": ["масив пікселів", "одне число яскравості", "координати GPS"], "code": ""}, {"q": "Телефон лежить на столі екраном вгору. На якій осі буде близько 9,8? Введи одну літеру.", "ok": ["eg=="], "show": "eg==", "o": null, "code": ""}, {"q": "Натисни «падає». Що показують усі три осі?", "ok": ["MA=="], "show": "MA==", "o": ["0", "9,8", "−9,8", "100"], "code": ""}, {"q": "Акселерометр показав x = 3, y = 4, z = 12. Яка довжина вектора √(x² + y² + z²)? Введи число.", "ok": ["MTM="], "show": "MTM=", "o": null, "code": ""}, {"q": "Скільки чисел дає одне вимірювання акселерометра? Введи число.", "ok": ["Mw=="], "show": "Mw==", "o": null, "code": ""}, {"q": "У таблиці вище між вимірюваннями 20 мс. Яка частота опитування в Гц? Введи число.", "ok": ["NTA="], "show": "NTA=", "o": null, "code": ""}, {"q": "Частота 100 Гц. Скільки мілісекунд між вимірюваннями? Введи число.", "ok": ["MTA="], "show": "MTA=", "o": null, "code": ""}, {"q": "Акселерометр працює на 50 Гц. Скільки вимірювань він зробить за 10 секунд? Введи число.", "ok": ["NTAw"], "show": "NTAw", "o": null, "code": ""}, {"q": "А скільки це чисел, якщо кожне вимірювання — це x, y і z? Введи число.", "ok": ["MTUwMA=="], "show": "MTUwMA==", "o": null, "code": ""}, {"q": "Що станеться, якщо збільшити частоту опитування?", "ok": ["JUQwJUIxJUQxJTk2JUQwJUJCJUQxJThDJUQxJTg4JUQwJUI1JUQwJUI0JUQwJUIwJUQwJUJEJUQwJUI4JUQxJTg1JUQxJTk2JUQxJTg4JUQwJUIyJUQwJUI4JUQwJUI0JUQxJTg4JUQwJUI1JUQxJTgxJUQxJTk2JUQwJUI0JUQwJUIwJUQxJTk0JUQwJUIxJUQwJUIwJUQxJTgyJUQwJUIwJUQxJTgwJUQwJUI1JUQxJThG"], "show": "JUQwJUIxJUQxJTk2JUQwJUJCJUQxJThDJUQxJTg4JUQwJUI1JTIwJUQwJUI0JUQwJUIwJUQwJUJEJUQwJUI4JUQxJTg1JTIwJUQxJTk2JTIwJUQxJTg4JUQwJUIyJUQwJUI4JUQwJUI0JUQxJTg4JUQwJUI1JTIwJUQxJTgxJUQxJTk2JUQwJUI0JUQwJUIwJUQxJTk0JTIwJUQwJUIxJUQwJUIwJUQxJTgyJUQwJUIwJUQxJTgwJUQwJUI1JUQxJThG", "o": ["більше даних і швидше сідає батарея", "датчик почне міряти іншу величину", "зникне шум"], "code": ""}, {"q": "Нерухомий телефон показує z = 10,1 замість 9,8. Який зсув? Введи число.", "ok": ["MC4z"], "show": "MCUyQzM=", "o": null, "code": ""}, {"q": "Після цього датчик показав 10,5. Яке значення після калібрування (віднімаємо зсув)? Введи число.", "ok": ["MTAuMg=="], "show": "MTAlMkMy", "o": null, "code": ""}, {"q": "Телефон лежить нерухомо, а числа змінюються: 9,8; 9,7; 9,9. Що це?", "ok": ["JUQxJTg4JUQxJTgzJUQwJUJD"], "show": "JUQxJTg4JUQxJTgzJUQwJUJD", "o": ["шум", "зсув", "калібрування", "частота опитування"], "code": ""}, {"q": "Термометр у теплиці завжди показує на 2 градуси більше, ніж є. Що допоможе?", "ok": ["JUQwJUJBJUQwJUIwJUQwJUJCJUQxJTk2JUQwJUIxJUQxJTgwJUQxJTgzJUQwJUIyJUQwJUIwJUQwJUJEJUQwJUJEJUQxJThG"], "show": "JUQwJUJBJUQwJUIwJUQwJUJCJUQxJTk2JUQwJUIxJUQxJTgwJUQxJTgzJUQwJUIyJUQwJUIwJUQwJUJEJUQwJUJEJUQxJThG", "o": ["калібрування", "більша частота опитування", "нова батарея"], "code": ""}, {"q": "Скільки на сірій лінії високих горбів, що піднімаються вище за 11 м/с²? Перевір повзунками: вікно 1, поріг 11,0. Введи число.", "ok": ["Nw=="], "show": "Nw==", "o": null, "code": ""}, {"q": "Постав вікно 1 і поріг 10,0. Скільки кроків нарахує крокомір? Введи число.", "ok": ["MTY="], "show": "MTY=", "o": null, "code": ""}, {"q": "Вікно 1, поріг 12,5. Скільки кроків? Введи число.", "ok": ["NA=="], "show": "NA==", "o": null, "code": ""}, {"q": "Вікно 5, поріг 10,0. Скільки кроків? Введи число.", "ok": ["Nw=="], "show": "Nw==", "o": null, "code": ""}, {"q": "Вікно 9, поріг 11,0. Скільки кроків? Введи число.", "ok": ["MQ=="], "show": "MQ==", "o": null, "code": ""}, {"q": "Порахуй ковзне середнє з вікном 3 для чисел 9,4; 10,2; 13,4. Введи число.", "ok": ["MTE=", "MTEuMA=="], "show": "MTE=", "o": null, "code": ""}, {"q": "Чому при вікні 1 і порозі 10,0 кроків більше, ніж насправді?", "ok": ["JUQxJTg4JUQxJTgzJUQwJUJDJUQxJTgyJUQwJUI1JUQwJUI2JUQwJUJGJUQwJUI1JUQxJTgwJUQwJUI1JUQxJTgyJUQwJUI4JUQwJUJEJUQwJUIwJUQxJTk0JUQwJUJGJUQwJUJFJUQxJTgwJUQxJTk2JUQwJUIz"], "show": "JUQxJTg4JUQxJTgzJUQwJUJDJTIwJUQxJTgyJUQwJUI1JUQwJUI2JTIwJUQwJUJGJUQwJUI1JUQxJTgwJUQwJUI1JUQxJTgyJUQwJUI4JUQwJUJEJUQwJUIwJUQxJTk0JTIwJUQwJUJGJUQwJUJFJUQxJTgwJUQxJTk2JUQwJUIz", "o": ["шум теж перетинає поріг", "людина бігла", "частота опитування замала"], "code": ""}, {"q": "Об'єкт створено з <code>frequency: 50</code>. Скільки разів за секунду спрацює подія reading? Введи число.", "ok": ["NTA="], "show": "NTA=", "o": null, "code": ""}, {"q": "Програміст забув написати <code>acc.start()</code>. Що буде?", "ok": ["JUQwJUJGJUQwJUJFJUQwJUI0JUQxJTk2JUQwJUI5cmVhZGluZyVEMCVCRCVEMCVCNSVEMCVCMSVEMSU4MyVEMCVCNCVEMCVCNQ=="], "show": "JUQwJUJGJUQwJUJFJUQwJUI0JUQxJTk2JUQwJUI5JTIwcmVhZGluZyUyMCVEMCVCRCVEMCVCNSUyMCVEMCVCMSVEMSU4MyVEMCVCNCVEMCVCNQ==", "o": ["подій reading не буде", "датчик працюватиме з частотою 1 Гц", "буде помилка в кожному рядку"], "code": ""}, {"q": "У onValue по черзі передали 9,8; 11,5; 12,0; 10,2; 11,3; 9,9. Чому дорівнюватиме steps? Введи число.", "ok": ["Mg=="], "show": "Mg==", "o": null, "code": ""}, {"q": "А якби умова була лише <code>v &gt;= T</code>, без <code>prev &lt; T</code>? Ті самі числа. Чому дорівнюватиме steps? Введи число.", "ok": ["Mw=="], "show": "Mw==", "o": null, "code": ""}, {"q": "Сайт читає акселерометр, але відкритий через http, а не https. Що найімовірніше?", "ok": ["JUQwJUIxJUQxJTgwJUQwJUIwJUQxJTgzJUQwJUI3JUQwJUI1JUQxJTgwJUQwJUJEJUQwJUI1JUQwJUI0JUQwJUIwJUQxJTgxJUQxJTgyJUQxJThDJUQwJUI0JUQwJUJFJUQxJTgxJUQxJTgyJUQxJTgzJUQwJUJGJUQxJTgzJUQwJUI0JUQwJUJFJUQwJUI0JUQwJUIwJUQxJTgyJUQxJTg3JUQwJUI4JUQwJUJBJUQwJUIw"], "show": "JUQwJUIxJUQxJTgwJUQwJUIwJUQxJTgzJUQwJUI3JUQwJUI1JUQxJTgwJTIwJUQwJUJEJUQwJUI1JTIwJUQwJUI0JUQwJUIwJUQxJTgxJUQxJTgyJUQxJThDJTIwJUQwJUI0JUQwJUJFJUQxJTgxJUQxJTgyJUQxJTgzJUQwJUJGJUQxJTgzJTIwJUQwJUI0JUQwJUJFJTIwJUQwJUI0JUQwJUIwJUQxJTgyJUQxJTg3JUQwJUI4JUQwJUJBJUQwJUIw", "o": ["браузер не дасть доступу до датчика", "дані прийдуть удвічі повільніше", "усе працюватиме однаково"], "code": ""}, {"q": "Застосунок-ліхтарик просить доступ до GPS і мікрофона. Чи потрібно це ліхтарику?", "ok": ["JUQwJUJEJUQxJTk2"], "show": "JUQwJUJEJUQxJTk2", "o": ["так", "ні"], "code": ""}, {"q": "Дані якого датчика можуть видати адресу твого дому?", "ok": ["Z3Bz"], "show": "R1BT", "o": ["акселерометр", "гіроскоп", "магнітометр", "GPS", "датчик освітленості", "датчик наближення", "барометр"], "code": ""}, {"q": "Застосунок мап просить доступ до GPS. Чи має це сенс?", "ok": ["JUQxJTgyJUQwJUIwJUQwJUJB"], "show": "JUQxJTgyJUQwJUIwJUQwJUJB", "o": ["так", "ні"], "code": ""}];
+const $ = id => document.getElementById(id);
+const KW = /^(for|in|if|elif|else|while|and|or|import|print|input|int)$/;
+function drawCode(cv) {
+  const lines = JSON.parse(cv.dataset.code).split("\n");
+  const fs = 18, lh = 27, pad = 12, dpr = window.devicePixelRatio || 1;
+  const ctx = cv.getContext("2d");
+  const font = `${fs}px Menlo, Consolas, "DejaVu Sans Mono", monospace`;
+  ctx.font = font;
+  const cw = ctx.measureText("M").width;
+  const W = Math.ceil(pad * 2 + cw * (Math.max(...lines.map(l => l.length)) + 4));
+  const H = pad * 2 + lh * lines.length - 6;
+  cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + "px";
+  ctx.scale(dpr, dpr); ctx.font = font; ctx.textBaseline = "top";
+  lines.forEach((ln, i) => {
+    const y = pad + i * lh;
+    ctx.fillStyle = "#9ca3af"; ctx.fillText(String(i + 1).padStart(2), pad, y);
+    let x = pad + cw * 4;
+    for (const t of ln.match(/"[^"]*"|\w+|\s+|./g) || []) {
+      ctx.fillStyle = t[0] === '"' ? "#15803d" : KW.test(t) ? "#7e22ce" : /^\d+$/.test(t) ? "#c2410c" : "#111";
+      ctx.fillText(t, x, y); x += cw * t.length;
+    }
+  });
+}
+document.querySelectorAll("canvas.code").forEach(drawCode);
+const norm = v => v.toLowerCase().replace(/[\s"'«»]/g, "").replace(/,/g, ".").replace(/−/g, "-");
+const enc = v => btoa(encodeURIComponent(v));
+const dec = v => decodeURIComponent(atob(v));
+const esc = v => v.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+let right = 0;
+document.querySelectorAll(".q[data-k]").forEach(el => {
+  const k = +el.dataset.k, t = QUIZ[k];
+  const field = t.o ? `<select id="a${k}" aria-label="Відповідь ${k + 1}"><option value="">вибери</option>${t.o.map(o => `<option>${esc(o)}</option>`).join("")}</select>`
+    : `<input id="a${k}" autocomplete="off" spellcheck="false" aria-label="Відповідь ${k + 1}">`;
+  el.id = "q" + k;
+  el.innerHTML = `<p><b>${k + 1}.</b> ${t.q}</p>${t.code ? `<pre>${esc(t.code)}</pre>` : ""}<div class="ans">${field}<button data-q="${k}">Перевірити</button><span class="mark" id="m${k}"></span></div>`;
+});
+function check(k) {
+  const box = $("q" + k), f = $("a" + k), t = QUIZ[k];
+  if (box.classList.contains("yes") || box.classList.contains("no")) return;
+  if (!f.value.trim()) { f.focus(); return; }
+  const good = t.ok.includes(enc(norm(f.value)));
+  box.classList.add(good ? "yes" : "no");
+  f.disabled = true;
+  box.querySelector("button").disabled = true;
+  $("m" + k).textContent = good ? "✓ Правильно" : `✗ Правильно: ${dec(t.show)}`;
+  if (good) right++;
+  $("score").textContent = `Правильно: ${right} з ${QUIZ.length}`;
+}
+document.addEventListener("click", e => { const b = e.target.closest("button[data-q]"); if (b) check(+b.dataset.q); });
+document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id && /^a\d+$/.test(e.target.id)) check(+e.target.id.slice(1)); });
+
+{
+  const POS = [["екраном вгору", [0, 0, 9.8], "Сила тяжіння діє на вісь z."], ["стоїть вертикально", [0, 9.8, 0], "Телефон стоїть: тяжіння вздовж осі y."], ["на боці (альбомно)", [9.8, 0, 0], "Телефон повернули набік: тяжіння вздовж осі x. Так застосунок знає, що треба повернути картинку."], ["екраном вниз", [0, 0, -9.8], "Вісь z дивиться вниз — число від'ємне."], ["падає", [0, 0, 0], "У вільному падінні акселерометр показує нулі: телефон «не відчуває» ваги. Так телефони помічають падіння."]];
+  const f1 = v => v.toFixed(1).replace(".", ",").replace("-", "−");
+  POS.forEach(([name, v, note], i) => {
+    const b = document.createElement("button"); b.className = "ghost"; b.textContent = name;
+    b.addEventListener("click", () => {
+      document.querySelectorAll("#pos button").forEach(x => x.classList.remove("on")); b.classList.add("on");
+      $("ax").textContent = f1(v[0]); $("ay").textContent = f1(v[1]); $("az").textContent = f1(v[2]);
+      $("am").textContent = f1(Math.hypot(...v)); $("apos").textContent = note;
+    });
+    $("pos").appendChild(b);
+  });
+
+  const SIG = [9.9, 9.5, 9.6, 10.2, 11.2, 11.2, 13.1, 12.3, 10.0, 9.1, 8.7, 9.6, 10.2, 10.2, 9.1, 9.1, 9.7, 10.3, 10.8, 11.7, 12.2, 12.1, 10.0, 10.0, 9.0, 9.1, 10.3, 9.9, 10.2, 9.7, 9.7, 9.8, 10.9, 10.9, 12.5, 11.7, 10.4, 8.8, 8.6, 9.8, 9.8, 9.7, 9.1, 10.3, 9.3, 10.0, 10.5, 11.5, 12.2, 11.4, 10.1, 9.8, 8.6, 9.3, 9.8, 10.3, 10.0, 9.6, 9.1, 10.0, 10.2, 12.2, 12.2, 11.7, 10.4, 9.3, 9.0, 9.1, 9.9, 9.2, 9.5, 10.1, 10.2, 9.3, 10.8, 12.2, 12.8, 12.5, 11.2, 9.9, 8.7, 8.8, 9.0, 9.9, 10.5, 10.4, 10.4, 9.7, 10.4, 12.1, 12.7, 11.0, 10.1, 8.9, 8.3, 9.6, 10.3, 9.6, 9.9, 10.0];
+  const ma = (v, n) => v.map((_, i) => { const w = v.slice(Math.max(0, i - n + 1), i + 1); let s = 0; for (const x of w) s += x; return s / w.length; });
+  const NS = "http://www.w3.org/2000/svg";
+  const W = 760, H = 270, L = 44, R = 10, T0 = 10, B = 30, lo = 8, hi = 14;
+  const X = i => L + i * (W - L - R) / (SIG.length - 1), Y = v => T0 + (hi - v) * (H - T0 - B) / (hi - lo);
+  const el = (tag, at, txt) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (txt != null) e.textContent = txt; return e; };
+  const line = v => v.map((y, i) => `${X(i).toFixed(1)},${Y(y).toFixed(1)}`).join(" ");
+  const draw = () => {
+    const T = +$("thr").value, n = +$("win").value, s = ma(SIG, n), svg = $("plot");
+    $("tv").textContent = T.toFixed(1).replace(".", ","); $("wv").textContent = n;
+    svg.replaceChildren();
+    for (let v = lo; v <= hi; v++) { svg.append(el("line", { x1: L, x2: W - R, y1: Y(v), y2: Y(v), stroke: "#e3e7eb" }), el("text", { x: L - 6, y: Y(v) + 5, "text-anchor": "end", "font-size": 13, fill: "#555" }, v)); }
+    for (let t = 0; t <= 4; t++) svg.append(el("text", { x: X(t * 25 - (t === 4 ? 1 : 0)), y: H - 8, "text-anchor": "middle", "font-size": 13, fill: "#555" }, t + " с"));
+    svg.append(el("polyline", { points: line(SIG), fill: "none", stroke: "#9aa4ae", "stroke-width": 1.5 }));
+    if (n > 1) svg.append(el("polyline", { points: line(s), fill: "none", stroke: "#0f766e", "stroke-width": 3 }));
+    svg.append(el("line", { x1: L, x2: W - R, y1: Y(T), y2: Y(T), stroke: "#b42318", "stroke-width": 2, "stroke-dasharray": "6 4" }));
+    let c = 0;
+    for (let i = 1; i < s.length; i++) if (s[i - 1] < T && s[i] >= T) { c++; svg.append(el("circle", { cx: X(i), cy: Y(s[i]), r: 6, fill: "#b42318" })); }
+    $("steps").textContent = `Нараховано кроків: ${c}`;
+  };
+  $("thr").addEventListener("input", draw); $("win").addEventListener("input", draw); draw();
+}
+
+</script>
+</body>
+</html>

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Задачі з життя: від умови до моделі · 10-Б</title>
+<style>
+  * { box-sizing: border-box; }
+  :root { --a: #0f766e; --a2: #ecfdf5; }
+  body { margin: 0; background: #e9ecef; color: #111; font: 19px/1.4 "Segoe UI", Roboto, Arial, sans-serif; }
+  .sheet { max-width: 1120px; margin: 12px auto; background: #fff; border: 1px solid #c9ced3; padding: 14px 24px 18px; }
+  section { margin-top: 20px; }
+  h1 { font-size: 30px; margin: 0 0 8px; text-wrap: balance; }
+  h1 span { font-weight: 400; color: #555; font-size: 19px; }
+  h2 { font-size: 23px; margin: 0 0 8px; color: var(--a); border-bottom: 3px solid var(--a); padding-bottom: 2px; text-wrap: balance; }
+  h2 .no { display: inline-block; background: var(--a); color: #fff; border-radius: 50%; width: 1.6em; line-height: 1.6em; text-align: center; font-size: 19px; margin-right: 4px; }
+  h3 { margin: 0 0 4px; font-size: 20px; color: var(--a); }
+  p { margin: 0 0 8px; }
+  ol, ul { margin: 0 0 8px; padding-left: 1.4em; } li { margin-bottom: 3px; }
+  code { font-family: Consolas, "Courier New", monospace; font-weight: 700; background: #f1f3f5; padding: 0 3px; border-radius: 3px; }
+  pre { font-family: Consolas, Menlo, "Courier New", monospace; font-weight: 700; font-size: 17px; line-height: 1.4; background: #f4f6f9; border-left: 6px solid var(--a); border-radius: 4px; padding: 10px 12px; margin: 4px 0 10px; overflow-x: auto; }
+  pre.out { background: #f3faf4; border-left-color: #1a7f37; color: #14532d; }
+  .q pre { font-size: 16px; padding: 4px 8px; margin: 0 0 6px; }
+  .big { background: #fff6dd; border-left: 5px solid #c79100; padding: 8px 12px; }
+  .star { background: #eef8ee; border-left: 5px solid #1a7f37; padding: 6px 12px; margin-top: 8px; }
+  .rule { background: var(--a2); border-left: 5px solid var(--a); padding: 8px 12px; }
+  .ok { color: #1a7f37; } .bad { color: #b42318; }
+  .three { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+  .card { border: 2px solid #d5dae0; border-radius: 10px; padding: 8px 12px; } .card p { margin: 0; font-size: 18px; }
+  .wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; margin: 0 0 10px; font-size: 18px; }
+  td, th { border: 1px solid #c9ced3; padding: 4px 9px; text-align: left; vertical-align: top; }
+  th { background: #eef2f6; }
+  .num td { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  canvas.code { display: block; max-width: 100%; background: #f4f6f9; border-left: 6px solid var(--a); border-radius: 4px; margin: 4px 0 10px; }
+  .shot { display: block; max-width: 760px; width: 100%; height: auto; border: 1px solid #d5dae0; border-radius: 6px; margin: 4px 0 10px; }
+  button { font: inherit; font-size: 17px; padding: 4px 12px; border: 2px solid var(--a); border-radius: 5px; background: var(--a); color: #fff; font-weight: 700; cursor: pointer; }
+  .q button, button.ghost { background: #fff; color: var(--a); }
+  button:disabled { opacity: .55; cursor: default; }
+  button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #f5b400; outline-offset: 1px; }
+  .quiz { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 8px; margin-bottom: 4px; }
+  .q { border: 1px solid #d5dae0; border-radius: 6px; padding: 8px 12px; min-width: 0; }
+  .q p { margin-bottom: 6px; }
+  .ans { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  input { font: 700 19px Consolas, "Courier New", monospace; width: 9em; max-width: 100%; padding: 4px 8px; border: 2px solid #9aa4ae; border-radius: 5px; }
+  select { font: 700 17px "Segoe UI", Arial, sans-serif; padding: 5px 6px; border: 2px solid #9aa4ae; border-radius: 6px; background: #fff; color: #111; max-width: 100%; cursor: pointer; }
+  .q.yes { border-color: #1a7f37; background: #f3faf4; }
+  .q.no { border-color: #b42318; background: #fdf3f2; }
+  .mark { font-weight: 700; }
+  .q.yes .mark { color: #1a7f37; } .q.no .mark { color: #b42318; }
+  .game { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: end; margin-bottom: 10px; }
+  .game label { display: flex; flex-direction: column; font-size: 17px; font-weight: 700; }
+  .bugs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+  .bug { border: 2px dashed #9aa4ae; border-radius: 8px; padding: 4px 12px; font-weight: 700; color: #666; }
+  .bug.on { border-style: solid; border-color: #1a7f37; background: #f3faf4; color: #1a7f37; }
+  .gm { font-weight: 700; min-height: 1.4em; }
+  .score { position: sticky; bottom: 0; background: #fff; border-top: 3px solid var(--a); padding: 6px 0; font-weight: 700; font-size: 21px; margin-top: 14px; }
+  @media (max-width: 600px) { .sheet { padding: 10px 14px; margin: 0; } h1 { font-size: 25px; } }
+
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 10px; margin-bottom: 10px; }
+  .layers { display: grid; gap: 6px; max-width: 760px; margin: 6px 0 12px; }
+  .layers div { border: 2px solid #9aa4ae; border-radius: 10px; padding: 8px 14px; text-align: center; font-weight: 700; }
+  .layers small { display: block; font-weight: 400; font-size: 16px; }
+  .layers .os { border-color: var(--a); background: var(--a2); border-width: 3px; }
+  .layers .arr { border: 0; padding: 0; color: #666; font-size: 18px; line-height: 1; }
+  .rep { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 8px; }
+  .rep label { display: block; font-weight: 700; font-size: 17px; }
+  .rep input { width: 100%; font-family: "Segoe UI", Arial, sans-serif; font-size: 18px; }
+  #rsum { border: 3px solid #1a7f37; background: #f3faf4; border-radius: 10px; padding: 10px 14px; font-weight: 700; margin-top: 8px; }
+  kbd { font: 700 16px Consolas, monospace; border: 2px solid #9aa4ae; border-bottom-width: 3px; border-radius: 5px; padding: 0 5px; background: #fff; }
+  .steps { counter-reset: s; list-style: none; padding-left: 0; }
+  .steps > li { counter-increment: s; position: relative; padding-left: 2.2em; margin-bottom: 8px; }
+  .steps > li::before { content: counter(s); position: absolute; left: 0; top: 0; background: var(--a); color: #fff; border-radius: 50%; width: 1.6em; line-height: 1.6em; text-align: center; font-weight: 700; font-size: 16px; }
+  .gseq { font: 700 17px Consolas, monospace; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <h1>Задачі з життя: від умови до моделі <span>· 10-Б · 18.12</span></h1>
+<style>
+.xl { border-collapse: collapse; font-size: 17px; }
+.xl th { background: #eef0f3; color: #555; font-weight: 600; min-width: 2em; text-align: center; }
+.xl td { background: #fff; min-width: 6em; }
+.xl td, .xl th { border: 1px solid #c9ced3; padding: 4px 8px; }
+code.fx { background: #eaf4f2; color: #0b4f49; padding: 1px 5px; border-radius: 4px; white-space: nowrap; }
+.small { font-size: 16px; color: #555; }
+.fig { width: 100%; height: auto; display: block; max-width: 560px; margin: 8px 0 12px; border: 2px solid #d5dae0; border-radius: 8px; background: #fff; }
+.panel { border: 2px solid #d5dae0; border-radius: 10px; padding: 10px 14px; background: #f8fafc; margin: 8px 0 12px; }
+.panel label { margin-right: 14px; display: inline-block; margin-bottom: 6px; }
+.panel input { width: 5em; }
+.res { font-weight: 700; }
+.warn { color: #b42318; font-weight: 700; }
+.good { color: #1a7f37; font-weight: 700; }
+.stages { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr)); gap: 8px; margin: 8px 0 12px; }
+.stages div { border: 2px solid #0f766e; border-radius: 10px; padding: 8px 10px; background: #f3faf8; }
+.stages b { display: block; font-size: 18px; }
+.stages small { font-size: 15px; }
+</style>
+<p class="big">Сьогодні розв'язуємо задачі з фізики, грошей, біології, географії, спорту і побуту так, як їх розв'язує електронна таблиця: <b>дані → формула → відповідь</b>. Відкривати нічого не треба. Таблиці й формули вже на сторінці, рахуєш сам. Калькулятором користуватися можна.</p>
+
+  <section><h2><span class="no">1</span> Модель задачі в таблиці</h2>
+<p><b>Модель</b> — спрощений опис задачі числами й формулами. Ми залишаємо тільки те, що впливає на відповідь. Колір велосипеда на шлях не впливає, а швидкість — впливає.</p>
+<div class="wrap"><table><tr><th>Слово</th><th>Що означає</th></tr>
+<tr><td><b>вхідні дані</b></td><td>числа з умови задачі; їх можна змінювати</td></tr>
+<tr><td><b>формула</b></td><td>правило, яке рахує відповідь; у таблиці починається зі знака <code>=</code></td></tr>
+<tr><td><b>результат</b></td><td>клітинка з формулою; вона перераховується сама, коли змінюються дані</td></tr>
+<tr><td><b>адреса клітинки</b></td><td>буква стовпця і номер рядка: <code>B2</code> — стовпець B, рядок 2</td></tr>
+<tr><td><b>абсолютне посилання</b></td><td><code>$B$1</code> — адреса зі знаками $. Коли формулу копіюють в інші рядки, вона не зсувається</td></tr>
+<tr><td><b>параметр</b></td><td>вхідне число, яке ми навмисно змінюємо, щоб побачити, як зміниться результат</td></tr></table></div>
+<p>Приклад: велосипедист їде 2,5 години зі швидкістю 18 км/год. Який шлях він проїде? Шлях = швидкість × час.</p>
+<div class="wrap"><table class="xl"><tr><th></th><th>A</th><th>B</th></tr><tr><th>1</th><td>Швидкість, км/год</td><td>18</td></tr><tr><th>2</th><td>Час, год</td><td>2,5</td></tr><tr><th>3</th><td>Шлях, км</td><td><code class="fx">=B1*B2</code></td></tr></table></div>
+<p>Коли формулу <code>=$B$1*B2</code> копіюють на рядок нижче, вона стає <code>=$B$1*B3</code>. Частина зі знаками $ не змінилась, а <code>B2</code> зсунулась на <code>B3</code>.</p>
+<div class="quiz"><div class="q" data-k="0"></div><div class="q" data-k="1"></div><div class="q" data-k="2"></div></div>
+  </section>
+
+  <section><h2><span class="no">2</span> Фізика: падіння і одиниці виміру</h2>
+<p>Камінь кинули в колодязь. Скільки метрів він пролетів за час t? Формула з фізики: <b>h = g · t² / 2</b>. Тут <b>g = 9,8</b> м/с² — прискорення вільного падіння: щосекунди швидкість падіння зростає на 9,8 м/с. Повітря ми не враховуємо — це спрощення моделі.</p>
+<div class="wrap"><table class="xl"><tr><th></th><th>A</th><th>B</th><th>C</th></tr><tr><th>1</th><td>g, м/с²</td><td>9,8</td><td></td></tr><tr><th>2</th><td></td><td></td><td></td></tr><tr><th>3</th><td>Час t, с</td><td>Висота h, м</td><td></td></tr><tr><th>4</th><td>1</td><td><code class="fx">=$B$1*A4^2/2</code></td><td>4,9</td></tr><tr><th>5</th><td>2</td><td><code class="fx">=$B$1*A5^2/2</code></td><td>?</td></tr><tr><th>6</th><td>3</td><td><code class="fx">=$B$1*A6^2/2</code></td><td>?</td></tr></table></div><p class="small">Знак <code>^</code> у таблиці — це степінь: <code>A4^2</code> означає A4 у квадраті. У стовпці C — що покаже формула.</p>
+<p class="rule"><b>Пастка одиниць.</b> Таблиця не знає, що число означає хвилини чи години. Вона просто множить. Якщо швидкість у км/год, час теж має бути в годинах: 30 хв = 0,5 год.</p>
+<div class="quiz"><div class="q" data-k="3"></div><div class="q" data-k="4"></div><div class="q" data-k="5"></div><div class="q" data-k="6"></div></div>
+  </section>
+
+  <section><h2><span class="no">3</span> Гроші: кредит чи розстрочка</h2>
+<p>Телефон коштує 15 000 грн. Два способи купити його без усієї суми одразу:</p>
+<div class="two"><div class="card"><h3>Розстрочка 0 %</h3><p>10 однакових платежів. Відсотків немає.<br>Платіж: <code>=15000/10</code> = 1500 грн.</p></div>
+<div class="card"><h3>Кредит 30 % річних</h3><p>12 однакових платежів. Відсоток за місяць — 30 % : 12.<br>Платіж: <code>=PMT(30%/12;12;-15000)</code> = 1462,31 грн.</p></div></div>
+<p>Функції таблиць для грошей: <b>PMT</b> — платіж: скільки платити щоразу; <b>FV</b> — майбутня вартість: скільки грошей буде в кінці; <b>NPER</b> — кількість періодів: скільки місяців чи років це триватиме. Знак мінус перед сумою означає, що гроші йдуть від нас.</p>
+<p>Щомісячний платіж за кредитом менший, ніж за розстрочкою. Але платити довше. Порахуй, скільки буде всього.</p>
+<div class="quiz"><div class="q" data-k="7"></div><div class="q" data-k="8"></div><div class="q" data-k="9"></div><div class="q" data-k="10"></div></div>
+  </section>
+
+  <section><h2><span class="no">4</span> Біологія: серце і популяція</h2>
+<p>Серце в спокої б'ється приблизно 70 разів за хвилину. За один удар воно виштовхує приблизно 70 мл крові. 1 л = 1000 мл.</p>
+<div class="wrap"><table class="xl"><tr><th></th><th>A</th><th>B</th></tr><tr><th>1</th><td>Ударів за хвилину</td><td>70</td></tr><tr><th>2</th><td>Мл крові за удар</td><td>70</td></tr><tr><th>3</th><td>Літрів за хвилину</td><td><code class="fx">=B1*B2/1000</code></td></tr><tr><th>4</th><td>Літрів за добу</td><td><code class="fx">=B3*60*24</code></td></tr></table></div>
+<p><b>Популяція</b> — усі тварини одного виду в одному місці. У заповіднику 200 зайців. Щороку їх стає на 20 % більше, але лисиці з'їдають 30 зайців. Модель: наступний рік = <code>=B2*1,2-30</code>, і цю формулу копіюють униз, рік за роком.</p>
+<div class="wrap"><table class="xl"><tr><th></th><th>A</th><th>B</th></tr><tr><th>1</th><td>Рік</td><td>Зайців</td></tr><tr><th>2</th><td>0</td><td>200</td></tr><tr><th>3</th><td>1</td><td><code class="fx">=B2*1,2-30</code></td></tr><tr><th>4</th><td>2</td><td><code class="fx">=B3*1,2-30</code></td></tr></table></div>
+<div class="quiz"><div class="q" data-k="11"></div><div class="q" data-k="12"></div><div class="q" data-k="13"></div></div>
+  </section>
+
+  <section><h2><span class="no">5</span> Географія: що вище, то холодніше</h2>
+<p>Біля підніжжя гори +18 °C. З кожним кілометром угору повітря холоднішає приблизно на 6 °C.</p>
+<div class="wrap"><table class="xl"><tr><th></th><th>A</th><th>B</th></tr><tr><th>1</th><td>Температура внизу, °C</td><td>18</td></tr><tr><th>2</th><td>Холодніше на 1 км, °C</td><td>6</td></tr><tr><th>3</th><td></td><td></td></tr><tr><th>4</th><td>Висота, км</td><td>Температура, °C</td></tr><tr><th>5</th><td>0,5</td><td><code class="fx">=$B$1-$B$2*A5</code></td></tr><tr><th>6</th><td>1,5</td><td><code class="fx">=$B$1-$B$2*A6</code></td></tr></table></div>
+<div class="quiz"><div class="q" data-k="14"></div><div class="q" data-k="15"></div></div>
+  </section>
+
+  <section><h2><span class="no">6</span> Спорт: турнірна таблиця</h2>
+<p>У футбольному турнірі за перемогу дають 3 очки, за нічию — 1, за поразку — 0. Формула для очок: <code>=3*B2+C2</code>, де B — перемоги, C — нічиї.</p>
+<div class="wrap"><table class="xl"><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr><tr><th>1</th><td>Команда</td><td>Перемоги</td><td>Нічиї</td><td>Поразки</td><td>Очки</td></tr><tr><th>2</th><td>«Сокіл»</td><td>7</td><td>4</td><td>3</td><td><code class="fx">=3*B2+C2</code></td></tr><tr><th>3</th><td>«Динамо»</td><td>6</td><td>8</td><td>0</td><td><code class="fx">=3*B3+C3</code></td></tr></table></div>
+<div class="quiz"><div class="q" data-k="16"></div><div class="q" data-k="17"></div></div>
+  </section>
+
+  <section><h2><span class="no">7</span> Побут: скільки купити фарби</h2>
+<p>Кімната 4 м × 3 м, стіни заввишки 2,5 м. Вікно і двері разом — 5 м², їх не фарбують. Фарбують у 2 шари. 1 л фарби вистачає на 10 м². Фарбу продають банками по 2,5 л.</p>
+<div class="wrap"><table class="xl"><tr><th></th><th>A</th><th>B</th></tr><tr><th>1</th><td>Площа стін, м²</td><td><code class="fx">=(4+3)*2*2,5-5</code></td></tr><tr><th>2</th><td>Літрів фарби</td><td><code class="fx">=B1*2/10</code></td></tr><tr><th>3</th><td>Банок</td><td><code class="fx">=ROUNDUP(B2/2,5;0)</code></td></tr></table></div><p class="small"><code>ROUNDUP</code> округлює вгору: купити 2,4 банки не можна, треба купити 3.</p>
+<div class="quiz"><div class="q" data-k="18"></div><div class="q" data-k="19"></div><div class="q" data-k="20"></div></div>
+  </section>
+
+  <section><h2><span class="no">8</span> Підбір параметра і оптимізація</h2>
+<p><b>Підбір параметра</b> (у таблицях — Goal Seek) розв'язує задачу навпаки. Ми кажемо: «хочу, щоб формула дала таке число». Таблиця сама змінює <b>одну вхідну клітинку</b>, поки результат не стане потрібним.</p>
+<p>Шкільний концерт: квиток 60 грн, оренда сцени й звуку 1500 грн.</p>
+<div class="wrap"><table class="xl"><tr><th></th><th>A</th><th>B</th></tr><tr><th>1</th><td>Ціна квитка, грн</td><td>60</td></tr><tr><th>2</th><td>Продано квитків</td><td>?</td></tr><tr><th>3</th><td>Витрати, грн</td><td>1500</td></tr><tr><th>4</th><td>Прибуток, грн</td><td><code class="fx">=B1*B2-B3</code></td></tr></table></div>
+<p><b>Оптимізація</b> — пошук найкращого варіанта: найдешевшого, найшвидшого, найприбутковішого. <b>Обмеження</b> — умови, які не можна порушити.</p>
+<p>Задача: 45 учнів їдуть на екскурсію. Автобус на 20 місць коштує 1500 грн, мікроавтобус на 8 місць — 700 грн. Обмеження: кожен учень має мати місце. Шукаємо найменшу вартість.</p>
+<div class="panel"><label>Автобусів <input id="bb" type="number" min="0" max="5" value="3"></label><label>Мікроавтобусів <input id="bm" type="number" min="0" max="8" value="0"></label>
+<p>Місць: <span class="res" id="bs">—</span> · Вартість: <span class="res" id="bc">—</span> · <span id="bo"></span></p></div>
+<div class="quiz"><div class="q" data-k="21"></div><div class="q" data-k="22"></div><div class="q" data-k="23"></div><div class="q" data-k="24"></div><div class="q" data-k="25"></div></div>
+  </section>
+
+  <section><h2><span class="no">9</span> Міні-проєкт: від задачі до моделі</h2>
+<p>Будь-яку задачу з життя розв'язують за п'ятьма етапами:</p>
+<div class="stages">
+<div><b>1. Умова</b><small>Що саме треба дізнатися? Одне питання одним реченням.</small></div>
+<div><b>2. Дані</b><small>Які числа відомі? В яких одиницях?</small></div>
+<div><b>3. Формули</b><small>Як із даних отримати відповідь?</small></div>
+<div><b>4. Перевірка</b><small>Один рядок порахувати вручну, спробувати межові значення, перевірити одиниці.</small></div>
+<div><b>5. Висновок</b><small>Одна головна думка; за потреби — інфографіка.</small></div></div>
+<h3>Проєкт «Печиво на шкільному ярмарку»</h3>
+<p><b>Умова:</b> скільки печив треба продати, щоб ярмарок окупився? <b>Дані:</b> одна партія — 24 печива, продукти на неї коштують 180 грн. Спекли 2 партії. Оренда столу — 60 грн. Ціна одного печива — 15 грн.</p>
+<div class="wrap"><table class="xl"><tr><th></th><th>A</th><th>B</th></tr><tr><th>1</th><td>Ціна печива, грн</td><td>15</td></tr><tr><th>2</th><td>Партій</td><td>2</td></tr><tr><th>3</th><td>Продано, шт.</td><td>48</td></tr><tr><th>4</th><td>Спечено, шт.</td><td><code class="fx">=B2*24</code></td></tr><tr><th>5</th><td>Витрати, грн</td><td><code class="fx">=B2*180+60</code></td></tr><tr><th>6</th><td>Виручка, грн</td><td><code class="fx">=B1*B3</code></td></tr><tr><th>7</th><td>Прибуток, грн</td><td><code class="fx">=B6-B5</code></td></tr></table></div>
+<h3>Живий аркуш: зміни дані</h3>
+<div class="panel"><label>Ціна, грн <input id="kp" type="number" min="0" value="15"></label><label>Партій <input id="kb" type="number" min="0" value="2"></label><label>Продано, шт. <input id="kn" type="number" min="0" value="48"></label>
+<p>Спечено: <span class="res" id="ks">—</span> · Витрати: <span class="res" id="kc">—</span> · Виручка: <span class="res" id="kr">—</span> · Прибуток: <span class="res" id="kw">—</span></p><p id="km"></p></div>
+<p>Так виглядає прибуток для всіх можливих продажів при ціні 15 грн і 2 партіях. Це вже інфографіка для висновку.</p>
+<svg class="fig" viewBox="0 0 460 250" role="img" aria-label="Графік: прибуток залежно від кількості проданих печив. Пряма лінія йде від мінус 420 гривень при 0 печив до плюс 300 гривень при 48 печивах. Червона точка там, де лінія перетинає нуль."><rect x="1" y="1" width="458" height="248" fill="#fff"/><line x1="56" x2="444" y1="204.7" y2="204.7" stroke="#eef0f3"/><text x="50" y="209.7" font-size="13" text-anchor="end" fill="#444">-400</text><line x1="56" x2="444" y1="151.9" y2="151.9" stroke="#eef0f3"/><text x="50" y="156.9" font-size="13" text-anchor="end" fill="#444">-200</text><line x1="56" x2="444" y1="99.2" y2="99.2" stroke="#555"/><text x="50" y="104.2" font-size="13" text-anchor="end" fill="#444">0</text><line x1="56" x2="444" y1="46.4" y2="46.4" stroke="#eef0f3"/><text x="50" y="51.4" font-size="13" text-anchor="end" fill="#444">200</text><text x="56.0" y="230" font-size="13" text-anchor="middle" fill="#444">0</text><text x="153.0" y="230" font-size="13" text-anchor="middle" fill="#444">12</text><text x="250.0" y="230" font-size="13" text-anchor="middle" fill="#444">24</text><text x="347.0" y="230" font-size="13" text-anchor="middle" fill="#444">36</text><text x="444.0" y="230" font-size="13" text-anchor="middle" fill="#444">48</text><text x="258.0" y="244" font-size="13" text-anchor="middle" fill="#444">продано печив, шт.</text><text x="60" y="14" font-size="13" fill="#444">прибуток, грн</text><line x1="56.0" y1="210.0" x2="444.0" y2="20.0" stroke="#0f766e" stroke-width="4"/><circle cx="282.3" cy="99.2" r="6" fill="#b42318"/><text x="292.3" y="89.2" font-size="14" font-weight="700" fill="#b42318">тут прибуток = 0</text></svg>
+<div class="quiz"><div class="q" data-k="26"></div><div class="q" data-k="27"></div><div class="q" data-k="28"></div><div class="q" data-k="29"></div><div class="q" data-k="30"></div><div class="q" data-k="31"></div></div>
+  </section>
+
+  <section><h2><span class="no">10</span> Повторення розділу</h2>
+<div class="wrap"><table><tr><th>Тема</th><th>Головне</th></tr>
+<tr><td>рівняння і підбір параметра</td><td>таблиця змінює одну вхідну клітинку, поки формула не дасть потрібне число</td></tr>
+<tr><td>система рівнянь</td><td>кілька рівнянь з тими самими невідомими; розв'язок підходить до всіх одразу</td></tr>
+<tr><td>оптимізація</td><td>шукаємо найкращий варіант, не порушуючи обмежень</td></tr>
+<tr><td>фінансові функції</td><td>PMT — платіж, FV — скільки буде в кінці, NPER — скільки періодів</td></tr>
+<tr><td>тренд</td><td>загальний напрям зміни даних за довгий час; найкраще видно на графіку</td></tr>
+<tr><td>інфографіка</td><td>одна головна думка, чесна діаграма, підписи, джерело</td></tr></table></div>
+<div class="quiz"><div class="q" data-k="32"></div><div class="q" data-k="33"></div><div class="q" data-k="34"></div><div class="q" data-k="35"></div></div>
+  </section>
+
+  <section><h2>Домашнє завдання</h2>
+<p>Повторити вивчене за розділ.</p>
+  </section>
+
+  <div class="score" id="score" aria-live="polite">Правильно: 0 з 36</div>
+</div>
+<script>
+const QUIZ = [{"q": "Яке число покаже клітинка B3? Введи число.", "ok": ["NDU="], "show": "NDU=", "o": null, "code": ""}, {"q": "У B2 замість 2,5 поставили 4. Яке число тепер покаже B3? Введи число.", "ok": ["NzI="], "show": "NzI=", "o": null, "code": ""}, {"q": "У клітинці C2 формула <code>=$B$1*A2</code>. Її скопіювали в C5. Якою вона стала?", "ok": ["JTNEJTI0YiUyNDEqYTU="], "show": "JTNEJTI0QiUyNDEqQTU=", "o": ["=$B$1*A5", "=$B$4*A5", "=$B$1*A2", "=$B$5*A5"], "code": ""}, {"q": "Що покаже клітинка B6 (t = 3 с)? Введи число з десятковою частиною.", "ok": ["NDQuMQ=="], "show": "NDQlMkMx", "o": null, "code": ""}, {"q": "Що покаже клітинка B5 (t = 2 с)? Введи число з десятковою частиною.", "ok": ["MTkuNg=="], "show": "MTklMkM2", "o": null, "code": ""}, {"q": "Час падіння став удвічі більшим. У скільки разів більшою стане висота?", "ok": ["JUQxJTgzNCVEMSU4MCVEMCVCMCVEMCVCNyVEMCVCOA=="], "show": "JUQxJTgzJTIwNCUyMCVEMSU4MCVEMCVCMCVEMCVCNyVEMCVCOA==", "o": ["у 2 рази", "у 4 рази", "у 8 разів", "не зміниться"], "code": ""}, {"q": "Авто їде 60 км/год протягом 30 хв. Учень увів у B1 число 60, у B2 число 30, а формула <code>=B1*B2</code> показала 1800. Скільки кілометрів насправді проїхало авто? Введи число.", "ok": ["MzA="], "show": "MzA=", "o": null, "code": ""}, {"q": "Скільки гривень усього заплатиш за кредит за 12 місяців (1462,31 × 12)? Округли до цілого.", "ok": ["MTc1NDg="], "show": "MTc1NDg=", "o": null, "code": ""}, {"q": "На скільки гривень кредит дорожчий за розстрочку? Введи число.", "ok": ["MjU0OA=="], "show": "MjU0OA==", "o": null, "code": ""}, {"q": "Учень щомісяця відкладає по 800 грн на ноутбук за 20 000 грн. Яка функція порахує, скільки місяців відкладати?", "ok": ["bnBlcg=="], "show": "TlBFUg==", "o": ["PMT", "FV", "NPER"], "code": ""}, {"q": "Скільки місяців він відкладатиме? Введи число.", "ok": ["MjU="], "show": "MjU=", "o": null, "code": ""}, {"q": "Що покаже клітинка B3 в таблиці про серце (літрів за хвилину)? Введи число з десятковою частиною.", "ok": ["NC45"], "show": "NCUyQzk=", "o": null, "code": ""}, {"q": "Що покаже клітинка B4 в таблиці про серце (літрів за добу)? Введи число.", "ok": ["NzA1Ng=="], "show": "NzA1Ng==", "o": null, "code": ""}, {"q": "Скільки зайців буде через 2 роки (клітинка B4 в таблиці зайців)? Введи число.", "ok": ["MjIy"], "show": "MjIy", "o": null, "code": ""}, {"q": "Що покаже клітинка B6 (висота 1,5 км)? Введи число.", "ok": ["OQ=="], "show": "OQ==", "o": null, "code": ""}, {"q": "На якій висоті буде 0 °C? Введи число кілометрів.", "ok": ["Mw=="], "show": "Mw==", "o": null, "code": ""}, {"q": "Скільки очок у «Сокола»? Введи число.", "ok": ["MjU="], "show": "MjU=", "o": null, "code": ""}, {"q": "У якої команди більше очок, тобто яка стоїть вище в таблиці?", "ok": ["JUQwJUI0JUQwJUI4JUQwJUJEJUQwJUIwJUQwJUJDJUQwJUJF"], "show": "JUMyJUFCJUQwJTk0JUQwJUI4JUQwJUJEJUQwJUIwJUQwJUJDJUQwJUJFJUMyJUJC", "o": ["«Сокіл»", "«Динамо»", "однаково"], "code": ""}, {"q": "Що покаже клітинка B1 (площа стін без вікна й дверей)? Введи число.", "ok": ["MzA="], "show": "MzA=", "o": null, "code": ""}, {"q": "Скільки літрів фарби треба? Введи число.", "ok": ["Ng=="], "show": "Ng==", "o": null, "code": ""}, {"q": "Скільки банок купити? Введи число.", "ok": ["Mw=="], "show": "Mw==", "o": null, "code": ""}, {"q": "Скільки квитків треба продати, щоб прибуток став 0 (концерт окупився)? Введи число.", "ok": ["MjU="], "show": "MjU=", "o": null, "code": ""}, {"q": "Скільки квитків треба продати, щоб прибуток став 1500 грн? Введи число.", "ok": ["NTA="], "show": "NTA=", "o": null, "code": ""}, {"q": "Яку клітинку змінює підбір параметра в задачі про концерт?", "ok": ["YjI="], "show": "QjI=", "o": ["B1", "B2", "B3", "B4"], "code": ""}, {"q": "Яка найменша вартість поїздки, за якої всі 45 учнів мають місце? Введи число гривень.", "ok": ["MzcwMA=="], "show": "MzcwMA==", "o": null, "code": ""}, {"q": "Скільки місць залишаться вільними в найдешевшому варіанті? Введи число.", "ok": ["Mw=="], "show": "Mw==", "o": null, "code": ""}, {"q": "Скільки гривень витрат при 2 партіях (клітинка B5)? Введи число.", "ok": ["NDIw"], "show": "NDIw", "o": null, "code": ""}, {"q": "Продали всі 48 печив. Який прибуток, грн? Введи число.", "ok": ["MzAw"], "show": "MzAw", "o": null, "code": ""}, {"q": "Скільки печив треба продати, щоб прибуток став 0? Введи число.", "ok": ["Mjg="], "show": "Mjg=", "o": null, "code": ""}, {"q": "Продали тільки 20 печив. Який прибуток, грн? Введи число зі знаком мінус.", "ok": ["LTEyMA==", "LTEyMA=="], "show": "JUUyJTg4JTkyMTIw", "o": null, "code": ""}, {"q": "Ти поставив «Продано = 0» і побачив прибуток −420. Який це етап?", "ok": ["JUQwJUJGJUQwJUI1JUQxJTgwJUQwJUI1JUQwJUIyJUQxJTk2JUQxJTgwJUQwJUJBJUQwJUIw"], "show": "JUQwJUJGJUQwJUI1JUQxJTgwJUQwJUI1JUQwJUIyJUQxJTk2JUQxJTgwJUQwJUJBJUQwJUIw", "o": ["умова", "дані", "формули", "перевірка", "висновок"], "code": ""}, {"q": "Заголовок плаката: «Продай 28 печив — і ярмарок окупиться». Який це етап?", "ok": ["JUQwJUIyJUQwJUI4JUQxJTgxJUQwJUJEJUQwJUJFJUQwJUIyJUQwJUJFJUQwJUJB"], "show": "JUQwJUIyJUQwJUI4JUQxJTgxJUQwJUJEJUQwJUJFJUQwJUIyJUQwJUJFJUQwJUJB", "o": ["умова", "дані", "формули", "перевірка", "висновок"], "code": ""}, {"q": "Яка функція порахує, скільки грошей буде на вкладі через 3 роки?", "ok": ["ZnY="], "show": "RlY=", "o": ["PMT", "FV", "NPER"], "code": ""}, {"q": "Продажі по місяцях: 120, 135, 150, 165. Яким буде наступний місяць, якщо тренд не зміниться? Введи число.", "ok": ["MTgw"], "show": "MTgw", "o": null, "code": ""}, {"q": "Система: x + y = 30 і x − y = 6. Чому дорівнює x? Введи число.", "ok": ["MTg="], "show": "MTg=", "o": null, "code": ""}, {"q": "Треба показати, як ціна проїзду змінювалась 10 років. Яку діаграму взяти?", "ok": ["JUQwJUIzJUQxJTgwJUQwJUIwJUQxJTg0JUQxJTk2JUQwJUJB"], "show": "JUQwJUIzJUQxJTgwJUQwJUIwJUQxJTg0JUQxJTk2JUQwJUJB", "o": ["графік", "кругова", "стовпчаста", "піктограма"], "code": ""}];
+const $ = id => document.getElementById(id);
+const KW = /^(for|in|if|elif|else|while|and|or|import|print|input|int)$/;
+function drawCode(cv) {
+  const lines = JSON.parse(cv.dataset.code).split("\n");
+  const fs = 18, lh = 27, pad = 12, dpr = window.devicePixelRatio || 1;
+  const ctx = cv.getContext("2d");
+  const font = `${fs}px Menlo, Consolas, "DejaVu Sans Mono", monospace`;
+  ctx.font = font;
+  const cw = ctx.measureText("M").width;
+  const W = Math.ceil(pad * 2 + cw * (Math.max(...lines.map(l => l.length)) + 4));
+  const H = pad * 2 + lh * lines.length - 6;
+  cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + "px";
+  ctx.scale(dpr, dpr); ctx.font = font; ctx.textBaseline = "top";
+  lines.forEach((ln, i) => {
+    const y = pad + i * lh;
+    ctx.fillStyle = "#9ca3af"; ctx.fillText(String(i + 1).padStart(2), pad, y);
+    let x = pad + cw * 4;
+    for (const t of ln.match(/"[^"]*"|\w+|\s+|./g) || []) {
+      ctx.fillStyle = t[0] === '"' ? "#15803d" : KW.test(t) ? "#7e22ce" : /^\d+$/.test(t) ? "#c2410c" : "#111";
+      ctx.fillText(t, x, y); x += cw * t.length;
+    }
+  });
+}
+document.querySelectorAll("canvas.code").forEach(drawCode);
+const norm = v => v.toLowerCase().replace(/[\s"'«»]/g, "").replace(/,/g, ".").replace(/−/g, "-");
+const enc = v => btoa(encodeURIComponent(v));
+const dec = v => decodeURIComponent(atob(v));
+const esc = v => v.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+let right = 0;
+document.querySelectorAll(".q[data-k]").forEach(el => {
+  const k = +el.dataset.k, t = QUIZ[k];
+  const field = t.o ? `<select id="a${k}" aria-label="Відповідь ${k + 1}"><option value="">вибери</option>${t.o.map(o => `<option>${esc(o)}</option>`).join("")}</select>`
+    : `<input id="a${k}" autocomplete="off" spellcheck="false" aria-label="Відповідь ${k + 1}">`;
+  el.id = "q" + k;
+  el.innerHTML = `<p><b>${k + 1}.</b> ${t.q}</p>${t.code ? `<pre>${esc(t.code)}</pre>` : ""}<div class="ans">${field}<button data-q="${k}">Перевірити</button><span class="mark" id="m${k}"></span></div>`;
+});
+function check(k) {
+  const box = $("q" + k), f = $("a" + k), t = QUIZ[k];
+  if (box.classList.contains("yes") || box.classList.contains("no")) return;
+  if (!f.value.trim()) { f.focus(); return; }
+  const good = t.ok.includes(enc(norm(f.value)));
+  box.classList.add(good ? "yes" : "no");
+  f.disabled = true;
+  box.querySelector("button").disabled = true;
+  $("m" + k).textContent = good ? "✓ Правильно" : `✗ Правильно: ${dec(t.show)}`;
+  if (good) right++;
+  $("score").textContent = `Правильно: ${right} з ${QUIZ.length}`;
+}
+document.addEventListener("click", e => { const b = e.target.closest("button[data-q]"); if (b) check(+b.dataset.q); });
+document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id && /^a\d+$/.test(e.target.id)) check(+e.target.id.slice(1)); });
+
+{
+  const n = id => Math.max(0, Math.floor(+$(id).value || 0));
+  const bus = () => {
+    const b = n("bb"), m = n("bm"), s = 20 * b + 8 * m, c = 1500 * b + 700 * m;
+    $("bs").textContent = s; $("bc").textContent = c + " грн";
+    $("bo").innerHTML = s >= 45 ? '<span class="good">усі 45 мають місце</span>' : `<span class="warn">не вистачає ${45 - s} місць</span>`;
+  };
+  ["bb", "bm"].forEach(id => $(id).addEventListener("input", bus)); bus();
+  const ck = () => {
+    const pr = +$("kp").value || 0, b = n("kb"), sold = n("kn"), baked = b * 24, cost = b * 180 + 60, rev = pr * sold, w = rev - cost;
+    $("ks").textContent = baked + " шт."; $("kc").textContent = cost + " грн"; $("kr").textContent = rev + " грн";
+    $("kw").textContent = String(w).replace("-", "−") + " грн";
+    $("km").innerHTML = sold > baked ? '<span class="warn">Перевірка: продано більше, ніж спечено. Так не буває — у даних помилка.</span>'
+      : w >= 0 ? '<span class="good">Ярмарок окупився.</span>' : '<span class="warn">Поки що в мінусі.</span>';
+  };
+  ["kp", "kb", "kn"].forEach(id => $(id).addEventListener("input", ck)); ck();
+}
+
+</script>
+</body>
+</html>
