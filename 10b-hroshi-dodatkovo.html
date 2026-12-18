@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Гроші під лупою · 10-Б</title>
+<style>
+  * { box-sizing: border-box; }
+  :root { --a: #0f766e; --a2: #ecfdf5; }
+  body { margin: 0; background: #e9ecef; color: #111; font: 19px/1.4 "Segoe UI", Roboto, Arial, sans-serif; }
+  .sheet { max-width: 1120px; margin: 12px auto; background: #fff; border: 1px solid #c9ced3; padding: 14px 24px 18px; }
+  section { margin-top: 20px; }
+  h1 { font-size: 30px; margin: 0 0 8px; text-wrap: balance; }
+  h1 span { font-weight: 400; color: #555; font-size: 19px; }
+  h2 { font-size: 23px; margin: 0 0 8px; color: var(--a); border-bottom: 3px solid var(--a); padding-bottom: 2px; text-wrap: balance; }
+  h2 .no { display: inline-block; background: var(--a); color: #fff; border-radius: 50%; width: 1.6em; line-height: 1.6em; text-align: center; font-size: 19px; margin-right: 4px; }
+  h3 { margin: 0 0 4px; font-size: 20px; color: var(--a); }
+  p { margin: 0 0 8px; }
+  ol, ul { margin: 0 0 8px; padding-left: 1.4em; } li { margin-bottom: 3px; }
+  code { font-family: Consolas, "Courier New", monospace; font-weight: 700; background: #f1f3f5; padding: 0 3px; border-radius: 3px; }
+  pre { font-family: Consolas, Menlo, "Courier New", monospace; font-weight: 700; font-size: 17px; line-height: 1.4; background: #f4f6f9; border-left: 6px solid var(--a); border-radius: 4px; padding: 10px 12px; margin: 4px 0 10px; overflow-x: auto; }
+  pre.out { background: #f3faf4; border-left-color: #1a7f37; color: #14532d; }
+  .q pre { font-size: 16px; padding: 4px 8px; margin: 0 0 6px; }
+  .big { background: #fff6dd; border-left: 5px solid #c79100; padding: 8px 12px; }
+  .star { background: #eef8ee; border-left: 5px solid #1a7f37; padding: 6px 12px; margin-top: 8px; }
+  .rule { background: var(--a2); border-left: 5px solid var(--a); padding: 8px 12px; }
+  .ok { color: #1a7f37; } .bad { color: #b42318; }
+  .three { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+  .card { border: 2px solid #d5dae0; border-radius: 10px; padding: 8px 12px; } .card p { margin: 0; font-size: 18px; }
+  .wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; margin: 0 0 10px; font-size: 18px; }
+  td, th { border: 1px solid #c9ced3; padding: 4px 9px; text-align: left; vertical-align: top; }
+  th { background: #eef2f6; }
+  .num td { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  canvas.code { display: block; max-width: 100%; background: #f4f6f9; border-left: 6px solid var(--a); border-radius: 4px; margin: 4px 0 10px; }
+  .shot { display: block; max-width: 760px; width: 100%; height: auto; border: 1px solid #d5dae0; border-radius: 6px; margin: 4px 0 10px; }
+  button { font: inherit; font-size: 17px; padding: 4px 12px; border: 2px solid var(--a); border-radius: 5px; background: var(--a); color: #fff; font-weight: 700; cursor: pointer; }
+  .q button, button.ghost { background: #fff; color: var(--a); }
+  button:disabled { opacity: .55; cursor: default; }
+  button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #f5b400; outline-offset: 1px; }
+  .quiz { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 8px; margin-bottom: 4px; }
+  .q { border: 1px solid #d5dae0; border-radius: 6px; padding: 8px 12px; min-width: 0; }
+  .q p { margin-bottom: 6px; }
+  .ans { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  input { font: 700 19px Consolas, "Courier New", monospace; width: 9em; max-width: 100%; padding: 4px 8px; border: 2px solid #9aa4ae; border-radius: 5px; }
+  select { font: 700 17px "Segoe UI", Arial, sans-serif; padding: 5px 6px; border: 2px solid #9aa4ae; border-radius: 6px; background: #fff; color: #111; max-width: 100%; cursor: pointer; }
+  .q.yes { border-color: #1a7f37; background: #f3faf4; }
+  .q.no { border-color: #b42318; background: #fdf3f2; }
+  .mark { font-weight: 700; }
+  .q.yes .mark { color: #1a7f37; } .q.no .mark { color: #b42318; }
+  .game { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: end; margin-bottom: 10px; }
+  .game label { display: flex; flex-direction: column; font-size: 17px; font-weight: 700; }
+  .bugs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+  .bug { border: 2px dashed #9aa4ae; border-radius: 8px; padding: 4px 12px; font-weight: 700; color: #666; }
+  .bug.on { border-style: solid; border-color: #1a7f37; background: #f3faf4; color: #1a7f37; }
+  .gm { font-weight: 700; min-height: 1.4em; }
+  .score { position: sticky; bottom: 0; background: #fff; border-top: 3px solid var(--a); padding: 6px 0; font-weight: 700; font-size: 21px; margin-top: 14px; }
+  @media (max-width: 600px) { .sheet { padding: 10px 14px; margin: 0; } h1 { font-size: 25px; } }
+
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 10px; margin-bottom: 10px; }
+  .layers { display: grid; gap: 6px; max-width: 760px; margin: 6px 0 12px; }
+  .layers div { border: 2px solid #9aa4ae; border-radius: 10px; padding: 8px 14px; text-align: center; font-weight: 700; }
+  .layers small { display: block; font-weight: 400; font-size: 16px; }
+  .layers .os { border-color: var(--a); background: var(--a2); border-width: 3px; }
+  .layers .arr { border: 0; padding: 0; color: #666; font-size: 18px; line-height: 1; }
+  .rep { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 8px; }
+  .rep label { display: block; font-weight: 700; font-size: 17px; }
+  .rep input { width: 100%; font-family: "Segoe UI", Arial, sans-serif; font-size: 18px; }
+  #rsum { border: 3px solid #1a7f37; background: #f3faf4; border-radius: 10px; padding: 10px 14px; font-weight: 700; margin-top: 8px; }
+  kbd { font: 700 16px Consolas, monospace; border: 2px solid #9aa4ae; border-bottom-width: 3px; border-radius: 5px; padding: 0 5px; background: #fff; }
+  .steps { counter-reset: s; list-style: none; padding-left: 0; }
+  .steps > li { counter-increment: s; position: relative; padding-left: 2.2em; margin-bottom: 8px; }
+  .steps > li::before { content: counter(s); position: absolute; left: 0; top: 0; background: var(--a); color: #fff; border-radius: 50%; width: 1.6em; line-height: 1.6em; text-align: center; font-weight: 700; font-size: 16px; }
+  .gseq { font: 700 17px Consolas, monospace; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <h1>Гроші під лупою <span>· 10-Б · додатково</span></h1>
+<style>
+.tags { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 10px; margin: 8px 0 12px; }
+.tag { border: 2px dashed #b42318; border-radius: 12px; padding: 10px 12px; background: #fff7f5; }
+.tag b { display: block; font-size: 22px; color: #b42318; }
+.tag small { font-size: 15px; color: #444; }
+.panel { border: 2px solid #d5dae0; border-radius: 10px; padding: 10px 14px; background: #f8fafc; margin: 8px 0 12px; }
+.panel label { margin-right: 14px; display: inline-block; margin-bottom: 6px; }
+.panel input[type=number] { width: 6em; }
+.panel input[type=range] { width: min(320px, 100%); vertical-align: middle; }
+.res { font-weight: 700; }
+.good { color: #1a7f37; font-weight: 700; }
+.warn { color: #b42318; font-weight: 700; }
+.plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr)); gap: 8px; }
+.plans div { border: 2px solid #d5dae0; border-radius: 10px; padding: 8px 10px; background: #fff; }
+.plans div.best { border-color: #1a7f37; background: #f0faf3; }
+.fig { width: 100%; height: auto; display: block; max-width: 520px; margin: 8px 0 12px; border: 2px solid #d5dae0; border-radius: 8px; background: #fff; }
+.seg { display: inline-flex; gap: 6px; margin: 4px 0 8px; flex-wrap: wrap; }
+.seg button { background: #fff; color: #0f766e; border: 2px solid #0f766e; }
+.seg button.on { background: #0f766e; color: #fff; }
+</style>
+<p class="big">Магазини, банки й реклама дуже добре рахують. Сьогодні рахуєш ти: де справжня знижка, а де пастка; скільки насправді коштує «лише 99 грн»; чому графік може збрехати, не змінивши жодного числа. Калькулятором користуватися можна.</p>
+
+  <section><h2><span class="no">1</span> Знижки: справжні і несправжні</h2>
+<p><b>Відсоток</b> завжди рахують <b>від якогось числа</b>. «+25 %» і «−20 %» рахують від різних цін, тому вони не скасовують одне одного так, як здається.</p>
+<div class="tags">
+<div class="tag"><b>−20 %</b><small>Перед розпродажем ціну 1000 грн тихо підняли на 25 %, а потім оголосили знижку 20 %.</small></div>
+<div class="tag"><b>−50 % на другий</b><small>Два однакові светри по 400 грн. Другий — за півціни.</small></div>
+<div class="tag"><b>3 за ціною 2</b><small>Три пачки чаю по 90 грн. Платиш за два.</small></div></div>
+<div class="panel"><b>Калькулятор чесної знижки</b><br>
+<label>Ціна без знижки, грн <input id="d0" type="number" min="1" value="800"></label><label>Скільки заплатив, грн <input id="d1" type="number" min="0" value="600"></label>
+<p>Справжня знижка: <span class="res" id="dr">—</span></p></div>
+<p><b>Справжня знижка</b> = (ціна без знижки − скільки заплатив) : ціна без знижки × 100 %.</p>
+<div class="quiz"><div class="q" data-k="0"></div><div class="q" data-k="1"></div><div class="q" data-k="2"></div><div class="q" data-k="3"></div></div>
+<p>Ті самі навушники в трьох інтернет-магазинах:</p>
+<div class="wrap"><table class="num"><tr><th>Магазин</th><th>Ціна</th><th>Знижка</th><th>Доставка</th></tr>
+<tr><td>А</td><td>800 грн</td><td>−15 %</td><td>50 грн</td></tr>
+<tr><td>Б</td><td>760 грн</td><td>немає</td><td>безкоштовно</td></tr>
+<tr><td>В</td><td>700 грн</td><td>немає</td><td>40 грн</td></tr></table></div>
+<div class="quiz"><div class="q" data-k="4"></div></div>
+  </section>
+
+  <section><h2><span class="no">2</span> «Лише 99 грн»: підписки і дрібні витрати</h2>
+<p>Маленька сума, яку платиш часто, за рік стає великою. Тому чесно порівнювати варіанти треба <b>за однаковий час</b>, наприклад за рік. У році 52 тижні і 12 місяців.</p>
+<div class="tags">
+<div class="tag"><b>99 грн</b><small>щотижня</small></div>
+<div class="tag"><b>399 грн</b><small>щомісяця</small></div>
+<div class="tag"><b>3990 грн</b><small>одразу за рік</small></div></div>
+<div class="panel"><b>Скільки місяців користуватимешся?</b> <input id="sm" type="range" min="1" max="12" value="12"> <span class="res" id="sv">12</span>
+<div class="plans"><div id="p1">тижнева: <span class="res" id="c1"></span></div><div id="p2">місячна: <span class="res" id="c2"></span></div><div id="p3">річна: <span class="res" id="c3"></span></div></div>
+<p class="small">Вважаємо, що в місяці 4⅓ тижня (52 : 12). Річну треба оплатити повністю, навіть якщо користуєшся менше.</p></div>
+<div class="quiz"><div class="q" data-k="5"></div><div class="q" data-k="6"></div><div class="q" data-k="7"></div><div class="q" data-k="8"></div></div>
+  </section>
+
+  <section><h2><span class="no">3</span> Інфляція: гроші, що тануть</h2>
+<p><b>Інфляція</b> — зростання цін. Якщо інфляція 10 % за рік, то те, що коштувало 100 грн, через рік коштує 110 грн. Гроші в шухляді не зникають, але на них можна купити менше.</p>
+<p class="rule">На другий рік 10 % рахують уже від нової, більшої ціни. Тому за 2 роки ціна зростає більше, ніж на 20 %.</p>
+<p><b>Реальний дохід вкладу</b> — наскільки більше ти зможеш купити. Якщо вклад дає 13 %, а ціни виросли на 10 %, то багатшаєш лише приблизно на різницю.</p>
+<div class="quiz"><div class="q" data-k="9"></div><div class="q" data-k="10"></div><div class="q" data-k="11"></div><div class="q" data-k="12"></div></div>
+  </section>
+
+  <section><h2><span class="no">4</span> «Розстрочка 0 %» з дрібним шрифтом</h2>
+<p><b>Комісія</b> — плата за послугу. Вона буває навіть тоді, коли великими літерами написано «0 %».</p>
+<div class="tag"><b>0 % на 6 місяців!</b><small>Дрібним шрифтом: «щомісячна комісія 2,5 % від суми покупки». Покупка — 12 000 грн, платежі однакові.</small></div>
+<div class="quiz"><div class="q" data-k="13"></div><div class="q" data-k="14"></div></div>
+  </section>
+
+  <section><h2><span class="no">5</span> Прикидка «на око»</h2>
+<p>Інженери часто роблять <b>швидку прикидку</b>: беруть прості числа, множать і отримують порядок відповіді — тисячі це, мільйони чи мільярди. У добі 24 години, у годині 60 хвилин, у хвилині 60 секунд, у році 365 днів.</p>
+<div class="quiz"><div class="q" data-k="15"></div><div class="q" data-k="16"></div><div class="q" data-k="17"></div></div>
+  </section>
+
+  <section><h2><span class="no">6</span> Графік, що бреше</h2>
+<p>Продажі магазину: 96 тисяч гривень у листопаді, 98 тисяч у грудні. Перемкни, звідки починається вертикальна вісь:</p>
+<div class="seg"><button type="button" id="ax0" class="on">вісь від 0</button><button type="button" id="ax95">вісь від 95</button></div>
+<svg class="fig" id="chart" viewBox="0 0 420 240" role="img" aria-label="Два стовпчики: 96 і 98 тисяч гривень. Кнопки змінюють початок вертикальної осі."></svg>
+<p class="rule">Якщо вісь починається не з нуля, різниця між стовпчиками виглядає більшою, ніж є насправді. Числа ті самі, а враження інше.</p>
+<div class="quiz"><div class="q" data-k="18"></div><div class="q" data-k="19"></div></div>
+  </section>
+
+  <section><h2><span class="no">7</span> Лотерея: середній результат</h2>
+<p><b>Середній виграш</b> на один квиток = виграш × шанс. Якщо шанс 1 з 40, то в середньому на кожні 40 квитків припадає один виграш.</p>
+<div class="tag"><b>Квиток — 50 грн</b><small>Виграш — 1000 грн. Шанс виграти — 1 з 40.</small></div>
+<div class="quiz"><div class="q" data-k="20"></div><div class="q" data-k="21"></div></div>
+  </section>
+
+  <section><h2><span class="no">8</span> Детектив реклами</h2>
+<p>Прочитай рекламу і вирішуй, чи правда те, що здається.</p>
+<div class="quiz"><div class="q" data-k="22"></div><div class="q" data-k="23"></div><div class="q" data-k="24"></div></div>
+  </section>
+
+  <div class="score" id="score" aria-live="polite">Правильно: 0 з 25</div>
+</div>
+<script>
+const QUIZ = [{"q": "Скільки гривень коштує товар після «знижки 20 %» з першої картки? Введи число.", "ok": ["MTAwMA=="], "show": "MTAwMA==", "o": null, "code": ""}, {"q": "Ціну 1000 грн спершу знизили на 20 %, а потім підняли на 20 %. Якою стала ціна порівняно з початковою?", "ok": ["JUQwJUJEJUQwJUI4JUQwJUI2JUQxJTg3JUQwJUJFJUQxJThFJUQwJUJEJUQwJUIwNCUyNQ=="], "show": "JUQwJUJEJUQwJUI4JUQwJUI2JUQxJTg3JUQwJUJFJUQxJThFJTIwJUQwJUJEJUQwJUIwJTIwNCUyMCUyNQ==", "o": ["такою самою", "нижчою на 4 %", "вищою на 4 %", "нижчою на 20 %"], "code": ""}, {"q": "Два светри з «−50 % на другий». Яка справжня знижка на покупку, у відсотках? Введи число.", "ok": ["MjU="], "show": "MjU=", "o": null, "code": ""}, {"q": "«3 за ціною 2». Яка справжня знижка?", "ok": ["JUQwJUJGJUQxJTgwJUQwJUI4JUQwJUIxJUQwJUJCJUQwJUI4JUQwJUI3JUQwJUJEJUQwJUJFMzMlMjU="], "show": "JUQwJUJGJUQxJTgwJUQwJUI4JUQwJUIxJUQwJUJCJUQwJUI4JUQwJUI3JUQwJUJEJUQwJUJFJTIwMzMlMjAlMjU=", "o": ["50 %", "приблизно 33 %", "приблизно 67 %", "30 %"], "code": ""}, {"q": "У якому магазині навушники з доставкою обійдуться найдешевше?", "ok": ["JUQwJUIw"], "show": "JUQwJTkw", "o": ["А", "Б", "В"], "code": ""}, {"q": "Скільки гривень за рік коштує тижнева підписка? Введи число.", "ok": ["NTE0OA=="], "show": "NTE0OA==", "o": null, "code": ""}, {"q": "Скільки гривень заощадиш за рік, якщо замість тижневої візьмеш річну? Введи число.", "ok": ["MTE1OA=="], "show": "MTE1OA==", "o": null, "code": ""}, {"q": "Ти точно користуватимешся лише 3 місяці. Який варіант найвигідніший?", "ok": ["JUQwJUJDJUQxJTk2JUQxJTgxJUQxJThGJUQxJTg3JUQwJUJEJUQwJUIw"], "show": "JUQwJUJDJUQxJTk2JUQxJTgxJUQxJThGJUQxJTg3JUQwJUJEJUQwJUIw", "o": ["тижнева", "місячна", "річна"], "code": ""}, {"q": "Кава в автоматі коштує 45 грн. Учень купує її щодня, 5 днів на тиждень. Скільки гривень це за рік (52 тижні)? Введи число.", "ok": ["MTE3MDA="], "show": "MTE3MDA=", "o": null, "code": ""}, {"q": "Ноутбук коштує 20 000 грн. Ціни ростуть на 10 % за рік. Скільки гривень він коштуватиме через рік? Введи число.", "ok": ["MjIwMDA="], "show": "MjIwMDA=", "o": null, "code": ""}, {"q": "А через 2 роки? Введи число гривень.", "ok": ["MjQyMDA="], "show": "MjQyMDA=", "o": null, "code": ""}, {"q": "Вклад дає 8 % за рік, а ціни за цей рік виросли на 10 %. Що стається з тим, що можна купити на гроші з вкладу?", "ok": ["JUQwJUJDJUQwJUJFJUQwJUI2JUQwJUJEJUQwJUIwJUQwJUJBJUQxJTgzJUQwJUJGJUQwJUI4JUQxJTgyJUQwJUI4JUQwJUJDJUQwJUI1JUQwJUJEJUQxJTg4JUQwJUI1"], "show": "JUQwJUJDJUQwJUJFJUQwJUI2JUQwJUJEJUQwJUIwJTIwJUQwJUJBJUQxJTgzJUQwJUJGJUQwJUI4JUQxJTgyJUQwJUI4JTIwJUQwJUJDJUQwJUI1JUQwJUJEJUQxJTg4JUQwJUI1", "o": ["можна купити більше", "можна купити стільки ж", "можна купити менше"], "code": ""}, {"q": "Вклад дає 13 % за рік, інфляція 10 %. Наскільки реально зросли твої можливості купити?", "ok": ["JUQwJUJGJUQxJTgwJUQwJUI4JUQwJUIxJUQwJUJCJUQwJUI4JUQwJUI3JUQwJUJEJUQwJUJFJUQwJUJEJUQwJUIwMyUyNQ=="], "show": "JUQwJUJGJUQxJTgwJUQwJUI4JUQwJUIxJUQwJUJCJUQwJUI4JUQwJUI3JUQwJUJEJUQwJUJFJTIwJUQwJUJEJUQwJUIwJTIwMyUyMCUyNQ==", "o": ["на 23 %", "на 13 %", "приблизно на 3 %", "на 10 %"], "code": ""}, {"q": "Скільки гривень усього заплатиш за 6 місяців разом з комісією? Введи число.", "ok": ["MTM4MDA="], "show": "MTM4MDA=", "o": null, "code": ""}, {"q": "Переплата — це скільки відсотків від ціни покупки? Введи число.", "ok": ["MTU="], "show": "MTU=", "o": null, "code": ""}, {"q": "Серце б'ється 70 разів за хвилину. Скільки ударів за рік?", "ok": ["JUQwJUJGJUQxJTgwJUQwJUI4JUQwJUIxJUQwJUJCJUQwJUI4JUQwJUI3JUQwJUJEJUQwJUJFMzclRDAlQkMlRDElOTYlRDAlQkIlRDElOEMlRDAlQjklRDAlQkUlRDAlQkQlRDElOTYlRDAlQjI="], "show": "JUQwJUJGJUQxJTgwJUQwJUI4JUQwJUIxJUQwJUJCJUQwJUI4JUQwJUI3JUQwJUJEJUQwJUJFJTIwMzclMjAlRDAlQkMlRDElOTYlRDAlQkIlRDElOEMlRDAlQjklRDAlQkUlRDAlQkQlRDElOTYlRDAlQjI=", "o": ["приблизно 37 тисяч", "приблизно 370 тисяч", "приблизно 37 мільйонів", "приблизно 3,7 мільярда"], "code": ""}, {"q": "Кран крапає: 1 крапля щосекунди, 20 крапель — це 1 мл. Скільки літрів витече за добу? Введи число з двома знаками після коми.", "ok": ["NC4zMg=="], "show": "NCUyQzMy", "o": null, "code": ""}, {"q": "Скільки приблизно літрів витече за рік? Округли до цілого.", "ok": ["MTU3Nw=="], "show": "MTU3Nw==", "o": null, "code": ""}, {"q": "Коли вісь починається від 95, у скільки разів грудневий стовпчик вищий за листопадовий? Введи число.", "ok": ["Mw=="], "show": "Mw==", "o": null, "code": ""}, {"q": "На скільки насправді зросли продажі?", "ok": ["JUQwJUJGJUQxJTgwJUQwJUI4JUQwJUIxJUQwJUJCJUQwJUI4JUQwJUI3JUQwJUJEJUQwJUJFJUQwJUJEJUQwJUIwMiUyNQ=="], "show": "JUQwJUJGJUQxJTgwJUQwJUI4JUQwJUIxJUQwJUJCJUQwJUI4JUQwJUI3JUQwJUJEJUQwJUJFJTIwJUQwJUJEJUQwJUIwJTIwMiUyMCUyNQ==", "o": ["у 3 рази", "на 50 %", "приблизно на 2 %", "на 20 %"], "code": ""}, {"q": "Скільки гривень у середньому «повертається» з одного квитка? Введи число.", "ok": ["MjU="], "show": "MjU=", "o": null, "code": ""}, {"q": "Людина купила 40 квитків. Скільки гривень вона в середньому втратить? Введи число.", "ok": ["MTAwMA=="], "show": "MTAwMA==", "o": null, "code": ""}, {"q": "«Знижки до 70 %!» Чи означає це, що всі товари стали на 70 % дешевші?", "ok": ["JUQwJUJEJUQxJTk2"], "show": "JUQwJUJEJUQxJTk2", "o": ["так", "ні"], "code": ""}, {"q": "«Кожен 10-й квиток виграє!» Чи виграєш ти напевно, якщо купиш 10 квитків?", "ok": ["JUQwJUJEJUQxJTk2"], "show": "JUQwJUJEJUQxJTk2", "o": ["так", "ні"], "code": ""}, {"q": "Магазин пише «Ціна 999 грн», бо так число здається меншим. На скільки гривень це дешевше, ніж 1000 грн? Введи число.", "ok": ["MQ=="], "show": "MQ==", "o": null, "code": ""}];
+const $ = id => document.getElementById(id);
+const KW = /^(for|in|if|elif|else|while|and|or|import|print|input|int)$/;
+function drawCode(cv) {
+  const lines = JSON.parse(cv.dataset.code).split("\n");
+  const fs = 18, lh = 27, pad = 12, dpr = window.devicePixelRatio || 1;
+  const ctx = cv.getContext("2d");
+  const font = `${fs}px Menlo, Consolas, "DejaVu Sans Mono", monospace`;
+  ctx.font = font;
+  const cw = ctx.measureText("M").width;
+  const W = Math.ceil(pad * 2 + cw * (Math.max(...lines.map(l => l.length)) + 4));
+  const H = pad * 2 + lh * lines.length - 6;
+  cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + "px";
+  ctx.scale(dpr, dpr); ctx.font = font; ctx.textBaseline = "top";
+  lines.forEach((ln, i) => {
+    const y = pad + i * lh;
+    ctx.fillStyle = "#9ca3af"; ctx.fillText(String(i + 1).padStart(2), pad, y);
+    let x = pad + cw * 4;
+    for (const t of ln.match(/"[^"]*"|\w+|\s+|./g) || []) {
+      ctx.fillStyle = t[0] === '"' ? "#15803d" : KW.test(t) ? "#7e22ce" : /^\d+$/.test(t) ? "#c2410c" : "#111";
+      ctx.fillText(t, x, y); x += cw * t.length;
+    }
+  });
+}
+document.querySelectorAll("canvas.code").forEach(drawCode);
+const norm = v => v.toLowerCase().replace(/[\s"'«»]/g, "").replace(/,/g, ".").replace(/−/g, "-");
+const enc = v => btoa(encodeURIComponent(v));
+const dec = v => decodeURIComponent(atob(v));
+const esc = v => v.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+let right = 0;
+document.querySelectorAll(".q[data-k]").forEach(el => {
+  const k = +el.dataset.k, t = QUIZ[k];
+  const field = t.o ? `<select id="a${k}" aria-label="Відповідь ${k + 1}"><option value="">вибери</option>${t.o.map(o => `<option>${esc(o)}</option>`).join("")}</select>`
+    : `<input id="a${k}" autocomplete="off" spellcheck="false" aria-label="Відповідь ${k + 1}">`;
+  el.id = "q" + k;
+  el.innerHTML = `<p><b>${k + 1}.</b> ${t.q}</p>${t.code ? `<pre>${esc(t.code)}</pre>` : ""}<div class="ans">${field}<button data-q="${k}">Перевірити</button><span class="mark" id="m${k}"></span></div>`;
+});
+function check(k) {
+  const box = $("q" + k), f = $("a" + k), t = QUIZ[k];
+  if (box.classList.contains("yes") || box.classList.contains("no")) return;
+  if (!f.value.trim()) { f.focus(); return; }
+  const good = t.ok.includes(enc(norm(f.value)));
+  box.classList.add(good ? "yes" : "no");
+  f.disabled = true;
+  box.querySelector("button").disabled = true;
+  $("m" + k).textContent = good ? "✓ Правильно" : `✗ Правильно: ${dec(t.show)}`;
+  if (good) right++;
+  $("score").textContent = `Правильно: ${right} з ${QUIZ.length}`;
+}
+document.addEventListener("click", e => { const b = e.target.closest("button[data-q]"); if (b) check(+b.dataset.q); });
+document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id && /^a\d+$/.test(e.target.id)) check(+e.target.id.slice(1)); });
+
+{
+  const d = () => {
+    const a = +$("d0").value || 0, b = +$("d1").value || 0;
+    $("dr").textContent = a > 0 ? (Math.round((a - b) / a * 1000) / 10).toString().replace(".", ",") + " %" : "—";
+  };
+  ["d0", "d1"].forEach(id => $(id).addEventListener("input", d)); d();
+  const s = () => {
+    const m = +$("sm").value, c = [Math.round(99 * 52 / 12 * m), 399 * m, 3990];
+    $("sv").textContent = m;
+    c.forEach((v, i) => { $("c" + (i + 1)).textContent = v + " грн"; });
+    const min = Math.min(...c);
+    c.forEach((v, i) => $("p" + (i + 1)).classList.toggle("best", v === min));
+  };
+  $("sm").addEventListener("input", s); s();
+  const draw = base => {
+    const H = 240, B = 34, T = 16, L = 48, top = 100;
+    const Y = v => T + (H - T - B) * (1 - (v - base) / (top - base));
+    let g = '<rect x="1" y="1" width="418" height="238" fill="#fff"/>';
+    const ticks = base === 0 ? [0, 25, 50, 75, 100] : [95, 96, 97, 98, 99, 100];
+    ticks.forEach(t => { g += `<line x1="${L}" x2="400" y1="${Y(t)}" y2="${Y(t)}" stroke="${t === base ? '#555' : '#eef0f3'}"/><text x="${L - 6}" y="${Y(t) + 5}" font-size="13" text-anchor="end" fill="#444">${t}</text>`; });
+    [["листопад", 96, 120], ["грудень", 98, 260]].forEach(([n, v, x]) => {
+      g += `<rect x="${x}" y="${Y(v)}" width="70" height="${Y(base) - Y(v)}" fill="${n === 'грудень' ? '#0f766e' : '#9aa4ae'}"/>`;
+      g += `<text x="${x + 35}" y="${Y(v) - 6}" font-size="14" font-weight="700" text-anchor="middle" fill="#111">${v}</text>`;
+      g += `<text x="${x + 35}" y="${H - 12}" font-size="13" text-anchor="middle" fill="#444">${n}</text>`;
+    });
+    $("chart").innerHTML = g;
+    $("ax0").classList.toggle("on", base === 0); $("ax95").classList.toggle("on", base === 95);
+  };
+  $("ax0").addEventListener("click", () => draw(0)); $("ax95").addEventListener("click", () => draw(95)); draw(0);
+}
+
+</script>
+</body>
+</html>
