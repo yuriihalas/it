@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Практика: Блокнот, пошук, майстерня · 5 клас</title>
+<style>
+  * { box-sizing: border-box; }
+  :root { --a: #0f766e; --a2: #ecfdf5; }
+  body { margin: 0; background: #e9ecef; color: #111; font: 19px/1.4 "Segoe UI", Roboto, Arial, sans-serif; }
+  .sheet { max-width: 1120px; margin: 12px auto; background: #fff; border: 1px solid #c9ced3; padding: 14px 24px 18px; }
+  section { margin-top: 20px; }
+  h1 { font-size: 30px; margin: 0 0 8px; text-wrap: balance; }
+  h1 span { font-weight: 400; color: #555; font-size: 19px; }
+  h2 { font-size: 23px; margin: 0 0 8px; color: var(--a); border-bottom: 3px solid var(--a); padding-bottom: 2px; text-wrap: balance; }
+  h2 .no { display: inline-block; background: var(--a); color: #fff; border-radius: 50%; width: 1.6em; line-height: 1.6em; text-align: center; font-size: 19px; margin-right: 4px; }
+  h3 { margin: 0 0 4px; font-size: 20px; color: var(--a); }
+  p { margin: 0 0 8px; }
+  ol, ul { margin: 0 0 8px; padding-left: 1.4em; } li { margin-bottom: 3px; }
+  code { font-family: Consolas, "Courier New", monospace; font-weight: 700; background: #f1f3f5; padding: 0 3px; border-radius: 3px; }
+  pre { font-family: Consolas, Menlo, "Courier New", monospace; font-weight: 700; font-size: 17px; line-height: 1.4; background: #f4f6f9; border-left: 6px solid var(--a); border-radius: 4px; padding: 10px 12px; margin: 4px 0 10px; overflow-x: auto; }
+  pre.out { background: #f3faf4; border-left-color: #1a7f37; color: #14532d; }
+  .q pre { font-size: 16px; padding: 4px 8px; margin: 0 0 6px; }
+  .big { background: #fff6dd; border-left: 5px solid #c79100; padding: 8px 12px; }
+  .star { background: #eef8ee; border-left: 5px solid #1a7f37; padding: 6px 12px; margin-top: 8px; }
+  .rule { background: var(--a2); border-left: 5px solid var(--a); padding: 8px 12px; }
+  .ok { color: #1a7f37; } .bad { color: #b42318; }
+  .three { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+  .card { border: 2px solid #d5dae0; border-radius: 10px; padding: 8px 12px; } .card p { margin: 0; font-size: 18px; }
+  .wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; margin: 0 0 10px; font-size: 18px; }
+  td, th { border: 1px solid #c9ced3; padding: 4px 9px; text-align: left; vertical-align: top; }
+  th { background: #eef2f6; }
+  .num td { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  canvas.code { display: block; max-width: 100%; background: #f4f6f9; border-left: 6px solid var(--a); border-radius: 4px; margin: 4px 0 10px; }
+  .shot { display: block; max-width: 760px; width: 100%; height: auto; border: 1px solid #d5dae0; border-radius: 6px; margin: 4px 0 10px; }
+  button { font: inherit; font-size: 17px; padding: 4px 12px; border: 2px solid var(--a); border-radius: 5px; background: var(--a); color: #fff; font-weight: 700; cursor: pointer; }
+  .q button, button.ghost { background: #fff; color: var(--a); }
+  button:disabled { opacity: .55; cursor: default; }
+  button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #f5b400; outline-offset: 1px; }
+  .quiz { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 8px; margin-bottom: 4px; }
+  .q { border: 1px solid #d5dae0; border-radius: 6px; padding: 8px 12px; min-width: 0; }
+  .q p { margin-bottom: 6px; }
+  .ans { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  input { font: 700 19px Consolas, "Courier New", monospace; width: 9em; max-width: 100%; padding: 4px 8px; border: 2px solid #9aa4ae; border-radius: 5px; }
+  select { font: 700 17px "Segoe UI", Arial, sans-serif; padding: 5px 6px; border: 2px solid #9aa4ae; border-radius: 6px; background: #fff; color: #111; max-width: 100%; cursor: pointer; }
+  .q.yes { border-color: #1a7f37; background: #f3faf4; }
+  .q.no { border-color: #b42318; background: #fdf3f2; }
+  .mark { font-weight: 700; }
+  .q.yes .mark { color: #1a7f37; } .q.no .mark { color: #b42318; }
+  .game { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: end; margin-bottom: 10px; }
+  .game label { display: flex; flex-direction: column; font-size: 17px; font-weight: 700; }
+  .bugs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+  .bug { border: 2px dashed #9aa4ae; border-radius: 8px; padding: 4px 12px; font-weight: 700; color: #666; }
+  .bug.on { border-style: solid; border-color: #1a7f37; background: #f3faf4; color: #1a7f37; }
+  .gm { font-weight: 700; min-height: 1.4em; }
+  .score { position: sticky; bottom: 0; background: #fff; border-top: 3px solid var(--a); padding: 6px 0; font-weight: 700; font-size: 21px; margin-top: 14px; }
+  @media (max-width: 600px) { .sheet { padding: 10px 14px; margin: 0; } h1 { font-size: 25px; } }
+
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 10px; margin-bottom: 10px; }
+  .layers { display: grid; gap: 6px; max-width: 760px; margin: 6px 0 12px; }
+  .layers div { border: 2px solid #9aa4ae; border-radius: 10px; padding: 8px 14px; text-align: center; font-weight: 700; }
+  .layers small { display: block; font-weight: 400; font-size: 16px; }
+  .layers .os { border-color: var(--a); background: var(--a2); border-width: 3px; }
+  .layers .arr { border: 0; padding: 0; color: #666; font-size: 18px; line-height: 1; }
+  .rep { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 8px; }
+  .rep label { display: block; font-weight: 700; font-size: 17px; }
+  .rep input { width: 100%; font-family: "Segoe UI", Arial, sans-serif; font-size: 18px; }
+  #rsum { border: 3px solid #1a7f37; background: #f3faf4; border-radius: 10px; padding: 10px 14px; font-weight: 700; margin-top: 8px; }
+  kbd { font: 700 16px Consolas, monospace; border: 2px solid #9aa4ae; border-bottom-width: 3px; border-radius: 5px; padding: 0 5px; background: #fff; }
+  .steps { counter-reset: s; list-style: none; padding-left: 0; }
+  .steps > li { counter-increment: s; position: relative; padding-left: 2.2em; margin-bottom: 8px; }
+  .steps > li::before { content: counter(s); position: absolute; left: 0; top: 0; background: var(--a); color: #fff; border-radius: 50%; width: 1.6em; line-height: 1.6em; text-align: center; font-weight: 700; font-size: 16px; }
+  .gseq { font: 700 17px Consolas, monospace; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <h1>Практика: Блокнот, пошук, майстерня <span>· 5-А, 5-Б · 18.12</span></h1>
+<style>
+.fig { width: 100%; height: auto; display: block; max-width: 540px; margin: 8px 0 12px; }
+.task { border: 3px solid #0f766e; border-radius: 12px; padding: 10px 16px; margin: 0 0 16px; background: #fff; }
+.task h2 { margin-top: 4px; }
+.done { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 19px; border: 2px solid #0f766e; border-radius: 10px; padding: 6px 12px; cursor: pointer; background: #f3faf8; }
+.done input { width: 22px; height: 22px; }
+.task.ok { border-color: #1a7f37; background: #f0faf3; }
+.stop { border: 3px solid #b42318; border-radius: 12px; padding: 12px 16px; background: #fff5f3; font-size: 20px; }
+.stop b { color: #b42318; }
+.kbd { display: inline-block; border: 2px solid #9aa4ae; border-bottom-width: 4px; border-radius: 6px; padding: 0 7px; font-weight: 700; background: #fff; }
+.prog { font-size: 20px; font-weight: 700; margin: 4px 0 14px; }
+.big-link { display: inline-block; font-size: 20px; font-weight: 700; background: #0f766e; color: #fff; padding: 10px 16px; border-radius: 10px; text-decoration: none; }
+</style>
+<p class="big">Сьогодні ти працюєш сам, без тестів. Роби кроки по черзі. <b>Жодне вікно не закривай</b> — наприкінці все має залишитися відкритим.</p>
+<div class="stop">⚠️ <b>Головне правило:</b> нічого не закривай — ні Блокнот, ні браузер, ні вкладки. Хрестик ✕ сьогодні не натискаємо.</div>
+<p class="prog" id="prog">Зроблено завдань: 0 з 5</p>
+
+<div class="task" id="t1"><h2><span class="no">1</span> Відкрий Блокнот</h2>
+<p><b>Блокнот</b> — найпростіша програма для тексту.</p>
+<ol class="steps">
+<li>Натисни на клавіатурі клавішу <b>Win</b> — з віконцем із чотирьох квадратиків. Вона внизу зліва.</li>
+<li>Набери слово <b>блокнот</b>. Якщо нічого не знайшлось — набери <b>notepad</b>.</li>
+<li>Натисни <span class="kbd">Enter</span>. Відкриється біле вікно.</li></ol>
+<svg class="fig" viewBox="0 0 520 130" role="img" aria-label="Нижній ряд клавіатури: Ctrl, клавіша Win з віконцем із чотирьох квадратиків, Alt і пробіл. Клавіша Win виділена."><rect x="1" y="1" width="518" height="128" rx="10" fill="#f4f6f9"/><rect x="20" y="66" width="70" height="46" rx="7" fill="#fff" stroke="#9aa4ae" stroke-width="2"/><text x="55.0" y="95.0" font-size="17" font-weight="700" text-anchor="middle" fill="#111" font-family="Segoe UI, Arial, sans-serif">Ctrl</text><rect x="100" y="66" width="70" height="46" rx="7" fill="#0f766e" stroke="#0b4f49" stroke-width="2"/><rect x="124.0" y="78.0" width="9.9" height="9.9" fill="#fff"/><rect x="124.0" y="90.1" width="9.9" height="9.9" fill="#fff"/><rect x="136.1" y="78.0" width="9.9" height="9.9" fill="#fff"/><rect x="136.1" y="90.1" width="9.9" height="9.9" fill="#fff"/><rect x="180" y="66" width="70" height="46" rx="7" fill="#fff" stroke="#9aa4ae" stroke-width="2"/><text x="215.0" y="95.0" font-size="17" font-weight="700" text-anchor="middle" fill="#111" font-family="Segoe UI, Arial, sans-serif">Alt</text><rect x="260" y="66" width="240" height="46" rx="7" fill="#fff" stroke="#9aa4ae" stroke-width="2"/><text x="380.0" y="95.0" font-size="17" font-weight="700" text-anchor="middle" fill="#111" font-family="Segoe UI, Arial, sans-serif">пробіл</text><text x="135" y="40" font-size="16" font-weight="700" text-anchor="middle" fill="#0f766e" font-family="Segoe UI, Arial, sans-serif">клавіша Win</text><path d="M135 46 L135 62" stroke="#0f766e" stroke-width="3"/><path d="M129 56 L135 64 L141 56" fill="none" stroke="#0f766e" stroke-width="3"/></svg>
+<label class="done"><input type="checkbox" class="dn" data-t="1"> Готово</label></div>
+
+<div class="task" id="t2"><h2><span class="no">2</span> Напиши про себе</h2>
+<ol class="steps">
+<li>Набери в Блокноті своє <b>ім'я, прізвище і клас</b>. Наприклад: Марко Іваненко, 5-А.</li>
+<li>Велика літера: тримай <span class="kbd">Shift</span> і натисни літеру.</li>
+<li>Помилився? Клавіша <span class="kbd">Backspace</span> стирає літеру ліворуч. Помилка — це не біда: побачив, стер, написав правильно.</li>
+<li>Натисни <span class="kbd">Enter</span> — курсор перейде на новий рядок. Там будуть твої відповіді.</li></ol>
+<svg class="fig" viewBox="0 0 520 240" role="img" aria-label="Вікно Блокнота. Угорі назва «Без назви — Блокнот» і меню Файл, Редагування, Перегляд. У першому рядку ім'я, прізвище і клас, нижче рядки для відповідей."><rect x="1" y="1" width="518" height="238" rx="8" fill="#fff" stroke="#9aa4ae" stroke-width="2"/><rect x="1" y="1" width="518" height="36" rx="8" fill="#eef0f3"/><rect x="1" y="24" width="518" height="13" fill="#eef0f3"/><text x="16" y="25" font-size="15" fill="#111" font-family="Segoe UI, Arial, sans-serif">Без назви — Блокнот</text><text x="440" y="25" font-size="17" fill="#555" font-family="Segoe UI, Arial, sans-serif">—   ☐   ✕</text><text x="16" y="60" font-size="14" fill="#555" font-family="Segoe UI, Arial, sans-serif">Файл   Редагування   Перегляд</text><line x1="1" y1="70" x2="519" y2="70" stroke="#d5dae0"/><text x="16" y="100" font-size="18" fill="#111" font-family="Consolas, monospace">Марко Іваненко, 5-А</text><text x="16" y="130" font-size="18" fill="#111" font-family="Consolas, monospace">Павук: ...</text><text x="16" y="160" font-size="18" fill="#111" font-family="Consolas, monospace">Говерла: ...</text><text x="16" y="190" font-size="18" fill="#111" font-family="Consolas, monospace">Високосний рік: ...</text><rect x="214" y="84" width="2" height="22" fill="#0f766e"/></svg>
+<label class="done"><input type="checkbox" class="dn" data-t="2"> Готово</label></div>
+
+<div class="task" id="t3"><h2><span class="no">3</span> Знайди в інтернеті</h2>
+<ol class="steps">
+<li>Перейди в браузер. Для цього клацни <b>Браузер</b> на панелі внизу екрана.</li>
+<li>Натисни <b>+</b> поруч із вкладками — відкриється <b>нова вкладка</b>. Цю сторінку з уроком не закривай.</li>
+<li>Набери питання в рядку вгорі і натисни <span class="kbd">Enter</span>.</li>
+<li>Знайшов відповідь? Клацни <b>Блокнот</b> на панелі внизу і набери її в новому рядку.</li></ol>
+<svg class="fig" viewBox="0 0 540 150" role="img" aria-label="Браузер з двома вкладками: «Уроки інформатики» і «Нова вкладка». Поруч кнопка плюс — нова вкладка. Нижче адресний рядок, куди пишуть, що шукають."><rect x="1" y="1" width="538" height="148" rx="8" fill="#fff" stroke="#9aa4ae" stroke-width="2"/><rect x="1" y="1" width="538" height="44" rx="8" fill="#dfe3e8"/><rect x="1" y="30" width="538" height="15" fill="#dfe3e8"/><path d="M12 45 L18 10 L200 10 L206 45 Z" fill="#fff"/><text x="28" y="33" font-size="14" fill="#111" font-family="Segoe UI, Arial, sans-serif">Уроки інформатики</text><path d="M210 45 L216 10 L380 10 L386 45 Z" fill="#eef0f3"/><text x="226" y="33" font-size="14" fill="#555" font-family="Segoe UI, Arial, sans-serif">Нова вкладка</text><circle cx="410" cy="27" r="15" fill="#0f766e"/><text x="410" y="34" font-size="22" font-weight="700" text-anchor="middle" fill="#fff" font-family="Segoe UI, Arial, sans-serif">+</text><text x="436" y="33" font-size="14" font-weight="700" fill="#0f766e" font-family="Segoe UI, Arial, sans-serif">нова вкладка</text><rect x="16" y="58" width="508" height="34" rx="17" fill="#f1f3f5" stroke="#c9ced3"/><text x="34" y="81" font-size="15" fill="#555" font-family="Segoe UI, Arial, sans-serif">Пиши тут, що шукаєш, і натисни Enter</text><text x="20" y="128" font-size="15" fill="#111" font-family="Segoe UI, Arial, sans-serif">Угорі — вкладки. Клацнеш на вкладку — побачиш цю сторінку.</text></svg>
+<svg class="fig" viewBox="0 0 520 90" role="img" aria-label="Панель завдань унизу екрана: значок Пуск, кнопки «Браузер» і «Блокнот». Клацання на кнопку відкриває це вікно."><rect x="1" y="1" width="518" height="88" rx="8" fill="#1f2933"/><rect x="28.0" y="33.0" width="10.8" height="10.8" fill="#7cc4ff"/><rect x="28.0" y="46.2" width="10.8" height="10.8" fill="#7cc4ff"/><rect x="41.2" y="33.0" width="10.8" height="10.8" fill="#7cc4ff"/><rect x="41.2" y="46.2" width="10.8" height="10.8" fill="#7cc4ff"/><rect x="90" y="18" width="150" height="54" rx="8" fill="#334155"/><text x="165" y="51" font-size="15" text-anchor="middle" fill="#fff" font-family="Segoe UI, Arial, sans-serif">🌐 Браузер</text><rect x="252" y="18" width="150" height="54" rx="8" fill="#334155"/><text x="327" y="51" font-size="15" text-anchor="middle" fill="#fff" font-family="Segoe UI, Arial, sans-serif">📝 Блокнот</text><rect x="90" y="68" width="150" height="4" fill="#7cc4ff"/><rect x="252" y="68" width="150" height="4" fill="#7cc4ff"/></svg>
+<p>Знайди три відповіді:</p>
+<div class="wrap"><table><tr><th>Що шукати</th><th>Що набрати в Блокноті</th></tr>
+<tr><td>скільки ніг у павука</td><td>Павук: <i>число</i></td></tr>
+<tr><td>висота гори Говерла</td><td>Говерла: <i>число</i> м</td></tr>
+<tr><td>скільки днів у високосному році</td><td>Високосний рік: <i>число</i></td></tr></table></div>
+<label class="done"><input type="checkbox" class="dn" data-t="3"> Готово</label></div>
+
+<div class="task" id="t4"><h2><span class="no">4</span> Помилка — це підказка</h2>
+<p>У новій вкладці набери з помилкою: <b>сніжінка з паперу</b> і натисни <span class="kbd">Enter</span>.</p>
+<p>Подивись угору: пошук пише «Можливо, ви мали на увазі…» або сам виправляє слово. Комп'ютер помітив помилку і підказав, як правильно.</p>
+<p>Набери в Блокноті новий рядок: <b>Пошук виправив: сніжинка</b></p>
+<label class="done"><input type="checkbox" class="dn" data-t="4"> Готово</label></div>
+
+<div class="task" id="t5"><h2><span class="no">5</span> Майстерня кота</h2>
+<p>Натисни кнопку нижче. Урок відкриється в <b>новій вкладці</b>, а ця сторінка залишиться.</p>
+<p><a class="big-link" href="5-pomylka-proiekt.html#maisternia" target="_blank" rel="noopener">Відкрити майстерню кота</a></p>
+<ol class="steps">
+<li>Зроби розділ <b>«Майстерня кота: знайди і виправ»</b>: у кожному малюнку зміни одне число і натисни «Запустити», поки не з'явиться «✓ Вийшло».</li>
+<li>Потім розділ <b>«Знайди 4 відмінності»</b>.</li>
+<li>Набери в Блокноті останній рядок: <b>Майстерня: готово</b></li></ol>
+<label class="done"><input type="checkbox" class="dn" data-t="5"> Готово</label></div>
+
+<div class="stop" id="fin">🙋 <b>Усе зроблено?</b> Нічого не закривай і підніми руку. Відкритими мають бути: Блокнот з іменем і відповідями, вкладка з пошуком і вкладка з майстернею.</div>
+
+  <div class="score" id="score" hidden></div>
+</div>
+<script>
+const QUIZ = [];
+const $ = id => document.getElementById(id);
+const KW = /^(for|in|if|elif|else|while|and|or|import|print|input|int)$/;
+function drawCode(cv) {
+  const lines = JSON.parse(cv.dataset.code).split("\n");
+  const fs = 18, lh = 27, pad = 12, dpr = window.devicePixelRatio || 1;
+  const ctx = cv.getContext("2d");
+  const font = `${fs}px Menlo, Consolas, "DejaVu Sans Mono", monospace`;
+  ctx.font = font;
+  const cw = ctx.measureText("M").width;
+  const W = Math.ceil(pad * 2 + cw * (Math.max(...lines.map(l => l.length)) + 4));
+  const H = pad * 2 + lh * lines.length - 6;
+  cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + "px";
+  ctx.scale(dpr, dpr); ctx.font = font; ctx.textBaseline = "top";
+  lines.forEach((ln, i) => {
+    const y = pad + i * lh;
+    ctx.fillStyle = "#9ca3af"; ctx.fillText(String(i + 1).padStart(2), pad, y);
+    let x = pad + cw * 4;
+    for (const t of ln.match(/"[^"]*"|\w+|\s+|./g) || []) {
+      ctx.fillStyle = t[0] === '"' ? "#15803d" : KW.test(t) ? "#7e22ce" : /^\d+$/.test(t) ? "#c2410c" : "#111";
+      ctx.fillText(t, x, y); x += cw * t.length;
+    }
+  });
+}
+document.querySelectorAll("canvas.code").forEach(drawCode);
+const norm = v => v.toLowerCase().replace(/[\s"'«»]/g, "").replace(/,/g, ".").replace(/−/g, "-");
+const enc = v => btoa(encodeURIComponent(v));
+const dec = v => decodeURIComponent(atob(v));
+const esc = v => v.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+let right = 0;
+document.querySelectorAll(".q[data-k]").forEach(el => {
+  const k = +el.dataset.k, t = QUIZ[k];
+  const field = t.o ? `<select id="a${k}" aria-label="Відповідь ${k + 1}"><option value="">вибери</option>${t.o.map(o => `<option>${esc(o)}</option>`).join("")}</select>`
+    : `<input id="a${k}" autocomplete="off" spellcheck="false" aria-label="Відповідь ${k + 1}">`;
+  el.id = "q" + k;
+  el.innerHTML = `<p><b>${k + 1}.</b> ${t.q}</p>${t.code ? `<pre>${esc(t.code)}</pre>` : ""}<div class="ans">${field}<button data-q="${k}">Перевірити</button><span class="mark" id="m${k}"></span></div>`;
+});
+function check(k) {
+  const box = $("q" + k), f = $("a" + k), t = QUIZ[k];
+  if (box.classList.contains("yes") || box.classList.contains("no")) return;
+  if (!f.value.trim()) { f.focus(); return; }
+  const good = t.ok.includes(enc(norm(f.value)));
+  box.classList.add(good ? "yes" : "no");
+  f.disabled = true;
+  box.querySelector("button").disabled = true;
+  $("m" + k).textContent = good ? "✓ Правильно" : `✗ Правильно: ${dec(t.show)}`;
+  if (good) right++;
+  $("score").textContent = `Правильно: ${right} з ${QUIZ.length}`;
+}
+document.addEventListener("click", e => { const b = e.target.closest("button[data-q]"); if (b) check(+b.dataset.q); });
+document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id && /^a\d+$/.test(e.target.id)) check(+e.target.id.slice(1)); });
+
+{
+  const boxes = [...document.querySelectorAll(".dn")];
+  const KEY = "p5-1812";
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
+  const upd = () => {
+    let n = 0;
+    boxes.forEach(b => { $("t" + b.dataset.t).classList.toggle("ok", b.checked); if (b.checked) n++; saved[b.dataset.t] = b.checked; });
+    $("prog").textContent = `Зроблено завдань: ${n} з ${boxes.length}`;
+    try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+  };
+  boxes.forEach(b => { b.checked = !!saved[b.dataset.t]; b.addEventListener("change", upd); });
+  upd();
+}
+
+</script>
+</body>
+</html>
